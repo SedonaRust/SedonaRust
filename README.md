@@ -135,6 +135,22 @@ a VM bind fixed ports, so they share a machine-wide lock: an flock on
 `$TMPDIR/sedona-vm.lock` ([`scripts/vm-lock.sh`](scripts/vm-lock.sh)). The kernel releases it
 when its holder dies.
 
+## Extensions
+
+Additions that go beyond the original live under `ext/`, separate from the faithful port. They
+are written in Sedona, need no new natives, and run on both the Rust VM and the original C VM.
+
+- **[`webApi`](ext/kits/webApi/README.md):** an HTTP JSON API on the app's own web server. It
+  reads components and slot values (one at a time or in bulk), writes properties and invokes
+  actions, with the same users and permissions as SOX. Work per request is capped, so it does
+  not load the device. Tested with `scripts/webapi-test.sh` on both VMs (943 HTTP checks each,
+  byte-identical responses).
+
+  ```sh
+  curl -u admin:pass http://device:8080/api/values?refs=7.out,8.in
+  curl -u admin:pass -X POST "http://device:8080/api/comp/7/in?v=21.5"
+  ```
+
 ## Known differences
 
 These differences are deliberate or unavoidable. The design notes and the code document
@@ -162,6 +178,7 @@ platforms/ lib/    platform definitions and sedona.properties
 doc/               the original Sedona documentation
 testdata/golden/   outputs of the original tools: the ground truth for the gates
 scripts/           reference setup, gates and the VM lock
+ext/               extensions beyond the original (the webApi kit, its demo image and app)
 ```
 
 `kits/`, `manifests/`, `scode/*.scode` and `apps/*.sab` are build outputs, ignored by git.

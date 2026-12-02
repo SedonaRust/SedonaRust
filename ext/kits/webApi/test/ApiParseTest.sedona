@@ -1,0 +1,173 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiParseTest: int, long, float, double and bool parsers.
+**
+@palette=false
+class ApiParseTest
+  extends Test
+{
+
+  static void testParseLong()
+  {
+    assert(ApiParse.parseLong("0") && ApiParse.longVal == 0L)
+    assert(ApiParse.parseLong("-1") && ApiParse.longVal == -1L)
+    assert(ApiParse.parseLong("+42") && ApiParse.longVal == 42L)
+    assert(ApiParse.parseLong("007") && ApiParse.longVal == 7L)
+    assert(ApiParse.parseLong("9223372036854775807") && ApiParse.longVal == 0x7fff_ffff_ffff_ffffL)
+    assert(ApiParse.parseLong("-9223372036854775808") && ApiParse.longVal + 1L == -0x7fff_ffff_ffff_ffffL)
+    assert(ApiParse.parseLong("-0") && ApiParse.longVal == 0L)
+
+    assert(!ApiParse.parseLong("9223372036854775808"))
+    assert(!ApiParse.parseLong("-9223372036854775809"))
+    assert(!ApiParse.parseLong("99999999999999999999999"))
+    assert(!ApiParse.parseLong(""))
+    assert(!ApiParse.parseLong("-"))
+    assert(!ApiParse.parseLong("+"))
+    assert(!ApiParse.parseLong("1x"))
+    assert(!ApiParse.parseLong(" 1"))
+    assert(!ApiParse.parseLong("1 "))
+    assert(!ApiParse.parseLong("1.0"))
+    assert(!ApiParse.parseLong("--1"))
+    assert(!ApiParse.parseLong("0x10"))
+  }
+
+  static void testParseValue()
+  {
+    // byte and short are unsigned, as the VM stores them
+    assert(ApiParse.parseValue(Type.byteId, "0") && ApiParse.intVal == 0)
+    assert(ApiParse.parseValue(Type.byteId, "255") && ApiParse.intVal == 255)
+    assert(!ApiParse.parseValue(Type.byteId, "256"))
+    assert(!ApiParse.parseValue(Type.byteId, "-1"))
+    assert(ApiParse.parseValue(Type.shortId, "65535") && ApiParse.intVal == 65535)
+    assert(!ApiParse.parseValue(Type.shortId, "65536"))
+    assert(!ApiParse.parseValue(Type.shortId, "-1"))
+    assert(ApiParse.parseValue(Type.intId, "-5") && ApiParse.intVal == -5)
+    assert(!ApiParse.parseValue(Type.intId, "2147483648"))
+    assert(ApiParse.parseValue(Type.longId, "2147483648") && ApiParse.longVal == 2147483648L)
+    assert(ApiParse.parseValue(Type.floatId, "2.5") && ApiParse.doubleVal == 2.5D)
+    assert(!ApiParse.parseValue(Type.floatId, "1e39"))
+    assert(ApiParse.parseValue(Type.doubleId, "1e39") && ApiParse.doubleVal == 1e39D)
+
+    // bool: the parseBool result is left in intVal
+    assert(ApiParse.parseValue(Type.boolId, "true") && ApiParse.boolOf(ApiParse.intVal) == true)
+    assert(ApiParse.parseValue(Type.boolId, "0") && ApiParse.boolOf(ApiParse.intVal) == false)
+    assert(ApiParse.parseValue(Type.boolId, "null") && ApiParse.boolOf(ApiParse.intVal) == null)
+    assert(!ApiParse.parseValue(Type.boolId, "yes"))
+
+    // types with no text form here
+    assert(!ApiParse.parseValue(Type.voidId, ""))
+    assert(!ApiParse.parseValue(Type.bufId, "AA=="))
+  }
+
+  static void testParseInt()
+  {
+    assert(ApiParse.parseInt32("2147483647") && ApiParse.intVal == 0x7fff_ffff)
+    assert(ApiParse.parseInt32("-2147483648") && ApiParse.intVal + 1 == -0x7fff_ffff)
+    assert(ApiParse.parseInt32("-7") && ApiParse.intVal == -7)
+    assert(!ApiParse.parseInt32("2147483648"))
+    assert(!ApiParse.parseInt32("-2147483649"))
+    assert(!ApiParse.parseInt32("4294967296"))
+
+    // byte and short ranges
+    assert(ApiParse.parseInt("255", 0, 255) && ApiParse.intVal == 255)
+    assert(ApiParse.parseInt("0", 0, 255) && ApiParse.intVal == 0)
+    assert(!ApiParse.parseInt("256", 0, 255))
+    assert(!ApiParse.parseInt("-1", 0, 255))
+    assert(ApiParse.parseInt("65535", 0, 65535) && ApiParse.intVal == 65535)
+    assert(!ApiParse.parseInt("65536", 0, 65535))
+
+    // -1 is a value, not an error
+    assert(ApiParse.parseInt("-1", -5, 5) && ApiParse.intVal == -1)
+    assert(!ApiParse.parseInt("abc", -5, 5))
+  }
+
+  static void testParseDouble()
+  {
+    assert(dbl("0") == 0.0D)
+    assert(dbl("1") == 1.0D)
+    assert(dbl("-2.5") == -2.5D)
+    assert(dbl("+2.5") == 2.5D)
+    assert(dbl("12.5") == 12.5D)
+    assert(dbl("0.1") == 0.1D)
+    assert(dbl(".5") == 0.5D)
+    assert(dbl("5.") == 5.0D)
+    assert(dbl("1e3") == 1000.0D)
+    assert(dbl("1E+3") == 1000.0D)
+    assert(dbl("25e-1") == 2.5D)
+    assert(dbl("0.001") == 0.001D)
+    assert(dbl("123456.789") == 123456.789D)
+    assert(dbl("1e22") == 1e22D)
+    assert(dbl("1.5e300") > 1.49e300D && dbl("1.5e300") < 1.51e300D)
+    assert(dbl("2.5e-300") > 2.49e-300D && dbl("2.5e-300") < 2.51e-300D)
+    assert(dbl("1e-500") == 0.0D)
+    assert(dbl("0e999999") == 0.0D)
+    assert(dbl("000000000000000000000000001") == 1.0D)
+    assert(dbl("12345678901234567890123") > 1.2345678901e22D)
+    assert(dbl("12345678901234567890123") < 1.2345678902e22D)
+    assert(dbl("0.00000000000000000000000000001") > 0.99e-29D)
+    assert(dbl("0.00000000000000000000000000001") < 1.01e-29D)
+    assert(dbl("-0") == 0.0D)
+
+    // null
+    assert(ApiParse.parseDouble("null"))
+    assert(Sys.doubleToBits(ApiParse.doubleVal) == 0x7ff8_0000_0000_0000L)
+
+    // rejected
+    assert(!ApiParse.parseDouble(""))
+    assert(!ApiParse.parseDouble("-"))
+    assert(!ApiParse.parseDouble("."))
+    assert(!ApiParse.parseDouble("e5"))
+    assert(!ApiParse.parseDouble("1e"))
+    assert(!ApiParse.parseDouble("1e+"))
+    assert(!ApiParse.parseDouble("1.2.3"))
+    assert(!ApiParse.parseDouble("1,5"))
+    assert(!ApiParse.parseDouble("NaN"))
+    assert(!ApiParse.parseDouble("Infinity"))
+    assert(!ApiParse.parseDouble("nul"))
+    assert(!ApiParse.parseDouble("1e400"))
+    assert(!ApiParse.parseDouble("1e309"))
+    assert(!ApiParse.parseDouble(" 1"))
+    assert(!ApiParse.parseDouble("0x10"))
+  }
+
+  static void testParseFloat()
+  {
+    assert(ApiParse.parseFloat("7.25") && (float)ApiParse.doubleVal == 7.25F)
+    assert(ApiParse.parseFloat("3.4e38"))
+    assert(ApiParse.parseFloat("1e-50") && (float)ApiParse.doubleVal == 0.0F)
+    assert(ApiParse.parseFloat("null"))
+    assert(Sys.floatToBits((float)ApiParse.doubleVal) == 0x7fc0_0000)
+    assert(!ApiParse.parseFloat("3.5e38"))
+    assert(!ApiParse.parseFloat("1e39"))
+    assert(!ApiParse.parseFloat("abc"))
+  }
+
+  static void testParseBool()
+  {
+    assert(ApiParse.parseBool("true") == 1)
+    assert(ApiParse.parseBool("1") == 1)
+    assert(ApiParse.parseBool("false") == 0)
+    assert(ApiParse.parseBool("0") == 0)
+    assert(ApiParse.parseBool("null") == 2)
+    assert(ApiParse.parseBool("True") == -1)
+    assert(ApiParse.parseBool("") == -1)
+    assert(ApiParse.parseBool("2") == -1)
+    assert(ApiParse.boolOf(1) == true)
+    assert(ApiParse.boolOf(0) == false)
+    assert(ApiParse.boolOf(2) == null)
+  }
+
+  ** Parse s, which must succeed, and return the double.
+  static double dbl(Str s)
+  {
+    if (!ApiParse.parseDouble(s)) return -12345.0D
+    return ApiParse.doubleVal
+  }
+
+}

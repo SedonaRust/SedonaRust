@@ -1,0 +1,1062 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiWeblet serves a small HTTP JSON API on the web::WebService port:
+** read component properties, write them and invoke actions.
+**
+** Endpoints, under the prefix urlPrefix ("api" by default):
+**
+**   GET  /api                       API and app summary
+**   GET  /api/comp/{id}             one component: props, actions,
+**                                   children (paged: ?start=N&max=M)
+**   GET  /api/path/{n1}/{n2}/..     the same, found by names from the app
+**   GET  /api/comp/{id}/{slot}      one slot
+**   GET  /api/values/{id}           all readable property values
+**   GET  /api/values?refs=7.out,..  bulk read of id.slot references
+**   POST /api/comp/{id}/{slot}?v=x  write a property / invoke an action
+**   OPTIONS (any)                   CORS preflight, only when cors is on
+**
+** Every response is one compact JSON object with "Content-Type:
+** application/json"; errors are {"err":"<message>"}.  The request
+** body is never read (web::Handler does not support it), so values
+** go in the query string and clients must send an empty body.
+**
+** Security copies SOX: HTTP Basic credentials are checked against
+** the sys::User components of the UserService (SHA-1 of
+** "user:password" compared with User.cred) and every component and
+** slot access goes through User.has() with the same permission SOX
+** uses (or/ar to read, ow/aw to write, oi/ai to invoke, ua for User
+** components).  User.cred is never written to a response.
+**
+** Work per request is bounded by maxItems; the response is written
+** straight to the 256 byte WebRes buffer without nl() (which flushes).
+** Requests are handled one at a time by WebService, so the static
+** scratch buffers are shared by all ApiWeblet instances.
+**
+class ApiWeblet
+  extends Weblet
+{
+
+////////////////////////////////////////////////////////////////
+// Properties
+////////////////////////////////////////////////////////////////
+
+  ** URL prefix: the first path segment this weblet answers
+  ** (at most 11 characters).
+  @config @asStr property Buf(12) urlPrefix = "api"
+
+  ** Allow reads without credentials.  False (the default) requires
+  ** authentication for every request, like SOX.  Even when true,
+  ** User components stay hidden and writes and invokes always need
+  ** credentials.
+  @config property bool anonRead = false
+
+  ** Rights of an anonymous reader (anonRead), in the User.perm
+  ** format: one byte per security group 0..3.  Only or and ar
+  ** count.  The default 9 is or + ar in group 0.
+  @config property int anonPerm = 9
+
+  ** Allow property writes through the API.
+  @config property bool allowWrite = true
+
+  ** Allow action invokes through the API.
+  @config property bool allowInvoke = true
+
+  ** Allow the App actions quit, restart, reboot and hibernate and
+  ** the PlatformService actions restart and reboot.  App.save is
+  ** allowed whenever allowInvoke is, rate-limited by minSaveInterval.
+  @config property bool allowAppControl = false
+
+  ** Minimum number of seconds between two App.save invokes made
+  ** through the API (answered 429 otherwise).
+  @config property int minSaveInterval = 10
+
+  ** Maximum number of items in one list of a response (properties,
+  ** actions, children, bulk references).  Values below 1 count as 1.
+  @config property int maxItems = 64
+
+  ** Maximum number of requests per one second window; more are
+  ** answered 429.  0 or less disables the limit.
+  @config property int maxReqPerSec = 20
+
+  ** Add "Access-Control-Allow-Origin: *" to every response and
+  ** answer OPTIONS preflight requests (which allow the headers
+  ** Authorization and X-Requested-With).
+  @config property bool cors = false
+
+////////////////////////////////////////////////////////////////
+// Weblet
+////////////////////////////////////////////////////////////////
+
+  override void start()
+  {
+    register()
+  }
+
+  override void stop()
+  {
+    unregister()
+  }
+
+  override Str prefix() { return urlPrefix.toStr() }
+
+  override Str description() { return "HTTP JSON API" }
+
+  **
+  ** Handle one request: rate limit, method, cross-site check,
+  ** authentication, then route on the second path segment.
+  **
+  override void service(WebReq req, WebRes res)
+  {
+    long now = Sys.ticks()
+    user = null
+
+    // fixed one second window rate limit
+    if (now - rateStart >= 1sec || now < rateStart)
+    {
+      rateStart = now
+      rateCount = 0
+    }
+    if (rateCount < 0x7fff_ffff) rateCount++
+    if (maxReqPerSec > 0 && rateCount > maxReqPerSec)
+    {
+      sendRetry(res, "rate limited", 1)
+      return
+    }
+
+    // method
+    Str method = req.method
+    bool isPost = method.equals("POST")
+    if (cors && method.equals("OPTIONS"))
+    {
+      writeHead(res, 204)
+      res.w("Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n")
+      res.w("Access-Control-Allow-Headers: Authorization, X-Requested-With\r\n")
+      res.w("Access-Control-Max-Age: 600\r\n")
+      res.finishHeaders()
+      return
+    }
+    if (!isPost && !method.equals("GET"))
+    {
+      sendNotAllowed(res, cors ? "GET, POST, OPTIONS" : "GET, POST")
+      return
+    }
+
+    // cross-site request forgery: a browser sends Origin with every
+    // POST it makes for a page, and a cross-site form cannot add a
+    // custom header (a script that adds one needs a CORS preflight,
+    // which fails unless cors is on).  Without this check a form on
+    // any site could write through Basic credentials the browser has
+    // cached.  Clients that are not browsers send no Origin.
+    if (isPost && findHeader(req, "origin") != null && findHeader(req, "x-requested-with") == null)
+    {
+      sendError(res, 403, "cross-site request")
+      return
+    }
+
+    // authentication
+    if (!authenticate(req, res, isPost, now)) return
+
+    // routing
+    Path path = req.path
+    int n = path.size
+    if (n > Path.max) n = Path.max
+    if (n <= 1)
+    {
+      if (isPost) sendNotAllowed(res, "GET")
+      else sendInfo(res)
+      return
+    }
+
+    Str what = path.names[1]
+    if (what.equals("comp") && (n == 3 || n == 4))
+    {
+      Component c = lookupId(path.names[2])
+      if (c == null) { sendError(res, 404, "not found"); return }
+      if (n == 3)
+      {
+        if (isPost) sendNotAllowed(res, "GET")
+        else sendComp(req, res, c)
+        return
+      }
+      Slot slot = c.type.findSlot(path.names[3])
+      if (slot == null) { sendError(res, 404, "not found"); return }
+      if (!isPost) sendSlot(res, c, slot)
+      else if (slot.isAction()) invoke(req, res, c, slot, now)
+      else writeProp(req, res, c, slot)
+      return
+    }
+
+    if (what.equals("path"))
+    {
+      if (isPost) { sendNotAllowed(res, "GET"); return }
+      // every component passed through must be visible, so the
+      // names under a hidden one are not revealed
+      Component c = Sys.app
+      for (int i=2; i<n; ++i)
+      {
+        if (!can(c, User.or)) { sendError(res, 403, "denied"); return }
+        c = c.lookupByName(path.names[i])
+        if (c == null) { sendError(res, 404, "not found"); return }
+      }
+      sendComp(req, res, c)
+      return
+    }
+
+    if (what.equals("values") && (n == 2 || n == 3))
+    {
+      if (isPost) { sendNotAllowed(res, "GET"); return }
+      if (n == 2) { sendBulk(req, res); return }
+      Component c = lookupId(path.names[2])
+      if (c == null) { sendError(res, 404, "not found"); return }
+      sendValues(res, c)
+      return
+    }
+
+    sendError(res, 404, "not found")
+  }
+
+////////////////////////////////////////////////////////////////
+// Authentication and permissions
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Check the request's credentials and set user.  Return true to
+  ** go on (user is null for an anonymous read when anonRead is
+  ** true), or write a 401/429 response and return false.  After
+  ** maxAuthFails failures, each within lockTime of the one before,
+  ** every request carrying credentials is refused for lockTime.  A
+  ** successful login does not reset the count, so valid logins
+  ** between guesses do not get around the lockout.
+  **
+  private bool authenticate(WebReq req, WebRes res, bool isWrite, long now)
+  {
+    Str hdr = findHeader(req, "authorization")
+    if (hdr == null)
+    {
+      if (anonRead && !isWrite) return true
+      sendAuth(res, "auth required")
+      return false
+    }
+
+    if (locked)
+    {
+      if (now >= lockStart && now - lockStart < lockTime)
+      {
+        sendRetry(res, "auth locked", 10)
+        return false
+      }
+      locked = false
+    }
+    if (authFails > 0 && (now < lastFail || now - lastFail >= lockTime))
+      authFails = 0
+
+    user = checkCredentials(hdr)
+    if (user == null)
+    {
+      authFails++
+      lastFail = now
+      if (authFails >= maxAuthFails)
+      {
+        locked = true
+        lockStart = now
+        authFails = 0
+      }
+      sendAuth(res, "bad credentials")
+      return false
+    }
+    return true
+  }
+
+  **
+  ** Return the User named by a Basic Authorization header value if
+  ** its password matches, otherwise null.  Copies SOX: the user must
+  ** be a direct sys::User child of the UserService and SHA-1 of the
+  ** decoded "user:password" must equal its 20 byte cred.  The scratch
+  ** buffers are zeroed afterwards.
+  **
+  private User checkCredentials(Str hdr)
+  {
+    User found = null
+    int len = ApiText.decodeBasic(hdr, authBuf, authBufLen)
+    if (len > 0)
+    {
+      Crypto.sha1(authBuf, 0, len, authDigest, 0)
+      authBuf[ApiText.basicUserLen] = 0
+      if (userService == null)
+        userService = (UserService)Sys.app.lookupService(UserService.type)
+      if (userService != null)
+      {
+        Component c = userService.lookupByName(Str.fromBytes(authBuf, 0))
+        if (c != null && c.type == User.type)
+        {
+          User u = (User)c
+          if (u.cred.size == 20 && Sys.compareBytes(authDigest, 0, u.cred.bytes, 0, 20) == 0)
+            found = u
+        }
+      }
+    }
+    Sys.setBytes(0, authBuf, 0, authBufLen)
+    Sys.setBytes(0, authDigest, 0, 20)
+    return found
+  }
+
+  **
+  ** Return the value of the request header `name` (compared
+  ** case-insensitively), or null.
+  **
+  private static Str findHeader(WebReq req, Str name)
+  {
+    int n = req.params.size
+    if (n > WebParams.max) n = WebParams.max
+    for (int i=0; i<n; ++i)
+      if (ApiText.equalsIgnoreCase(req.params.names[i], name))
+        return req.params.values[i]
+    return null
+  }
+
+  **
+  ** Return true if the current user has the permission perm on c
+  ** (always through User.has, so User components need ua).  An
+  ** anonymous reader (anonRead) has the or and ar rights of anonPerm
+  ** in the security groups of c, like User.permFor, and never sees
+  ** a User.
+  **
+  private bool can(Component c, int perm)
+  {
+    if (user != null) return user.has(c, perm)
+    if (c.type.is(User.type)) return false
+    int groups = c.meta
+    int p = anonPerm & 0x0909_0909
+    int x = 0
+    if ((groups & 0x01) != 0) x |= p & 0xff
+    if ((groups & 0x02) != 0) x |= (p >> 8) & 0xff
+    if ((groups & 0x04) != 0) x |= (p >> 16) & 0xff
+    if ((groups & 0x08) != 0) x |= (p >> 24) & 0xff
+    return (x & perm) != 0
+  }
+
+  **
+  ** Return true if the current user may read the property s of c:
+  ** or for an operator level slot, ar otherwise, like SOX.  A
+  ** User's cred is never readable.
+  **
+  private bool canRead(Component c, Slot s)
+  {
+    if (isSecret(c, s)) return false
+    return can(c, s.isOperator() ? User.or : User.ar)
+  }
+
+  **
+  ** Return true for User.cred, which is password-equivalent for SOX
+  ** and is never written to a response.
+  **
+  private static bool isSecret(Component c, Slot s)
+  {
+    return c.type.is(User.type) && s.name.equals("cred")
+  }
+
+////////////////////////////////////////////////////////////////
+// GET handlers
+////////////////////////////////////////////////////////////////
+
+  **
+  ** GET /api: {"api":"webApi","ver":1,"app":..,"device":..,"user":..,..}
+  **
+  private void sendInfo(WebRes res)
+  {
+    writeOk(res)
+    App app = Sys.app
+    res.w("{\"api\":\"webApi\",\"ver\":1,\"app\":")
+    ApiJson.strBytes(res, app.appName.bytes, app.appName.bytesLen)
+    res.w(",\"device\":")
+    ApiJson.strBytes(res, app.deviceName.bytes, app.deviceName.bytesLen)
+    res.w(",\"user\":")
+    if (user == null) res.w("null")
+    else ApiJson.str(res, user.name)
+    res.w(",\"maxItems\":").wi(cap())
+    res.w(",\"anonRead\":"); ApiJson.writeBool(res, anonRead)
+    res.w(",\"allowWrite\":"); ApiJson.writeBool(res, allowWrite)
+    res.w(",\"allowInvoke\":"); ApiJson.writeBool(res, allowInvoke)
+    res.writeChar('}')
+  }
+
+  **
+  ** GET /api/comp/{id} and /api/path/..: the component with its
+  ** readable properties, its actions and one page of its visible
+  ** children.  ?start=N skips N visible children, ?max=M lists at
+  ** most M (capped by maxItems); "more" tells if children remain.
+  **
+  private void sendComp(WebReq req, WebRes res, Component c)
+  {
+    if (!can(c, User.or)) { sendError(res, 403, "denied"); return }
+    int lim = cap()
+    int start = queryInt(req, "start", 0)
+    int max = queryInt(req, "max", lim)
+    if (start < 0 || max < 0) { sendError(res, 400, "bad request"); return }
+    if (max > lim) max = lim
+
+    writeOk(res)
+    res.w("{\"id\":").wi(c.id)
+    res.w(",\"name\":"); ApiJson.str(res, c.name)
+    res.w(",\"type\":"); writeType(res, c)
+    res.w(",\"parent\":")
+    if (c.parent == Component.nullId) res.w("null")
+    else res.wi(c.parent)
+    res.w(",\"path\":"); writePath(res, c)
+
+    // properties
+    res.w(",\"props\":{")
+    bool truncated = writeProps(res, c, lim)
+
+    // actions
+    res.w("},\"actions\":[")
+    Type t = c.type
+    int count = 0
+    for (int i=0; i<t.slotsLen; ++i)
+    {
+      Slot s = t.slots[i]
+      if (!s.isAction()) continue
+      if (count >= lim) { truncated = true; break }
+      if (count > 0) res.writeChar(',')
+      ApiJson.str(res, s.name)
+      count++
+    }
+
+    // children
+    res.w("],\"children\":[")
+    App app = Sys.app
+    int index = 0
+    count = 0
+    bool more = false
+    for (Component k = app.lookup(c.children); k != null; k = app.lookup(k.nextSibling))
+    {
+      if (!can(k, User.or)) continue
+      if (index < start) { index++; continue }
+      if (count >= max) { more = true; break }
+      if (count > 0) res.writeChar(',')
+      res.w("{\"id\":").wi(k.id)
+      res.w(",\"name\":"); ApiJson.str(res, k.name)
+      res.w(",\"type\":"); writeType(res, k)
+      res.writeChar('}')
+      count++
+    }
+    res.w("],\"more\":"); ApiJson.writeBool(res, more)
+    if (truncated) res.w(",\"truncated\":true")
+    res.writeChar('}')
+  }
+
+  **
+  ** GET /api/comp/{id}/{slot}: one property with its value, or one
+  ** action with its argument type.
+  **
+  private void sendSlot(WebRes res, Component c, Slot s)
+  {
+    if (!can(c, User.or) || (s.isProp() && !canRead(c, s)))
+    {
+      sendError(res, 403, "denied")
+      return
+    }
+    writeOk(res)
+    writeSlotHead(res, c, s)
+    if (s.isAction())
+    {
+      res.w(",\"action\":true}")
+      return
+    }
+    res.w(",\"config\":"); ApiJson.writeBool(res, s.isConfig())
+    if (isLinked(c, s)) res.w(",\"linked\":true")
+    res.w(",\"value\":")
+    writeValue(res, c, s)
+    res.writeChar('}')
+  }
+
+  **
+  ** GET /api/values/{id}: {"id":7,"v":{"out":12.5,..}}, the readable
+  ** property values only.
+  **
+  private void sendValues(WebRes res, Component c)
+  {
+    if (!can(c, User.or)) { sendError(res, 403, "denied"); return }
+    writeOk(res)
+    res.w("{\"id\":").wi(c.id).w(",\"v\":{")
+    bool truncated = writeProps(res, c, cap())
+    res.writeChar('}')
+    if (truncated) res.w(",\"truncated\":true")
+    res.writeChar('}')
+  }
+
+  **
+  ** GET /api/values?refs=7.out,8.in: {"v":[{"c":7,"s":"out","v":12.5},..]}.
+  ** At most maxItems references (413 otherwise); a reference that
+  ** cannot be read gets an inline "err" ("bad ref", "not found",
+  ** "denied" or "not a property") instead of "v".
+  **
+  private void sendBulk(WebReq req, WebRes res)
+  {
+    Str raw = ApiText.findParam(req.query, "refs")
+    if (raw == null) { sendError(res, 400, "missing refs"); return }
+    int len = ApiText.percentDecode(raw, refBuf, refBufLen)
+    if (len == ApiText.tooLong) { sendError(res, 413, "too long"); return }
+    if (len < 0) { sendError(res, 400, "bad encoding"); return }
+    if (len == 0) { sendError(res, 400, "missing refs"); return }
+    int items = 1
+    for (int i=0; i<len; ++i)
+      if (refBuf[i] == ',') items++
+    if (items > cap()) { sendError(res, 413, "too many items"); return }
+
+    writeOk(res)
+    res.w("{\"v\":[")
+    int start = 0
+    for (int item=0; item<items; ++item)
+    {
+      // terminate this reference at its ',' and split it at its '.'
+      int end = start
+      while (end < len && refBuf[end] != ',') end++
+      refBuf[end] = 0
+      int dot = -1
+      for (int i=start; i<end; ++i)
+        if (refBuf[i] == '.') { dot = i; break }
+      if (item > 0) res.writeChar(',')
+      if (dot < 0)
+      {
+        res.w("{\"ref\":"); ApiJson.str(res, Str.fromBytes(refBuf, start))
+        res.w(",\"err\":\"bad ref\"}")
+      }
+      else
+      {
+        refBuf[dot] = 0
+        writeRef(res, Str.fromBytes(refBuf, start), Str.fromBytes(refBuf, dot+1))
+      }
+      start = end + 1
+    }
+    res.w("]}")
+  }
+
+  **
+  ** Write one bulk entry for the component id text and slot name.
+  **
+  private void writeRef(WebRes res, Str idText, Str slotName)
+  {
+    if (!ApiParse.parseInt(idText, 0, 0xffff))
+    {
+      res.w("{\"ref\":\""); ApiJson.esc(res, idText)
+      res.writeChar('.'); ApiJson.esc(res, slotName)
+      res.w("\",\"err\":\"bad ref\"}")
+      return
+    }
+    int id = ApiParse.intVal
+    res.w("{\"c\":").wi(id).w(",\"s\":"); ApiJson.str(res, slotName)
+    Component c = Sys.app.lookup(id)
+    Slot s = null
+    if (c != null) s = c.type.findSlot(slotName)
+    if (s == null) res.w(",\"err\":\"not found\"}")
+    else if (!can(c, User.or) || (s.isProp() && !canRead(c, s))) res.w(",\"err\":\"denied\"}")
+    else if (!s.isProp()) res.w(",\"err\":\"not a property\"}")
+    else
+    {
+      res.w(",\"v\":")
+      writeValue(res, c, s)
+      res.writeChar('}')
+    }
+  }
+
+////////////////////////////////////////////////////////////////
+// POST handlers
+////////////////////////////////////////////////////////////////
+
+  **
+  ** POST /api/comp/{id}/{prop}?v=x: parse x by the property type,
+  ** set it and answer the new value.  Writes are never saved; a
+  ** linked input is overwritten by its link on the next scan, which
+  ** the answer flags with "linked":true.
+  **
+  private void writeProp(WebReq req, WebRes res, Component c, Slot s)
+  {
+    if (!allowWrite) { sendError(res, 403, "writes disabled"); return }
+    if (!can(c, s.isOperator() ? User.ow : User.aw)) { sendError(res, 403, "denied"); return }
+    int len = queryValue(req, res, "v")
+    if (len < 0) return
+    Str v = Str.fromBytes(valBuf, 0)
+
+    int id = s.type.id
+    if (id == Type.bufId)
+    {
+      Buf buf = c.getBuf(s)
+      if (buf == null) { sendError(res, 400, "bad value"); return }
+      if (s.isAsStr())
+      {
+        // text including its terminator; never truncated silently
+        if (len > buf.bytesLen - 1) { sendError(res, 400, "too long"); return }
+        // a prefix the WebService could never match would lock the
+        // API out of itself
+        if (s == ApiWeblet.urlPrefix && !ApiText.isToken(v)) { sendError(res, 400, "bad value"); return }
+        Sys.copy(valBuf, 0, buf.bytes, 0, len + 1)
+        buf.size = len + 1
+      }
+      else
+      {
+        // binary: base64 text, decoded in scratch space first; a
+        // User.cred is a 20 byte digest or empty (no login), since
+        // any other size locks the user out
+        int max = buf.bytesLen
+        if (max > binBufLen) max = binBufLen
+        int n = ApiText.base64Decode(v, binBuf, max)
+        if (n < 0 || (isSecret(c, s) && n != 0 && n != 20)) { sendError(res, 400, "bad value"); return }
+        buf.copyFromBytes(binBuf, 0, n)
+      }
+      // always, like Component.decodeBinary for a SOX write
+      if (Sys.app.isRunning()) c.changed(s)
+    }
+    else
+    {
+      if (!ApiParse.parseValue(id, v)) { sendError(res, 400, "bad value"); return }
+      switch (id)
+      {
+        case Type.boolId:
+          c.setBool(s, ApiParse.boolOf(ApiParse.intVal))
+          break
+        case Type.byteId:
+        case Type.shortId:
+        case Type.intId:
+          c.setInt(s, ApiParse.intVal)
+          break
+        case Type.longId:
+          c.setLong(s, ApiParse.longVal)
+          break
+        case Type.floatId:
+          c.setFloat(s, (float)ApiParse.doubleVal)
+          break
+        case Type.doubleId:
+          c.setDouble(s, ApiParse.doubleVal)
+          break
+      }
+    }
+
+    writeOk(res)
+    writeSlotHead(res, c, s)
+    if (isLinked(c, s)) res.w(",\"linked\":true")
+    if (!isSecret(c, s))
+    {
+      res.w(",\"value\":")
+      writeValue(res, c, s)
+    }
+    res.writeChar('}')
+  }
+
+  **
+  ** POST /api/comp/{id}/{action}[?v=x]: invoke the action with the
+  ** argument x parsed by its type (void actions ignore v).  A Buf
+  ** argument is the decoded text of v plus a terminating 0, or the
+  ** bytes of the base64 parameter b64.  App.save is rate limited
+  ** by minSaveInterval; the other App actions and PlatformService
+  ** restart and reboot need allowAppControl.
+  **
+  private void invoke(WebReq req, WebRes res, Component c, Slot s, long now)
+  {
+    if (!allowInvoke) { sendError(res, 403, "invoke disabled"); return }
+    if (!can(c, s.isOperator() ? User.oi : User.ai)) { sendError(res, 403, "denied"); return }
+
+    bool isSave = false
+    if (c.type.is(App.type))
+    {
+      if (s.name.equals("save"))
+      {
+        if (saved && now >= lastSave && now - lastSave < (long)minSaveInterval * 1sec)
+        {
+          sendRetry(res, "save rate limited", minSaveInterval)
+          return
+        }
+        isSave = true
+      }
+      else if (!allowAppControl)
+      {
+        sendError(res, 403, "app control disabled")
+        return
+      }
+    }
+    else if (c.type.is(PlatformService.type) && !allowAppControl &&
+             (s.name.equals("restart") || s.name.equals("reboot")))
+    {
+      sendError(res, 403, "app control disabled")
+      return
+    }
+
+    int id = s.type.id
+    if (id == Type.voidId)
+    {
+      if (isSave) { saved = true; lastSave = now }
+      c.invokeVoid(s)
+    }
+    else if (id == Type.bufId)
+    {
+      Buf arg = argBuf
+      if (ApiText.findParam(req.query, "b64") != null)
+      {
+        int len = queryValue(req, res, "b64")
+        if (len < 0) return
+        int n = ApiText.base64Decode(Str.fromBytes(valBuf, 0), arg.bytes, arg.bytesLen)
+        if (n < 0) { sendError(res, 400, "bad value"); return }
+        arg.size = n
+      }
+      else
+      {
+        int len = queryValue(req, res, "v")
+        if (len < 0) return
+        Sys.copy(valBuf, 0, arg.bytes, 0, len + 1)
+        arg.size = len + 1
+      }
+      c.invokeBuf(s, arg)
+    }
+    else
+    {
+      if (queryValue(req, res, "v") < 0) return
+      if (!ApiParse.parseValue(id, Str.fromBytes(valBuf, 0)))
+      {
+        sendError(res, 400, "bad value")
+        return
+      }
+      switch (id)
+      {
+        case Type.boolId:
+          c.invokeBool(s, ApiParse.boolOf(ApiParse.intVal))
+          break
+        case Type.byteId:
+        case Type.shortId:
+        case Type.intId:
+          c.invokeInt(s, ApiParse.intVal)
+          break
+        case Type.longId:
+          c.invokeLong(s, ApiParse.longVal)
+          break
+        case Type.floatId:
+          c.invokeFloat(s, (float)ApiParse.doubleVal)
+          break
+        case Type.doubleId:
+          c.invokeDouble(s, ApiParse.doubleVal)
+          break
+      }
+    }
+
+    writeOk(res)
+    writeSlotHead(res, c, s)
+    res.w(",\"ok\":true}")
+  }
+
+////////////////////////////////////////////////////////////////
+// Request helpers
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Return the component whose id is the decimal text idText, or null.
+  **
+  private static Component lookupId(Str idText)
+  {
+    if (!ApiParse.parseInt(idText, 0, 0xffff)) return null
+    return Sys.app.lookup(ApiParse.intVal)
+  }
+
+  **
+  ** Return the effective maxItems (at least 1).
+  **
+  private int cap()
+  {
+    return maxItems < 1 ? 1 : maxItems
+  }
+
+  **
+  ** Return the non-negative int query parameter name (at most
+  ** 65535), def if it is absent, or -1 if it is malformed.
+  **
+  private static int queryInt(WebReq req, Str name, int def)
+  {
+    Str raw = ApiText.findParam(req.query, name)
+    if (raw == null) return def
+    if (ApiText.percentDecode(raw, valBuf, valBufLen) < 0) return -1
+    if (!ApiParse.parseInt(Str.fromBytes(valBuf, 0), 0, 0xffff)) return -1
+    return ApiParse.intVal
+  }
+
+  **
+  ** Percent-decode the query parameter name into valBuf and return
+  ** its length, or write an error response and return -1 if it is
+  ** missing or malformed (400) or longer than valBuf holds (413).
+  **
+  private int queryValue(WebReq req, WebRes res, Str name)
+  {
+    Str raw = ApiText.findParam(req.query, name)
+    if (raw == null) { sendError(res, 400, "missing v"); return -1 }
+    int len = ApiText.percentDecode(raw, valBuf, valBufLen)
+    if (len == ApiText.tooLong) { sendError(res, 413, "too long"); return -1 }
+    if (len < 0) { sendError(res, 400, "bad encoding"); return -1 }
+    return len
+  }
+
+  **
+  ** Return true if a link sets the slot s of c.
+  **
+  private static bool isLinked(Component c, Slot s)
+  {
+    for (Link l = c.linksTo; l != null; l = l.nextTo)
+      if (l.toSlot == s.id) return true
+    return false
+  }
+
+////////////////////////////////////////////////////////////////
+// Response helpers
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Write the status line ("HTTP/1.0 404 Not Found"; WebRes.writeStatus
+  ** would repeat the number as the reason) and the common headers.
+  ** The caller adds its own headers and calls finishHeaders.
+  **
+  private void writeHead(WebRes res, int code)
+  {
+    res.w("HTTP/1.0 ").wi(code).writeChar(' ')
+    res.w(reason(code)).w("\r\n")
+    if (code != 204) res.w("Content-Type: application/json\r\n")
+    res.w("Cache-Control: no-store\r\n")
+    if (cors) res.w("Access-Control-Allow-Origin: *\r\n")
+  }
+
+  **
+  ** Write a 200 status with the common headers and end the headers.
+  **
+  private void writeOk(WebRes res)
+  {
+    writeHead(res, 200)
+    res.finishHeaders()
+  }
+
+  **
+  ** Write a complete error response: {"err":"msg"}.  msg is a
+  ** literal of this class and needs no escaping.
+  **
+  private void sendError(WebRes res, int code, Str msg)
+  {
+    writeHead(res, code)
+    finishError(res, msg)
+  }
+
+  **
+  ** Write a 401 with its Basic challenge.
+  **
+  private void sendAuth(WebRes res, Str msg)
+  {
+    writeHead(res, 401)
+    res.w("WWW-Authenticate: Basic realm=\"sedona\"\r\n")
+    finishError(res, msg)
+  }
+
+  **
+  ** Write a 429 with a Retry-After of secs seconds.
+  **
+  private void sendRetry(WebRes res, Str msg, int secs)
+  {
+    writeHead(res, 429)
+    res.w("Retry-After: ").wi(secs).w("\r\n")
+    finishError(res, msg)
+  }
+
+  **
+  ** Write a 405 with its Allow header.
+  **
+  private void sendNotAllowed(WebRes res, Str allow)
+  {
+    writeHead(res, 405)
+    res.w("Allow: ").w(allow).w("\r\n")
+    finishError(res, "method not allowed")
+  }
+
+  private static void finishError(WebRes res, Str msg)
+  {
+    res.finishHeaders()
+    res.w("{\"err\":\"").w(msg).w("\"}")
+  }
+
+  **
+  ** Return the reason phrase of the status codes this weblet sends.
+  **
+  private static Str reason(int code)
+  {
+    if (code == 200) return "OK"
+    if (code == 204) return "No Content"
+    if (code == 400) return "Bad Request"
+    if (code == 401) return "Unauthorized"
+    if (code == 403) return "Forbidden"
+    if (code == 404) return "Not Found"
+    if (code == 405) return "Method Not Allowed"
+    if (code == 413) return "Payload Too Large"
+    if (code == 429) return "Too Many Requests"
+    return "Error"
+  }
+
+  **
+  ** Write the qualified type name of c as a JSON string ("func::Ramp").
+  **
+  private static void writeType(WebRes res, Component c)
+  {
+    res.writeChar('"')
+    ApiJson.esc(res, c.type.kit.name)
+    res.w("::")
+    ApiJson.esc(res, c.type.name)
+    res.writeChar('"')
+  }
+
+  **
+  ** Write the path of c from the app as a JSON string ("/play/rampA",
+  ** "/" for the app), or null if it is not mounted or too deep, or
+  ** if the user may not see one of its components (the names of
+  ** hidden components are never revealed).
+  **
+  private void writePath(WebRes res, Component c)
+  {
+    Component[] p = c.path()
+    if (p == null) { res.w("null"); return }
+    for (int i=0; p[i] != null; ++i)
+      if (!can(p[i], User.or)) { res.w("null"); return }
+    res.writeChar('"')
+    if (p[0] == null) res.writeChar('/')
+    for (int i=0; p[i] != null; ++i)
+    {
+      res.writeChar('/')
+      ApiJson.esc(res, p[i].name)
+    }
+    res.writeChar('"')
+  }
+
+  **
+  ** Write {"id":..,"slot":..,"type":.. (no closing brace) for a slot
+  ** answer; a Buf also gets "asStr".
+  **
+  private static void writeSlotHead(WebRes res, Component c, Slot s)
+  {
+    res.w("{\"id\":").wi(c.id)
+    res.w(",\"slot\":"); ApiJson.str(res, s.name)
+    res.w(",\"type\":"); ApiJson.str(res, s.type.name)
+    if (s.type.id == Type.bufId)
+    {
+      res.w(",\"asStr\":")
+      ApiJson.writeBool(res, s.isAsStr())
+    }
+  }
+
+  **
+  ** Write "name":value pairs for the readable properties of c, at
+  ** most cap of them.  Return true if some were left out.
+  **
+  private bool writeProps(WebRes res, Component c, int cap)
+  {
+    Type t = c.type
+    int count = 0
+    for (int i=0; i<t.slotsLen; ++i)
+    {
+      Slot s = t.slots[i]
+      if (!s.isProp() || !canRead(c, s)) continue
+      if (count >= cap) return true
+      if (count > 0) res.writeChar(',')
+      ApiJson.str(res, s.name)
+      res.writeChar(':')
+      writeValue(res, c, s)
+      count++
+    }
+    return false
+  }
+
+  **
+  ** Write the value of the property s of c as JSON: bool true, false
+  ** or null; byte and short unsigned; int and long numbers; float and
+  ** double numbers or null; an asStr Buf as a string; any other Buf
+  ** as a base64 string.
+  **
+  static void writeValue(OutStream out, Component c, Slot s)
+  {
+    switch (s.type.id)
+    {
+      case Type.boolId:
+        ApiJson.writeBool(out, c.getBool(s))
+        break
+      case Type.byteId:
+      case Type.shortId:
+      case Type.intId:
+        out.printInt(c.getInt(s))
+        break
+      case Type.longId:
+        out.printLong(c.getLong(s))
+        break
+      case Type.floatId:
+        ApiJson.writeFloat(out, c.getFloat(s))
+        break
+      case Type.doubleId:
+        ApiJson.writeDouble(out, c.getDouble(s))
+        break
+      case Type.bufId:
+        Buf buf = c.getBuf(s)
+        if (buf == null) out.print("null")
+        else if (s.isAsStr()) ApiJson.strBytes(out, buf.bytes, buf.bytesLen)
+        else
+        {
+          int size = buf.size
+          if (size > buf.bytesLen) size = buf.bytesLen
+          out.write('"')
+          Base64.encode(out, buf.bytes, size)
+          out.write('"')
+        }
+        break
+      default:
+        out.print("null")
+    }
+  }
+
+////////////////////////////////////////////////////////////////
+// Fields
+////////////////////////////////////////////////////////////////
+
+  ** Consecutive failed logins before lockout.
+  define int maxAuthFails = 5
+
+  ** How long logins are refused after maxAuthFails failures.
+  define long lockTime = 10sec
+
+  define int authBufLen = 72
+  define int valBufLen = 256
+  define int refBufLen = 256
+  define int binBufLen = 192
+
+  ** The UserService, found on first use.
+  private UserService userService
+
+  ** The authenticated user of the request being served, or null.
+  private User user
+
+  ** Rate limit window start (ticks) and count of requests in it.
+  private long rateStart
+  private int rateCount
+
+  ** Failed login count, time of the last failure and lockout state.
+  private int authFails
+  private long lastFail
+  private bool locked
+  private long lockStart
+
+  ** Time of the last App.save made through the API.
+  private bool saved
+  private long lastSave
+
+  ** Scratch buffers: decoded "user:pass" and its SHA-1, a decoded
+  ** query value, decoded bulk references, a decoded binary value
+  ** and a Buf action argument.
+  private static inline byte[authBufLen] authBuf
+  private static inline byte[20] authDigest
+  private static inline byte[valBufLen] valBuf
+  private static inline byte[refBufLen] refBuf
+  private static inline byte[binBufLen] binBuf
+  private static inline Buf(valBufLen) argBuf
+
+}

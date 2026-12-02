@@ -1,0 +1,106 @@
+<?xml version='1.0'?>
+<!--
+  webApi demo app: the platUnix services plus a webApi::ApiWeblet on
+  the web service (port 18080), a few components to read and write,
+  and users with different permissions.  scripts/webapi-test.sh runs
+  its HTTP tests against this app; the values below are what they
+  expect.
+
+  Users (password in brackets):
+    admin  [admin123]  every permission in every group
+    oper   [oper123]   operator read/write/invoke (or ow oi) in all groups;
+                       no upstream slot is @operator, so oper can list
+                       components but not read or change their slots
+    viewer [view123]   or + ar in group 0 only: reads /play, cannot see
+                       /secret (group 1) and cannot write
+    ghost  [none]      no cred: can never log in
+-->
+<sedonaApp>
+<schema>
+  <kit name='sys'/>
+  <kit name='sox'/>
+  <kit name='inet'/>
+  <kit name='web'/>
+  <kit name='platUnix'/>
+  <kit name='func'/>
+  <kit name='math'/>
+  <kit name='types'/>
+  <kit name='webApi'/>
+</schema>
+<app>
+  <prop name="appName" val="webApiDemo"/>
+  <prop name="deviceName" val="demo"/>
+  <!-- /service -->
+  <comp name="service" id="1" type="sys::Folder">
+    <comp name="plat" id="2" type="platUnix::UnixPlatformService"/>
+    <!-- /service/users -->
+    <comp name="users" id="3" type="sys::UserService">
+      <comp name="admin" id="4" type="sys::User">
+        <prop name="cred" val="dyks0yAxrXfvFZ7G5BN0+ZUcGCE="/>
+        <prop name="perm" val="2147483647"/>
+        <prop name="prov" val="255"/>
+      </comp>
+      <comp name="oper" id="5" type="sys::User">
+        <prop name="cred" val="3ypljlILLmVrA/75DuFlvAmLVWY="/>
+        <prop name="perm" val="117901063"/>
+      </comp>
+      <comp name="viewer" id="6" type="sys::User">
+        <prop name="cred" val="aSYYV3HhCe7oPH1lATG0I7ZEuL8="/>
+        <prop name="perm" val="9"/>
+      </comp>
+      <comp name="ghost" id="7" type="sys::User">
+        <prop name="perm" val="2147483647"/>
+      </comp>
+    </comp>
+    <!-- /service/sox -->
+    <comp name="sox" id="8" type="sox::SoxService"/>
+    <!-- /service/web -->
+    <comp name="web" id="9" type="web::WebService">
+      <prop name="port" val="18080"/>
+      <!-- /service/web/api: no rate limit, so the tests can run fast -->
+      <comp name="api" id="10" type="webApi::ApiWeblet">
+        <prop name="maxReqPerSec" val="0"/>
+      </comp>
+    </comp>
+  </comp>
+  <!-- /play -->
+  <comp name="play" id="11" type="sys::Folder">
+    <!-- period 0 holds the ramp at min, so its value is deterministic -->
+    <comp name="rampA" id="12" type="func::Ramp">
+      <prop name="min" val="12.5"/>
+      <prop name="period" val="0.0"/>
+    </comp>
+    <comp name="constF" id="13" type="types::ConstFloat">
+      <prop name="out" val="3.5"/>
+    </comp>
+    <comp name="constB" id="14" type="types::ConstBool">
+      <prop name="out" val="true"/>
+    </comp>
+    <comp name="constI" id="15" type="types::ConstInt">
+      <prop name="out" val="42"/>
+    </comp>
+    <comp name="adder" id="16" type="math::Add2"/>
+    <comp name="cert" id="17" type="sox::SoxCert"/>
+    <!-- /play/many: children for paging -->
+    <comp name="many" id="18" type="sys::Folder">
+      <comp name="c1" id="19" type="types::ConstInt"><prop name="out" val="1"/></comp>
+      <comp name="c2" id="20" type="types::ConstInt"><prop name="out" val="2"/></comp>
+      <comp name="c3" id="21" type="types::ConstInt"><prop name="out" val="3"/></comp>
+      <comp name="c4" id="22" type="types::ConstInt"><prop name="out" val="4"/></comp>
+      <comp name="c5" id="23" type="types::ConstInt"><prop name="out" val="5"/></comp>
+    </comp>
+  </comp>
+  <!-- /secret: security group 1 only (meta bit 1); viewer has no rights there -->
+  <comp name="secret" id="24" type="sys::Folder">
+    <prop name="meta" val="2"/>
+    <comp name="sval" id="25" type="types::ConstFloat">
+      <prop name="meta" val="2"/>
+      <prop name="out" val="99.0"/>
+    </comp>
+  </comp>
+</app>
+<links>
+  <link from="/play/rampA.out" to="/play/adder.in1"/>
+  <link from="/play/constF.out" to="/play/adder.in2"/>
+</links>
+</sedonaApp>

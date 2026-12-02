@@ -1,0 +1,245 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiText holds the text helpers of the webApi kit: query string
+** lookup, percent-decoding, base64 decoding, HTTP Basic credentials
+** and case-insensitive compares.
+**
+** Every method works on caller-supplied buffers, bounds-checks every
+** write by hand and never allocates.
+**
+final class ApiText
+{
+
+////////////////////////////////////////////////////////////////
+// Compare
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Return the ASCII lower case of ch (other bytes are unchanged).
+  **
+  static int lower(int ch)
+  {
+    if (ch >= 'A' && ch <= 'Z') return ch + 32
+    return ch
+  }
+
+  **
+  ** Return true if a and b hold the same ASCII characters,
+  ** ignoring case (HTTP header names are case-insensitive).
+  **
+  static bool equalsIgnoreCase(Str a, Str b)
+  {
+    int x = 1
+    for (int i=0; x != 0; ++i)
+    {
+      x = lower(a.get(i))
+      if (x != lower(b.get(i))) return false
+    }
+    return true
+  }
+
+////////////////////////////////////////////////////////////////
+// Query string
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Find the parameter `name` in the query string `query`
+  ** ("a=1&b=2", as WebReq.query holds it).  Return a Str pointing
+  ** at the raw, still percent-encoded value, which ends at the
+  ** next '&' or at the end of the query (decode it with
+  ** percentDecode).  A parameter given without '=' has an empty
+  ** value.  Return null if the name is absent.  Names are compared
+  ** byte for byte, without decoding; the first match wins.
+  **
+  static Str findParam(Str query, Str name)
+  {
+    if (query == null) return null
+    int start = 0
+    while (query.get(start) != 0)
+    {
+      // compare the name at start
+      int j = 0
+      while (name.get(j) != 0 && query.get(start+j) == name.get(j)) ++j
+      if (name.get(j) == 0)
+      {
+        int ch = query.get(start+j)
+        if (ch == '=') return query.suffix(start+j+1)
+        if (ch == '&' || ch == 0) return query.suffix(start+j)
+      }
+
+      // skip to the next pair
+      int i = start
+      while (query.get(i) != 0 && query.get(i) != '&') ++i
+      if (query.get(i) == 0) break
+      start = i + 1
+    }
+    return null
+  }
+
+  **
+  ** Percent-decode the query value at src (up to the next '&' or
+  ** the end) into dst and terminate it with 0.  '+' decodes to a
+  ** space, as in HTML form encoding, so a literal plus must be sent
+  ** as %2B.  Return the decoded length, -1 if the value has a bad
+  ** or truncated %XX escape or contains an encoded NUL (%00), or -2
+  ** (tooLong) if it does not fit in dstLen-1 bytes.
+  **
+  static int percentDecode(Str src, byte[] dst, int dstLen)
+  {
+    int n = 0
+    int i = 0
+    while (true)
+    {
+      int ch = src.get(i)
+      if (ch == 0 || ch == '&') break
+      if (ch == '%')
+      {
+        int hi = Sys.fromHexDigit(src.get(i+1))
+        if (hi < 0) return -1
+        int lo = Sys.fromHexDigit(src.get(i+2))
+        if (lo < 0) return -1
+        ch = (hi << 4) | lo
+        if (ch == 0) return -1
+        i += 3
+      }
+      else
+      {
+        if (ch == '+') ch = ' '
+        i++
+      }
+      if (n >= dstLen-1) return tooLong
+      dst[n++] = ch
+    }
+    if (n >= dstLen) return tooLong
+    dst[n] = 0
+    return n
+  }
+
+  ** percentDecode result for a value that does not fit.
+  define int tooLong = -2
+
+  **
+  ** Return true if s is a usable URL path segment for a weblet
+  ** prefix: 1 or more of the characters A-Z a-z 0-9 '-' '_' '.'
+  ** (nothing that WebService would split, decode or never match).
+  **
+  static bool isToken(Str s)
+  {
+    int i = 0
+    for (; true; ++i)
+    {
+      int ch = s.get(i)
+      if (ch == 0) break
+      if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+          (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' || ch == '.')
+        continue
+      return false
+    }
+    return i > 0
+  }
+
+////////////////////////////////////////////////////////////////
+// Base64
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Return the 6 bit value of a base64 character, or -1.
+  **
+  static int base64Value(int ch)
+  {
+    if (ch >= 'A' && ch <= 'Z') return ch - 'A'
+    if (ch >= 'a' && ch <= 'z') return ch - 'a' + 26
+    if (ch >= '0' && ch <= '9') return ch - '0' + 52
+    if (ch == '+') return 62
+    if (ch == '/') return 63
+    return -1
+  }
+
+  **
+  ** Decode the standard base64 (RFC 4648, alphabet A-Z a-z 0-9 + /)
+  ** text src, up to its terminating 0, into dst.  The decoder is
+  ** strict: the length must be a multiple of 4, at most two '='
+  ** may appear and only at the end, unused bits must be zero, and
+  ** no other character (not even white space) is allowed.  Return
+  ** the number of bytes decoded, or -1 if src is malformed or the
+  ** result does not fit in dstLen bytes.
+  **
+  static int base64Decode(Str src, byte[] dst, int dstLen)
+  {
+    int n = 0      // bytes written to dst
+    int acc = 0    // bit accumulator (at most 14 bits in use)
+    int bits = 0   // number of pending bits in acc
+    int pad = 0    // number of '=' seen
+    int i = 0
+    for (; true; ++i)
+    {
+      int ch = src.get(i)
+      if (ch == 0) break
+      if (ch == '=')
+      {
+        pad++
+        if (pad > 2) return -1
+        continue
+      }
+      int v = base64Value(ch)
+      if (v < 0 || pad > 0) return -1
+      acc = ((acc << 6) | v) & 0xffff
+      bits += 6
+      if (bits >= 8)
+      {
+        bits -= 8
+        if (n >= dstLen) return -1
+        dst[n++] = (acc >> bits) & 0xff
+      }
+    }
+    if ((i & 3) != 0) return -1
+    if ((acc & ((1 << bits) - 1)) != 0) return -1
+    return n
+  }
+
+////////////////////////////////////////////////////////////////
+// HTTP Basic
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Decode the value of an HTTP Authorization header in the Basic
+  ** scheme ("Basic dXNlcjpwYXNz"; the scheme name is case-insensitive
+  ** and may be followed by several spaces) into dst as the bytes
+  ** "user:pass".  Return the decoded length, or -1 if the scheme is
+  ** not Basic, the base64 is malformed, the result does not fit in
+  ** dstLen bytes, or there is no ':' after a user name of 1 to 7
+  ** characters (the longest Sedona component name).  On success
+  ** basicUserLen is the index of the ':'.
+  **
+  static int decodeBasic(Str value, byte[] dst, int dstLen)
+  {
+    basicUserLen = -1
+    if (value == null) return -1
+    Str scheme = "basic"
+    for (int i=0; i<5; ++i)
+      if (lower(value.get(i)) != scheme.get(i)) return -1
+    if (value.get(5) != ' ') return -1
+    int off = 6
+    while (value.get(off) == ' ') ++off
+
+    int n = base64Decode(value.suffix(off), dst, dstLen)
+    if (n < 0) return -1
+
+    int colon = -1
+    for (int i=0; i<n; ++i)
+      if (dst[i] == ':') { colon = i; break }
+    if (colon < 1 || colon > 7) return -1
+    basicUserLen = colon
+    return n
+  }
+
+  ** Index of the ':' found by the last successful decodeBasic.
+  static int basicUserLen
+
+}

@@ -1,0 +1,166 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiJson writes JSON strings and numbers to an OutStream.
+**
+** Unlike WebRes.jsonEsc it escapes every byte that is not printable
+** ASCII, so the output is always valid JSON, and unlike
+** OutStream.printFloat it never prints "nan"/"inf" and never calls
+** Sys.floatStr/doubleStr with a value whose "%f" text could overrun
+** the VM's 32 byte string buffer.
+**
+final class ApiJson
+{
+
+////////////////////////////////////////////////////////////////
+// Strings
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Write s as a quoted JSON string.
+  **
+  static void str(OutStream out, Str s)
+  {
+    out.write('"')
+    esc(out, s)
+    out.write('"')
+  }
+
+  **
+  ** Write the characters of s escaped for a JSON string,
+  ** without the quotes.
+  **
+  static void esc(OutStream out, Str s)
+  {
+    for (int i=0; true; ++i)
+    {
+      int ch = s.get(i)
+      if (ch == 0) break
+      escByte(out, ch)
+    }
+  }
+
+  **
+  ** Write the bytes of b as a quoted JSON string, up to the first
+  ** 0 byte but never more than len bytes (Buf contents are not
+  ** guaranteed to be terminated).
+  **
+  static void strBytes(OutStream out, byte[] b, int len)
+  {
+    out.write('"')
+    for (int i=0; i<len; ++i)
+    {
+      int ch = b[i]
+      if (ch == 0) break
+      escByte(out, ch)
+    }
+    out.write('"')
+  }
+
+  **
+  ** Write one byte escaped for a JSON string: '"' and '\' get a
+  ** backslash, control characters (below 0x20 and 0x7f) and bytes
+  ** 0x80-0xff are written as \u00XX.  Sedona strings are ASCII, so
+  ** a byte above 0x7f is shown as the Latin-1 character with that
+  ** code.
+  **
+  static void escByte(OutStream out, int ch)
+  {
+    if (ch == '"') out.print("\\\"")
+    else if (ch == '\\') out.print("\\\\")
+    else if (ch < 0x20 || ch >= 0x7f)
+    {
+      out.print("\\u00")
+      out.write(hexDigits.get((ch >> 4) & 0xf))
+      out.write(hexDigits.get(ch & 0xf))
+    }
+    else out.write(ch)
+  }
+
+////////////////////////////////////////////////////////////////
+// Numbers
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Write a bool as true, false or null.
+  **
+  static void writeBool(OutStream out, bool b)
+  {
+    if (b == null) out.print("null")
+    else if (b) out.print("true")
+    else out.print("false")
+  }
+
+  **
+  ** Write a float as a JSON number, or null for the null float
+  ** (NaN) and infinities.  See writeDouble for the format.
+  **
+  static void writeFloat(OutStream out, float v)
+  {
+    int bits = Sys.floatToBits(v)
+    if (((bits >> 23) & 0xff) == 0xff) { out.print("null"); return }
+    writeDouble(out, (double)v)
+  }
+
+  **
+  ** Write a double as a JSON number, or null for the null double
+  ** (NaN) and infinities.  Zero and magnitudes from 0.1 up to but
+  ** excluding 1e15 are written like "%f" with the trailing zeros
+  ** after the first decimal removed ("12.5", "20.0", "-0.25"),
+  ** which keeps six decimals and so at least six significant
+  ** digits.  Other values are written in scientific notation with
+  ** up to seven significant digits ("1.5e20", "2.5e-7", "1.2345e-3").
+  **
+  static void writeDouble(OutStream out, double v)
+  {
+    long bits = Sys.doubleToBits(v)
+    if (((bits >> 52) & 0x7ffL) == 0x7ffL) { out.print("null"); return }
+
+    bool neg = bits < 0L
+    double a = neg ? -v : v
+    if (a == 0.0D || (a >= 0.1D && a < 1e15D))
+    {
+      printTrimmed(out, Sys.doubleStr(v))
+      return
+    }
+
+    // scientific: scale a into [1, 10) and count the exponent;
+    // both loops are bounded by the double exponent range
+    int e = 0
+    while (a >= 10.0D) { a = a / 10.0D; e++ }
+    while (a < 1.0D) { a = a * 10.0D; e-- }
+    if (neg) out.write('-')
+    Str m = Sys.doubleStr(a)
+    if (m.get(1) != '.')
+    {
+      // "%f" rounded 9.9999996.. up to "10.000000"
+      out.print("1.0")
+      e++
+    }
+    else printTrimmed(out, m)
+    out.write('e')
+    out.printInt(e)
+  }
+
+  **
+  ** Print the "%f" style number text s with the trailing zeros
+  ** after the decimal point removed, keeping at least one decimal
+  ** ("20.000000" -> "20.0", "56.720001" stays).
+  **
+  static void printTrimmed(OutStream out, Str s)
+  {
+    int len = s.length()
+    int dot = s.index('.')
+    if (dot >= 0)
+      while (len > dot+2 && s.get(len-1) == '0') len--
+    for (int i=0; i<len; ++i) out.write(s.get(i))
+  }
+
+  define Str hexDigits = "0123456789abcdef"
+
+}

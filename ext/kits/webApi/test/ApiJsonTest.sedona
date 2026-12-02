@@ -1,0 +1,113 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiJsonTest: JSON string escaping and number formatting.
+**
+@palette=false
+class ApiJsonTest
+  extends Test
+{
+
+  static void testStr()
+  {
+    start(); ApiJson.str(out, "abc");              assert(end().equals("\"abc\""))
+    start(); ApiJson.str(out, "");                 assert(end().equals("\"\""))
+    start(); ApiJson.str(out, "a\"b\\c");          assert(end().equals("\"a\\\"b\\\\c\""))
+    start(); ApiJson.str(out, "\n\r\t");           assert(end().equals("\"\\u000a\\u000d\\u0009\""))
+    start(); ApiJson.str(out, "/<>&'");            assert(end().equals("\"/<>&'\""))
+
+    // every control character and every byte >= 0x7f is \u00XX
+    bytes[0] = 0x01; bytes[1] = 0x1f; bytes[2] = 0x7f; bytes[3] = 0x80; bytes[4] = 0xff; bytes[5] = 0x20
+    start(); ApiJson.strBytes(out, bytes, 6)
+    assert(end().equals("\"\\u0001\\u001f\\u007f\\u0080\\u00ff \""))
+
+    // strBytes stops at the first 0 or at len
+    bytes[0] = 'x'; bytes[1] = 'y'; bytes[2] = 0; bytes[3] = 'z'
+    start(); ApiJson.strBytes(out, bytes, 4);      assert(end().equals("\"xy\""))
+    start(); ApiJson.strBytes(out, bytes, 1);      assert(end().equals("\"x\""))
+    start(); ApiJson.strBytes(out, bytes, 0);      assert(end().equals("\"\""))
+  }
+
+  static void testBool()
+  {
+    start(); ApiJson.writeBool(out, true);   assert(end().equals("true"))
+    start(); ApiJson.writeBool(out, false);  assert(end().equals("false"))
+    start(); ApiJson.writeBool(out, null);   assert(end().equals("null"))
+  }
+
+  static void testDouble()
+  {
+    assert(dbl(0.0D).equals("0.0"))
+    assert(dbl(1.0D).equals("1.0"))
+    assert(dbl(-1.0D).equals("-1.0"))
+    assert(dbl(12.5D).equals("12.5"))
+    assert(dbl(0.1D).equals("0.1"))
+    assert(dbl(-0.25D).equals("-0.25"))
+    assert(dbl(0.123456789D).equals("0.123457"))
+    assert(dbl(123456.789D).equals("123456.789"))
+    assert(dbl(256D).equals("256.0"))
+    assert(dbl(999999999999999.0D).equals("999999999999999.0"))
+
+    // scientific outside 0.1 .. 1e15: at least six significant digits
+    assert(dbl(0.0999D).equals("9.99e-2"))
+    assert(dbl(0.001D).equals("1.0e-3"))
+    assert(dbl(-0.0015D).equals("-1.5e-3"))
+    assert(dbl(0.0012345D).equals("1.2345e-3"))
+    assert(dbl(1e15D).equals("1.0e15"))
+    assert(dbl(-1.5e20D).equals("-1.5e20"))
+    assert(dbl(2.5e-7D).equals("2.5e-7"))
+    assert(dbl(0.0005D).equals("5.0e-4"))
+    assert(dbl(1.7976931348623157e308D).equals("1.797693e308"))
+    assert(dbl(-1e300D).equals("-1.0e300"))
+    assert(dbl(4.9e-324D).equals("4.940656e-324"))
+    assert(dbl(9.9999999e20D).equals("1.0e21"))
+
+    // null and infinities
+    assert(dbl(null).equals("null"))
+    assert(dbl(Sys.bitsToDouble(0x7ff0_0000_0000_0000L)).equals("null"))
+    assert(dbl(Sys.bitsToDouble(0xfff0_0000_0000_0000L)).equals("null"))
+    assert(dbl(Sys.bitsToDouble(0x7ff0_0000_0000_0001L)).equals("null"))
+  }
+
+  static void testFloat()
+  {
+    assert(flt(0.0F).equals("0.0"))
+    assert(flt(12.5F).equals("12.5"))
+    assert(flt(0.1F).equals("0.1"))
+    assert(flt(2.04F).equals("2.04"))
+    assert(flt(-7.25F).equals("-7.25"))
+    assert(flt(56.72F).equals("56.720001"))
+    assert(flt(1e20F).equals("1.0e20"))
+    assert(flt(3.4028235e38F).equals("3.402823e38"))
+    assert(flt(1e-10F).equals("1.0e-10"))
+    assert(flt(0.05F).equals("5.0e-2"))
+    assert(flt(0.0012345F).equals("1.2345e-3"))
+    assert(flt(null).equals("null"))
+    assert(flt(Sys.bitsToFloat(0x7f80_0000)).equals("null"))
+    assert(flt(Sys.bitsToFloat(0xff80_0000)).equals("null"))
+  }
+
+  ** Format a double.
+  static Str dbl(double v) { start(); ApiJson.writeDouble(out, v); return end() }
+
+  ** Format a float.
+  static Str flt(float v) { start(); ApiJson.writeFloat(out, v); return end() }
+
+  static void start() { buf.clear() }
+
+  static Str end()
+  {
+    out.write(0)
+    return buf.toStr()
+  }
+
+  static inline Buf(64) buf
+  static inline BufOutStream(buf) out
+  static inline byte[8] bytes
+
+}

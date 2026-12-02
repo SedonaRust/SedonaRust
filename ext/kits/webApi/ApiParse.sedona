@@ -1,0 +1,292 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiParse holds the number and boolean parsers of the webApi kit.
+**
+** Str.parseInt cannot tell "-1" from an error and wraps on overflow,
+** and sys has no other parser, so these are written here.  Each
+** parser checks the whole string, rejects overflow instead of
+** wrapping, returns true on success and leaves its result in a
+** static field (intVal, longVal or doubleVal), which the caller must
+** read before the next parse.
+**
+final class ApiParse
+{
+
+  **
+  ** Parse a decimal long: an optional '-' or '+' sign followed by one
+  ** or more digits and nothing else.  Values outside the long range
+  ** are rejected.  The result is left in longVal.
+  **
+  static bool parseLong(Str s)
+  {
+    int i = 0
+    bool neg = false
+    int ch = s.get(0)
+    if (ch == '-') { neg = true; i = 1 }
+    else if (ch == '+') i = 1
+    if (s.get(i) == 0) return false
+
+    // accumulate negatively (like java.lang.Long.parseLong) so that
+    // the most negative long can be represented
+    long limit = neg ? -maxLong - 1L : -maxLong
+    long multmin = limit / 10L
+    long acc = 0L
+    for (; true; ++i)
+    {
+      ch = s.get(i)
+      if (ch == 0) break
+      if (ch < '0' || ch > '9') return false
+      long d = (long)(ch - '0')
+      if (acc < multmin) return false
+      acc = acc * 10L
+      if (acc < limit + d) return false
+      acc = acc - d
+    }
+    longVal = neg ? acc : -acc
+    return true
+  }
+
+  **
+  ** Parse a decimal integer (same syntax as parseLong) and check that
+  ** it lies in min..max inclusive.  The result is left in intVal.
+  **
+  static bool parseInt(Str s, int min, int max)
+  {
+    if (!parseLong(s)) return false
+    if (longVal < (long)min || longVal > (long)max) return false
+    intVal = (int)longVal
+    return true
+  }
+
+  **
+  ** Parse a decimal int over the whole int range (same syntax as
+  ** parseLong).  The result is left in intVal.
+  **
+  static bool parseInt32(Str s)
+  {
+    if (!parseLong(s)) return false
+    if (longVal < -2147483648L || longVal > 2147483647L) return false
+    intVal = (int)longVal
+    return true
+  }
+
+  **
+  ** Parse a decimal floating point number into doubleVal:
+  **
+  **   [+|-] digits [. digits] [(e|E) [+|-] digits]
+  **
+  ** At least one mantissa digit is required, before or after the
+  ** point ("5.", ".5" and "1e3" are accepted).  The keyword "null"
+  ** parses to the null (NaN) double.  "NaN", "Infinity" and values
+  ** too large for a double are rejected; values too small round to
+  ** zero.  The mantissa keeps 18 significant digits and the scaling
+  ** by powers of ten is not correctly rounded, so the result may
+  ** differ from the nearest double by a few units in the last place.
+  **
+  static bool parseDouble(Str s)
+  {
+    if (s.equals("null"))
+    {
+      doubleVal = Sys.bitsToDouble(nullDoubleBits)
+      return true
+    }
+
+    int i = 0
+    bool neg = false
+    int ch = s.get(0)
+    if (ch == '-') { neg = true; i = 1 }
+    else if (ch == '+') i = 1
+
+    long mant = 0L   // significant digits
+    int digits = 0   // number of significant digits in mant
+    int seen = 0     // number of mantissa digits seen
+    int exp = 0      // decimal exponent of mant
+
+    // integer part
+    while (true)
+    {
+      ch = s.get(i)
+      if (ch < '0' || ch > '9') break
+      seen++
+      if (digits < maxDigits)
+      {
+        mant = mant * 10L + (long)(ch - '0')
+        if (mant != 0L) digits++
+      }
+      else exp++
+      i++
+    }
+
+    // fraction
+    if (ch == '.')
+    {
+      i++
+      while (true)
+      {
+        ch = s.get(i)
+        if (ch < '0' || ch > '9') break
+        seen++
+        if (digits < maxDigits)
+        {
+          mant = mant * 10L + (long)(ch - '0')
+          if (mant != 0L) digits++
+          exp--
+        }
+        i++
+      }
+    }
+    if (seen == 0) return false
+
+    // exponent
+    if (ch == 'e' || ch == 'E')
+    {
+      i++
+      bool eneg = false
+      ch = s.get(i)
+      if (ch == '-') { eneg = true; i++ }
+      else if (ch == '+') i++
+      int e = 0
+      int edigits = 0
+      while (true)
+      {
+        ch = s.get(i)
+        if (ch < '0' || ch > '9') break
+        if (e < 100000) e = e * 10 + (ch - '0')
+        edigits++
+        i++
+      }
+      if (edigits == 0) return false
+      exp += eneg ? -e : e
+    }
+    if (s.get(i) != 0) return false
+
+    // scale
+    double d = (double)mant
+    if (mant == 0L) d = 0.0D
+    else if (exp > 400) return false
+    else if (exp < -400) d = 0.0D
+    else
+    {
+      double p22 = pow10(22)
+      while (exp > 22)  { d = d * p22; exp -= 22 }
+      while (exp < -22) { d = d / p22; exp += 22 }
+      if (exp > 0) d = d * pow10(exp)
+      else if (exp < 0) d = d / pow10(-exp)
+    }
+    if (isNullOrInfinite(d)) return false
+    doubleVal = neg ? -d : d
+    return true
+  }
+
+  **
+  ** Parse doubleVal-style text (see parseDouble) as a float into
+  ** doubleVal, checking that the value fits a float: finite values
+  ** that overflow the float range are rejected.
+  **
+  static bool parseFloat(Str s)
+  {
+    if (!parseDouble(s)) return false
+    if (isNullOrInfinite(doubleVal)) return true   // only "null" gets here
+    float f = (float)doubleVal
+    int bits = Sys.floatToBits(f)
+    if (((bits >> 23) & 0xff) == 0xff) return false
+    return true
+  }
+
+  **
+  ** Parse a bool: "true" or "1" -> 1, "false" or "0" -> 0,
+  ** "null" -> 2 (the null bool).  Return -1 for anything else.
+  **
+  static int parseBool(Str s)
+  {
+    if (s.equals("true") || s.equals("1")) return 1
+    if (s.equals("false") || s.equals("0")) return 0
+    if (s.equals("null")) return 2
+    return -1
+  }
+
+  **
+  ** Return the bool for a parseBool result: 1 -> true, 2 -> null,
+  ** anything else -> false.
+  **
+  static bool boolOf(int b)
+  {
+    if (b == 2) return null
+    return b == 1
+  }
+
+  **
+  ** Parse s as a value of the type typeId, as a property write or an
+  ** action argument of that type takes it: bool as parseBool, with its
+  ** result left in intVal; byte (0..255) and short (0..65535), which
+  ** the VM stores unsigned, and int in intVal; long in longVal; float
+  ** and double in doubleVal.  Return false if s is malformed or out of
+  ** range, or typeId is none of these types.
+  **
+  static bool parseValue(int typeId, Str s)
+  {
+    switch (typeId)
+    {
+      case Type.boolId:
+        intVal = parseBool(s)
+        return intVal >= 0
+      case Type.byteId:
+        return parseInt(s, 0, 0xff)
+      case Type.shortId:
+        return parseInt(s, 0, 0xffff)
+      case Type.intId:
+        return parseInt32(s)
+      case Type.longId:
+        return parseLong(s)
+      case Type.floatId:
+        return parseFloat(s)
+      case Type.doubleId:
+        return parseDouble(s)
+    }
+    return false
+  }
+
+  **
+  ** Return 10 to the power n (n >= 0), exact for n <= 22.
+  **
+  static double pow10(int n)
+  {
+    double p = 1.0D
+    for (int i=0; i<n; ++i) p = p * 10.0D
+    return p
+  }
+
+  **
+  ** Return true if d is NaN (the Sedona null double) or infinite.
+  **
+  static bool isNullOrInfinite(double d)
+  {
+    long bits = Sys.doubleToBits(d)
+    return ((bits >> 52) & 0x7ffL) == 0x7ffL
+  }
+
+  ** Largest long value.
+  define long maxLong = 0x7fff_ffff_ffff_ffffL
+
+  ** Bits of the null (NaN) double, as the VM defines it.
+  define long nullDoubleBits = 0x7ff8_0000_0000_0000L
+
+  ** Significant mantissa digits kept by parseDouble.
+  define int maxDigits = 18
+
+  ** Result of the last successful parseInt (and parseValue of a bool).
+  static int intVal
+
+  ** Result of the last successful parseLong (and parseInt).
+  static long longVal
+
+  ** Result of the last successful parseDouble or parseFloat.
+  static double doubleVal
+
+}

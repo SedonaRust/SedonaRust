@@ -1,0 +1,149 @@
+//
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Dec 26  webApi kit
+//
+
+**
+** ApiTextTest: query lookup, percent-decoding, base64 and
+** HTTP Basic header parsing.
+**
+@palette=false
+class ApiTextTest
+  extends Test
+{
+
+  static void testEqualsIgnoreCase()
+  {
+    assert(ApiText.equalsIgnoreCase("Authorization", "authorization"))
+    assert(ApiText.equalsIgnoreCase("AUTHORIZATION", "authorization"))
+    assert(ApiText.equalsIgnoreCase("", ""))
+    assert(!ApiText.equalsIgnoreCase("Authorizatio", "authorization"))
+    assert(!ApiText.equalsIgnoreCase("Authorizations", "authorization"))
+    assert(!ApiText.equalsIgnoreCase("[", "{"))
+  }
+
+  static void testFindParam()
+  {
+    Str q = "a=1&bb=22&b=3&flag&c="
+    assert(ApiText.findParam(q, "a").startsWith("1&"))
+    assert(ApiText.findParam(q, "bb").startsWith("22&"))
+    assert(ApiText.findParam(q, "b").startsWith("3&"))
+    assert(ApiText.findParam(q, "flag").startsWith("&"))
+    assert(ApiText.findParam(q, "c").get(0) == 0)
+    assert(ApiText.findParam(q, "d") == null)
+    assert(ApiText.findParam(q, "fla") == null)
+    assert(ApiText.findParam("", "a") == null)
+    assert(ApiText.findParam(null, "a") == null)
+    assert(ApiText.findParam("x=1&&a=2", "a").startsWith("2"))
+    assert(ApiText.findParam("a=1&a=2", "a").startsWith("1&"))
+  }
+
+  static void testPercentDecode()
+  {
+    assert(decode("abc") == 3);           assert(out().equals("abc"))
+    assert(decode("a%20b+c") == 5);       assert(out().equals("a b c"))
+    assert(decode("%2B1e%2b5") == 5);     assert(out().equals("+1e+5"))
+    assert(decode("x%41y&v=2") == 3);     assert(out().equals("xAy"))
+    assert(decode("") == 0);              assert(out().equals(""))
+    assert(decode("%7e%7E") == 2);        assert(out().equals("~~"))
+    assert(decode("%ff") == 1);           assert(buf[0] == 0xff)
+    assert(decode("%") == -1)
+    assert(decode("%4") == -1)
+    assert(decode("%4g") == -1)
+    assert(decode("%g4") == -1)
+    assert(decode("%00") == -1)
+
+    // capacity: 8 bytes hold 7 characters and the terminator
+    assert(ApiText.percentDecode("1234567", buf, 8) == 7)
+    assert(ApiText.percentDecode("12345678", buf, 8) == ApiText.tooLong)
+    assert(ApiText.percentDecode("123456%41", buf, 8) == 7)
+    assert(ApiText.percentDecode("1234567%41", buf, 8) == ApiText.tooLong)
+    assert(ApiText.percentDecode("12345678%zz", buf, 8) == ApiText.tooLong)
+    assert(ApiText.percentDecode("1234%zz5678", buf, 8) == -1)
+    assert(ApiText.tooLong == -2)
+  }
+
+  static void testIsToken()
+  {
+    assert(ApiText.isToken("api"))
+    assert(ApiText.isToken("v1"))
+    assert(ApiText.isToken("A-b_c.9"))
+    assert(!ApiText.isToken(""))
+    assert(!ApiText.isToken("a/b"))
+    assert(!ApiText.isToken("a?b"))
+    assert(!ApiText.isToken("a%41"))
+    assert(!ApiText.isToken("a b"))
+    assert(!ApiText.isToken("a&b"))
+  }
+
+  static void testBase64Decode()
+  {
+    assert(b64("") == 0)
+    assert(b64("YQ==") == 1);       assert(out1(1).equals("a"))
+    assert(b64("YWI=") == 2);       assert(out1(2).equals("ab"))
+    assert(b64("YWJj") == 3);       assert(out1(3).equals("abc"))
+    assert(b64("YWRtaW46") == 6);   assert(out1(6).equals("admin:"))
+    assert(b64("+/+/") == 3)
+    assert(buf[0] == 0xfb && buf[1] == 0xff && buf[2] == 0xbf)
+    assert(b64("AAEC/w==") == 4)
+    assert(buf[0] == 0 && buf[1] == 1 && buf[2] == 2 && buf[3] == 0xff)
+
+    // malformed
+    assert(b64("YQ") == -1)         // not padded
+    assert(b64("YQ=") == -1)
+    assert(b64("Y===") == -1)       // three pads
+    assert(b64("YQ==YQ==") == -1)   // data after padding
+    assert(b64("YW J") == -1)       // space
+    assert(b64("YW-j") == -1)       // url-safe alphabet
+    assert(b64("YR==") == -1)       // unused bits set
+    assert(b64("YWJ=") == -1)       // unused bits set
+
+    // capacity
+    assert(ApiText.base64Decode("YWJj", buf, 3) == 3)
+    assert(ApiText.base64Decode("YWJj", buf, 2) == -1)
+  }
+
+  static void testDecodeBasic()
+  {
+    // "admin:" (empty password)
+    assert(ApiText.decodeBasic("Basic YWRtaW46", buf, 72) == 6)
+    assert(ApiText.basicUserLen == 5)
+    // "oper:op pass", scheme case and extra spaces
+    assert(ApiText.decodeBasic("bAsIc   b3BlcjpvcCBwYXNz", buf, 72) == 12)
+    assert(ApiText.basicUserLen == 4)
+    assert(out1(12).equals("oper:op pass"))
+    // "a:b:c": the first ':' ends the user name
+    assert(ApiText.decodeBasic("Basic YTpiOmM=", buf, 72) == 5)
+    assert(ApiText.basicUserLen == 1)
+
+    // rejected
+    assert(ApiText.decodeBasic(null, buf, 72) == -1)
+    assert(ApiText.decodeBasic("Bearer abc", buf, 72) == -1)
+    assert(ApiText.decodeBasic("Basic", buf, 72) == -1)
+    assert(ApiText.decodeBasic("BasicYWRtaW46", buf, 72) == -1)
+    assert(ApiText.decodeBasic("Basic YWRtaW4=", buf, 72) == -1)       // "admin": no ':'
+    assert(ApiText.decodeBasic("Basic OnBhc3M=", buf, 72) == -1)       // ":pass": empty user
+    assert(ApiText.decodeBasic("Basic YWJjZGVmZ2g6eA==", buf, 72) == -1) // "abcdefgh:x": user too long
+    assert(ApiText.basicUserLen == -1)
+    assert(ApiText.decodeBasic("Basic YWRtaW46", buf, 5) == -1)        // does not fit
+    assert(ApiText.decodeBasic("Basic YWRtaW46!", buf, 72) == -1)
+  }
+
+  ** Percent-decode s into buf.
+  static int decode(Str s) { return ApiText.percentDecode(s, buf, bufLen) }
+
+  ** Base64-decode s into buf.
+  static int b64(Str s) { return ApiText.base64Decode(s, buf, bufLen) }
+
+  ** buf as a Str.
+  static Str out() { return Str.fromBytes(buf, 0) }
+
+  ** The first n bytes of buf as a Str.
+  static Str out1(int n) { buf[n] = 0; return Str.fromBytes(buf, 0) }
+
+  define int bufLen = 80
+  static inline byte[bufLen] buf
+
+}
