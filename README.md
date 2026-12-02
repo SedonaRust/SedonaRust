@@ -142,13 +142,15 @@ are written in Sedona, need no new natives, and run on both the Rust VM and the 
 
 - **[`webApi`](ext/kits/webApi/README.md):** an HTTP JSON API on the app's own web server. It
   reads components and slot values (one at a time or in bulk), writes properties and invokes
-  actions, with the same users and permissions as SOX. Work per request is capped, so it does
-  not load the device. Tested with `scripts/webapi-test.sh` on both VMs (943 HTTP checks each,
+  actions, with the same users and permissions as SOX. Components are addressed by their path
+  of names (`/play/adder.out`) or by numeric id. Work per request is capped, so it does not
+  load the device. Tested with `scripts/webapi-test.sh` on both VMs (1224 HTTP checks each,
   byte-identical responses).
 
   ```sh
-  curl -u admin:pass http://device:8080/api/values?refs=7.out,8.in
-  curl -u admin:pass -X POST "http://device:8080/api/comp/7/in?v=21.5"
+  curl -u admin:pass http://device:8080/api/path/play/adder.out
+  curl -u admin:pass "http://device:8080/api/values?refs=play/adder.out,/play/rampA.out"
+  curl -u admin:pass -X POST "http://device:8080/api/path/play/adder.in1?v=21.5"
   ```
 
 ## Known differences

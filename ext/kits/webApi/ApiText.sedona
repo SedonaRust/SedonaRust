@@ -7,8 +7,8 @@
 
 **
 ** ApiText holds the text helpers of the webApi kit: query string
-** lookup, percent-decoding, base64 decoding, HTTP Basic credentials
-** and case-insensitive compares.
+** lookup, percent-decoding, path splitting, base64 decoding, HTTP
+** Basic credentials and case-insensitive compares.
 **
 ** Every method works on caller-supplied buffers, bounds-checks every
 ** write by hand and never allocates.
@@ -142,6 +142,59 @@ final class ApiText
       return false
     }
     return i > 0
+  }
+
+////////////////////////////////////////////////////////////////
+// Paths
+////////////////////////////////////////////////////////////////
+
+  **
+  ** Return the index of the first ch in s at or after start, or -1
+  ** if s ends first.  start must not be past the end of s.
+  **
+  static int indexOf(Str s, int ch, int start)
+  {
+    int i = start
+    while (true)
+    {
+      int x = s.get(i)
+      if (x == ch) return i
+      if (x == 0) break
+      i++
+    }
+    return -1
+  }
+
+  **
+  ** Return true if name holds exactly the bytes of s from start up
+  ** to, not including, end (Str.equalsRegion also matches a longer
+  ** name).  The region must not contain a 0.
+  **
+  static bool nameEquals(Str name, Str s, int start, int end)
+  {
+    int len = end - start
+    for (int i=0; i<len; ++i)
+    {
+      int ch = name.get(i)
+      if (ch == 0 || ch != s.get(start+i)) return false
+    }
+    return name.get(len) == 0
+  }
+
+  **
+  ** Return the number of component names in the path held by s from
+  ** start up to, not including, end: names are separated by '/', and
+  ** an empty last name (the path is empty or ends with '/') is not
+  ** counted, since it means the component reached so far.
+  **
+  static int pathDepth(Str s, int start, int end)
+  {
+    if (end <= start) return 0
+    int n = 1
+    for (int i=start; i<end; ++i)
+      if (s.get(i) == '/') n++
+    if (s.get(end-1) == '/') n--
+    return n
   }
 
 ////////////////////////////////////////////////////////////////

@@ -16,9 +16,12 @@
 **                                   children (paged: ?start=N&max=M)
 **   GET  /api/path/{n1}/{n2}/..     the same, found by names from the app
 **   GET  /api/comp/{id}/{slot}      one slot
+**   GET  /api/path/{n1}/..{nk}.{slot}  the same, by names
 **   GET  /api/values/{id}           all readable property values
-**   GET  /api/values?refs=7.out,..  bulk read of id.slot references
+**   GET  /api/values?refs=7.out,..  bulk read of id.slot and
+**                                   path.slot references
 **   POST /api/comp/{id}/{slot}?v=x  write a property / invoke an action
+**   POST /api/path/{n1}/..{nk}.{slot}?v=x  the same, by names
 **   OPTIONS (any)                   CORS preflight, only when cors is on
 **
 ** Every response is one compact JSON object with "Content-Type:
@@ -184,11 +187,25 @@ class ApiWeblet
         else sendComp(req, res, c)
         return
       }
-      Slot slot = c.type.findSlot(path.names[3])
-      if (slot == null) { sendError(res, 404, "not found"); return }
-      if (!isPost) sendSlot(res, c, slot)
-      else if (slot.isAction()) invoke(req, res, c, slot, now)
-      else writeProp(req, res, c, slot)
+      serveSlot(req, res, c, path.names[3], isPost, now)
+      return
+    }
+
+    // web::Handler keeps at most Path.max segments and drops the
+    // rest, so a path that long may have lost its end (and its slot).
+    // A URI ending in '/' loses its segments already at Path.max-1
+    // (the trailing empty segment is not counted), and the weblet
+    // cannot tell, so 29 or more names are rejected
+    if (what.equals("path") && n >= Path.max - 1)
+    {
+      sendError(res, 400, "path too deep")
+      return
+    }
+
+    // a '.' in the last segment of /api/path/.. addresses a slot
+    if (what.equals("path") && n > 2 && ApiText.indexOf(path.names[n-1], '.', 0) >= 0)
+    {
+      servePathSlot(req, res, path, n, isPost, now)
       return
     }
 
@@ -219,6 +236,93 @@ class ApiWeblet
     }
 
     sendError(res, 404, "not found")
+  }
+
+  **
+  ** GET or POST the slot named slotName of c: answer it, or write
+  ** or invoke it.  404 if c has no such slot.
+  **
+  private void serveSlot(WebReq req, WebRes res, Component c, Str slotName, bool isPost, long now)
+  {
+    Slot slot = c.type.findSlot(slotName)
+    if (slot == null) { sendError(res, 404, "not found"); return }
+    if (!isPost) sendSlot(res, c, slot)
+    else if (slot.isAction()) invoke(req, res, c, slot, now)
+    else writeProp(req, res, c, slot)
+  }
+
+  **
+  ** GET or POST /api/path/{n1}/../{nk}.{slot}: the same as
+  ** /api/comp/{id}/{slot} for the component found by walking the
+  ** names from the app.  The slot follows the first '.' of the last
+  ** segment; an empty name before it (".{slot}") means the component
+  ** reached so far, so /api/path/.{slot} is a slot of the app.  At
+  ** most maxDepth names (400 otherwise, before any lookup); the walk
+  ** stops with 403 at the first component the user may not see.
+  **
+  private void servePathSlot(WebReq req, WebRes res, Path path, int n, bool isPost, long now)
+  {
+    Str last = path.names[n-1]
+    int dot = ApiText.indexOf(last, '.', 0)
+    int depth = n - 3
+    if (dot > 0) depth++
+    if (depth > maxDepth) { sendError(res, 400, "path too deep"); return }
+
+    Component c = Sys.app
+    for (int i=2; c != null && i<n-1; ++i)
+    {
+      Str name = path.names[i]
+      c = walkChild(c, name, 0, name.length())
+    }
+    if (c != null && dot > 0) c = walkChild(c, last, 0, dot)
+    if (c == null)
+    {
+      if (walkErr == 403) sendError(res, 403, "denied")
+      else sendError(res, 404, "not found")
+      return
+    }
+    serveSlot(req, res, c, last.suffix(dot+1), isPost, now)
+  }
+
+  **
+  ** Return the child of c whose name is the bytes of s from start up
+  ** to end, or null with walkErr set: 403 if the user may not see c
+  ** (so the names under it are not revealed), 404 if there is no
+  ** such child.  An empty name matches nothing.
+  **
+  private Component walkChild(Component c, Str s, int start, int end)
+  {
+    if (!can(c, User.or)) { walkErr = 403; return null }
+    if (end > start)
+    {
+      App app = Sys.app
+      for (Component k = app.lookup(c.children); k != null; k = app.lookup(k.nextSibling))
+        if (ApiText.nameEquals(k.name, s, start, end))
+          return k
+    }
+    walkErr = 404
+    return null
+  }
+
+  **
+  ** Walk the '/' separated names of s from start up to end, from
+  ** the app, with walkChild.  An empty last name (s ends with '/')
+  ** stays at the component reached so far.  Return the component,
+  ** or null with walkErr set.
+  **
+  private Component walkPath(Str s, int start, int end)
+  {
+    Component c = Sys.app
+    int i = start
+    while (i < end)
+    {
+      int j = i
+      while (j < end && s.get(j) != '/') j++
+      c = walkChild(c, s, i, j)
+      if (c == null) return null
+      i = j + 1
+    }
+    return c
   }
 
 ////////////////////////////////////////////////////////////////
@@ -493,9 +597,15 @@ class ApiWeblet
 
   **
   ** GET /api/values?refs=7.out,8.in: {"v":[{"c":7,"s":"out","v":12.5},..]}.
-  ** At most maxItems references (413 otherwise); a reference that
-  ** cannot be read gets an inline "err" ("bad ref", "not found",
-  ** "denied" or "not a property") instead of "v".
+  ** A reference whose part before its first '.' starts with a letter or
+  ** holds a '/' is a path reference ("play.meta", "play/adder.out",
+  ** "/play/adder.out", "/.appName")
+  ** and its entry also carries "p"; see writePathRef.  At most
+  ** maxItems references (413 otherwise); a reference that cannot be
+  ** read gets an inline "err" ("bad ref", "not found", "denied",
+  ** "not a property" or "path too deep") instead of "v".  The 255
+  ** byte refBuf bounds the name lookups: every name takes at least
+  ** one byte and one separator, so at most 127 per request.
   **
   private void sendBulk(WebReq req, WebRes res)
   {
@@ -531,7 +641,13 @@ class ApiWeblet
       else
       {
         refBuf[dot] = 0
-        writeRef(res, Str.fromBytes(refBuf, start), Str.fromBytes(refBuf, dot+1))
+        Str left = Str.fromBytes(refBuf, start)
+        // component names start with a letter and ids with a digit, so
+        // "play.out" is a path and "16.out" an id
+        int c0 = refBuf[start]
+        bool alpha = (c0 >= 'a' && c0 <= 'z') || (c0 >= 'A' && c0 <= 'Z')
+        if (alpha || ApiText.indexOf(left, '/', 0) >= 0) writePathRef(res, start, dot)
+        else writeRef(res, left, Str.fromBytes(refBuf, dot+1))
       }
       start = end + 1
     }
@@ -552,7 +668,43 @@ class ApiWeblet
     }
     int id = ApiParse.intVal
     res.w("{\"c\":").wi(id).w(",\"s\":"); ApiJson.str(res, slotName)
-    Component c = Sys.app.lookup(id)
+    writeRefValue(res, Sys.app.lookup(id), slotName)
+  }
+
+  **
+  ** Write one bulk entry for the path reference held by refBuf from
+  ** start up to dot (where the slot name follows): {"p":..,"c":..,
+  ** "s":..,..} with "p" the path without its leading '/'.  The walk
+  ** works as for /api/path ("denied" at the first hidden component,
+  ** "not found", "path too deep" beyond maxDepth names).  "c" is
+  ** left out unless the user may see the component.
+  **
+  private void writePathRef(WebRes res, int start, int dot)
+  {
+    if (refBuf[start] == '/') start++
+    Str p = Str.fromBytes(refBuf, start)
+    Str slotName = Str.fromBytes(refBuf, dot+1)
+    res.w("{\"p\":"); ApiJson.str(res, p)
+    Component c = null
+    Str err = null
+    if (ApiText.pathDepth(p, 0, dot - start) > maxDepth) err = "path too deep"
+    else
+    {
+      c = walkPath(p, 0, dot - start)
+      if (c == null) err = walkErr == 403 ? "denied" : "not found"
+    }
+    if (c != null && can(c, User.or)) res.w(",\"c\":").wi(c.id)
+    res.w(",\"s\":"); ApiJson.str(res, slotName)
+    if (err != null) res.w(",\"err\":\"").w(err).w("\"}")
+    else writeRefValue(res, c, slotName)
+  }
+
+  **
+  ** Write the rest of a bulk entry, after its "s": the value of the
+  ** slot slotName of c, or an "err".  c may be null (not found).
+  **
+  private void writeRefValue(WebRes res, Component c, Str slotName)
+  {
     Slot s = null
     if (c != null) s = c.type.findSlot(slotName)
     if (s == null) res.w(",\"err\":\"not found\"}")
@@ -1029,11 +1181,20 @@ class ApiWeblet
   define int refBufLen = 256
   define int binBufLen = 192
 
+  ** Maximum number of component names in a path that addresses a
+  ** slot (/api/path/..{slot} and bulk path references): the size of
+  ** the Component.path() buffer.  It also bounds the name lookups of
+  ** one /api/path request.
+  define int maxDepth = 16
+
   ** The UserService, found on first use.
   private UserService userService
 
   ** The authenticated user of the request being served, or null.
   private User user
+
+  ** Why the last walkChild returned null: 403 or 404.
+  private int walkErr
 
   ** Rate limit window start (ticks) and count of requests in it.
   private long rateStart

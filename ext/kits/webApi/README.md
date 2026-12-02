@@ -2,7 +2,14 @@
 
 `webApi` adds a small JSON API to the web server of a Sedona app (`web::WebService`). With it
 you can list components, read property values, write properties and invoke actions over HTTP.
-Logins and permissions are checked the same way as in SOX.
+A component is addressed either by its path of names, such as `/play/adder`, or by its numeric
+id. Logins and permissions are checked the same way as in SOX.
+
+```sh
+curl -u admin:admin123 http://127.0.0.1:18080/api/path/play/adder.out
+curl -u admin:admin123 "http://127.0.0.1:18080/api/values?refs=play/adder.out,play/rampA.out"
+curl -u admin:admin123 -X POST "http://127.0.0.1:18080/api/path/play/constF.out?v=7.25"
+```
 
 The kit is written entirely in Sedona and needs no new native methods. The same image runs
 unchanged on the Rust VM (`target/release/svm`) and on the original C VM.
@@ -98,7 +105,7 @@ The body is one compact JSON object with no trailing newline. Errors are `{"err"
 |---|---|---|
 | 200 OK | success | |
 | 204 No Content | `OPTIONS` preflight (only when `cors` is on) | |
-| 400 Bad Request | bad query parameter or value | `bad request`, `missing v`, `missing refs`, `bad value`, `bad encoding`, `too long` (a text longer than the Buf holds) |
+| 400 Bad Request | bad query parameter or value, or a path with too many names | `bad request`, `missing v`, `missing refs`, `bad value`, `bad encoding`, `too long` (a text longer than the Buf holds), `path too deep` |
 | 401 Unauthorized | no credentials, or wrong credentials; sent with `WWW-Authenticate: Basic realm="sedona"` | `auth required`, `bad credentials` |
 | 403 Forbidden | no permission, the operation is disabled, or a cross-site `POST` | `denied`, `writes disabled`, `invoke disabled`, `app control disabled`, `cross-site request` |
 | 404 Not Found | unknown route, component or slot | `not found` |
@@ -169,6 +176,50 @@ under a hidden component are never revealed.
 curl $A $U/path/play/rampA
 ```
 
+A path of 29 or more names gets `400 path too deep`: the web kit keeps only 32 path segments
+and drops the rest (31 when the URL ends in `/`), so the end of such a path may be lost.
+
+### Addressing by name
+
+Every slot can be addressed by the names of its component instead of its id. A path is the
+component names from the app, separated by `/`, and the slot follows a `.`:
+
+| By name | By id |
+|---|---|
+| `GET /api/path/play/adder.out` | `GET /api/comp/16/out` |
+| `POST /api/path/play/constF.out?v=7.25` | `POST /api/comp/13/out?v=7.25` |
+| `POST /api/path/play/cert.ai?v=5` | `POST /api/comp/17/ai?v=5` |
+| `GET /api/path/.appName` | `GET /api/comp/0/appName` |
+| `GET /api/path/play/.meta` | `GET /api/comp/11/meta` |
+| `refs=play/adder.out` or `refs=/play/adder.out` | `refs=16.out` |
+
+- `GET` and `POST /api/path/{n1}/.../{nk}.{slot}` answer exactly what `GET` and
+  `POST /api/comp/{id}/{slot}` answer for the component found (same JSON, same `id`, same
+  errors). The sections below on [one slot](#get-apicompidslot-one-slot),
+  [writes](#post-apicompidpropv-write-a-property) and
+  [invokes](#post-apicompidactionv-invoke-an-action) apply unchanged.
+- The slot starts after the first `.` of the last segment. Component and slot names never
+  contain a `.`.
+- An empty name before the `.` means the component reached so far: `/api/path/.appName` is a
+  slot of the app, and `/api/path/play/.meta` a slot of `/play`.
+- A path has at most 16 names (the empty name before `.{slot}` does not count). More gets
+  `400 path too deep`, before any name is looked up.
+- Names are compared byte for byte; they are not percent-decoded. An empty name in the middle
+  (`play//adder.out`) is never found.
+- Permissions are those of `/api/path`: the walk needs `or` on every component it passes
+  through and stops with `403 denied` at the first one the user may not see, so no name under
+  a hidden component is revealed. Then the usual slot permissions apply. For a viewer who may
+  not see `/secret`:
+
+  ```sh
+  curl -u viewer:view123 $U/path/secret/sval.out     # 403 denied, even if sval is visible
+  curl -u viewer:view123 $U/path/secret/nosuch.out   # 403 denied, not 404
+  ```
+
+A path to a slot is resolved on every request. Names are cheap to look up (one scan of the
+children of each component on the way), but a client that polls the same slots many times can
+read the `id` from the first answer and use `/api/comp` or id references afterwards.
+
 ### `GET /api/comp/{id}/{slot}`: one slot
 
 For a property:
@@ -204,24 +255,70 @@ curl $A $U/values/17
 {"id":17,"v":{"meta":1,"z":true,"b":171,"s":52719,"i":-889275714,"l":-3819410105021120785,"f":2.04,"d":256.0,"buf":""}}
 ```
 
-### `GET /api/values?refs=id.slot,...`: bulk read
+### `GET /api/values?refs=ref,...`: bulk read
 
-The request may carry at most `maxItems` references; more than that gets `413`.
+`refs` is a comma-separated list of references. Each one is either:
+
+- `{id}.{slot}`, such as `16.out`; or
+- `{path}.{slot}`, such as `play.meta`, `play/adder.out` or `/play/adder.out`: component names
+  separated by `/`, with an optional leading `/`. Component names start with a letter and ids
+  with a digit, so a reference that starts with a letter or has a `/` before its first `.` is a
+  path. A slot of the app is `/.appName`. As for `/api/path`, a path ending with `/` stays at
+  the component reached so far (`play/.meta` is a slot of `/play`).
+
+The two kinds can be mixed. The answer lists the entries in the order of the references:
+
+```sh
+curl $A "$U/values?refs=play/adder.out,/play/rampA.out,16.in1,/.appName"
+```
+```json
+{"v":[{"p":"play/adder","c":16,"s":"out","v":16.0},{"p":"play/rampA","c":12,"s":"out","v":12.5},
+      {"c":16,"s":"in1","v":12.5},{"p":"","c":0,"s":"appName","v":"webApiDemo"}]}
+```
+
+- `c` is the component id. A path entry also has `p`, the path as given without its leading
+  `/`, and has `c` only if the user may see the component.
+- The request may carry at most `maxItems` references; more than that gets `413`.
+- Path references are walked as for [`/api/path`](#addressing-by-name), at most 16 names each.
 
 A reference that cannot be read gets an `err` instead of `v`:
 
-- `bad ref`: the text is not `id.slot`
-- `not found`
-- `denied`
-- `not a property`
+- `bad ref`: the text is not `id.slot` or `path.slot` (no `.`, or the part before it is neither
+  a number nor a path)
+- `not found`: no such component or slot
+- `denied`: no permission, or a component on the path is hidden from the user
+- `not a property`: the slot is an action
+- `path too deep`: more than 16 names
 
 ```sh
-curl $A "$U/values?refs=12.out,16.out,4.cred,99.x,abc"
+curl $A "$U/values?refs=12.out,4.cred,99.x,abc,play/nope.out,play/rampA.nope"
 ```
 ```json
-{"v":[{"c":12,"s":"out","v":12.5},{"c":16,"s":"out","v":16.0},{"c":4,"s":"cred","err":"denied"},
-      {"c":99,"s":"x","err":"not found"},{"ref":"abc","err":"bad ref"}]}
+{"v":[{"c":12,"s":"out","v":12.5},{"c":4,"s":"cred","err":"denied"},{"c":99,"s":"x","err":"not found"},
+      {"ref":"abc","err":"bad ref"},{"p":"play/nope","s":"out","err":"not found"},
+      {"p":"play/rampA","c":12,"s":"nope","err":"not found"}]}
 ```
+
+For a viewer who may not see `/secret`, the names under it stay hidden:
+
+```sh
+curl -u viewer:view123 "$U/values?refs=/secret/sval.out,/secret/nosuch.out,/secret.meta"
+```
+```json
+{"v":[{"p":"secret/sval","s":"out","err":"denied"},{"p":"secret/nosuch","s":"out","err":"denied"},
+      {"p":"secret","s":"meta","err":"denied"}]}
+```
+
+The references must fit in 255 bytes after decoding (see [Limits](#limits)), which caps a bulk
+request well below the default `maxItems` of 64:
+
+| Reference | Bytes with its comma | Fit in one request |
+|---|---|---|
+| `12.out` | 7 | 36 |
+| `play/rampA.out` | 15 | 17 |
+| `/play/rampA.out` | 16 | 16 |
+| `/service/web/api.maxItems` | 26 | 9 |
+| a name of 7 characters at depth 3 (`/aaaaaaa/bbbbbbb/ccccccc.out`) | 29 | 8 |
 
 ### `POST /api/comp/{id}/{prop}?v=...`: write a property
 
@@ -357,8 +454,8 @@ Rules that follow from this, or that the weblet adds:
 
 - Children the user may not see are left out of lists.
 - Requesting such a component directly gets `403 denied`.
-- `/api/path` needs `or` on every component along the way, and `path` is `null` when one of
-  them is hidden.
+- `/api/path` (for a component or a slot) and bulk path references need `or` on every
+  component along the way, and `path` is `null` when one of them is hidden.
 - **`User.cred` is never written to a response.** It is left out of property lists and bulk
   reads, a direct read gets `403`, and the answer to a write omits the value.
 - Writing `cred` (base64 of the 20-byte digest) needs `ua`, as in SOX. This is how an admin can
@@ -436,7 +533,9 @@ These come from the upstream web kit, which this kit does not change:
   this before authentication; this kit cannot prevent it because the weblet is called only
   after the headers are parsed. Do not expose the web port to untrusted networks. The fix
   belongs upstream: `Handler.work` should stop storing headers once `size == WebParams.max`.
-- **Path segments:** at most 32.
+- **Path segments:** at most 32. The web kit drops the segments after the 32nd (after the 31st
+  when the URL ends in `/`), so `/api/path` answers a path of 29 or more names with
+  `400 path too deep`.
 - **Concurrency:** one connection is served at a time. An idle or slow client blocks the others,
   and the VM busy-waits.
 - **Latency:** a request is answered within one scan, so the latency is about one scan period.
@@ -450,7 +549,17 @@ The kit's own limits:
 - A binary Buf write accepts at most 192 bytes.
 - A Buf action argument holds at most 255 bytes of text.
 - Bulk references fit in 255 bytes after decoding (`413 too long` otherwise), so in practice
-  fewer than the default `maxItems` of 64 fit.
+  fewer than the default `maxItems` of 64 fit: 36 id references like `12.out`, or 17 path
+  references like `play/rampA.out` (see the table under
+  [bulk read](#get-apivaluesrefsref-bulk-read)).
+- A path that addresses a slot has at most 16 names (`400 path too deep` or an inline
+  `path too deep` otherwise).
+- Name lookups are bounded. Each scans the children of one component. A single `/api/path`
+  request makes at most 16 (a plain component path at most 28). In a bulk request every looked
+  up name takes at least one byte plus a `/` or `.` of the 255 byte references, so there are at
+  most 127 lookups per request; empty names are never looked up.
+- A path in the URL (the part before `?`) must stay under 256 bytes (see above). With names of
+  at most 7 characters, `/api/path/` plus 16 names plus a slot name is always shorter.
 
 The scratch buffers are static and shared between ApiWeblet instances. This is safe because
 WebService serves requests one at a time.

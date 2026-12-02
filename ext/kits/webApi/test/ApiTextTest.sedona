@@ -6,8 +6,8 @@
 //
 
 **
-** ApiTextTest: query lookup, percent-decoding, base64 and
-** HTTP Basic header parsing.
+** ApiTextTest: query lookup, percent-decoding, path splitting,
+** base64 and HTTP Basic header parsing.
 **
 @palette=false
 class ApiTextTest
@@ -76,6 +76,53 @@ class ApiTextTest
     assert(!ApiText.isToken("a%41"))
     assert(!ApiText.isToken("a b"))
     assert(!ApiText.isToken("a&b"))
+  }
+
+  static void testIndexOf()
+  {
+    assert(ApiText.indexOf("adder.out", '.', 0) == 5)
+    assert(ApiText.indexOf(".out", '.', 0) == 0)
+    assert(ApiText.indexOf("a.b.c", '.', 0) == 1)
+    assert(ApiText.indexOf("a.b.c", '.', 2) == 3)
+    assert(ApiText.indexOf("a.b.c", '.', 4) == -1)
+    assert(ApiText.indexOf("rampA", '.', 0) == -1)
+    assert(ApiText.indexOf("", '.', 0) == -1)
+    assert(ApiText.indexOf("play/adder", '/', 0) == 4)
+    assert(ApiText.indexOf("/x", '/', 0) == 0)
+    assert(ApiText.indexOf("16", '/', 0) == -1)
+  }
+
+  static void testNameEquals()
+  {
+    Str s = "play/rampA.out"
+    assert(ApiText.nameEquals("play", s, 0, 4))
+    assert(ApiText.nameEquals("rampA", s, 5, 10))
+    assert(ApiText.nameEquals("out", s, 11, 14))
+    assert(ApiText.nameEquals("", s, 4, 4))
+    assert(!ApiText.nameEquals("ramp", s, 5, 10))     // shorter
+    assert(!ApiText.nameEquals("rampAB", s, 5, 10))   // longer
+    assert(!ApiText.nameEquals("rampB", s, 5, 10))
+    assert(!ApiText.nameEquals("pla", s, 0, 4))
+    assert(!ApiText.nameEquals("play/", s, 0, 4))
+    assert(!ApiText.nameEquals("x", s, 4, 4))
+    assert(!ApiText.nameEquals("", s, 0, 4))
+  }
+
+  static void testPathDepth()
+  {
+    Str s = "play/many/c1"
+    assert(ApiText.pathDepth(s, 0, 12) == 3)
+    assert(ApiText.pathDepth(s, 0, 4) == 1)
+    assert(ApiText.pathDepth(s, 0, 5) == 1)     // "play/": the empty last name stays
+    assert(ApiText.pathDepth(s, 5, 12) == 2)
+    assert(ApiText.pathDepth(s, 0, 0) == 0)     // "": the app
+    assert(ApiText.pathDepth(s, 7, 3) == 0)
+    assert(ApiText.pathDepth("a//b", 0, 4) == 3)
+    assert(ApiText.pathDepth("/", 0, 1) == 1)     // an empty name, then the empty last one
+    assert(ApiText.pathDepth("//", 0, 2) == 2)
+    assert(ApiText.pathDepth("a/b/c/d/e/f/g/h/i/j/k/l/m/n/o/p", 0, 31) == 16)
+    assert(ApiText.pathDepth("a/b/c/d/e/f/g/h/i/j/k/l/m/n/o/p/", 0, 32) == 16)
+    assert(ApiText.pathDepth("a/b/c/d/e/f/g/h/i/j/k/l/m/n/o/p/q", 0, 33) == 17)
   }
 
   static void testBase64Decode()

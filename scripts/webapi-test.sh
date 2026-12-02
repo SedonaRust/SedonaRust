@@ -353,7 +353,7 @@ get("/api/values?refs=12.out,16.out,16.in2,4.cred,99.x,abc,17.av,12.nope,x.out,.
     200, {"v": [{"c": 12, "s": "out", "v": 12.5}, {"c": 16, "s": "out", "v": 16.0}, {"c": 16, "s": "in2", "v": 3.5},
                 {"c": 4, "s": "cred", "err": "denied"}, {"c": 99, "s": "x", "err": "not found"},
                 {"ref": "abc", "err": "bad ref"}, {"c": 17, "s": "av", "err": "not a property"},
-                {"c": 12, "s": "nope", "err": "not found"}, {"ref": "x.out", "err": "bad ref"},
+                {"c": 12, "s": "nope", "err": "not found"}, {"p": "x", "s": "out", "err": "not found"},
                 {"ref": ".out", "err": "bad ref"}, {"c": 12, "s": "", "err": "not found"},
                 {"ref": "", "err": "bad ref"}, {"ref": "", "err": "bad ref"}]})
 get("/api/values?refs=13.out%2C14.out%2c15.out", 200,
@@ -628,6 +628,153 @@ get("/api", 429, err("rate limited"), auth=None)
 time.sleep(1.2)
 wr(10, "maxReqPerSec", "0", "int", 0)
 get("/api", 200, INFO)
+
+# ------------------------------------------------------------------ names and paths
+section("slots by path")
+# GET /api/path/{n1}/../{nk}.{slot} answers exactly what /api/comp/{id}/{slot} does
+SAME = (("play/rampA.out", 12, "out"), ("play/constI.out", 15, "out"), (".appName", 0, "appName"),
+        ("play/.meta", 11, "meta"), ("play/rampA/.out", 12, "out"), ("play/cert.ai", 17, "ai"),
+        ("play/cert.abuf", 17, "abuf"), ("play/many/c3.out", 21, "out"), ("play/adder.in1", 16, "in1"),
+        ("service/users/admin.perm", 4, "perm"), ("service/users/admin.cred", 4, "cred"),
+        ("play/rampA.nope", 12, "nope"), ("secret.meta", 24, "meta"))
+def same(p, cid, slot, auth=ADMIN):
+    a = http("GET", "/api/comp/%d/%s" % (cid, slot), auth=auth)
+    b = http("GET", "/api/path/" + p, auth=auth)
+    check("GET /api/path/%s answers as /api/comp/%d/%s (%s)" % (p, cid, slot, auth.split(":")[0]),
+          a.raw == b.raw and a.status in (200, 403, 404), b)
+for p, cid, slot in SAME:
+    same(p, cid, slot)
+get("/api/path/play/rampA.out", 200, {"id": 12, "slot": "out", "type": "float", "config": False, "value": 12.5})
+get("/api/path/.appName", 200, {"id": 0, "slot": "appName", "type": "Buf", "asStr": True, "config": True,
+                                "value": "webApiDemo"})
+get("/api/path/play/many/c3.out", 200, {"id": 21, "slot": "out", "type": "int", "config": True, "value": 3})
+get("/api/path/play/cert.ai", 200, {"id": 17, "slot": "ai", "type": "int", "action": True})
+get("/api/path/service/users/admin.cred", 403, err("denied"))
+for p in ("play/nope.out", "nope.out", "play/rampA.nope", "play/rampA.", ".", ".nope", "play//rampA.out",
+          "play/rampA.out.x", "play.x/rampA.out", "play/ramp.out", "play/rampAB.out", "play/rampA/x.out",
+          "play/rampA/.", "service/users/nobody.perm"):
+    get("/api/path/" + p, 404, err("not found"))
+
+section("writes and invokes by path")
+post("/api/path/play/constI.out?v=77", 200, {"id": 15, "slot": "out", "type": "int", "value": 77})
+get("/api/comp/15/out", 200, {"id": 15, "slot": "out", "type": "int", "config": True, "value": 77})
+post("/api/path/play/constI.out?v=42", 200, {"id": 15, "slot": "out", "type": "int", "value": 42})
+post("/api/path/play/adder.in1?v=5", 200, {"id": 16, "slot": "in1", "type": "float", "linked": True, "value": 5.0})
+post("/api/path/.deviceName?v=demo", 200, {"id": 0, "slot": "deviceName", "type": "Buf", "asStr": True,
+                                          "value": "demo"})
+post("/api/path/play/cert.ai?v=5", 200, {"id": 17, "slot": "ai", "type": "int", "ok": True})
+post("/api/path/play/cert.av", 200, {"id": 17, "slot": "av", "type": "void", "ok": True})
+post("/api/path/play/cert.abuf?b64=CQgH", 200, {"id": 17, "slot": "abuf", "type": "Buf", "asStr": False, "ok": True})
+get("/api/path/play/cert.buf", 200, {"id": 17, "slot": "buf", "type": "Buf", "asStr": False, "config": False,
+                                     "value": "CQgH"})
+post("/api/path/play/constB/.setTrue", 200, {"id": 14, "slot": "setTrue", "type": "void", "ok": True})
+get("/api/path/play/constB.out", 200, {"id": 14, "slot": "out", "type": "bool", "config": True, "value": True})
+post("/api/path/.quit", 403, err("app control disabled"))
+post("/api/path/service/plat.reboot", 403, err("app control disabled"))
+post("/api/path/play/constI.out", 400, err("missing v"))
+post("/api/path/play/constI.out?v=x", 400, err("bad value"))
+post("/api/path/play/nope.out?v=1", 404, err("not found"))
+post("/api/path/play/constI.nope?v=1", 404, err("not found"))
+post("/api/path/service/users/viewer.cred?v=AAAA", 400, err("bad value"))
+post("/api/path/play/constI.out?v=1", 403, err("cross-site request"), req_headers=("Origin: http://evil.example",))
+post("/api/path/play/constI.out?v=1", 401, err("auth required"), auth=None)
+post("/api/path/play", 405, err("method not allowed"), headers={"Allow": "GET"})
+
+section("path depth and URI length")
+# at most 16 names: 400 before any lookup, so it says nothing about the names
+D16, D17 = "a/" * 15 + "b", "a/" * 16 + "b"
+get("/api/path/" + D16 + ".out", 404, err("not found"))
+get("/api/path/" + D17 + ".out", 400, err("path too deep"))
+get("/api/path/" + D16 + "/.out", 404, err("not found"))          # the empty last name is not counted
+get("/api/path/" + D17 + "/.out", 400, err("path too deep"))
+get("/api/path/secret/" + D16 + ".out", 400, err("path too deep"), auth=VIEWER)
+post("/api/path/" + D17 + ".out?v=1", 400, err("path too deep"))
+get("/api/path/" + "a/" * 40 + "b.out", 400, err("path too deep"), label="/api/path/a/..(41 names).out")
+# the web kit keeps 32 segments (31 with a trailing '/'); 29 or more names are rejected so a
+# truncated path is never served, with or without the trailing '/'
+get("/api/path/" + "a/" * 27 + "b", 404, err("not found"), label="/api/path/a/..(28 names)")
+get("/api/path/" + "a/" * 27 + "b/", 404, err("not found"), label="/api/path/a/..(28 names)/")
+get("/api/path/" + "a/" * 28 + "b", 400, err("path too deep"), label="/api/path/a/..(29 names)")
+get("/api/path/" + "a/" * 28 + "b/", 400, err("path too deep"), label="/api/path/a/..(29 names)/")
+get("/api/path/" + "a/" * 29 + "b", 400, err("path too deep"), label="/api/path/a/..(30 names)")
+get("/api/path/" + "a/" * 30 + "b/", 400, err("path too deep"), label="/api/path/a/..(31 names)/")
+get("/api/path/" + "a/" * 35 + "b.out/", 400, err("path too deep"), label="/api/path/a/..(36 names).out/")
+# a 255 byte path (the longest the web kit answers): 15 names of 7 characters and a long slot name
+p = "/api/path/" + "abcdefg/" * 15 + "abcdefg." + "x" * 117
+check("255 byte path", len(p) == 255)
+get(p, 404, err("not found"), label="/api/path/abcdefg/..(255 bytes)")
+p = "/api/path/play/rampA." + "x" * 234
+check("255 byte slot path", len(p) == 255)
+get(p, 404, err("not found"), label="/api/path/play/rampA.xxx..(255 bytes)")
+
+section("permissions by path")
+get("/api/path/play/rampA.out", 200, {"id": 12, "slot": "out", "type": "float", "config": False, "value": 12.5},
+    auth=VIEWER)
+same("secret.meta", 24, "meta", auth=VIEWER)
+same("secret.nope", 24, "nope", auth=VIEWER)
+same("secret/.out", 24, "out", auth=VIEWER)
+same("service/users/admin.perm", 4, "perm", auth=VIEWER)
+get("/api/path/secret.meta", 403, err("denied"), auth=VIEWER)
+get("/api/path/secret/sval.out", 403, err("denied"), auth=VIEWER)
+get("/api/path/secret/nosuch.out", 403, err("denied"), auth=VIEWER)    # no name under /secret is revealed
+get("/api/path/secret/sval/.out", 403, err("denied"), auth=VIEWER)
+post("/api/path/secret/sval.out?v=1", 403, err("denied"), auth=VIEWER)
+post("/api/path/play/constI.out?v=1", 403, err("denied"), auth=VIEWER)
+post("/api/path/play/cert.av", 403, err("denied"), auth=VIEWER)
+# a visible component under a hidden one: by id it answers, by path it does not
+wr(25, "meta", "1", "int", 1)
+get("/api/comp/25/out", 200, {"id": 25, "slot": "out", "type": "float", "config": True, "value": 99.0}, auth=VIEWER)
+get("/api/path/secret/sval.out", 403, err("denied"), auth=VIEWER)
+get("/api/values?refs=/secret/sval.out,25.out", 200,
+    {"v": [{"p": "secret/sval", "s": "out", "err": "denied"}, {"c": 25, "s": "out", "v": 99.0}]}, auth=VIEWER)
+wr(25, "meta", "2", "int", 2)
+get("/api/path/secret/sval.out", 200, {"id": 25, "slot": "out", "type": "float", "config": True, "value": 99.0})
+get("/api/path/play/rampA.out", 403, err("denied"), auth=OPER)
+get("/api/path/play/cert.av", 200, {"id": 17, "slot": "av", "type": "void", "action": True}, auth=OPER)
+post("/api/path/play/constI.out?v=1", 403, err("denied"), auth=OPER)
+post("/api/path/play/cert.av", 403, err("denied"), auth=OPER)
+get("/api/path/service/users/admin.meta", 403, err("denied"), auth=OPER)
+
+section("bulk path references")
+r = get("/api/values?refs=play/rampA.out,/play/constI.out,15.out,/.appName,play/.meta,%2Fplay%2Fmany%2Fc5.out", 200,
+        {"v": [{"p": "play/rampA", "c": 12, "s": "out", "v": 12.5}, {"p": "play/constI", "c": 15, "s": "out", "v": 42},
+               {"c": 15, "s": "out", "v": 42}, {"p": "", "c": 0, "s": "appName", "v": "webApiDemo"},
+               {"p": "play/", "c": 11, "s": "meta", "v": 1}, {"p": "play/many/c5", "c": 23, "s": "out", "v": 5}]})
+get("/api/values?refs=play.meta,secret.meta,play/rampA.out,Play.meta", 200,
+    {"v": [{"p": "play", "c": 11, "s": "meta", "v": 1}, {"p": "secret", "c": 24, "s": "meta", "v": 2},
+           {"p": "play/rampA", "c": 12, "s": "out", "v": 12.5}, {"p": "Play", "s": "meta", "err": "not found"}]})
+check("bulk path entry key order", r.body.startswith(b'{"v":[{"p":"play/rampA","c":12,"s":"out","v":12.5},'), r)
+get("/api/values?refs=play/nope.out,play/rampA.nope,/play/cert.av,/service/users/admin.cred,play//rampA.out,"
+    "play.x/y.z,/.out,//play.meta,a/b,/," + D17 + ".out," + D16 + ".out", 200,
+    {"v": [{"p": "play/nope", "s": "out", "err": "not found"}, {"p": "play/rampA", "c": 12, "s": "nope", "err": "not found"},
+           {"p": "play/cert", "c": 17, "s": "av", "err": "not a property"},
+           {"p": "service/users/admin", "c": 4, "s": "cred", "err": "denied"},
+           {"p": "play//rampA", "s": "out", "err": "not found"}, {"p": "play", "c": 11, "s": "x/y.z", "err": "not found"},
+           {"p": "", "c": 0, "s": "out", "err": "not found"}, {"p": "/play", "s": "meta", "err": "not found"},
+           {"ref": "a/b", "err": "bad ref"}, {"ref": "/", "err": "bad ref"},
+           {"p": D17, "s": "out", "err": "path too deep"}, {"p": D16, "s": "out", "err": "not found"}]})
+get("/api/values?refs=/secret/sval.out,/secret/nosuch.out,/secret.meta,/secret.nope,/play/rampA.out,"
+    "/service/users/admin.perm,/service/users.meta", 200,
+    {"v": [{"p": "secret/sval", "s": "out", "err": "denied"}, {"p": "secret/nosuch", "s": "out", "err": "denied"},
+           {"p": "secret", "s": "meta", "err": "denied"}, {"p": "secret", "s": "nope", "err": "not found"},
+           {"p": "play/rampA", "c": 12, "s": "out", "v": 12.5},
+           {"p": "service/users/admin", "s": "perm", "err": "denied"},
+           {"p": "service/users", "c": 3, "s": "meta", "v": 1}]}, auth=VIEWER)
+get("/api/values?refs=/play/rampA.out,/play/cert.av", 200,
+    {"v": [{"p": "play/rampA", "c": 12, "s": "out", "err": "denied"},
+           {"p": "play/cert", "c": 17, "s": "av", "err": "not a property"}]}, auth=OPER)
+# path references fit in the 255 byte decode buffer: 17 of "play/rampA.out" (254 bytes), not 18
+get("/api/values?refs=" + ",".join(["play/rampA.out"] * 17), 200,
+    {"v": [{"p": "play/rampA", "c": 12, "s": "out", "v": 12.5}] * 17}, label="/api/values?refs=play/rampA.out*17")
+get("/api/values?refs=" + ",".join(["play/rampA.out"] * 18), 413, err("too long"),
+    label="/api/values?refs=play/rampA.out*18")
+# the deepest references that fit: 7 of 16 names of 1 character
+get("/api/values?refs=" + ",".join([D16 + ".out"] * 7), 200,
+    {"v": [{"p": D16, "s": "out", "err": "not found"}] * 7}, label="/api/values?refs=(16 names).out*7")
+wr(10, "maxItems", "3", "int", 3)
+get("/api/values?refs=/play/rampA.out,play/rampA.out,12.out,/.appName", 413, err("too many items"))
+get("/api/values?refs=/play/rampA.out,play/rampA.out,12.out", 200)
+wr(10, "maxItems", "64", "int", 64)
 
 section("allowWrite (last: it cannot be undone through the API)")
 wr(10, "allowWrite", "false", "bool", False)
