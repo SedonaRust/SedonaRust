@@ -1,0 +1,57 @@
+@niceName="Foo Bar"
+@foo
+@min=-3
+@max=4.5f
+@x=12L
+@d=-0.0D
+@t=5sec
+@buf=0x[cafe]
+final internal class Foo extends sys::Component
+{
+  @config @asStr
+  property sys::Str name
+  @defaultOnClone
+  property bool b
+  @summary=false
+  property float f
+  define int[] arr = {1, 2, -3}
+  define Str[] strs = {"a", "b\n", null}
+  define float nf = null
+  define bool nb = null
+  define sys::Log log
+  define int one = 1
+  define long big = -9223372036854775807L
+  define double dd = 1.5D
+  define long tm = 3ms
+  define Str s = "hi\tthere é"
+  static inline Foo[3] foos = {...}
+  inline sys::Buf buf
+  {
+    .ctorLengthParam = 2
+    .ctorLengthArg = foo::Foo.len
+  }
+  inline sys::Buf b2
+  {
+    .ctorLengthArg = 7
+  }
+  int[foo::Foo.len] lens
+  protected virtual void m(int,sys::Str[],byte[4])
+  {
+    .maxLocals = 3
+    0:   LoadI0
+    1:   LoadStr "a b\"c"
+    2:   LoadInt -5
+    3:   LoadFloat 1.0F
+    4:   LoadLong -7L
+    5:   LoadDouble null
+    6:   LoadParam0InlineFieldU1 sys::Str.buf
+    7:   Switch 2 8 9
+    8:   LoadBuf 0x[01 02]
+    9:   ReturnVoid
+  }
+  action void a() = 4::5
+  {
+  }
+  public static native int n() = 7::12
+  abstract void z()
+}

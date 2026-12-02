@@ -1,0 +1,37 @@
+KITS	bad,bar,basicSchedule,baz,control,datetime,datetimeStd,driver,empty,foo,func,hvac,inet,logManager,logic,math,platUnix,platWin32,pricomp,pstore,serial,sox,soxcert,sys,timing,types,web
+L	foo	=foo-11111111-1.0.kit,foo-22222222-1.0.5.kit,foo-33333333-1.2.kit,foo-44444444-2.0.1.kit,foo-55555555-1.2.kit	=foo-44444444-2.0.1.kit
+L	bar	=bar-aaaaaaaa-1.0.kit,bar-bbbbbbbb-1.0.kit	=bar-aaaaaaaa-1.0.kit
+L	baz	=baz-00000001-3.kit,baz-00000002-3.kit,baz-00000003-2.9.9.kit	=baz-00000002-3.kit
+L	bad	!java.lang.IllegalArgumentException: Invalid kit filename: {HOME}/kits/bad/bad-xyz.kit	!java.lang.IllegalArgumentException: Invalid kit filename: {HOME}/kits/bad/bad-xyz.kit
+L	empty	=	=null
+L	missing	=	=null
+L	sys	=sys-d3984c51-1.2.29.kit	=sys-d3984c51-1.2.29.kit
+D	foo 1.0	=foo-11111111-1.0.kit,foo-22222222-1.0.5.kit	=foo-22222222-1.0.5.kit
+D	foo 1.0=	=foo-11111111-1.0.kit	=foo-11111111-1.0.kit
+D	foo 1.0+	=foo-11111111-1.0.kit,foo-22222222-1.0.5.kit,foo-33333333-1.2.kit,foo-44444444-2.0.1.kit,foo-55555555-1.2.kit	=foo-44444444-2.0.1.kit
+D	foo 1.2	=foo-33333333-1.2.kit,foo-55555555-1.2.kit	=foo-55555555-1.2.kit
+D	foo 1.2+	=foo-33333333-1.2.kit,foo-44444444-2.0.1.kit,foo-55555555-1.2.kit	=foo-44444444-2.0.1.kit
+D	foo 1.0-1.2	=foo-11111111-1.0.kit,foo-22222222-1.0.5.kit,foo-33333333-1.2.kit,foo-55555555-1.2.kit	=foo-55555555-1.2.kit
+D	foo 2	=foo-44444444-2.0.1.kit	=foo-44444444-2.0.1.kit
+D	foo 3	=	=null
+D	foo 0x33333333	=foo-33333333-1.2.kit	=foo-33333333-1.2.kit
+D	foo 1.2,0x33333333	=foo-33333333-1.2.kit	=foo-33333333-1.2.kit
+D	foo 1.2,0x55555555	=foo-55555555-1.2.kit	=foo-55555555-1.2.kit
+D	foo 1.0,0x55555555	=	=null
+D	foo 0x99999999	=	=null
+D	foo 0+	=foo-11111111-1.0.kit,foo-22222222-1.0.5.kit,foo-33333333-1.2.kit,foo-44444444-2.0.1.kit,foo-55555555-1.2.kit	=foo-44444444-2.0.1.kit
+D	bar 1.0	=bar-aaaaaaaa-1.0.kit,bar-bbbbbbbb-1.0.kit	=bar-aaaaaaaa-1.0.kit
+D	bar 0xbbbbbbbb	=bar-bbbbbbbb-1.0.kit	=bar-bbbbbbbb-1.0.kit
+D	bar 0+	=bar-aaaaaaaa-1.0.kit,bar-bbbbbbbb-1.0.kit	=bar-aaaaaaaa-1.0.kit
+D	baz 3	=baz-00000001-3.kit,baz-00000002-3.kit	=baz-00000002-3.kit
+D	baz 0+	=baz-00000001-3.kit,baz-00000002-3.kit,baz-00000003-2.9.9.kit	=baz-00000002-3.kit
+D	baz 2+	=baz-00000001-3.kit,baz-00000002-3.kit,baz-00000003-2.9.9.kit	=baz-00000002-3.kit
+D	baz 2.9	=baz-00000003-2.9.9.kit	=baz-00000003-2.9.9.kit
+D	baz 0x00000001	=baz-00000001-3.kit	=baz-00000001-3.kit
+D	empty 0+	=	=null
+D	missing 0+	=	=null
+D	sys 1.2	=sys-d3984c51-1.2.29.kit	=sys-d3984c51-1.2.29.kit
+D	sys 1.3	=	=null
+D	sys 0xd3984c51	=sys-d3984c51-1.2.29.kit	=sys-d3984c51-1.2.29.kit
+D	sys 0xd3984c52	=	=null
+F	/kits/foo	/kits/foo/foo-1b02d4fc-1.2.3.kit	/kits/foo/foo-ffffffff-1.kit	/kits

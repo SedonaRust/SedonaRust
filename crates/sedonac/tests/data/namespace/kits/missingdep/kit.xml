@@ -1,0 +1,6 @@
+<sedonaKit name="missingdep" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <depend on="nosuchkit 1.0" />
+  <depend on="inet 9.0" />
+  <source dir="src" />
+</sedonaKit>

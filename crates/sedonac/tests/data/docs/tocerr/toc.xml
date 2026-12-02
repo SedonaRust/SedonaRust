@@ -1,0 +1,7 @@
+<?xml version='1.0'?>
+<toc>
+<section name="Only">
+  <chapter name="Gamma" href="gamma.html" blurb="no footer"/>
+  <chapter name="Missing" href="missing.html" blurb="not a file"/>
+</section>
+</toc>

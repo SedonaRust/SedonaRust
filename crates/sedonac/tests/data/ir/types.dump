@@ -1,0 +1,1298 @@
+entry B2F.ir
+type types::B2F name=B2F flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=20 byName=20
+  field types::B2F.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.count name=count flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in5 name=in5 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in6 name=in6 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in7 name=in7 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in8 name=in8 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in9 name=in9 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in10 name=in10 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in11 name=in11 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in12 name=in12 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in13 name=in13 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in14 name=in14 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in15 name=in15 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::B2F.in16 name=in16 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::B2F.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=4
+    code=45
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 3 LoadI1 [null]
+      5 49 StoreLocal2 [null]
+      6 239 LoadSlotId [types::B2F.in1]
+      7 50 StoreLocal3 [null]
+      8 40 LoadLocal3 [null]
+      9 239 LoadSlotId [types::B2F.in16]
+      10 152 JumpIntGt [34]
+      11 29 LoadParam0 [null]
+      12 29 LoadParam0 [null]
+      13 208 LoadConstFieldU1 [sys::Component.type]
+      14 212 LoadInlineFieldU1 [sys::Type.slots]
+      15 40 LoadLocal3 [null]
+      16 211 LoadConstArray [null]
+      17 223 CallNative [sys::Component.getBool]
+      18 144 JumpZero [26]
+      19 37 LoadLocal0 [null]
+      20 39 LoadLocal2 [null]
+      21 68 IntOr [null]
+      22 47 StoreLocal0 [null]
+      23 38 LoadLocal1 [null]
+      24 75 IntInc [null]
+      25 48 StoreLocal1 [null]
+      26 39 LoadLocal2 [null]
+      27 3 LoadI1 [null]
+      28 73 IntShiftL [null]
+      29 49 StoreLocal2 [null]
+      30 40 LoadLocal3 [null]
+      31 75 IntInc [null]
+      32 50 StoreLocal3 [null]
+      33 142 Jump [8]
+      34 29 LoadParam0 [null]
+      35 27 LoadSlot [types::B2F.out]
+      36 37 LoadLocal0 [null]
+      37 117 IntToFloat [float]
+      38 221 Call [sys::Component.setFloat]
+      39 29 LoadParam0 [null]
+      40 27 LoadSlot [types::B2F.count]
+      41 38 LoadLocal1 [null]
+      42 117 IntToFloat [float]
+      43 221 Call [sys::Component.setFloat]
+      44 226 ReturnVoid [null]
+  method types::B2F._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::B2F]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::B2F]
+      5 226 ReturnVoid [null]
+entry ConstBool.ir
+type types::ConstBool name=ConstBool flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/booleanPoint.png"
+  slots=5 byName=5
+  field types::ConstBool.out name=out flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::ConstBool.setTrue name=setTrue flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstBool.out]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::ConstBool.setFalse name=setFalse flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstBool.out]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::ConstBool.setNull name=setNull flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstBool.out]
+      2 17 LoadNullBool [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::ConstBool._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::ConstBool]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::ConstBool]
+      5 226 ReturnVoid [null]
+entry ConstFloat.ir
+type types::ConstFloat name=ConstFloat flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/numericPoint.png"
+  slots=4 byName=4
+  field types::ConstFloat.out name=out flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::ConstFloat.set name=set flags=8450 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstFloat.out]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setFloat]
+      4 226 ReturnVoid [null]
+  method types::ConstFloat.setNull name=setNull flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstFloat.out]
+      2 18 LoadNullFloat [null]
+      3 221 Call [sys::Component.setFloat]
+      4 226 ReturnVoid [null]
+  method types::ConstFloat._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::ConstFloat]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::ConstFloat]
+      5 226 ReturnVoid [null]
+entry ConstInt.ir
+type types::ConstInt name=ConstInt flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/enumPoint.png"
+  slots=3 byName=3
+  field types::ConstInt.out name=out flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::ConstInt.set name=set flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::ConstInt.out]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setInt]
+      4 226 ReturnVoid [null]
+  method types::ConstInt._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::ConstInt]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::ConstInt]
+      5 226 ReturnVoid [null]
+entry test/ConstTest.ir
+type types::ConstTest name=ConstTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field types::ConstTest.b name=b flags=4368 rtFlags=0 id=-1
+    type=types::ConstBool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::ConstTest.f name=f flags=4368 rtFlags=0 id=-1
+    type=types::ConstFloat arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::ConstTest.i name=i flags=4368 rtFlags=0 id=-1
+    type=types::ConstInt arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::ConstTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=109
+      0 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      1 222 CallVirtual [types::ConstBool.setTrue]
+      2 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      3 163 Load8BitFieldU1 [types::ConstBool.out]
+      4 3 LoadI1 [null]
+      5 57 IntEq [null]
+      6 234 Assert [24]
+      7 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      8 222 CallVirtual [types::ConstBool.setFalse]
+      9 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      10 163 Load8BitFieldU1 [types::ConstBool.out]
+      11 131 EqZero [null]
+      12 234 Assert [27]
+      13 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      14 222 CallVirtual [types::ConstBool.setNull]
+      15 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      16 163 Load8BitFieldU1 [types::ConstBool.out]
+      17 17 LoadNullBool [null]
+      18 57 IntEq [null]
+      19 234 Assert [30]
+      20 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      21 12 LoadF0 [null]
+      22 222 CallVirtual [types::ConstFloat.set]
+      23 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      24 181 Load32BitFieldU1 [types::ConstFloat.out]
+      25 12 LoadF0 [null]
+      26 95 FloatEq [null]
+      27 234 Assert [35]
+      28 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      29 21 LoadFloat [-123.0F]
+      30 222 CallVirtual [types::ConstFloat.set]
+      31 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      32 181 Load32BitFieldU1 [types::ConstFloat.out]
+      33 21 LoadFloat [-123.0F]
+      34 95 FloatEq [null]
+      35 234 Assert [38]
+      36 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      37 21 LoadFloat [456.7F]
+      38 222 CallVirtual [types::ConstFloat.set]
+      39 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      40 181 Load32BitFieldU1 [types::ConstFloat.out]
+      41 21 LoadFloat [456.7F]
+      42 95 FloatEq [null]
+      43 234 Assert [41]
+      44 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      45 9 LoadIntU2 [456]
+      46 117 IntToFloat [null]
+      47 222 CallVirtual [types::ConstFloat.set]
+      48 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      49 181 Load32BitFieldU1 [types::ConstFloat.out]
+      50 9 LoadIntU2 [456]
+      51 117 IntToFloat [null]
+      52 95 FloatEq [null]
+      53 234 Assert [44]
+      54 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      55 21 LoadFloat [-456.0F]
+      56 222 CallVirtual [types::ConstFloat.set]
+      57 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      58 181 Load32BitFieldU1 [types::ConstFloat.out]
+      59 21 LoadFloat [-456.0F]
+      60 95 FloatEq [null]
+      61 234 Assert [47]
+      62 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      63 222 CallVirtual [types::ConstFloat.setNull]
+      64 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      65 181 Load32BitFieldU1 [types::ConstFloat.out]
+      66 18 LoadNullFloat [null]
+      67 95 FloatEq [null]
+      68 234 Assert [51]
+      69 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      70 2 LoadI0 [null]
+      71 222 CallVirtual [types::ConstInt.set]
+      72 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      73 181 Load32BitFieldU1 [types::ConstInt.out]
+      74 131 EqZero [null]
+      75 234 Assert [56]
+      76 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      77 20 LoadInt [-123]
+      78 222 CallVirtual [types::ConstInt.set]
+      79 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      80 181 Load32BitFieldU1 [types::ConstInt.out]
+      81 20 LoadInt [-123]
+      82 57 IntEq [null]
+      83 234 Assert [59]
+      84 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      85 9 LoadIntU2 [456]
+      86 222 CallVirtual [types::ConstInt.set]
+      87 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      88 181 Load32BitFieldU1 [types::ConstInt.out]
+      89 9 LoadIntU2 [456]
+      90 57 IntEq [null]
+      91 234 Assert [62]
+      92 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      93 28 LoadDefine [sys::Sys.minInt]
+      94 222 CallVirtual [types::ConstInt.set]
+      95 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      96 181 Load32BitFieldU1 [types::ConstInt.out]
+      97 28 LoadDefine [sys::Sys.minInt]
+      98 57 IntEq [null]
+      99 234 Assert [65]
+      100 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      101 28 LoadDefine [sys::Sys.maxInt]
+      102 222 CallVirtual [types::ConstInt.set]
+      103 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      104 181 Load32BitFieldU1 [types::ConstInt.out]
+      105 28 LoadDefine [sys::Sys.maxInt]
+      106 57 IntEq [null]
+      107 234 Assert [68]
+      108 226 ReturnVoid [null]
+  method types::ConstTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::ConstTest]
+      3 226 ReturnVoid [null]
+  method types::ConstTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [types::ConstTest.b]
+      1 221 Call [types::ConstBool._iInit]
+      2 218 LoadDataInlineFieldU1 [types::ConstTest.f]
+      3 221 Call [types::ConstFloat._iInit]
+      4 218 LoadDataInlineFieldU1 [types::ConstTest.i]
+      5 221 Call [types::ConstInt._iInit]
+      6 226 ReturnVoid [null]
+entry F2B.ir
+type types::F2B name=F2B flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=20 byName=20
+  field types::F2B.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out1 name=out1 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out2 name=out2 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out3 name=out3 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out4 name=out4 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out5 name=out5 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out6 name=out6 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out7 name=out7 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out8 name=out8 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out9 name=out9 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out10 name=out10 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out11 name=out11 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out12 name=out12 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out13 name=out13 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out14 name=out14 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out15 name=out15 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.out16 name=out16 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B.ovrf name=ovrf flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::F2B.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=37
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [types::F2B.in]
+      2 123 FloatToInt [int]
+      3 47 StoreLocal0 [null]
+      4 3 LoadI1 [null]
+      5 48 StoreLocal1 [null]
+      6 29 LoadParam0 [null]
+      7 27 LoadSlot [types::F2B.ovrf]
+      8 37 LoadLocal0 [null]
+      9 9 LoadIntU2 [65535]
+      10 59 IntGt [null]
+      11 221 Call [sys::Component.setBool]
+      12 239 LoadSlotId [types::F2B.out1]
+      13 49 StoreLocal2 [null]
+      14 39 LoadLocal2 [null]
+      15 239 LoadSlotId [types::F2B.out16]
+      16 152 JumpIntGt [36]
+      17 29 LoadParam0 [null]
+      18 29 LoadParam0 [null]
+      19 208 LoadConstFieldU1 [sys::Component.type]
+      20 212 LoadInlineFieldU1 [sys::Type.slots]
+      21 39 LoadLocal2 [null]
+      22 211 LoadConstArray [null]
+      23 37 LoadLocal0 [null]
+      24 38 LoadLocal1 [null]
+      25 70 IntAnd [null]
+      26 132 NotEqZero [null]
+      27 221 Call [sys::Component.setBool]
+      28 38 LoadLocal1 [null]
+      29 3 LoadI1 [null]
+      30 73 IntShiftL [null]
+      31 48 StoreLocal1 [null]
+      32 39 LoadLocal2 [null]
+      33 75 IntInc [null]
+      34 49 StoreLocal2 [null]
+      35 142 Jump [14]
+      36 226 ReturnVoid [null]
+  method types::F2B._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::F2B]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::F2B]
+      5 226 ReturnVoid [null]
+entry test/F2B_B2FTest.ir
+type types::F2B_B2FTest name=F2B_B2FTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field types::F2B_B2FTest.f2b name=f2b flags=4368 rtFlags=0 id=-1
+    type=types::F2B arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2B_B2FTest.b2f name=b2f flags=4368 rtFlags=0 id=-1
+    type=types::B2F arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::F2B_B2FTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=14
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 9 LoadIntU2 [65535]
+      4 152 JumpIntGt [13]
+      5 37 LoadLocal0 [null]
+      6 117 IntToFloat [float]
+      7 221 Call [types::F2B_B2FTest.validate]
+      8 37 LoadLocal0 [null]
+      9 8 LoadIntU1 [100]
+      10 66 IntAdd [null]
+      11 47 StoreLocal0 [null]
+      12 142 Jump [2]
+      13 226 ReturnVoid [null]
+  method types::F2B_B2FTest.validate name=validate flags=4352 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=0
+    code=93
+      0 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      1 27 LoadSlot [types::F2B.in]
+      2 229 LoadParam0Call [sys::Component.setFloat]
+      3 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      4 222 CallVirtual [types::F2B.execute]
+      5 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      6 27 LoadSlot [types::B2F.in1]
+      7 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      8 163 Load8BitFieldU1 [types::F2B.out1]
+      9 221 Call [sys::Component.setBool]
+      10 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      11 27 LoadSlot [types::B2F.in2]
+      12 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      13 163 Load8BitFieldU1 [types::F2B.out2]
+      14 221 Call [sys::Component.setBool]
+      15 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      16 27 LoadSlot [types::B2F.in3]
+      17 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      18 163 Load8BitFieldU1 [types::F2B.out3]
+      19 221 Call [sys::Component.setBool]
+      20 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      21 27 LoadSlot [types::B2F.in4]
+      22 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      23 163 Load8BitFieldU1 [types::F2B.out4]
+      24 221 Call [sys::Component.setBool]
+      25 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      26 27 LoadSlot [types::B2F.in5]
+      27 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      28 163 Load8BitFieldU1 [types::F2B.out5]
+      29 221 Call [sys::Component.setBool]
+      30 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      31 27 LoadSlot [types::B2F.in6]
+      32 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      33 163 Load8BitFieldU1 [types::F2B.out6]
+      34 221 Call [sys::Component.setBool]
+      35 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      36 27 LoadSlot [types::B2F.in7]
+      37 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      38 163 Load8BitFieldU1 [types::F2B.out7]
+      39 221 Call [sys::Component.setBool]
+      40 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      41 27 LoadSlot [types::B2F.in8]
+      42 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      43 163 Load8BitFieldU1 [types::F2B.out8]
+      44 221 Call [sys::Component.setBool]
+      45 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      46 27 LoadSlot [types::B2F.in9]
+      47 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      48 163 Load8BitFieldU1 [types::F2B.out9]
+      49 221 Call [sys::Component.setBool]
+      50 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      51 27 LoadSlot [types::B2F.in10]
+      52 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      53 163 Load8BitFieldU1 [types::F2B.out10]
+      54 221 Call [sys::Component.setBool]
+      55 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      56 27 LoadSlot [types::B2F.in11]
+      57 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      58 163 Load8BitFieldU1 [types::F2B.out11]
+      59 221 Call [sys::Component.setBool]
+      60 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      61 27 LoadSlot [types::B2F.in12]
+      62 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      63 163 Load8BitFieldU1 [types::F2B.out12]
+      64 221 Call [sys::Component.setBool]
+      65 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      66 27 LoadSlot [types::B2F.in13]
+      67 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      68 163 Load8BitFieldU1 [types::F2B.out13]
+      69 221 Call [sys::Component.setBool]
+      70 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      71 27 LoadSlot [types::B2F.in14]
+      72 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      73 163 Load8BitFieldU1 [types::F2B.out14]
+      74 221 Call [sys::Component.setBool]
+      75 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      76 27 LoadSlot [types::B2F.in15]
+      77 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      78 163 Load8BitFieldU1 [types::F2B.out15]
+      79 221 Call [sys::Component.setBool]
+      80 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      81 27 LoadSlot [types::B2F.in16]
+      82 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      83 163 Load8BitFieldU1 [types::F2B.out16]
+      84 221 Call [sys::Component.setBool]
+      85 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      86 222 CallVirtual [types::B2F.execute]
+      87 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      88 181 Load32BitFieldU1 [types::B2F.out]
+      89 29 LoadParam0 [null]
+      90 95 FloatEq [null]
+      91 234 Assert [49]
+      92 226 ReturnVoid [null]
+  method types::F2B_B2FTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::F2B_B2FTest]
+      3 226 ReturnVoid [null]
+  method types::F2B_B2FTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.f2b]
+      1 221 Call [types::F2B._iInit]
+      2 218 LoadDataInlineFieldU1 [types::F2B_B2FTest.b2f]
+      3 221 Call [types::B2F._iInit]
+      4 226 ReturnVoid [null]
+entry F2I.ir
+type types::F2I name=F2I flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=4 byName=4
+  field types::F2I.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2I.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::F2I.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::F2I.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [types::F2I.in]
+      4 123 FloatToInt [int]
+      5 221 Call [sys::Component.setInt]
+      6 226 ReturnVoid [null]
+  method types::F2I._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::F2I]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::F2I]
+      5 226 ReturnVoid [null]
+entry test/F2I_I2FTest.ir
+type types::F2I_I2FTest name=F2I_I2FTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=7 byName=7
+  field types::F2I_I2FTest.f2i name=f2i flags=4368 rtFlags=0 id=-1
+    type=types::F2I arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2I_I2FTest.i2f name=i2f flags=4368 rtFlags=0 id=-1
+    type=types::I2F arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::F2I_I2FTest.l2f name=l2f flags=4368 rtFlags=0 id=-1
+    type=types::L2F arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::F2I_I2FTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=18
+      0 12 LoadF0 [null]
+      1 221 Call [types::F2I_I2FTest.validate]
+      2 13 LoadF1 [null]
+      3 221 Call [types::F2I_I2FTest.validate]
+      4 1 LoadIM1 [null]
+      5 117 IntToFloat [null]
+      6 221 Call [types::F2I_I2FTest.validate]
+      7 21 LoadFloat [0.33333334F]
+      8 221 Call [types::F2I_I2FTest.validate]
+      9 21 LoadFloat [-0.33333334F]
+      10 221 Call [types::F2I_I2FTest.validate]
+      11 28 LoadDefine [sys::Sys.minInt]
+      12 223 CallNative [sys::Sys.bitsToFloat]
+      13 221 Call [types::F2I_I2FTest.validate]
+      14 28 LoadDefine [sys::Sys.maxInt]
+      15 223 CallNative [sys::Sys.bitsToFloat]
+      16 221 Call [types::F2I_I2FTest.validate]
+      17 226 ReturnVoid [null]
+  method types::F2I_I2FTest.validate name=validate flags=4352 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=3
+    code=55
+      0 29 LoadParam0 [null]
+      1 123 FloatToInt [int]
+      2 47 StoreLocal0 [null]
+      3 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      4 27 LoadSlot [types::F2I.in]
+      5 229 LoadParam0Call [sys::Component.setFloat]
+      6 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      7 222 CallVirtual [types::F2I.execute]
+      8 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      9 27 LoadSlot [types::I2F.in]
+      10 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      11 181 Load32BitFieldU1 [types::F2I.out]
+      12 221 Call [sys::Component.setInt]
+      13 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      14 222 CallVirtual [types::I2F.execute]
+      15 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      16 181 Load32BitFieldU1 [types::I2F.out]
+      17 37 LoadLocal0 [null]
+      18 117 IntToFloat [float]
+      19 95 FloatEq [null]
+      20 234 Assert [37]
+      21 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      22 27 LoadSlot [types::I2F.in]
+      23 37 LoadLocal0 [null]
+      24 221 Call [sys::Component.setInt]
+      25 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      26 222 CallVirtual [types::I2F.execute]
+      27 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      28 27 LoadSlot [types::F2I.in]
+      29 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      30 181 Load32BitFieldU1 [types::I2F.out]
+      31 221 Call [sys::Component.setFloat]
+      32 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      33 222 CallVirtual [types::F2I.execute]
+      34 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      35 181 Load32BitFieldU1 [types::F2I.out]
+      36 37 LoadLocal0 [null]
+      37 57 IntEq [null]
+      38 234 Assert [43]
+      39 29 LoadParam0 [null]
+      40 124 FloatToLong [long]
+      41 56 StoreLocalWide [1]
+      42 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.l2f]
+      43 27 LoadSlot [types::L2F.in]
+      44 46 LoadLocalWide [1]
+      45 221 Call [sys::Component.setLong]
+      46 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.l2f]
+      47 222 CallVirtual [types::L2F.execute]
+      48 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.l2f]
+      49 181 Load32BitFieldU1 [types::L2F.out]
+      50 46 LoadLocalWide [1]
+      51 121 LongToFloat [float]
+      52 95 FloatEq [null]
+      53 234 Assert [48]
+      54 226 ReturnVoid [null]
+  method types::F2I_I2FTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::F2I_I2FTest]
+      3 226 ReturnVoid [null]
+  method types::F2I_I2FTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.f2i]
+      1 221 Call [types::F2I._iInit]
+      2 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.i2f]
+      3 221 Call [types::I2F._iInit]
+      4 218 LoadDataInlineFieldU1 [types::F2I_I2FTest.l2f]
+      5 221 Call [types::L2F._iInit]
+      6 226 ReturnVoid [null]
+entry I2F.ir
+type types::I2F name=I2F flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=4 byName=4
+  field types::I2F.in name=in flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::I2F.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::I2F.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::I2F.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [types::I2F.in]
+      4 117 IntToFloat [float]
+      5 221 Call [sys::Component.setFloat]
+      6 226 ReturnVoid [null]
+  method types::I2F._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::I2F]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::I2F]
+      5 226 ReturnVoid [null]
+entry L2F.ir
+type types::L2F name=L2F flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/doubleArrowRight.png"
+  slots=4 byName=4
+  field types::L2F.in name=in flags=1280 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::L2F.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::L2F.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::L2F.out]
+      2 29 LoadParam0 [null]
+      3 190 Load64BitFieldU1 [types::L2F.in]
+      4 121 LongToFloat [float]
+      5 221 Call [sys::Component.setFloat]
+      6 226 ReturnVoid [null]
+  method types::L2F._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::L2F]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::L2F]
+      5 226 ReturnVoid [null]
+entry WriteBool.ir
+type types::WriteBool name=WriteBool flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/booleanPointWr.png"
+  slots=7 byName=7
+  field types::WriteBool.in name=in flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::WriteBool.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::WriteBool.setTrue name=setTrue flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteBool.in]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::WriteBool.setFalse name=setFalse flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteBool.in]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::WriteBool.setNull name=setNull flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteBool.in]
+      2 17 LoadNullBool [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method types::WriteBool.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteBool.out]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [types::WriteBool.in]
+      4 221 Call [sys::Component.setBool]
+      5 226 ReturnVoid [null]
+  method types::WriteBool._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::WriteBool]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::WriteBool]
+      5 226 ReturnVoid [null]
+entry WriteFloat.ir
+type types::WriteFloat name=WriteFloat flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/numericPointWr.png"
+  slots=6 byName=6
+  field types::WriteFloat.in name=in flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::WriteFloat.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::WriteFloat.set name=set flags=8450 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteFloat.in]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setFloat]
+      4 226 ReturnVoid [null]
+  method types::WriteFloat.setNull name=setNull flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteFloat.in]
+      2 18 LoadNullFloat [null]
+      3 221 Call [sys::Component.setFloat]
+      4 226 ReturnVoid [null]
+  method types::WriteFloat.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteFloat.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [types::WriteFloat.in]
+      4 221 Call [sys::Component.setFloat]
+      5 226 ReturnVoid [null]
+  method types::WriteFloat._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::WriteFloat]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::WriteFloat]
+      5 226 ReturnVoid [null]
+entry WriteInt.ir
+type types::WriteInt name=WriteInt flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/enumPointWr.png"
+  slots=5 byName=5
+  field types::WriteInt.in name=in flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::WriteInt.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::WriteInt.set name=set flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteInt.in]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setInt]
+      4 226 ReturnVoid [null]
+  method types::WriteInt.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [types::WriteInt.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [types::WriteInt.in]
+      4 221 Call [sys::Component.setInt]
+      5 226 ReturnVoid [null]
+  method types::WriteInt._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::WriteInt]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [types::WriteInt]
+      5 226 ReturnVoid [null]
+entry test/WriteTest.ir
+type types::WriteTest name=WriteTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field types::WriteTest.b name=b flags=4368 rtFlags=0 id=-1
+    type=types::WriteBool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::WriteTest.f name=f flags=4368 rtFlags=0 id=-1
+    type=types::WriteFloat arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field types::WriteTest.i name=i flags=4368 rtFlags=0 id=-1
+    type=types::WriteInt arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method types::WriteTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=237
+      0 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      1 27 LoadSlot [types::WriteBool.in]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      5 222 CallVirtual [types::WriteBool.execute]
+      6 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      7 163 Load8BitFieldU1 [types::WriteBool.out]
+      8 131 EqZero [null]
+      9 234 Assert [25]
+      10 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      11 222 CallVirtual [types::WriteBool.setTrue]
+      12 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      13 163 Load8BitFieldU1 [types::WriteBool.out]
+      14 131 EqZero [null]
+      15 234 Assert [28]
+      16 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      17 222 CallVirtual [types::WriteBool.execute]
+      18 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      19 163 Load8BitFieldU1 [types::WriteBool.out]
+      20 3 LoadI1 [null]
+      21 57 IntEq [null]
+      22 234 Assert [30]
+      23 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      24 222 CallVirtual [types::WriteBool.setFalse]
+      25 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      26 163 Load8BitFieldU1 [types::WriteBool.out]
+      27 3 LoadI1 [null]
+      28 57 IntEq [null]
+      29 234 Assert [33]
+      30 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      31 222 CallVirtual [types::WriteBool.execute]
+      32 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      33 163 Load8BitFieldU1 [types::WriteBool.out]
+      34 131 EqZero [null]
+      35 234 Assert [35]
+      36 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      37 222 CallVirtual [types::WriteBool.setNull]
+      38 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      39 163 Load8BitFieldU1 [types::WriteBool.out]
+      40 131 EqZero [null]
+      41 234 Assert [38]
+      42 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      43 222 CallVirtual [types::WriteBool.execute]
+      44 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      45 163 Load8BitFieldU1 [types::WriteBool.out]
+      46 17 LoadNullBool [null]
+      47 57 IntEq [null]
+      48 234 Assert [40]
+      49 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      50 27 LoadSlot [types::WriteFloat.in]
+      51 18 LoadNullFloat [null]
+      52 221 Call [sys::Component.setFloat]
+      53 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      54 222 CallVirtual [types::WriteFloat.execute]
+      55 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      56 181 Load32BitFieldU1 [types::WriteFloat.out]
+      57 18 LoadNullFloat [null]
+      58 95 FloatEq [null]
+      59 234 Assert [46]
+      60 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      61 12 LoadF0 [null]
+      62 222 CallVirtual [types::WriteFloat.set]
+      63 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      64 181 Load32BitFieldU1 [types::WriteFloat.out]
+      65 18 LoadNullFloat [null]
+      66 95 FloatEq [null]
+      67 234 Assert [49]
+      68 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      69 222 CallVirtual [types::WriteFloat.execute]
+      70 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      71 181 Load32BitFieldU1 [types::WriteFloat.out]
+      72 12 LoadF0 [null]
+      73 95 FloatEq [null]
+      74 234 Assert [51]
+      75 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      76 21 LoadFloat [-123.0F]
+      77 222 CallVirtual [types::WriteFloat.set]
+      78 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      79 181 Load32BitFieldU1 [types::WriteFloat.out]
+      80 12 LoadF0 [null]
+      81 95 FloatEq [null]
+      82 234 Assert [54]
+      83 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      84 222 CallVirtual [types::WriteFloat.execute]
+      85 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      86 181 Load32BitFieldU1 [types::WriteFloat.out]
+      87 21 LoadFloat [-123.0F]
+      88 95 FloatEq [null]
+      89 234 Assert [56]
+      90 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      91 21 LoadFloat [456.7F]
+      92 222 CallVirtual [types::WriteFloat.set]
+      93 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      94 181 Load32BitFieldU1 [types::WriteFloat.out]
+      95 21 LoadFloat [-123.0F]
+      96 95 FloatEq [null]
+      97 234 Assert [59]
+      98 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      99 222 CallVirtual [types::WriteFloat.execute]
+      100 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      101 181 Load32BitFieldU1 [types::WriteFloat.out]
+      102 21 LoadFloat [456.7F]
+      103 95 FloatEq [null]
+      104 234 Assert [61]
+      105 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      106 9 LoadIntU2 [456]
+      107 117 IntToFloat [null]
+      108 222 CallVirtual [types::WriteFloat.set]
+      109 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      110 181 Load32BitFieldU1 [types::WriteFloat.out]
+      111 21 LoadFloat [456.7F]
+      112 95 FloatEq [null]
+      113 234 Assert [64]
+      114 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      115 222 CallVirtual [types::WriteFloat.execute]
+      116 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      117 181 Load32BitFieldU1 [types::WriteFloat.out]
+      118 9 LoadIntU2 [456]
+      119 117 IntToFloat [null]
+      120 95 FloatEq [null]
+      121 234 Assert [66]
+      122 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      123 21 LoadFloat [-456.0F]
+      124 222 CallVirtual [types::WriteFloat.set]
+      125 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      126 181 Load32BitFieldU1 [types::WriteFloat.out]
+      127 9 LoadIntU2 [456]
+      128 117 IntToFloat [null]
+      129 95 FloatEq [null]
+      130 234 Assert [69]
+      131 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      132 222 CallVirtual [types::WriteFloat.execute]
+      133 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      134 181 Load32BitFieldU1 [types::WriteFloat.out]
+      135 21 LoadFloat [-456.0F]
+      136 95 FloatEq [null]
+      137 234 Assert [71]
+      138 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      139 222 CallVirtual [types::WriteFloat.setNull]
+      140 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      141 181 Load32BitFieldU1 [types::WriteFloat.out]
+      142 21 LoadFloat [-456.0F]
+      143 95 FloatEq [null]
+      144 234 Assert [75]
+      145 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      146 222 CallVirtual [types::WriteFloat.execute]
+      147 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      148 181 Load32BitFieldU1 [types::WriteFloat.out]
+      149 18 LoadNullFloat [null]
+      150 95 FloatEq [null]
+      151 234 Assert [77]
+      152 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      153 27 LoadSlot [types::WriteInt.in]
+      154 28 LoadDefine [sys::Sys.minInt]
+      155 221 Call [sys::Component.setInt]
+      156 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      157 222 CallVirtual [types::WriteInt.execute]
+      158 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      159 181 Load32BitFieldU1 [types::WriteInt.out]
+      160 28 LoadDefine [sys::Sys.minInt]
+      161 57 IntEq [null]
+      162 234 Assert [83]
+      163 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      164 2 LoadI0 [null]
+      165 222 CallVirtual [types::WriteInt.set]
+      166 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      167 181 Load32BitFieldU1 [types::WriteInt.out]
+      168 28 LoadDefine [sys::Sys.minInt]
+      169 57 IntEq [null]
+      170 234 Assert [86]
+      171 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      172 222 CallVirtual [types::WriteInt.execute]
+      173 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      174 181 Load32BitFieldU1 [types::WriteInt.out]
+      175 131 EqZero [null]
+      176 234 Assert [88]
+      177 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      178 20 LoadInt [-123]
+      179 222 CallVirtual [types::WriteInt.set]
+      180 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      181 181 Load32BitFieldU1 [types::WriteInt.out]
+      182 131 EqZero [null]
+      183 234 Assert [91]
+      184 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      185 222 CallVirtual [types::WriteInt.execute]
+      186 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      187 181 Load32BitFieldU1 [types::WriteInt.out]
+      188 20 LoadInt [-123]
+      189 57 IntEq [null]
+      190 234 Assert [93]
+      191 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      192 9 LoadIntU2 [456]
+      193 222 CallVirtual [types::WriteInt.set]
+      194 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      195 181 Load32BitFieldU1 [types::WriteInt.out]
+      196 20 LoadInt [-123]
+      197 57 IntEq [null]
+      198 234 Assert [96]
+      199 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      200 222 CallVirtual [types::WriteInt.execute]
+      201 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      202 181 Load32BitFieldU1 [types::WriteInt.out]
+      203 9 LoadIntU2 [456]
+      204 57 IntEq [null]
+      205 234 Assert [98]
+      206 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      207 28 LoadDefine [sys::Sys.minInt]
+      208 222 CallVirtual [types::WriteInt.set]
+      209 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      210 181 Load32BitFieldU1 [types::WriteInt.out]
+      211 9 LoadIntU2 [456]
+      212 57 IntEq [null]
+      213 234 Assert [101]
+      214 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      215 222 CallVirtual [types::WriteInt.execute]
+      216 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      217 181 Load32BitFieldU1 [types::WriteInt.out]
+      218 28 LoadDefine [sys::Sys.minInt]
+      219 57 IntEq [null]
+      220 234 Assert [103]
+      221 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      222 28 LoadDefine [sys::Sys.maxInt]
+      223 222 CallVirtual [types::WriteInt.set]
+      224 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      225 181 Load32BitFieldU1 [types::WriteInt.out]
+      226 28 LoadDefine [sys::Sys.minInt]
+      227 57 IntEq [null]
+      228 234 Assert [106]
+      229 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      230 222 CallVirtual [types::WriteInt.execute]
+      231 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      232 181 Load32BitFieldU1 [types::WriteInt.out]
+      233 28 LoadDefine [sys::Sys.maxInt]
+      234 57 IntEq [null]
+      235 234 Assert [108]
+      236 226 ReturnVoid [null]
+  method types::WriteTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [types::WriteTest]
+      3 226 ReturnVoid [null]
+  method types::WriteTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [types::WriteTest.b]
+      1 221 Call [types::WriteBool._iInit]
+      2 218 LoadDataInlineFieldU1 [types::WriteTest.f]
+      3 221 Call [types::WriteFloat._iInit]
+      4 218 LoadDataInlineFieldU1 [types::WriteTest.i]
+      5 221 Call [types::WriteInt._iInit]
+      6 226 ReturnVoid [null]

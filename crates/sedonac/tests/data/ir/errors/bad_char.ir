@@ -1,0 +1,4 @@
+class Foo extends sys::Obj
+{
+  int # x
+}

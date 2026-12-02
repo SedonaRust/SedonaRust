@@ -1,0 +1,8 @@
+  InitStagePlatform [badid.xml]
+  ReadKits [1 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+  StagePlatform
+id attribute: Could not resolve variable: ${nope.var}
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

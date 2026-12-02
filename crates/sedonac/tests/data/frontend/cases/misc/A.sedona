@@ -1,0 +1,72 @@
+@niagaraIcon="x.png" @palette=false @x=3 @y=4L @z=1.5f @w=2.5d @t=5sec
+class Foo extends Component
+{
+  @config @min=0 property int p = 5
+  @asStr property Buf(8) bp
+  action void act() { p = p + 1 }
+  action void actf(float v) {}
+  @operator action void op() {}
+  define Str[] names = { "a", "b" }
+  inline Item[3] items = {...}
+  static inline Item[2] sitems = {...}
+  inline byte[] buf
+  Foo f
+  inline Str(4) s = "x"
+
+  Foo(int n)
+  {
+    this.buf.length = n
+  }
+
+  int loops(int n)
+  {
+    int total = 0
+    for (int i=0; i<n; ++i) total += i
+    foreach (Item it : items, 3) { total += it.v }
+    while (total > 100) { total-- }
+    do { total++ } while (total < 5)
+    switch (n)
+    {
+      case 1: total = 1
+      case 2:
+      case 3: return 3
+      default: total = 0
+    }
+    if (total > 0) { goto end }
+    else { total = 1 }
+    assert(total >= 0)
+    end: return total
+  }
+
+  long wide(long a, double b)
+  {
+    long c = a
+    double d = b
+    if (true) { long e = c; int x = 0 }
+    int y = 1
+    return c
+  }
+
+  Type tp() { return Foo.type }
+  int sz() { return Foo.sizeof }
+  Slot sl() { return Foo.p }
+  int sid() { return Foo.p.id }
+  Foo nav() { return f?.f }
+  int elvis() { Foo x = f ?: this; return x.p }
+  bool tern(int a) { return a > 0 ? true : false }
+  void newDel() { Foo x = new Foo(); delete x; int[] a = new int[4] }
+  void sup() { super.start() }
+  void cast() { Obj o = this; Foo x = (Foo)o; float fl = (float)p }
+}
+
+class Item
+{
+  int v = 7
+}
+
+class Sub extends Foo
+{
+  Sub() { }
+  override action void act() { super.act() }
+  override void start() {}
+}

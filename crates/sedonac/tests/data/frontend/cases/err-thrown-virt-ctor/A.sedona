@@ -1,0 +1,6 @@
+// a ctor without a body on a Virtual type: InstanceInit adds the InitVirt
+// statement to m.code and throws the NullPointerException itself
+class Foo extends Virtual
+{
+  native Foo()
+}

@@ -1,0 +1,15 @@
+  InitStagePlatform [stubs.xml]
+    MakeDir [$OUT/.par/svm]
+    Copy '$HOME/src/native/vm' [5 files]
+  ReadKits [3 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+File $OUT/.par not found
+    GenNativeTable [$OUT/sys_native_stubs.c]
+    GenNativeTable [$OUT/inet_native_stubs.c]
+    GenNativeTable [$OUT/datetimeStd_native_stubs.c]
+  StagePlatform
+    Writing [ $OUT/sedonaPlatform.h ]
+    Writing [ $OUT/.par/platformManifest.xml ]
+*** Success! ***
+exit=0

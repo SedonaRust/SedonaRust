@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+  <title id="t">How SedonaRust fits together</title>
+  <desc id="d">sedonac compiles Sedona source into kits and kits into a scode image, and converts apps between sax and sab. svm runs the image and app. sedona-sox and sedonacert talk to the running VM over SOX/DASP on UDP 1876. Everything builds on the sedona core crate.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151b2f"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#3fc1b0"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff7a3d"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="720" rx="22" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="40" y="56" font-size="15" font-weight="700" letter-spacing="2.5" fill="#8b93a8">HOW THE PIECES FIT</text>
+
+    <!-- ===== arrows (drawn first) ===== -->
+    <g fill="none" stroke="#3fc1b0" stroke-width="2.5">
+      <path d="M290 142 H 326" marker-end="url(#a)"/>
+      <path d="M480 142 H 516" marker-end="url(#a)"/>
+      <path d="M750 142 H 786" marker-end="url(#a)"/>
+      <path d="M940 142 H 976" marker-end="url(#a)"/>
+      <path d="M750 272 H 786" marker-start="url(#a)"/>
+      <path d="M940 272 H 976" marker-end="url(#a)"/>
+      <path d="M1240 142 C 1264 142, 1264 142, 1264 172 V 352 C 1264 384, 1200 372, 1200 396" marker-end="url(#a)"/>
+      <path d="M1110 314 V 396" marker-end="url(#a)"/>
+    </g>
+    <g fill="none" stroke="#ff7a3d" stroke-width="2.5" stroke-dasharray="7 6">
+      <path d="M340 430 H 696" marker-start="url(#o)" marker-end="url(#o)"/>
+      <path d="M340 535 C 520 535, 560 470, 696 455" marker-start="url(#o)" marker-end="url(#o)"/>
+    </g>
+    <text x="518" y="417" font-size="16" fill="#ffb08a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SOX over DASP · UDP 1876</text>
+
+    <!-- ===== row 1: kits -> image ===== -->
+    <g>
+      <rect x="40" y="100" width="250" height="84" rx="12" fill="#1b2238" stroke="#3a4566"/>
+      <text x="60" y="135" font-size="18" fill="#e7ebf5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">src/kits/**</text>
+      <text x="60" y="162" font-size="15" fill="#8b93a8">Sedona source + kit.xml</text>
+
+      <rect x="330" y="112" width="150" height="60" rx="30" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="405" y="138" font-size="18" font-weight="700" fill="#ffd2bd" text-anchor="middle">sedonac</text>
+      <text x="405" y="161" font-size="15" fill="#c99c86" text-anchor="middle">compile kits</text>
+
+      <rect x="520" y="100" width="230" height="84" rx="12" fill="#1b2238" stroke="#3a4566"/>
+      <text x="540" y="135" font-size="18" fill="#e7ebf5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">kits/*.kit</text>
+      <text x="540" y="162" font-size="15" fill="#8b93a8">+ manifests/*.xml</text>
+
+      <rect x="790" y="112" width="150" height="60" rx="30" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="865" y="138" font-size="18" font-weight="700" fill="#ffd2bd" text-anchor="middle">sedonac</text>
+      <text x="865" y="161" font-size="15" fill="#c99c86" text-anchor="middle">link image</text>
+
+      <rect x="980" y="100" width="260" height="84" rx="12" fill="#1b2238" stroke="#3a4566"/>
+      <text x="1000" y="135" font-size="18" fill="#e7ebf5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">scode/*.scode</text>
+      <text x="1000" y="162" font-size="15" fill="#8b93a8">VM image (refSize 4)</text>
+    </g>
+
+    <!-- ===== row 2: apps ===== -->
+    <g>
+      <rect x="520" y="230" width="230" height="84" rx="12" fill="#1b2238" stroke="#3a4566"/>
+      <text x="540" y="265" font-size="18" fill="#e7ebf5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">apps/*.sax</text>
+      <text x="540" y="292" font-size="15" fill="#8b93a8">app as XML</text>
+
+      <rect x="790" y="242" width="150" height="60" rx="30" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="865" y="268" font-size="18" font-weight="700" fill="#ffd2bd" text-anchor="middle">sedonac</text>
+      <text x="865" y="291" font-size="15" fill="#c99c86" text-anchor="middle">sax ⇄ sab</text>
+
+      <rect x="980" y="230" width="260" height="84" rx="12" fill="#1b2238" stroke="#3a4566"/>
+      <text x="1000" y="265" font-size="18" fill="#e7ebf5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">apps/*.sab</text>
+      <text x="1000" y="292" font-size="15" fill="#8b93a8">binary app</text>
+    </g>
+
+    <!-- legend -->
+    <g>
+      <rect x="40" y="236" width="44" height="28" rx="7" fill="#1b2238" stroke="#3a4566"/>
+      <text x="98" y="256" font-size="15" fill="#8b93a8">file</text>
+      <rect x="40" y="278" width="44" height="28" rx="14" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="98" y="298" font-size="15" fill="#8b93a8">Rust binary / crate</text>
+    </g>
+
+    <!-- ===== row 3: VM and clients ===== -->
+    <g>
+      <rect x="700" y="400" width="540" height="140" rx="16" fill="#2a1a14" stroke="#ff7a3d" stroke-width="2"/>
+      <text x="726" y="446" font-size="30" font-weight="800" fill="#ffd2bd">svm</text>
+      <text x="800" y="446" font-size="17" fill="#ffb08a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">crates/svm</text>
+      <text x="726" y="480" font-size="17" fill="#e7ebf5">The Sedona VM: runs 32-bit images on 64-bit hosts</text>
+      <text x="726" y="510" font-size="15" fill="#8b93a8">x87-exact float math · native kits · platform mode</text>
+
+      <rect x="40" y="390" width="300" height="84" rx="16" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="62" y="426" font-size="21" font-weight="700" fill="#ffd2bd">sedona-sox</text>
+      <text x="62" y="454" font-size="15" fill="#c99c86">SOX · DASP · web clients</text>
+
+      <rect x="40" y="494" width="300" height="84" rx="16" fill="#2a1a14" stroke="#ff7a3d"/>
+      <text x="62" y="530" font-size="21" font-weight="700" fill="#ffd2bd">sedonacert</text>
+      <text x="62" y="558" font-size="15" fill="#c99c86">device certification</text>
+    </g>
+
+    <!-- ===== foundation ===== -->
+    <g>
+      <rect x="40" y="612" width="1200" height="72" rx="14" fill="#16213a" stroke="#3fc1b0" stroke-opacity="0.6"/>
+      <text x="64" y="656" font-size="21" font-weight="700" fill="#bff3ea">sedona</text>
+      <text x="152" y="656" font-size="17" fill="#8fd8cc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">crates/sedona</text>
+      <text x="1216" y="656" font-size="16" fill="#8b93a8" text-anchor="end">core library: kit · manifest · schema · xml · platform · offline apps · Java-exact util</text>
+    </g>
+  </g>
+</svg>

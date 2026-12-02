@@ -1,0 +1,109 @@
+<kitManifest name="timing" checksum="aeaac82a" hasNatives="false" doc="true" version="1.2.29" vendor="Tridium" description="Timing function block library" buildHost="Umuts-MacBook-Pro.local" buildTime="2026-12-01T08:43:09.986-05:00">
+ <depends>
+  <depend on="sys 1.2+"/>
+ </depends>
+ <type id="0" name="DlyOff" sizeof="56" base="sys::Component">
+  <facets>
+   <str name="niagaraIcon" val="module://icons/x16/control/control.png"/>
+  </facets>
+  <slot id="0" name="out" type="bool">
+   <facets>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+  <slot id="1" name="in" type="bool"/>
+  <slot id="2" name="delayTime" type="float" flags="c">
+   <facets>
+    <bool name="summary" val="true"/>
+    <str name="unit" val="second"/>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+  <slot id="3" name="hold" type="int">
+   <facets>
+    <str name="unit" val="millisecond"/>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+ </type>
+ <type id="1" name="DlyOn" sizeof="56" base="sys::Component">
+  <facets>
+   <str name="niagaraIcon" val="module://icons/x16/control/control.png"/>
+  </facets>
+  <slot id="0" name="out" type="bool">
+   <facets>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+  <slot id="1" name="in" type="bool"/>
+  <slot id="2" name="delayTime" type="float" flags="c">
+   <facets>
+    <bool name="summary" val="true"/>
+    <str name="unit" val="second"/>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+  <slot id="3" name="hold" type="int">
+   <facets>
+    <str name="unit" val="millisecond"/>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+ </type>
+ <type id="2" name="OneShot" sizeof="60" base="sys::Component">
+  <facets>
+   <str name="niagaraIcon" val="module://icons/x16/control/control.png"/>
+  </facets>
+  <slot id="0" name="out" type="bool">
+   <facets>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+  <slot id="1" name="in" type="bool"/>
+  <slot id="2" name="pulseWidth" type="float" flags="c">
+   <facets>
+    <str name="unit" val="second"/>
+    <int name="min" val="0"/>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+  <slot id="3" name="canRetrig" type="bool" flags="c">
+   <facets>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+  <slot id="4" name="clear" type="void" flags="a"/>
+ </type>
+ <type id="3" name="Timer" sizeof="64" base="sys::Component">
+  <facets>
+   <str name="niagaraIcon" val="module://icons/x16/clock.png"/>
+  </facets>
+  <slot id="0" name="out" type="bool">
+   <facets>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+  <slot id="1" name="run" type="bool">
+   <facets>
+    <str name="falseText" val="stop"/>
+    <str name="trueText" val="run"/>
+   </facets>
+  </slot>
+  <slot id="2" name="time" type="int" flags="c">
+   <facets>
+    <bool name="summary" val="true"/>
+    <str name="unit" val="second"/>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+  <slot id="3" name="left" type="int">
+   <facets>
+    <bool name="summary" val="true"/>
+    <str name="unit" val="second"/>
+    <bool name="readonly" val="true"/>
+   </facets>
+  </slot>
+  <slot id="4" name="resetTimer" type="void" flags="a"/>
+  <slot id="5" name="startTimer" type="void" flags="a"/>
+ </type>
+</kitManifest>

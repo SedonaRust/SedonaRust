@@ -1,0 +1,20 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	4
+S	<sedonaKit name='web' vendor='Tridium' description='Web service and servlet engine' includeSource='true' doc='true'>
+A	name	~null~	~null~	web
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Web service and servlet engine
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	depend	depend	~null~	~null~	17	1	0
+S	<depend on='inet 1.2+'>
+A	on	~null~	~null~	inet 1.2+
+E	1	depend	depend	~null~	~null~	18	1	0
+S	<depend on='sox 1.2+'>
+A	on	~null~	~null~	sox 1.2+
+E	1	source	source	~null~	~null~	21	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.

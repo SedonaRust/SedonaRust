@@ -1,0 +1,4 @@
+<sedonaKit name="driver" vendor="Tridium" description="general driver" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <source dir="."/>
+</sedonaKit>

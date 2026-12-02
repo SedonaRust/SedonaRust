@@ -1,0 +1,6 @@
+class Nat
+{
+  static native void a()
+  native int b(int x)
+  void c() { a(); int y = b(2) }
+}

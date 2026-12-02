@@ -1,0 +1,55 @@
+class Foo
+{
+  define int D = 3
+  define long DL = 5L
+  define Str S = "s"
+  static int sx = 2 + 3
+  int fx = D * 2
+  inline Str(8) name = "abc"
+  inline Buf(4) buf = 0x[cafe]
+
+  long m(int x, long y, float f, double d)
+  {
+    int a = 6*3 + 1000*33 - 50/2 + 8%3
+    int b = 0xa734|0x3fc5 + (0xf0f0f0f0^0x12345678) + (0xf0f0f0f0&0x12345678)
+    int c = 1 << 33
+    int c2 = -8 >> 1
+    long e = 1L << 65
+    long e2 = 1L << 3
+    int g = 0x80000000 / -1
+    int h = 0x7fffffff + 1
+    int i = x + 0
+    int j = x * 0
+    int k = x - 0
+    int l = x | 0
+    int n = x & 0
+    int o = x ^ 0
+    int q = x << 0
+    int r = 5 / 0
+    float s = 1.5f * 2.0f + 0.1f
+    float s2 = 7.5f % 2.0f
+    double t = 1.5d / 3.0d
+    double t2 = -0.0d * 1.0d
+    long u = 7L * 6L - 1L
+    int v = (int)3.9f
+    long w = (long)7
+    float z = (float)5
+    double z2 = (double)5L
+    int bb = (byte)300
+    int ss = (short)70000
+    int neg = -(5)
+    float negf = -(2.5f)
+    int def = D * D
+    long defl = DL + DL
+    bool cmp = 3 < 4
+    Str str = "a" + "b" + "c"
+    Str str2 = "x" + x + "y" + "z"
+    Sys.out.print("v=" + "w" + x + "q" + "r").nl()
+    Sys.out.print("n=$x and ${f}").nl()
+    x += 1 + 2
+    x = D + 1
+    int[] arr = null
+    int el = arr[1 + 1]
+    return y + e + 0L
+  }
+}

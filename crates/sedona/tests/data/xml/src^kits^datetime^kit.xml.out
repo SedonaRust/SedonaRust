@@ -1,0 +1,5 @@
+<sedonaKit name="datetime" vendor="Tridium" description="date time functions" includeSource="true" doc="true">
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+ <depend on="sys 1.2+"/>
+</sedonaKit>

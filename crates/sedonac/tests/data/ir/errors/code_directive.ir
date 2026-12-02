@@ -1,0 +1,8 @@
+class Foo extends sys::Obj
+{
+  public void m()
+  {
+    .foo = 3
+    0:   ReturnVoid
+  }
+}

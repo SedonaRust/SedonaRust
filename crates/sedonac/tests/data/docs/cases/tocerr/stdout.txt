@@ -1,0 +1,5 @@
+  TableOfContents [$HOME/docs/tocerr -> $OUT]
+$HOME/docs/tocerr/unmapped.html: Chapter not mapped in toc.xml
+$HOME/docs/tocerr/gamma.html: Missing header/footer comments
+*** FAILED with 2 error(s) and 0 warning(s) ***
+exit=1

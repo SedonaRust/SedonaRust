@@ -1,0 +1,5 @@
+  InitStagePlatform [emptydir.xml]
+fixtures/emptydir.xml:2: No files found in directory $HOME/fixtures/empty
+No files found in directory $HOME/fixtures/empty
+*** FAILED with 2 error(s) and 0 warning(s) ***
+exit=1

@@ -1,0 +1,1749 @@
+### ret0
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 10 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### ret42
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (42)
+exit=42
+### retU2
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (300)
+exit=44
+### retM1
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### retVoid
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### retWide
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 10 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### intDiv
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (3)
+exit=3
+### intMod
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### intShiftL33
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### intShiftR33
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### intShiftRSigned
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (8)
+exit=8
+### intOverflow
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### intMulWrap
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (192)
+exit=192
+### intNegMin
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### intIncDecNot
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (7)
+exit=7
+### longAdd
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### longShiftL32
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (4)
+exit=4
+### longShiftL65
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### longShiftL33
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (5)
+exit=5
+### longShiftR
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### longMulDiv
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (7)
+exit=7
+### longMod
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### longCmp
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (3)
+exit=3
+### longNot
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### intToLongSign
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### floatMath
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (3)
+exit=3
+### floatDivZero
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### floatNanEq
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### floatNanCmp
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### doubleMath
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### doubleNanEq
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### doubleCmp
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### nanToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### nanToIntLow
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### nanToLong
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### nanToLongLow
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### dnanToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### dnanToLong
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### bigFloatToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### negBigFloatToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### hugeFloatToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### float2p31ToInt
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### bigFloatToLong
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (32)
+exit=32
+### negBigFloatToLong
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (32)
+exit=32
+### float2p40ToLong
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (4)
+exit=4
+### floatTruncates
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (7)
+exit=7
+### longConstToFloat
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### intToDouble
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (5)
+exit=5
+### dupDown2
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (14)
+exit=14
+### dupDown3
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (51)
+exit=51
+### dup2Down2
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (7)
+exit=7
+### dup2Down3
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (11)
+exit=11
+### dup2
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### jumps
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (9)
+exit=9
+### switch1
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (10)
+exit=10
+### switch2
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (12)
+exit=12
+### switchNeg
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (12)
+exit=12
+### paramsLocals
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (20)
+exit=20
+### wideCall
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (5)
+exit=5
+### calls
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (6)
+exit=6
+### dataFields
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (76)
+exit=76
+### dataArrays
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (30)
+exit=30
+### constFields
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (134)
+exit=134
+### initArray
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### callVirtual
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (123)
+exit=123
+### param0Call
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (243)
+exit=243
+### foreach
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (15)
+exit=15
+### assertPass
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 2
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### assertFail
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ASSERT FAILURE: unknown [Line 777]
+ASSERT FAILURE: unknown [Line 10]
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 1
+Assert Failures  = 2
+
+--
+-- 2 TESTS FAILED!!!
+--
+exit=2
+### assertFailNamed
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ASSERT FAILURE: kit::Type.main [Line 12]
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 1
+
+--
+-- 1 TESTS FAILED!!!
+--
+exit=1
+### nullPointer
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: Null pointer exception
+  method: demo::Thing.poke
+  opcode: Store8BitFieldU1
+  stack:
+    demo::Thing.poke
+    demo::Thing.run
+    unknown
+Cannot run VM (100)
+exit=100
+### nullPointerUnnamed
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: Null pointer exception
+  method: unknown
+  opcode: Load32BitFieldU1
+  stack:
+    unknown
+Cannot run VM (100)
+exit=100
+### nullArray
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: Null pointer exception
+  method: unknown
+  opcode: Store8BitArray
+  stack:
+    unknown
+Cannot run VM (100)
+exit=100
+### nullWideStore
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: Null pointer exception
+  method: unknown
+  opcode: Store64BitFieldU1
+  stack:
+    unknown
+Cannot run VM (100)
+exit=100
+### stackOverflow
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: Stack overflow exception
+  method: demo::Thing.recurse
+  opcode: MetaSlot
+  stack:
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    demo::Thing.recurse
+    unknown
+Cannot run VM (101)
+exit=101
+### missingNativeKit
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: missing  native method 1::0
+Cannot run VM (12)
+exit=12
+### missingNativeId
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: missing  native method 0::62
+Cannot run VM (12)
+exit=12
+### missingNativeWide
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ERROR: missing  native method 0::200
+Cannot run VM (12)
+exit=12
+### unknownOpcodeCast
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (11)
+exit=11
+### unknownOpcode239
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Unknown opcode LoadSlotId
+Cannot run VM (11)
+exit=11
+### unknownOpcode250
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Unknown opcode 0xfa
+Cannot run VM (11)
+exit=11
+### invalidMethodParams
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (102)
+exit=102
+### badMagic
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (6)
+exit=6
+### badVersion
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (7)
+exit=7
+### badBlockSize
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (8)
+exit=8
+### badRefSize
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (9)
+exit=9
+### badCodeSize
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (10)
+exit=10
+### hibernate
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Simulated hibernate --
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### restart
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (254)
+exit=254
+### sysBytes
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (23)
+exit=23
+### sysMallocFail
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### sysStr
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-2147483648 80000000 -1234567890123456789 eeddef0b82167eeb 1234.567749 -0.000123 nan -inf 
+
+VM Completed
+Total Time       = 10 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### sysBits
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (90)
+exit=90
+### floatX87
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+ffc00000 ffc00001 7fc00002 7fc00002 fff8000000000000 3ff0000000000000 fff8000000000001 7ff8000000000002 
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### sysScodeAddr
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (55)
+exit=55
+### sysPlatform
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+sys::PlatformService
+tridium-generic-unix-1.2.29
+1.2.29
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### sysRandTicks
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (2)
+exit=2
+### mainArgs
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (177)
+exit=177
+### testNoTable
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Running all svm tests...
+Cannot run VM (1)
+exit=1
+### testTable
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Running all svm tests...
+-- svm test demo::ATest.testOkASSERT FAILURE: demo::ATest.testOk [Line 5]
+ [2 verifies]
+-- svm test demo::BTest.testNullERROR: Null pointer exception
+  method: demo::BTest.testNull
+  opcode: Load8BitFieldU1
+  stack:
+    demo::BTest.testNull
+ [1 verifies]
+-- Running svm test: BTest
+-- svm test demo::BTest.testNullERROR: Null pointer exception
+  method: demo::BTest.testNull
+  opcode: Load8BitFieldU1
+  stack:
+    demo::BTest.testNull
+ [1 verifies]
+Cannot run VM (1)
+exit=1
+### typeMalloc
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (77)
+exit=77

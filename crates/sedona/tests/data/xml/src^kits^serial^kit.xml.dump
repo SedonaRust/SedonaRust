@@ -1,0 +1,42 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	9
+S	<sedonaKit name='serial' vendor='Tridium' description='Serial I/O support' includeSource='true' doc='true'>
+A	name	~null~	~null~	serial
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Serial I/O support
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	source	source	~null~	~null~	19	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	source	source	~null~	~null~	20	2	0
+S	<source dir='test' testonly='true'>
+A	dir	~null~	~null~	test
+A	testonly	~null~	~null~	true
+E	1	native	native	~null~	~null~	23	2	0
+S	<native qname='serial::SerialPortNative.doInitNative' id='3::0'>
+A	qname	~null~	~null~	serial::SerialPortNative.doInitNative
+A	id	~null~	~null~	3::0
+E	1	native	native	~null~	~null~	24	2	0
+S	<native qname='serial::SerialPortNative.doCloseNative' id='3::1'>
+A	qname	~null~	~null~	serial::SerialPortNative.doCloseNative
+A	id	~null~	~null~	3::1
+E	1	native	native	~null~	~null~	25	2	0
+S	<native qname='serial::SerialPortNative.doReadNative' id='3::2'>
+A	qname	~null~	~null~	serial::SerialPortNative.doReadNative
+A	id	~null~	~null~	3::2
+E	1	native	native	~null~	~null~	26	2	0
+S	<native qname='serial::SerialPortNative.doWriteNative' id='3::3'>
+A	qname	~null~	~null~	serial::SerialPortNative.doWriteNative
+A	id	~null~	~null~	3::3
+E	1	native	native	~null~	~null~	27	2	0
+S	<native qname='serial::SerialPortNative.doReadBytesNative' id='3::4'>
+A	qname	~null~	~null~	serial::SerialPortNative.doReadBytesNative
+A	id	~null~	~null~	3::4
+E	1	native	native	~null~	~null~	28	2	0
+S	<native qname='serial::SerialPortNative.doWriteBytesNative' id='3::5'>
+A	qname	~null~	~null~	serial::SerialPortNative.doWriteBytesNative
+A	id	~null~	~null~	3::5

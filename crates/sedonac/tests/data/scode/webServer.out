@@ -1,0 +1,9 @@
+  ReadKits [16 kits]
+  WriteImage [$OUT/webServer.scode] (137004 bytes)
+  +----------------------------------
+  |  Data:     11.1kb (11412 bytes)
+  |  Code:    133.8kb (137004 bytes)
+  |  Total:   144.9kb (148416 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

@@ -1,0 +1,4 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-cycle/A.sedona:1:1: Cyclic inheritance: fe3::A
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-cycle/A.sedona:1:1: Cyclic inheritance: fe3::A
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-cycle/A.sedona:13:1: Cyclic inheritance: fe3::D

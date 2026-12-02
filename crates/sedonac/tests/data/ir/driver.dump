@@ -1,0 +1,797 @@
+entry Point.ir
+type driver::Point name=Point flags=16 id=-1 base=sys::Component
+  slots=9 byName=9
+  field driver::Point.fault name=fault flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Point.status name=status flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Point.address name=address flags=1280 rtFlags=2 id=-1
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::Point.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=15
+      0 229 LoadParam0Call [driver::Point.getDevice]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 144 JumpZero [8]
+      4 29 LoadParam0 [null]
+      5 37 LoadLocal0 [null]
+      6 222 CallVirtual [driver::Device.isDown]
+      7 222 CallVirtual [driver::Point.setDown]
+      8 29 LoadParam0 [null]
+      9 27 LoadSlot [driver::Point.fault]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [driver::Point.status]
+      12 132 NotEqZero [null]
+      13 221 Call [sys::Component.setBool]
+      14 226 ReturnVoid [null]
+  method driver::Point.getDevice name=getDevice flags=256 rtFlags=1 id=-1
+    ret=driver::Device params=() nativeId=null maxLocals=2
+    code=24
+      0 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 29 LoadParam0 [null]
+      4 172 Load16BitFieldU1 [sys::Component.parent]
+      5 221 Call [sys::App.lookup]
+      6 48 StoreLocal1 [null]
+      7 38 LoadLocal1 [null]
+      8 144 JumpZero [22]
+      9 38 LoadLocal1 [null]
+      10 208 LoadConstFieldU1 [sys::Component.type]
+      11 26 LoadType [driver::Device]
+      12 221 Call [sys::Type.is]
+      13 144 JumpZero [16]
+      14 38 LoadLocal1 [null]
+      15 227 ReturnPop [null]
+      16 37 LoadLocal0 [null]
+      17 38 LoadLocal1 [null]
+      18 172 Load16BitFieldU1 [sys::Component.parent]
+      19 221 Call [sys::App.lookup]
+      20 48 StoreLocal1 [null]
+      21 142 Jump [7]
+      22 16 LoadNull [null]
+      23 227 ReturnPop [null]
+  method driver::Point.isDown name=isDown flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [driver::Point.status]
+      2 28 LoadDefine [driver::Status.DOWN]
+      3 57 IntEq [null]
+      4 227 ReturnPop [null]
+  method driver::Point.setDown name=setDown flags=8448 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=0
+    code=19
+      0 30 LoadParam1 [null]
+      1 144 JumpZero [10]
+      2 29 LoadParam0 [null]
+      3 27 LoadSlot [driver::Point.status]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [driver::Point.status]
+      6 28 LoadDefine [driver::Status.DOWN]
+      7 68 IntOr [null]
+      8 221 Call [sys::Component.setInt]
+      9 142 Jump [18]
+      10 29 LoadParam0 [null]
+      11 27 LoadSlot [driver::Point.status]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [driver::Point.status]
+      14 28 LoadDefine [driver::Status.DOWN]
+      15 71 IntNot [null]
+      16 70 IntAnd [null]
+      17 221 Call [sys::Component.setInt]
+      18 226 ReturnVoid [null]
+  method driver::Point.setFault name=setFault flags=8448 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=0
+    code=19
+      0 30 LoadParam1 [null]
+      1 144 JumpZero [10]
+      2 29 LoadParam0 [null]
+      3 27 LoadSlot [driver::Point.status]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [driver::Point.status]
+      6 28 LoadDefine [driver::Status.FAULT]
+      7 68 IntOr [null]
+      8 221 Call [sys::Component.setInt]
+      9 142 Jump [18]
+      10 29 LoadParam0 [null]
+      11 27 LoadSlot [driver::Point.status]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [driver::Point.status]
+      14 28 LoadDefine [driver::Status.FAULT]
+      15 71 IntNot [null]
+      16 70 IntAnd [null]
+      17 221 Call [sys::Component.setInt]
+      18 226 ReturnVoid [null]
+  method driver::Point._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=15
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::Point]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::Point]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [driver::Point.fault]
+      8 29 LoadParam0 [null]
+      9 2 LoadI0 [null]
+      10 185 Store32BitFieldU1 [driver::Point.status]
+      11 29 LoadParam0 [null]
+      12 2 LoadI0 [null]
+      13 185 Store32BitFieldU1 [driver::Point.address]
+      14 226 ReturnVoid [null]
+entry AiPoint.ir
+type driver::AiPoint name=AiPoint flags=16 id=-1 base=driver::Point
+  slots=2 byName=2
+  field driver::AiPoint.out name=out flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::AiPoint._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [driver::Point._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::AiPoint]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::AiPoint]
+      5 29 LoadParam0 [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [driver::AiPoint.out]
+      8 226 ReturnVoid [null]
+entry AoPoint.ir
+type driver::AoPoint name=AoPoint flags=16 id=-1 base=driver::AiPoint
+  slots=8 byName=8
+  field driver::AoPoint.inMax name=inMax flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::AoPoint.inMin name=inMin flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::AoPoint.in name=in flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::AoPoint.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=45
+      0 229 LoadParam0Call [driver::Point.execute]
+      1 229 LoadParam0Call [driver::Point.isDown]
+      2 144 JumpZero [7]
+      3 29 LoadParam0 [null]
+      4 3 LoadI1 [null]
+      5 167 Store8BitFieldU1 [driver::AoPoint.isFirstTime]
+      6 226 ReturnVoid [null]
+      7 29 LoadParam0 [null]
+      8 181 Load32BitFieldU1 [driver::AoPoint.in]
+      9 47 StoreLocal0 [null]
+      10 37 LoadLocal0 [null]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [driver::AoPoint.inMax]
+      13 97 FloatGt [null]
+      14 144 JumpZero [19]
+      15 29 LoadParam0 [null]
+      16 181 Load32BitFieldU1 [driver::AoPoint.inMax]
+      17 47 StoreLocal0 [null]
+      18 142 Jump [27]
+      19 37 LoadLocal0 [null]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [driver::AoPoint.inMin]
+      22 99 FloatLt [null]
+      23 144 JumpZero [27]
+      24 29 LoadParam0 [null]
+      25 181 Load32BitFieldU1 [driver::AoPoint.inMin]
+      26 47 StoreLocal0 [null]
+      27 29 LoadParam0 [null]
+      28 163 Load8BitFieldU1 [driver::AoPoint.isFirstTime]
+      29 143 JumpNonZero [35]
+      30 37 LoadLocal0 [null]
+      31 29 LoadParam0 [null]
+      32 181 Load32BitFieldU1 [driver::AoPoint.lastValue]
+      33 96 FloatNotEq [null]
+      34 144 JumpZero [44]
+      35 29 LoadParam0 [null]
+      36 37 LoadLocal0 [null]
+      37 185 Store32BitFieldU1 [driver::AoPoint.lastValue]
+      38 29 LoadParam0 [null]
+      39 37 LoadLocal0 [null]
+      40 222 CallVirtual [driver::AoPoint.wrValue]
+      41 29 LoadParam0 [null]
+      42 2 LoadI0 [null]
+      43 167 Store8BitFieldU1 [driver::AoPoint.isFirstTime]
+      44 226 ReturnVoid [null]
+  method driver::AoPoint.wrValue name=wrValue flags=8448 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=0
+    code=10
+      0 229 LoadParam0Call [driver::Point.getDevice]
+      1 136 Dup [null]
+      2 144 JumpZero [8]
+      3 29 LoadParam0 [null]
+      4 181 Load32BitFieldU1 [driver::Point.address]
+      5 30 LoadParam1 [null]
+      6 222 CallVirtual [driver::Device.setAoValue]
+      7 142 Jump [9]
+      8 133 Pop [null]
+      9 226 ReturnVoid [null]
+  field driver::AoPoint.lastValue name=lastValue flags=256 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::AoPoint.isFirstTime name=isFirstTime flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::AoPoint._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=19
+      0 229 LoadParam0Call [driver::AiPoint._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::AoPoint]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::AoPoint]
+      5 29 LoadParam0 [null]
+      6 8 LoadIntU1 [100]
+      7 117 IntToFloat [null]
+      8 185 Store32BitFieldU1 [driver::AoPoint.inMax]
+      9 29 LoadParam0 [null]
+      10 12 LoadF0 [null]
+      11 185 Store32BitFieldU1 [driver::AoPoint.inMin]
+      12 29 LoadParam0 [null]
+      13 12 LoadF0 [null]
+      14 185 Store32BitFieldU1 [driver::AoPoint.in]
+      15 29 LoadParam0 [null]
+      16 3 LoadI1 [null]
+      17 167 Store8BitFieldU1 [driver::AoPoint.isFirstTime]
+      18 226 ReturnVoid [null]
+entry Device.ir
+type driver::Device name=Device flags=16 id=-1 base=sys::Component
+  slots=21 byName=21
+  field driver::Device.fault name=fault flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.status name=status flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.enable name=enable flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::Device.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=29
+      0 29 LoadParam0 [null]
+      1 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      2 203 StoreRefFieldU1 [driver::Device.app]
+      3 29 LoadParam0 [null]
+      4 229 LoadParam0Call [driver::Device.getNetwork]
+      5 203 StoreRefFieldU1 [driver::Device.net]
+      6 29 LoadParam0 [null]
+      7 199 LoadRefFieldU1 [driver::Device.net]
+      8 143 JumpNonZero [10]
+      9 226 ReturnVoid [null]
+      10 29 LoadParam0 [null]
+      11 224 CallNativeWide [sys::Sys.ticks]
+      12 194 Store64BitFieldU1 [driver::Device.lastUpTime]
+      13 29 LoadParam0 [null]
+      14 29 LoadParam0 [null]
+      15 190 Load64BitFieldU1 [driver::Device.lastUpTime]
+      16 29 LoadParam0 [null]
+      17 190 Load64BitFieldU1 [driver::Device.pingTime]
+      18 86 LongAdd [null]
+      19 194 Store64BitFieldU1 [driver::Device.nextPingTime]
+      20 29 LoadParam0 [null]
+      21 22 LoadLong [1000000000L]
+      22 29 LoadParam0 [null]
+      23 199 LoadRefFieldU1 [driver::Device.net]
+      24 181 Load32BitFieldU1 [driver::DeviceNetwork.pingTimeSec]
+      25 118 IntToLong [long]
+      26 83 LongMul [null]
+      27 194 Store64BitFieldU1 [driver::Device.pingTime]
+      28 226 ReturnVoid [null]
+  method driver::Device.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=30
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 46 LoadLocalWide [0]
+      3 29 LoadParam0 [null]
+      4 190 Load64BitFieldU1 [driver::Device.nextPingTime]
+      5 79 LongGt [null]
+      6 144 JumpZero [23]
+      7 29 LoadParam0 [null]
+      8 22 LoadLong [1000000000L]
+      9 29 LoadParam0 [null]
+      10 199 LoadRefFieldU1 [driver::Device.net]
+      11 181 Load32BitFieldU1 [driver::DeviceNetwork.pingTimeSec]
+      12 118 IntToLong [long]
+      13 83 LongMul [null]
+      14 194 Store64BitFieldU1 [driver::Device.pingTime]
+      15 29 LoadParam0 [null]
+      16 46 LoadLocalWide [0]
+      17 29 LoadParam0 [null]
+      18 190 Load64BitFieldU1 [driver::Device.pingTime]
+      19 86 LongAdd [null]
+      20 194 Store64BitFieldU1 [driver::Device.nextPingTime]
+      21 29 LoadParam0 [null]
+      22 222 CallVirtual [driver::Device.postPing]
+      23 29 LoadParam0 [null]
+      24 27 LoadSlot [driver::Device.fault]
+      25 29 LoadParam0 [null]
+      26 181 Load32BitFieldU1 [driver::Device.status]
+      27 132 NotEqZero [null]
+      28 221 Call [sys::Component.setBool]
+      29 226 ReturnVoid [null]
+  method driver::Device.getNetwork name=getNetwork flags=256 rtFlags=1 id=-1
+    ret=driver::DeviceNetwork params=() nativeId=null maxLocals=1
+    code=24
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::Device.app]
+      2 29 LoadParam0 [null]
+      3 172 Load16BitFieldU1 [sys::Component.parent]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [22]
+      8 37 LoadLocal0 [null]
+      9 208 LoadConstFieldU1 [sys::Component.type]
+      10 26 LoadType [driver::DeviceNetwork]
+      11 221 Call [sys::Type.is]
+      12 144 JumpZero [15]
+      13 37 LoadLocal0 [null]
+      14 227 ReturnPop [null]
+      15 29 LoadParam0 [null]
+      16 199 LoadRefFieldU1 [driver::Device.app]
+      17 37 LoadLocal0 [null]
+      18 172 Load16BitFieldU1 [sys::Component.parent]
+      19 221 Call [sys::App.lookup]
+      20 47 StoreLocal0 [null]
+      21 142 Jump [6]
+      22 16 LoadNull [null]
+      23 227 ReturnPop [null]
+  method driver::Device.addPoint name=addPoint flags=256 rtFlags=1 id=-1
+    ret=void params=(sys::Str,int,sys::Type) nativeId=null maxLocals=1
+    code=28
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.lookupByName]
+      3 143 JumpNonZero [27]
+      4 29 LoadParam0 [null]
+      5 199 LoadRefFieldU1 [driver::Device.app]
+      6 29 LoadParam0 [null]
+      7 30 LoadParam1 [null]
+      8 32 LoadParam3 [null]
+      9 221 Call [sys::App.add]
+      10 47 StoreLocal0 [null]
+      11 37 LoadLocal0 [null]
+      12 143 JumpNonZero [23]
+      13 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      14 24 LoadStr ["   add "]
+      15 221 Call [sys::OutStream.print]
+      16 30 LoadParam1 [null]
+      17 221 Call [sys::OutStream.print]
+      18 24 LoadStr [" failed"]
+      19 221 Call [sys::OutStream.print]
+      20 221 Call [sys::OutStream.nl]
+      21 133 Pop [null]
+      22 142 Jump [27]
+      23 37 LoadLocal0 [null]
+      24 27 LoadSlot [driver::Point.address]
+      25 31 LoadParam2 [null]
+      26 221 Call [sys::Component.setInt]
+      27 226 ReturnVoid [null]
+  method driver::Device.getPoint name=getPoint flags=256 rtFlags=1 id=-1
+    ret=driver::Point params=(sys::Type,int) nativeId=null maxLocals=1
+    code=28
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::Device.app]
+      2 29 LoadParam0 [null]
+      3 172 Load16BitFieldU1 [sys::Component.children]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [26]
+      8 37 LoadLocal0 [null]
+      9 208 LoadConstFieldU1 [sys::Component.type]
+      10 30 LoadParam1 [null]
+      11 221 Call [sys::Type.is]
+      12 144 JumpZero [19]
+      13 37 LoadLocal0 [null]
+      14 181 Load32BitFieldU1 [driver::Point.address]
+      15 31 LoadParam2 [null]
+      16 151 JumpIntNotEq [19]
+      17 37 LoadLocal0 [null]
+      18 227 ReturnPop [null]
+      19 29 LoadParam0 [null]
+      20 199 LoadRefFieldU1 [driver::Device.app]
+      21 37 LoadLocal0 [null]
+      22 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      23 221 Call [sys::App.lookup]
+      24 47 StoreLocal0 [null]
+      25 142 Jump [6]
+      26 16 LoadNull [null]
+      27 227 ReturnPop [null]
+  method driver::Device.getFirstPoint name=getFirstPoint flags=256 rtFlags=1 id=-1
+    ret=driver::Point params=() nativeId=null maxLocals=1
+    code=24
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::Device.app]
+      2 29 LoadParam0 [null]
+      3 172 Load16BitFieldU1 [sys::Component.children]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [22]
+      8 37 LoadLocal0 [null]
+      9 208 LoadConstFieldU1 [sys::Component.type]
+      10 26 LoadType [driver::Point]
+      11 221 Call [sys::Type.is]
+      12 144 JumpZero [15]
+      13 37 LoadLocal0 [null]
+      14 227 ReturnPop [null]
+      15 29 LoadParam0 [null]
+      16 199 LoadRefFieldU1 [driver::Device.app]
+      17 37 LoadLocal0 [null]
+      18 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      19 221 Call [sys::App.lookup]
+      20 47 StoreLocal0 [null]
+      21 142 Jump [6]
+      22 16 LoadNull [null]
+      23 227 ReturnPop [null]
+  method driver::Device.getNextPoint name=getNextPoint flags=256 rtFlags=1 id=-1
+    ret=driver::Point params=(driver::Point) nativeId=null maxLocals=1
+    code=29
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::Device.app]
+      2 30 LoadParam1 [null]
+      3 172 Load16BitFieldU1 [sys::Component.id]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [27]
+      8 37 LoadLocal0 [null]
+      9 172 Load16BitFieldU1 [sys::Component.id]
+      10 30 LoadParam1 [null]
+      11 172 Load16BitFieldU1 [sys::Component.id]
+      12 150 JumpIntEq [20]
+      13 37 LoadLocal0 [null]
+      14 208 LoadConstFieldU1 [sys::Component.type]
+      15 26 LoadType [driver::Point]
+      16 221 Call [sys::Type.is]
+      17 144 JumpZero [20]
+      18 37 LoadLocal0 [null]
+      19 227 ReturnPop [null]
+      20 29 LoadParam0 [null]
+      21 199 LoadRefFieldU1 [driver::Device.app]
+      22 37 LoadLocal0 [null]
+      23 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      24 221 Call [sys::App.lookup]
+      25 47 StoreLocal0 [null]
+      26 142 Jump [6]
+      27 16 LoadNull [null]
+      28 227 ReturnPop [null]
+  method driver::Device.postPing name=postPing flags=8448 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+  method driver::Device.setDoValue name=setDoValue flags=8448 rtFlags=1 id=-1
+    ret=void params=(int,bool) nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+  method driver::Device.setAoValue name=setAoValue flags=8448 rtFlags=1 id=-1
+    ret=void params=(int,float) nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+  method driver::Device.isDown name=isDown flags=8448 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [driver::Device.status]
+      2 28 LoadDefine [driver::Status.DOWN]
+      3 70 IntAnd [null]
+      4 132 NotEqZero [null]
+      5 227 ReturnPop [null]
+  method driver::Device.setDown name=setDown flags=8448 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=0
+    code=29
+      0 30 LoadParam1 [null]
+      1 144 JumpZero [10]
+      2 29 LoadParam0 [null]
+      3 27 LoadSlot [driver::Device.status]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [driver::Device.status]
+      6 28 LoadDefine [driver::Status.DOWN]
+      7 68 IntOr [null]
+      8 221 Call [sys::Component.setInt]
+      9 142 Jump [28]
+      10 29 LoadParam0 [null]
+      11 27 LoadSlot [driver::Device.status]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [driver::Device.status]
+      14 28 LoadDefine [driver::Status.DOWN]
+      15 71 IntNot [null]
+      16 70 IntAnd [null]
+      17 221 Call [sys::Component.setInt]
+      18 29 LoadParam0 [null]
+      19 224 CallNativeWide [sys::Sys.ticks]
+      20 194 Store64BitFieldU1 [driver::Device.lastUpTime]
+      21 29 LoadParam0 [null]
+      22 29 LoadParam0 [null]
+      23 190 Load64BitFieldU1 [driver::Device.lastUpTime]
+      24 29 LoadParam0 [null]
+      25 190 Load64BitFieldU1 [driver::Device.pingTime]
+      26 86 LongAdd [null]
+      27 194 Store64BitFieldU1 [driver::Device.nextPingTime]
+      28 226 ReturnVoid [null]
+  field driver::Device.net name=net flags=256 rtFlags=0 id=-1
+    type=driver::DeviceNetwork arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.app name=app flags=256 rtFlags=0 id=-1
+    type=sys::App arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.lastUpTime name=lastUpTime flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.nextPingTime name=nextPingTime flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::Device.pingTime name=pingTime flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::Device._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=24
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::Device]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::Device]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [driver::Device.fault]
+      8 29 LoadParam0 [null]
+      9 2 LoadI0 [null]
+      10 185 Store32BitFieldU1 [driver::Device.status]
+      11 29 LoadParam0 [null]
+      12 3 LoadI1 [null]
+      13 167 Store8BitFieldU1 [driver::Device.enable]
+      14 29 LoadParam0 [null]
+      15 10 LoadL0 [null]
+      16 194 Store64BitFieldU1 [driver::Device.lastUpTime]
+      17 29 LoadParam0 [null]
+      18 10 LoadL0 [null]
+      19 194 Store64BitFieldU1 [driver::Device.nextPingTime]
+      20 29 LoadParam0 [null]
+      21 22 LoadLong [20000000000L]
+      22 194 Store64BitFieldU1 [driver::Device.pingTime]
+      23 226 ReturnVoid [null]
+entry DeviceNetwork.ir
+type driver::DeviceNetwork name=DeviceNetwork flags=16 id=-1 base=sys::Service
+  slots=6 byName=6
+  field driver::DeviceNetwork.pingTimeSec name=pingTimeSec flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "second"
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::DeviceNetwork.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      2 203 StoreRefFieldU1 [driver::DeviceNetwork.app]
+      3 226 ReturnVoid [null]
+  method driver::DeviceNetwork.getFirstDevice name=getFirstDevice flags=256 rtFlags=1 id=-1
+    ret=driver::Device params=() nativeId=null maxLocals=1
+    code=24
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::DeviceNetwork.app]
+      2 29 LoadParam0 [null]
+      3 172 Load16BitFieldU1 [sys::Component.children]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [22]
+      8 37 LoadLocal0 [null]
+      9 208 LoadConstFieldU1 [sys::Component.type]
+      10 26 LoadType [driver::Device]
+      11 221 Call [sys::Type.is]
+      12 144 JumpZero [15]
+      13 37 LoadLocal0 [null]
+      14 227 ReturnPop [null]
+      15 29 LoadParam0 [null]
+      16 199 LoadRefFieldU1 [driver::DeviceNetwork.app]
+      17 37 LoadLocal0 [null]
+      18 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      19 221 Call [sys::App.lookup]
+      20 47 StoreLocal0 [null]
+      21 142 Jump [6]
+      22 16 LoadNull [null]
+      23 227 ReturnPop [null]
+  method driver::DeviceNetwork.getNextDevice name=getNextDevice flags=256 rtFlags=1 id=-1
+    ret=driver::Device params=(driver::Device) nativeId=null maxLocals=1
+    code=29
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [driver::DeviceNetwork.app]
+      2 30 LoadParam1 [null]
+      3 172 Load16BitFieldU1 [sys::Component.id]
+      4 221 Call [sys::App.lookup]
+      5 47 StoreLocal0 [null]
+      6 37 LoadLocal0 [null]
+      7 144 JumpZero [27]
+      8 37 LoadLocal0 [null]
+      9 172 Load16BitFieldU1 [sys::Component.id]
+      10 30 LoadParam1 [null]
+      11 172 Load16BitFieldU1 [sys::Component.id]
+      12 150 JumpIntEq [20]
+      13 37 LoadLocal0 [null]
+      14 208 LoadConstFieldU1 [sys::Component.type]
+      15 26 LoadType [driver::Device]
+      16 221 Call [sys::Type.is]
+      17 144 JumpZero [20]
+      18 37 LoadLocal0 [null]
+      19 227 ReturnPop [null]
+      20 29 LoadParam0 [null]
+      21 199 LoadRefFieldU1 [driver::DeviceNetwork.app]
+      22 37 LoadLocal0 [null]
+      23 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      24 221 Call [sys::App.lookup]
+      25 47 StoreLocal0 [null]
+      26 142 Jump [6]
+      27 16 LoadNull [null]
+      28 227 ReturnPop [null]
+  field driver::DeviceNetwork.app name=app flags=256 rtFlags=0 id=-1
+    type=sys::App arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::DeviceNetwork._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Service._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::DeviceNetwork]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::DeviceNetwork]
+      5 29 LoadParam0 [null]
+      6 8 LoadIntU1 [30]
+      7 185 Store32BitFieldU1 [driver::DeviceNetwork.pingTimeSec]
+      8 226 ReturnVoid [null]
+entry DiPoint.ir
+type driver::DiPoint name=DiPoint flags=16 id=-1 base=driver::Point
+  slots=2 byName=2
+  field driver::DiPoint.out name=out flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::DiPoint._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [driver::Point._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::DiPoint]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::DiPoint]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [driver::DiPoint.out]
+      8 226 ReturnVoid [null]
+entry DoPoint.ir
+type driver::DoPoint name=DoPoint flags=16 id=-1 base=driver::Point
+  slots=7 byName=7
+  field driver::DoPoint.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::DoPoint.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=30
+      0 229 LoadParam0Call [driver::Point.execute]
+      1 229 LoadParam0Call [driver::Point.isDown]
+      2 144 JumpZero [7]
+      3 29 LoadParam0 [null]
+      4 3 LoadI1 [null]
+      5 167 Store8BitFieldU1 [driver::DoPoint.isFirstTime]
+      6 226 ReturnVoid [null]
+      7 29 LoadParam0 [null]
+      8 163 Load8BitFieldU1 [driver::DoPoint.isFirstTime]
+      9 143 JumpNonZero [15]
+      10 29 LoadParam0 [null]
+      11 163 Load8BitFieldU1 [driver::DoPoint.in]
+      12 29 LoadParam0 [null]
+      13 163 Load8BitFieldU1 [driver::DoPoint.lastValue]
+      14 150 JumpIntEq [29]
+      15 29 LoadParam0 [null]
+      16 29 LoadParam0 [null]
+      17 163 Load8BitFieldU1 [driver::DoPoint.in]
+      18 167 Store8BitFieldU1 [driver::DoPoint.lastValue]
+      19 29 LoadParam0 [null]
+      20 29 LoadParam0 [null]
+      21 163 Load8BitFieldU1 [driver::DoPoint.in]
+      22 222 CallVirtual [driver::DoPoint.wrValue]
+      23 29 LoadParam0 [null]
+      24 2 LoadI0 [null]
+      25 167 Store8BitFieldU1 [driver::DoPoint.isFirstTime]
+      26 29 LoadParam0 [null]
+      27 3 LoadI1 [null]
+      28 167 Store8BitFieldU1 [driver::DoPoint.isInChanged]
+      29 226 ReturnVoid [null]
+  method driver::DoPoint.wrValue name=wrValue flags=8448 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=0
+    code=10
+      0 229 LoadParam0Call [driver::Point.getDevice]
+      1 136 Dup [null]
+      2 144 JumpZero [8]
+      3 29 LoadParam0 [null]
+      4 181 Load32BitFieldU1 [driver::Point.address]
+      5 30 LoadParam1 [null]
+      6 222 CallVirtual [driver::Device.setDoValue]
+      7 142 Jump [9]
+      8 133 Pop [null]
+      9 226 ReturnVoid [null]
+  field driver::DoPoint.lastValue name=lastValue flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::DoPoint.isFirstTime name=isFirstTime flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field driver::DoPoint.isInChanged name=isInChanged flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method driver::DoPoint._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=15
+      0 229 LoadParam0Call [driver::Point._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [driver::DoPoint]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [driver::DoPoint]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [driver::DoPoint.in]
+      8 29 LoadParam0 [null]
+      9 3 LoadI1 [null]
+      10 167 Store8BitFieldU1 [driver::DoPoint.isFirstTime]
+      11 29 LoadParam0 [null]
+      12 2 LoadI0 [null]
+      13 167 Store8BitFieldU1 [driver::DoPoint.isInChanged]
+      14 226 ReturnVoid [null]
+entry Status.ir
+type driver::Status name=Status flags=16 id=-1 base=sys::Obj
+  slots=3 byName=3
+  field driver::Status.DOWN name=DOWN flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=driver-b4cc82ce-1.2.29.kit|Status.ir:4:34
+    ctorLengthArg=null
+  field driver::Status.FAULT name=FAULT flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=driver-b4cc82ce-1.2.29.kit|Status.ir:6:35
+    ctorLengthArg=null
+  method driver::Status._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]

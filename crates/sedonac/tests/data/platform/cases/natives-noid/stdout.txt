@@ -1,0 +1,5 @@
+  InitStagePlatform [natives.xml]
+  ReadKits [2 kits]
+$HOME/kits/datetimeStd/datetimeStd-fc5628d7-1.2.29.kit|DateTimeServiceStd.ir:29:3: Native method missing native id
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

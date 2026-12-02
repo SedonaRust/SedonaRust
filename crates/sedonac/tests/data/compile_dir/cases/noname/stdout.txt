@@ -1,0 +1,10 @@
+Compile [test.sax]
+  ConvertAppFile [$HOME/cd/test.sax -> $OUT/test.sab]
+  +----------------------------------
+  |  RAM:     16.5kb (16868 bytes)
+  |  FLASH:    0.6kb (609 bytes)
+  +----------------------------------
+
+cd/noname.xml:3: Missing attr 'name'
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

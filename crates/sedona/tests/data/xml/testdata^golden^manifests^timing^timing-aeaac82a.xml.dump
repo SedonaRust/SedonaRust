@@ -1,0 +1,298 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	5
+S	<kitManifest name='timing' checksum='aeaac82a' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Timing function block library' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.986-05:00'>
+A	name	~null~	~null~	timing
+A	checksum	~null~	~null~	aeaac82a
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Timing function block library
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.986-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	5
+S	<type id='0' name='DlyOff' sizeof='56' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	DlyOff
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	21	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	22	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	24	3	1
+S	<slot id='0' name='out' type='bool'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	25	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	26	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	29	3	0
+S	<slot id='1' name='in' type='bool'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	bool
+E	2	slot	slot	~null~	~null~	30	4	1
+S	<slot id='2' name='delayTime' type='float' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	delayTime
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	31	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	32	2	0
+S	<bool name='summary' val='true'>
+A	name	~null~	~null~	summary
+A	val	~null~	~null~	true
+E	4	str	str	~null~	~null~	33	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	34	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	37	3	1
+S	<slot id='3' name='hold' type='int'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	hold
+A	type	~null~	~null~	int
+E	3	facets	facets	~null~	~null~	38	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	39	2	0
+S	<str name='unit' val='millisecond'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	millisecond
+E	4	bool	bool	~null~	~null~	40	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	46	4	5
+S	<type id='1' name='DlyOn' sizeof='56' base='sys::Component'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	DlyOn
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	47	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	48	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	50	3	1
+S	<slot id='0' name='out' type='bool'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	51	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	52	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	55	3	0
+S	<slot id='1' name='in' type='bool'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	bool
+E	2	slot	slot	~null~	~null~	56	4	1
+S	<slot id='2' name='delayTime' type='float' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	delayTime
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	57	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	58	2	0
+S	<bool name='summary' val='true'>
+A	name	~null~	~null~	summary
+A	val	~null~	~null~	true
+E	4	str	str	~null~	~null~	59	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	60	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	63	3	1
+S	<slot id='3' name='hold' type='int'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	hold
+A	type	~null~	~null~	int
+E	3	facets	facets	~null~	~null~	64	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	65	2	0
+S	<str name='unit' val='millisecond'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	millisecond
+E	4	bool	bool	~null~	~null~	66	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	72	4	6
+S	<type id='2' name='OneShot' sizeof='60' base='sys::Component'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	OneShot
+A	sizeof	~null~	~null~	60
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	73	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	74	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	76	3	1
+S	<slot id='0' name='out' type='bool'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	77	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	78	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	81	3	0
+S	<slot id='1' name='in' type='bool'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	bool
+E	2	slot	slot	~null~	~null~	82	4	1
+S	<slot id='2' name='pulseWidth' type='float' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	pulseWidth
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	83	0	3
+S	<facets>
+E	4	str	str	~null~	~null~	84	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	int	int	~null~	~null~	85	2	0
+S	<int name='min' val='0'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	0
+E	4	bool	bool	~null~	~null~	86	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	89	4	1
+S	<slot id='3' name='canRetrig' type='bool' flags='c'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	canRetrig
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	90	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	91	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	94	4	0
+S	<slot id='4' name='clear' type='void' flags='a'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	clear
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	1	type	type	~null~	~null~	98	4	7
+S	<type id='3' name='Timer' sizeof='64' base='sys::Component'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	Timer
+A	sizeof	~null~	~null~	64
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	99	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	100	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/clock.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/clock.png
+E	2	slot	slot	~null~	~null~	102	3	1
+S	<slot id='0' name='out' type='bool'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	103	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	104	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	107	3	1
+S	<slot id='1' name='run' type='bool'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	run
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	108	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	109	2	0
+S	<str name='falseText' val='stop'>
+A	name	~null~	~null~	falseText
+A	val	~null~	~null~	stop
+E	4	str	str	~null~	~null~	110	2	0
+S	<str name='trueText' val='run'>
+A	name	~null~	~null~	trueText
+A	val	~null~	~null~	run
+E	2	slot	slot	~null~	~null~	113	4	1
+S	<slot id='2' name='time' type='int' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	time
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	114	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	115	2	0
+S	<bool name='summary' val='true'>
+A	name	~null~	~null~	summary
+A	val	~null~	~null~	true
+E	4	str	str	~null~	~null~	116	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	117	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	120	3	1
+S	<slot id='3' name='left' type='int'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	left
+A	type	~null~	~null~	int
+E	3	facets	facets	~null~	~null~	121	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	122	2	0
+S	<bool name='summary' val='true'>
+A	name	~null~	~null~	summary
+A	val	~null~	~null~	true
+E	4	str	str	~null~	~null~	123	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	124	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	127	4	0
+S	<slot id='4' name='resetTimer' type='void' flags='a'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	resetTimer
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	128	4	0
+S	<slot id='5' name='startTimer' type='void' flags='a'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	startTimer
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a

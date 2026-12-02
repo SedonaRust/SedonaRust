@@ -1,0 +1,63 @@
+P	UTF-8	false
+E	0	sedonaCode	sedonaCode	~null~	~null~	5	6	18
+S	<sedonaCode endian='little' blockSize='4' refSize='4' main='sys::Sys.main' debug='true' test='true'>
+A	endian	~null~	~null~	little
+A	blockSize	~null~	~null~	4
+A	refSize	~null~	~null~	4
+A	main	~null~	~null~	sys::Sys.main
+A	debug	~null~	~null~	true
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	15	1	0
+S	<depend on='sys 1.2'>
+A	on	~null~	~null~	sys 1.2
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sox 1.2'>
+A	on	~null~	~null~	sox 1.2
+E	1	depend	depend	~null~	~null~	17	1	0
+S	<depend on='inet 1.2'>
+A	on	~null~	~null~	inet 1.2
+E	1	depend	depend	~null~	~null~	18	1	0
+S	<depend on='web 1.2'>
+A	on	~null~	~null~	web 1.2
+E	1	depend	depend	~null~	~null~	22	1	0
+S	<depend on='pstore 1.2'>
+A	on	~null~	~null~	pstore 1.2
+E	1	depend	depend	~null~	~null~	23	1	0
+S	<depend on='datetime 1.2'>
+A	on	~null~	~null~	datetime 1.2
+E	1	depend	depend	~null~	~null~	24	1	0
+S	<depend on='datetimeStd 1.2'>
+A	on	~null~	~null~	datetimeStd 1.2
+E	1	depend	depend	~null~	~null~	25	1	0
+S	<depend on='basicSchedule 1.2'>
+A	on	~null~	~null~	basicSchedule 1.2
+E	1	depend	depend	~null~	~null~	26	1	0
+S	<depend on='pricomp 1.2'>
+A	on	~null~	~null~	pricomp 1.2
+E	1	depend	depend	~null~	~null~	27	1	0
+S	<depend on='driver 1.2'>
+A	on	~null~	~null~	driver 1.2
+E	1	depend	depend	~null~	~null~	28	1	0
+S	<depend on='logManager 1.2'>
+A	on	~null~	~null~	logManager 1.2
+E	1	depend	depend	~null~	~null~	29	1	0
+S	<depend on='soxcert 1.2'>
+A	on	~null~	~null~	soxcert 1.2
+E	1	depend	depend	~null~	~null~	32	1	0
+S	<depend on='func 1.2'>
+A	on	~null~	~null~	func 1.2
+E	1	depend	depend	~null~	~null~	33	1	0
+S	<depend on='hvac 1.2'>
+A	on	~null~	~null~	hvac 1.2
+E	1	depend	depend	~null~	~null~	34	1	0
+S	<depend on='logic 1.2'>
+A	on	~null~	~null~	logic 1.2
+E	1	depend	depend	~null~	~null~	35	1	0
+S	<depend on='math 1.2'>
+A	on	~null~	~null~	math 1.2
+E	1	depend	depend	~null~	~null~	36	1	0
+S	<depend on='timing 1.2'>
+A	on	~null~	~null~	timing 1.2
+E	1	depend	depend	~null~	~null~	37	1	0
+S	<depend on='types 1.2'>
+A	on	~null~	~null~	types 1.2

@@ -1,0 +1,1887 @@
+entry Crypto.ir
+type inet::Crypto name=Crypto flags=16 id=-1 base=sys::Obj
+  slots=2 byName=2
+  method inet::Crypto.sha1 name=sha1 flags=4416 rtFlags=1 id=-1
+    ret=void params=(byte[],int,int,byte[],int) nativeId=2::15 maxLocals=0
+    code=null
+  method inet::Crypto._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+entry test/CryptoTest.ir
+type inet::CryptoTest name=CryptoTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field inet::CryptoTest.hash name=hash flags=4368 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=20 loc=inet-25648ba7-1.2.29.kit|test/CryptoTest.ir:7:22
+  method inet::CryptoTest.testSha1 name=testSha1 flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 24 LoadStr ["hello"]
+      1 25 LoadBuf [0x[aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d]]
+      2 221 Call [inet::CryptoTest.verifySha1]
+      3 24 LoadStr ["user:password"]
+      4 25 LoadBuf [0x[b6952aff83e7e40eb87d567243480e27c656aa46]]
+      5 221 Call [inet::CryptoTest.verifySha1]
+      6 226 ReturnVoid [null]
+  method inet::CryptoTest.verifySha1 name=verifySha1 flags=4352 rtFlags=1 id=-1
+    ret=void params=(sys::Str,sys::Buf) nativeId=null maxLocals=1
+    code=26
+      0 229 LoadParam0Call [sys::Str.toBytes]
+      1 2 LoadI0 [null]
+      2 229 LoadParam0Call [sys::Str.length]
+      3 218 LoadDataInlineFieldU1 [inet::CryptoTest.hash]
+      4 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      5 2 LoadI0 [null]
+      6 225 CallNativeVoid [inet::Crypto.sha1]
+      7 2 LoadI0 [null]
+      8 47 StoreLocal0 [null]
+      9 37 LoadLocal0 [null]
+      10 8 LoadIntU1 [20]
+      11 153 JumpIntGtEq [25]
+      12 218 LoadDataInlineFieldU1 [inet::CryptoTest.hash]
+      13 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      14 37 LoadLocal0 [null]
+      15 166 Load8BitArray [null]
+      16 30 LoadParam1 [null]
+      17 37 LoadLocal0 [null]
+      18 221 Call [sys::Buf.get]
+      19 57 IntEq [null]
+      20 234 Assert [32]
+      21 37 LoadLocal0 [null]
+      22 75 IntInc [null]
+      23 47 StoreLocal0 [null]
+      24 142 Jump [9]
+      25 226 ReturnVoid [null]
+  method inet::CryptoTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [inet::CryptoTest]
+      3 226 ReturnVoid [null]
+  method inet::CryptoTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 218 LoadDataInlineFieldU1 [inet::CryptoTest.hash]
+      1 8 LoadIntU1 [20]
+      2 221 Call [sys::Buf._iInit]
+      3 226 ReturnVoid [null]
+entry IpAddr.ir
+type inet::IpAddr name=IpAddr flags=16 id=-1 base=sys::Obj
+  slots=14 byName=14
+  method inet::IpAddr.parse name=parse flags=256 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=0
+    code=13
+      0 30 LoadParam1 [null]
+      1 8 LoadIntU1 [46]
+      2 221 Call [sys::Str.index]
+      3 2 LoadI0 [null]
+      4 155 JumpIntLtEq [9]
+      5 29 LoadParam0 [null]
+      6 30 LoadParam1 [null]
+      7 221 Call [inet::IpAddr.parseIPv4]
+      8 227 ReturnPop [null]
+      9 29 LoadParam0 [null]
+      10 30 LoadParam1 [null]
+      11 221 Call [inet::IpAddr.parseIPv6]
+      12 227 ReturnPop [null]
+  method inet::IpAddr.parseIPv4 name=parseIPv4 flags=512 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=6
+    code=86
+      0 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 2 LoadI0 [null]
+      5 49 StoreLocal2 [null]
+      6 2 LoadI0 [null]
+      7 50 StoreLocal3 [null]
+      8 38 LoadLocal1 [null]
+      9 8 LoadIntU1 [10]
+      10 153 JumpIntGtEq [19]
+      11 37 LoadLocal0 [null]
+      12 38 LoadLocal1 [null]
+      13 136 Dup [null]
+      14 75 IntInc [null]
+      15 48 StoreLocal1 [null]
+      16 2 LoadI0 [null]
+      17 170 Store8BitArray [null]
+      18 142 Jump [8]
+      19 38 LoadLocal1 [null]
+      20 8 LoadIntU1 [12]
+      21 153 JumpIntGtEq [30]
+      22 37 LoadLocal0 [null]
+      23 38 LoadLocal1 [null]
+      24 136 Dup [null]
+      25 75 IntInc [null]
+      26 48 StoreLocal1 [null]
+      27 8 LoadIntU1 [255]
+      28 170 Store8BitArray [null]
+      29 142 Jump [19]
+      30 3 LoadI1 [null]
+      31 144 JumpZero [82]
+      32 30 LoadParam1 [null]
+      33 39 LoadLocal2 [null]
+      34 136 Dup [null]
+      35 75 IntInc [null]
+      36 49 StoreLocal2 [null]
+      37 166 Load8BitArray [null]
+      38 51 StoreLocal4 [null]
+      39 41 LoadLocal4 [null]
+      40 144 JumpZero [44]
+      41 41 LoadLocal4 [null]
+      42 8 LoadIntU1 [46]
+      43 151 JumpIntNotEq [67]
+      44 38 LoadLocal1 [null]
+      45 8 LoadIntU1 [16]
+      46 151 JumpIntNotEq [49]
+      47 2 LoadI0 [null]
+      48 227 ReturnPop [null]
+      49 40 LoadLocal3 [null]
+      50 8 LoadIntU1 [255]
+      51 155 JumpIntLtEq [54]
+      52 2 LoadI0 [null]
+      53 227 ReturnPop [null]
+      54 37 LoadLocal0 [null]
+      55 38 LoadLocal1 [null]
+      56 136 Dup [null]
+      57 75 IntInc [null]
+      58 48 StoreLocal1 [null]
+      59 40 LoadLocal3 [null]
+      60 170 Store8BitArray [null]
+      61 2 LoadI0 [null]
+      62 50 StoreLocal3 [null]
+      63 41 LoadLocal4 [null]
+      64 143 JumpNonZero [66]
+      65 142 Jump [82]
+      66 142 Jump [81]
+      67 41 LoadLocal4 [null]
+      68 221 Call [sys::Sys.fromDigit]
+      69 52 StoreLocal5 [null]
+      70 42 LoadLocal5 [null]
+      71 2 LoadI0 [null]
+      72 153 JumpIntGtEq [75]
+      73 2 LoadI0 [null]
+      74 227 ReturnPop [null]
+      75 40 LoadLocal3 [null]
+      76 8 LoadIntU1 [10]
+      77 63 IntMul [null]
+      78 42 LoadLocal5 [null]
+      79 66 IntAdd [null]
+      80 50 StoreLocal3 [null]
+      81 142 Jump [30]
+      82 38 LoadLocal1 [null]
+      83 8 LoadIntU1 [16]
+      84 57 IntEq [null]
+      85 227 ReturnPop [null]
+  method inet::IpAddr.parseIPv6 name=parseIPv6 flags=512 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=7
+    code=137
+      0 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 2 LoadI0 [null]
+      5 49 StoreLocal2 [null]
+      6 2 LoadI0 [null]
+      7 50 StoreLocal3 [null]
+      8 1 LoadIM1 [null]
+      9 51 StoreLocal4 [null]
+      10 3 LoadI1 [null]
+      11 144 JumpZero [90]
+      12 30 LoadParam1 [null]
+      13 39 LoadLocal2 [null]
+      14 136 Dup [null]
+      15 75 IntInc [null]
+      16 49 StoreLocal2 [null]
+      17 166 Load8BitArray [null]
+      18 52 StoreLocal5 [null]
+      19 42 LoadLocal5 [null]
+      20 144 JumpZero [24]
+      21 42 LoadLocal5 [null]
+      22 8 LoadIntU1 [58]
+      23 151 JumpIntNotEq [75]
+      24 38 LoadLocal1 [null]
+      25 8 LoadIntU1 [16]
+      26 151 JumpIntNotEq [29]
+      27 2 LoadI0 [null]
+      28 227 ReturnPop [null]
+      29 40 LoadLocal3 [null]
+      30 9 LoadIntU2 [65535]
+      31 155 JumpIntLtEq [34]
+      32 2 LoadI0 [null]
+      33 227 ReturnPop [null]
+      34 37 LoadLocal0 [null]
+      35 38 LoadLocal1 [null]
+      36 136 Dup [null]
+      37 75 IntInc [null]
+      38 48 StoreLocal1 [null]
+      39 40 LoadLocal3 [null]
+      40 8 LoadIntU1 [8]
+      41 74 IntShiftR [null]
+      42 8 LoadIntU1 [255]
+      43 70 IntAnd [null]
+      44 170 Store8BitArray [null]
+      45 37 LoadLocal0 [null]
+      46 38 LoadLocal1 [null]
+      47 136 Dup [null]
+      48 75 IntInc [null]
+      49 48 StoreLocal1 [null]
+      50 40 LoadLocal3 [null]
+      51 8 LoadIntU1 [255]
+      52 70 IntAnd [null]
+      53 170 Store8BitArray [null]
+      54 2 LoadI0 [null]
+      55 50 StoreLocal3 [null]
+      56 42 LoadLocal5 [null]
+      57 143 JumpNonZero [59]
+      58 142 Jump [90]
+      59 30 LoadParam1 [null]
+      60 39 LoadLocal2 [null]
+      61 166 Load8BitArray [null]
+      62 8 LoadIntU1 [58]
+      63 151 JumpIntNotEq [74]
+      64 41 LoadLocal4 [null]
+      65 2 LoadI0 [null]
+      66 154 JumpIntLt [69]
+      67 2 LoadI0 [null]
+      68 227 ReturnPop [null]
+      69 38 LoadLocal1 [null]
+      70 51 StoreLocal4 [null]
+      71 39 LoadLocal2 [null]
+      72 75 IntInc [null]
+      73 49 StoreLocal2 [null]
+      74 142 Jump [89]
+      75 42 LoadLocal5 [null]
+      76 221 Call [sys::Sys.fromHexDigit]
+      77 53 StoreLocal6 [null]
+      78 43 LoadLocal6 [null]
+      79 2 LoadI0 [null]
+      80 153 JumpIntGtEq [83]
+      81 2 LoadI0 [null]
+      82 227 ReturnPop [null]
+      83 40 LoadLocal3 [null]
+      84 6 LoadI4 [null]
+      85 73 IntShiftL [null]
+      86 43 LoadLocal6 [null]
+      87 68 IntOr [null]
+      88 50 StoreLocal3 [null]
+      89 142 Jump [10]
+      90 41 LoadLocal4 [null]
+      91 2 LoadI0 [null]
+      92 154 JumpIntLt [133]
+      93 8 LoadIntU1 [16]
+      94 38 LoadLocal1 [null]
+      95 67 IntSub [null]
+      96 52 StoreLocal5 [null]
+      97 8 LoadIntU1 [15]
+      98 53 StoreLocal6 [null]
+      99 43 LoadLocal6 [null]
+      100 42 LoadLocal5 [null]
+      101 67 IntSub [null]
+      102 41 LoadLocal4 [null]
+      103 154 JumpIntLt [116]
+      104 37 LoadLocal0 [null]
+      105 43 LoadLocal6 [null]
+      106 37 LoadLocal0 [null]
+      107 43 LoadLocal6 [null]
+      108 42 LoadLocal5 [null]
+      109 67 IntSub [null]
+      110 166 Load8BitArray [null]
+      111 170 Store8BitArray [null]
+      112 43 LoadLocal6 [null]
+      113 76 IntDec [null]
+      114 53 StoreLocal6 [null]
+      115 142 Jump [99]
+      116 41 LoadLocal4 [null]
+      117 53 StoreLocal6 [null]
+      118 43 LoadLocal6 [null]
+      119 41 LoadLocal4 [null]
+      120 42 LoadLocal5 [null]
+      121 66 IntAdd [null]
+      122 153 JumpIntGtEq [131]
+      123 37 LoadLocal0 [null]
+      124 43 LoadLocal6 [null]
+      125 2 LoadI0 [null]
+      126 170 Store8BitArray [null]
+      127 43 LoadLocal6 [null]
+      128 75 IntInc [null]
+      129 53 StoreLocal6 [null]
+      130 142 Jump [118]
+      131 3 LoadI1 [null]
+      132 227 ReturnPop [null]
+      133 38 LoadLocal1 [null]
+      134 8 LoadIntU1 [16]
+      135 57 IntEq [null]
+      136 227 ReturnPop [null]
+  method inet::IpAddr.isIPv4 name=isIPv4 flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=2
+    code=31
+      0 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 8 LoadIntU1 [10]
+      4 166 Load8BitArray [null]
+      5 8 LoadIntU1 [255]
+      6 151 JumpIntNotEq [12]
+      7 37 LoadLocal0 [null]
+      8 8 LoadIntU1 [11]
+      9 166 Load8BitArray [null]
+      10 8 LoadIntU1 [255]
+      11 150 JumpIntEq [14]
+      12 2 LoadI0 [null]
+      13 227 ReturnPop [null]
+      14 2 LoadI0 [null]
+      15 48 StoreLocal1 [null]
+      16 38 LoadLocal1 [null]
+      17 8 LoadIntU1 [10]
+      18 153 JumpIntGtEq [29]
+      19 37 LoadLocal0 [null]
+      20 38 LoadLocal1 [null]
+      21 166 Load8BitArray [null]
+      22 144 JumpZero [25]
+      23 2 LoadI0 [null]
+      24 227 ReturnPop [null]
+      25 38 LoadLocal1 [null]
+      26 75 IntInc [null]
+      27 48 StoreLocal1 [null]
+      28 142 Jump [16]
+      29 3 LoadI1 [null]
+      30 227 ReturnPop [null]
+  method inet::IpAddr.set name=set flags=256 rtFlags=1 id=-1
+    ret=void params=(inet::IpAddr) nativeId=null maxLocals=0
+    code=7
+      0 30 LoadParam1 [null]
+      1 2 LoadI0 [null]
+      2 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      3 2 LoadI0 [null]
+      4 8 LoadIntU1 [16]
+      5 225 CallNativeVoid [sys::Sys.copy]
+      6 226 ReturnVoid [null]
+  method inet::IpAddr.loadBuf name=loadBuf flags=256 rtFlags=1 id=-1
+    ret=bool params=(sys::Buf) nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      3 30 LoadParam1 [null]
+      4 172 Load16BitFieldU1 [sys::Buf.size]
+      5 221 Call [inet::IpAddr.loadBytes]
+      6 227 ReturnPop [null]
+  method inet::IpAddr.loadBytes name=loadBytes flags=256 rtFlags=1 id=-1
+    ret=bool params=(byte[],int) nativeId=null maxLocals=0
+    code=37
+      0 31 LoadParam2 [null]
+      1 8 LoadIntU1 [16]
+      2 151 JumpIntNotEq [11]
+      3 30 LoadParam1 [null]
+      4 2 LoadI0 [null]
+      5 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      6 2 LoadI0 [null]
+      7 8 LoadIntU1 [16]
+      8 225 CallNativeVoid [sys::Sys.copy]
+      9 3 LoadI1 [null]
+      10 227 ReturnPop [null]
+      11 31 LoadParam2 [null]
+      12 6 LoadI4 [null]
+      13 151 JumpIntNotEq [35]
+      14 2 LoadI0 [null]
+      15 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      16 2 LoadI0 [null]
+      17 8 LoadIntU1 [10]
+      18 225 CallNativeVoid [sys::Sys.setBytes]
+      19 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      20 8 LoadIntU1 [10]
+      21 8 LoadIntU1 [255]
+      22 170 Store8BitArray [null]
+      23 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      24 8 LoadIntU1 [11]
+      25 8 LoadIntU1 [255]
+      26 170 Store8BitArray [null]
+      27 30 LoadParam1 [null]
+      28 2 LoadI0 [null]
+      29 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      30 8 LoadIntU1 [12]
+      31 6 LoadI4 [null]
+      32 225 CallNativeVoid [sys::Sys.copy]
+      33 3 LoadI1 [null]
+      34 227 ReturnPop [null]
+      35 2 LoadI0 [null]
+      36 227 ReturnPop [null]
+  method inet::IpAddr.equals name=equals flags=256 rtFlags=1 id=-1
+    ret=bool params=(inet::IpAddr) nativeId=null maxLocals=0
+    code=8
+      0 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      1 2 LoadI0 [null]
+      2 30 LoadParam1 [null]
+      3 2 LoadI0 [null]
+      4 8 LoadIntU1 [16]
+      5 223 CallNative [sys::Sys.compareBytes]
+      6 131 EqZero [null]
+      7 227 ReturnPop [null]
+  method inet::IpAddr.toStr name=toStr flags=256 rtFlags=1 id=-1
+    ret=sys::Str params=() nativeId=null maxLocals=6
+    code=94
+      0 215 LoadParam0InlineFieldU1 [inet::IpAddr.addr]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 229 LoadParam0Call [inet::IpAddr.isIPv4]
+      5 144 JumpZero [29]
+      6 8 LoadIntU1 [12]
+      7 49 StoreLocal2 [null]
+      8 39 LoadLocal2 [null]
+      9 8 LoadIntU1 [16]
+      10 153 JumpIntGtEq [28]
+      11 29 LoadParam0 [null]
+      12 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      13 38 LoadLocal1 [null]
+      14 37 LoadLocal0 [null]
+      15 39 LoadLocal2 [null]
+      16 166 Load8BitArray [null]
+      17 223 CallNative [sys::Sys.intStr]
+      18 39 LoadLocal2 [null]
+      19 8 LoadIntU1 [12]
+      20 58 IntNotEq [null]
+      21 8 LoadIntU1 [46]
+      22 221 Call [inet::IpAddr.append]
+      23 48 StoreLocal1 [null]
+      24 39 LoadLocal2 [null]
+      25 75 IntInc [null]
+      26 49 StoreLocal2 [null]
+      27 142 Jump [8]
+      28 142 Jump [88]
+      29 2 LoadI0 [null]
+      30 49 StoreLocal2 [null]
+      31 39 LoadLocal2 [null]
+      32 8 LoadIntU1 [16]
+      33 153 JumpIntGtEq [88]
+      34 37 LoadLocal0 [null]
+      35 39 LoadLocal2 [null]
+      36 166 Load8BitArray [null]
+      37 50 StoreLocal3 [null]
+      38 37 LoadLocal0 [null]
+      39 39 LoadLocal2 [null]
+      40 3 LoadI1 [null]
+      41 66 IntAdd [null]
+      42 166 Load8BitArray [null]
+      43 51 StoreLocal4 [null]
+      44 40 LoadLocal3 [null]
+      45 143 JumpNonZero [58]
+      46 29 LoadParam0 [null]
+      47 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      48 38 LoadLocal1 [null]
+      49 41 LoadLocal4 [null]
+      50 223 CallNative [sys::Sys.hexStr]
+      51 39 LoadLocal2 [null]
+      52 2 LoadI0 [null]
+      53 59 IntGt [null]
+      54 8 LoadIntU1 [58]
+      55 221 Call [inet::IpAddr.append]
+      56 48 StoreLocal1 [null]
+      57 142 Jump [83]
+      58 29 LoadParam0 [null]
+      59 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      60 38 LoadLocal1 [null]
+      61 40 LoadLocal3 [null]
+      62 223 CallNative [sys::Sys.hexStr]
+      63 39 LoadLocal2 [null]
+      64 2 LoadI0 [null]
+      65 59 IntGt [null]
+      66 8 LoadIntU1 [58]
+      67 221 Call [inet::IpAddr.append]
+      68 48 StoreLocal1 [null]
+      69 41 LoadLocal4 [null]
+      70 223 CallNative [sys::Sys.hexStr]
+      71 52 StoreLocal5 [null]
+      72 29 LoadParam0 [null]
+      73 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      74 38 LoadLocal1 [null]
+      75 42 LoadLocal5 [null]
+      76 42 LoadLocal5 [null]
+      77 3 LoadI1 [null]
+      78 166 Load8BitArray [null]
+      79 131 EqZero [null]
+      80 8 LoadIntU1 [48]
+      81 221 Call [inet::IpAddr.append]
+      82 48 StoreLocal1 [null]
+      83 39 LoadLocal2 [null]
+      84 4 LoadI2 [null]
+      85 66 IntAdd [null]
+      86 49 StoreLocal2 [null]
+      87 142 Jump [31]
+      88 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      89 38 LoadLocal1 [null]
+      90 2 LoadI0 [null]
+      91 170 Store8BitArray [null]
+      92 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      93 227 ReturnPop [null]
+  method inet::IpAddr.append name=append flags=512 rtFlags=1 id=-1
+    ret=int params=(sys::Str,int,sys::Str,bool,int) nativeId=null maxLocals=2
+    code=33
+      0 33 LoadParam [4]
+      1 144 JumpZero [9]
+      2 30 LoadParam1 [null]
+      3 31 LoadParam2 [null]
+      4 136 Dup [null]
+      5 75 IntInc [null]
+      6 35 StoreParam [2]
+      7 33 LoadParam [5]
+      8 170 Store8BitArray [null]
+      9 2 LoadI0 [null]
+      10 47 StoreLocal0 [null]
+      11 3 LoadI1 [null]
+      12 144 JumpZero [31]
+      13 32 LoadParam3 [null]
+      14 37 LoadLocal0 [null]
+      15 166 Load8BitArray [null]
+      16 48 StoreLocal1 [null]
+      17 38 LoadLocal1 [null]
+      18 143 JumpNonZero [20]
+      19 142 Jump [31]
+      20 30 LoadParam1 [null]
+      21 31 LoadParam2 [null]
+      22 136 Dup [null]
+      23 75 IntInc [null]
+      24 35 StoreParam [2]
+      25 38 LoadLocal1 [null]
+      26 170 Store8BitArray [null]
+      27 37 LoadLocal0 [null]
+      28 75 IntInc [null]
+      29 47 StoreLocal0 [null]
+      30 142 Jump [11]
+      31 31 LoadParam2 [null]
+      32 227 ReturnPop [null]
+  field inet::IpAddr.temp name=temp flags=4624 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=42 loc=inet-25648ba7-1.2.29.kit|IpAddr.ir:504:22
+  field inet::IpAddr.addr name=addr flags=528 rtFlags=0 id=-1
+    @javaPublic TRUE true
+    type=byte[16] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::IpAddr._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+  method inet::IpAddr._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 218 LoadDataInlineFieldU1 [inet::IpAddr.temp]
+      1 8 LoadIntU1 [42]
+      2 221 Call [sys::Str._iInit]
+      3 226 ReturnVoid [null]
+entry test/IpAddrTest.ir
+type inet::IpAddrTest name=IpAddrTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=9 byName=9
+  field inet::IpAddrTest.a name=a flags=4368 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::IpAddrTest.b name=b flags=4368 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::IpAddrTest.buf name=buf flags=4368 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=16 loc=inet-25648ba7-1.2.29.kit|test/IpAddrTest.ir:11:22
+  method inet::IpAddrTest.testParse name=testParse flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=111
+      0 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      1 24 LoadStr ["1.2.3.4"]
+      2 221 Call [inet::IpAddr.parse]
+      3 234 Assert [28]
+      4 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      5 24 LoadStr ["1.2.3.4"]
+      6 221 Call [inet::IpAddrTest.verifyNotation]
+      7 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      8 24 LoadStr ["255.128.69.200"]
+      9 221 Call [inet::IpAddr.parse]
+      10 234 Assert [32]
+      11 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      12 24 LoadStr ["255.128.69.200"]
+      13 221 Call [inet::IpAddrTest.verifyNotation]
+      14 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      15 24 LoadStr ["193.1.254.4"]
+      16 221 Call [inet::IpAddr.parse]
+      17 234 Assert [36]
+      18 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      19 24 LoadStr ["193.1.254.4"]
+      20 221 Call [inet::IpAddrTest.verifyNotation]
+      21 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      22 24 LoadStr ["1080:0:0:0:8:800:200C:417A"]
+      23 221 Call [inet::IpAddr.parse]
+      24 234 Assert [40]
+      25 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      26 24 LoadStr ["1080:0:0:0:8:800:200c:417a"]
+      27 221 Call [inet::IpAddrTest.verifyNotation]
+      28 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      29 24 LoadStr ["1080::6:800:200c:417a"]
+      30 221 Call [inet::IpAddr.parse]
+      31 234 Assert [44]
+      32 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      33 24 LoadStr ["1080:0:0:0:6:800:200c:417a"]
+      34 221 Call [inet::IpAddrTest.verifyNotation]
+      35 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      36 24 LoadStr ["1000:200e:3000::4000:5000"]
+      37 221 Call [inet::IpAddr.parse]
+      38 234 Assert [46]
+      39 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      40 24 LoadStr ["1000:200e:3000:0:0:0:4000:5000"]
+      41 221 Call [inet::IpAddrTest.verifyNotation]
+      42 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      43 24 LoadStr ["::1234:ABCD"]
+      44 221 Call [inet::IpAddr.parse]
+      45 234 Assert [48]
+      46 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      47 24 LoadStr ["0:0:0:0:0:0:1234:abcd"]
+      48 221 Call [inet::IpAddrTest.verifyNotation]
+      49 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      50 24 LoadStr ["1234::ABCD"]
+      51 221 Call [inet::IpAddr.parse]
+      52 234 Assert [50]
+      53 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      54 24 LoadStr ["1234:0:0:0:0:0:0:abcd"]
+      55 221 Call [inet::IpAddrTest.verifyNotation]
+      56 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      57 24 LoadStr ["1::2:3:4"]
+      58 221 Call [inet::IpAddr.parse]
+      59 234 Assert [52]
+      60 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      61 24 LoadStr ["1:0:0:0:0:2:3:4"]
+      62 221 Call [inet::IpAddrTest.verifyNotation]
+      63 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      64 24 LoadStr ["1:2:3::4"]
+      65 221 Call [inet::IpAddr.parse]
+      66 234 Assert [54]
+      67 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      68 24 LoadStr ["1:2:3:0:0:0:0:4"]
+      69 221 Call [inet::IpAddrTest.verifyNotation]
+      70 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      71 24 LoadStr ["tridium"]
+      72 221 Call [inet::IpAddr.parse]
+      73 131 EqZero [null]
+      74 234 Assert [58]
+      75 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      76 24 LoadStr ["www.tridium.com"]
+      77 221 Call [inet::IpAddr.parse]
+      78 131 EqZero [null]
+      79 234 Assert [59]
+      80 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      81 24 LoadStr ["1.2.3"]
+      82 221 Call [inet::IpAddr.parse]
+      83 131 EqZero [null]
+      84 234 Assert [60]
+      85 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      86 24 LoadStr ["1.2.3.x"]
+      87 221 Call [inet::IpAddr.parse]
+      88 131 EqZero [null]
+      89 234 Assert [61]
+      90 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      91 24 LoadStr ["1.2.3.4.5"]
+      92 221 Call [inet::IpAddr.parse]
+      93 131 EqZero [null]
+      94 234 Assert [62]
+      95 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      96 24 LoadStr ["256.128.69.200"]
+      97 221 Call [inet::IpAddr.parse]
+      98 131 EqZero [null]
+      99 234 Assert [63]
+      100 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      101 24 LoadStr ["1080:0:0:0:8:800:200C"]
+      102 221 Call [inet::IpAddr.parse]
+      103 131 EqZero [null]
+      104 234 Assert [64]
+      105 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      106 24 LoadStr ["1080:0:0:0:8:800:200C:417A:88"]
+      107 221 Call [inet::IpAddr.parse]
+      108 131 EqZero [null]
+      109 234 Assert [65]
+      110 226 ReturnVoid [null]
+  method inet::IpAddrTest.testSet name=testSet flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=24
+      0 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      1 24 LoadStr ["1.2.3.4"]
+      2 221 Call [inet::IpAddr.parse]
+      3 234 Assert [70]
+      4 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      5 24 LoadStr ["0.0.0.0"]
+      6 221 Call [inet::IpAddr.parse]
+      7 234 Assert [71]
+      8 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      9 24 LoadStr ["1.2.3.4"]
+      10 221 Call [inet::IpAddrTest.verifyNotation]
+      11 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      12 24 LoadStr ["0.0.0.0"]
+      13 221 Call [inet::IpAddrTest.verifyNotation]
+      14 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      15 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      16 221 Call [inet::IpAddr.set]
+      17 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      18 24 LoadStr ["1.2.3.4"]
+      19 221 Call [inet::IpAddrTest.verifyNotation]
+      20 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      21 24 LoadStr ["1.2.3.4"]
+      22 221 Call [inet::IpAddrTest.verifyNotation]
+      23 226 ReturnVoid [null]
+  method inet::IpAddrTest.testLoad name=testLoad flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=82
+      0 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      1 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      2 221 Call [inet::IpAddr.loadBuf]
+      3 131 EqZero [null]
+      4 234 Assert [83]
+      5 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      6 24 LoadStr ["192.168.0.1"]
+      7 221 Call [inet::IpAddr.parse]
+      8 234 Assert [85]
+      9 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      10 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      11 2 LoadI0 [null]
+      12 8 LoadIntU1 [192]
+      13 170 Store8BitArray [null]
+      14 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      15 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      16 3 LoadI1 [null]
+      17 8 LoadIntU1 [168]
+      18 170 Store8BitArray [null]
+      19 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      20 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      21 4 LoadI2 [null]
+      22 2 LoadI0 [null]
+      23 170 Store8BitArray [null]
+      24 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      25 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      26 5 LoadI3 [null]
+      27 3 LoadI1 [null]
+      28 170 Store8BitArray [null]
+      29 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      30 6 LoadI4 [null]
+      31 176 Store16BitFieldU1 [sys::Buf.size]
+      32 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      33 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      34 221 Call [inet::IpAddr.loadBuf]
+      35 133 Pop [null]
+      36 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      37 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      38 221 Call [inet::IpAddr.equals]
+      39 234 Assert [92]
+      40 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      41 24 LoadStr ["1234::ABCD"]
+      42 221 Call [inet::IpAddr.parse]
+      43 234 Assert [94]
+      44 2 LoadI0 [null]
+      45 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      46 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      47 2 LoadI0 [null]
+      48 8 LoadIntU1 [16]
+      49 225 CallNativeVoid [sys::Sys.setBytes]
+      50 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      51 8 LoadIntU1 [16]
+      52 176 Store16BitFieldU1 [sys::Buf.size]
+      53 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      54 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      55 2 LoadI0 [null]
+      56 8 LoadIntU1 [18]
+      57 170 Store8BitArray [null]
+      58 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      59 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      60 3 LoadI1 [null]
+      61 8 LoadIntU1 [52]
+      62 170 Store8BitArray [null]
+      63 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      64 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      65 8 LoadIntU1 [14]
+      66 8 LoadIntU1 [171]
+      67 170 Store8BitArray [null]
+      68 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      69 212 LoadInlineFieldU1 [sys::Buf.bytes]
+      70 8 LoadIntU1 [15]
+      71 8 LoadIntU1 [205]
+      72 170 Store8BitArray [null]
+      73 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      74 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      75 221 Call [inet::IpAddr.loadBuf]
+      76 133 Pop [null]
+      77 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      78 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      79 221 Call [inet::IpAddr.equals]
+      80 234 Assert [102]
+      81 226 ReturnVoid [null]
+  method inet::IpAddrTest.verifyNotation name=verifyNotation flags=4352 rtFlags=1 id=-1
+    ret=void params=(inet::IpAddr,sys::Str) nativeId=null maxLocals=0
+    code=5
+      0 229 LoadParam0Call [inet::IpAddr.toStr]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Str.equals]
+      3 234 Assert [108]
+      4 226 ReturnVoid [null]
+  method inet::IpAddrTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [inet::IpAddrTest]
+      3 226 ReturnVoid [null]
+  method inet::IpAddrTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 218 LoadDataInlineFieldU1 [inet::IpAddrTest.a]
+      1 221 Call [inet::IpAddr._iInit]
+      2 218 LoadDataInlineFieldU1 [inet::IpAddrTest.b]
+      3 221 Call [inet::IpAddr._iInit]
+      4 218 LoadDataInlineFieldU1 [inet::IpAddrTest.buf]
+      5 8 LoadIntU1 [16]
+      6 221 Call [sys::Buf._iInit]
+      7 226 ReturnVoid [null]
+entry SocketAddr.ir
+type inet::SocketAddr name=SocketAddr flags=16 id=-1 base=sys::Obj
+  slots=4 byName=4
+  method inet::SocketAddr.equals name=equals flags=256 rtFlags=1 id=-1
+    ret=bool params=(inet::SocketAddr) nativeId=null maxLocals=0
+    code=14
+      0 29 LoadParam0 [null]
+      1 172 Load16BitFieldU1 [inet::SocketAddr.port]
+      2 30 LoadParam1 [null]
+      3 172 Load16BitFieldU1 [inet::SocketAddr.port]
+      4 151 JumpIntNotEq [12]
+      5 215 LoadParam0InlineFieldU1 [inet::SocketAddr.addr]
+      6 30 LoadParam1 [null]
+      7 212 LoadInlineFieldU1 [inet::SocketAddr.addr]
+      8 221 Call [inet::IpAddr.equals]
+      9 144 JumpZero [12]
+      10 3 LoadI1 [null]
+      11 142 Jump [13]
+      12 2 LoadI0 [null]
+      13 227 ReturnPop [null]
+  field inet::SocketAddr.addr name=addr flags=272 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::SocketAddr.port name=port flags=256 rtFlags=0 id=-1
+    type=short arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::SocketAddr._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 215 LoadParam0InlineFieldU1 [inet::SocketAddr.addr]
+      1 221 Call [inet::IpAddr._iInit]
+      2 226 ReturnVoid [null]
+entry TcpServerSocket.ir
+type inet::TcpServerSocket name=TcpServerSocket flags=16 id=-1 base=sys::Obj
+  @javaPeer TRUE true
+  slots=7 byName=7
+  method inet::TcpServerSocket.bind name=bind flags=320 rtFlags=1 id=-1
+    ret=bool params=(int) nativeId=2::5 maxLocals=0
+    code=null
+  method inet::TcpServerSocket.accept name=accept flags=320 rtFlags=1 id=-1
+    ret=bool params=(inet::TcpSocket) nativeId=2::6 maxLocals=0
+    code=null
+  method inet::TcpServerSocket.isClosed name=isClosed flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [inet::TcpServerSocket.closed]
+      2 227 ReturnPop [null]
+  method inet::TcpServerSocket.close name=close flags=320 rtFlags=1 id=-1
+    ret=void params=() nativeId=2::7 maxLocals=0
+    code=null
+  field inet::TcpServerSocket.closed name=closed flags=512 rtFlags=0 id=-1
+    @javaPublic TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpServerSocket.socket name=socket flags=512 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::TcpServerSocket._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 3 LoadI1 [null]
+      2 167 Store8BitFieldU1 [inet::TcpServerSocket.closed]
+      3 29 LoadParam0 [null]
+      4 1 LoadIM1 [null]
+      5 185 Store32BitFieldU1 [inet::TcpServerSocket.socket]
+      6 226 ReturnVoid [null]
+entry TcpSocket.ir
+type inet::TcpSocket name=TcpSocket flags=16 id=-1 base=sys::Obj
+  @javaPeer TRUE true
+  slots=11 byName=11
+  method inet::TcpSocket.connect name=connect flags=320 rtFlags=1 id=-1
+    ret=bool params=(inet::IpAddr,int) nativeId=2::0 maxLocals=0
+    code=null
+  method inet::TcpSocket.finishConnect name=finishConnect flags=320 rtFlags=1 id=-1
+    ret=bool params=() nativeId=2::1 maxLocals=0
+    code=null
+  method inet::TcpSocket.write name=write flags=320 rtFlags=1 id=-1
+    ret=int params=(byte[],int,int) nativeId=2::2 maxLocals=0
+    code=null
+  method inet::TcpSocket.read name=read flags=320 rtFlags=1 id=-1
+    ret=int params=(byte[],int,int) nativeId=2::3 maxLocals=0
+    code=null
+  method inet::TcpSocket.isClosed name=isClosed flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [inet::TcpSocket.closed]
+      2 227 ReturnPop [null]
+  method inet::TcpSocket.close name=close flags=320 rtFlags=1 id=-1
+    ret=void params=() nativeId=2::4 maxLocals=0
+    code=null
+  field inet::TcpSocket.READ name=READ flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=inet-25648ba7-1.2.29.kit|TcpSocket.ir:22:34
+    ctorLengthArg=null
+  field inet::TcpSocket.WRITE name=WRITE flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=inet-25648ba7-1.2.29.kit|TcpSocket.ir:24:35
+    ctorLengthArg=null
+  field inet::TcpSocket.closed name=closed flags=512 rtFlags=0 id=-1
+    @javaPublic TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocket.socket name=socket flags=512 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::TcpSocket._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 3 LoadI1 [null]
+      2 167 Store8BitFieldU1 [inet::TcpSocket.closed]
+      3 29 LoadParam0 [null]
+      4 1 LoadIM1 [null]
+      5 185 Store32BitFieldU1 [inet::TcpSocket.socket]
+      6 226 ReturnVoid [null]
+entry test/TcpSocketTest.ir
+type inet::TcpSocketTest name=TcpSocketTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=11 byName=11
+  field inet::TcpSocketTest.server name=server flags=4368 rtFlags=0 id=-1
+    type=inet::TcpServerSocket arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocketTest.c name=c flags=4368 rtFlags=0 id=-1
+    type=inet::TcpSocket arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocketTest.s name=s flags=4368 rtFlags=0 id=-1
+    type=inet::TcpSocket arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocketTest.out name=out flags=4368 rtFlags=0 id=-1
+    type=byte[128] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocketTest.in name=in flags=4368 rtFlags=0 id=-1
+    type=byte[128] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::TcpSocketTest.addr name=addr flags=4352 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::TcpSocketTest.testSocket name=testSocket flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=4
+    code=264
+      0 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      1 221 Call [inet::TcpServerSocket.isClosed]
+      2 234 Assert [31]
+      3 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      4 9 LoadIntU2 [1972]
+      5 223 CallNative [inet::TcpServerSocket.bind]
+      6 143 JumpNonZero [10]
+      7 2 LoadI0 [null]
+      8 234 Assert [34]
+      9 226 ReturnVoid [null]
+      10 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      11 221 Call [inet::TcpServerSocket.isClosed]
+      12 131 EqZero [null]
+      13 234 Assert [35]
+      14 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      15 221 Call [inet::TcpSocket.isClosed]
+      16 234 Assert [38]
+      17 162 LoadDataAddr [null]
+      18 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      19 24 LoadStr ["127.0.0.1"]
+      20 221 Call [inet::IpAddr.parse]
+      21 133 Pop [null]
+      22 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      23 162 LoadDataAddr [null]
+      24 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      25 9 LoadIntU2 [1972]
+      26 223 CallNative [inet::TcpSocket.connect]
+      27 143 JumpNonZero [31]
+      28 2 LoadI0 [null]
+      29 234 Assert [40]
+      30 226 ReturnVoid [null]
+      31 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      32 221 Call [inet::TcpSocket.isClosed]
+      33 234 Assert [43]
+      34 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      35 24 LoadStr ["  Connecting to myself..."]
+      36 221 Call [sys::OutStream.print]
+      37 133 Pop [null]
+      38 2 LoadI0 [null]
+      39 47 StoreLocal0 [null]
+      40 2 LoadI0 [null]
+      41 48 StoreLocal1 [null]
+      42 37 LoadLocal0 [null]
+      43 144 JumpZero [46]
+      44 38 LoadLocal1 [null]
+      45 143 JumpNonZero [48]
+      46 3 LoadI1 [null]
+      47 142 Jump [49]
+      48 2 LoadI0 [null]
+      49 144 JumpZero [63]
+      50 37 LoadLocal0 [null]
+      51 143 JumpNonZero [55]
+      52 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      53 223 CallNative [inet::TcpSocket.finishConnect]
+      54 47 StoreLocal0 [null]
+      55 38 LoadLocal1 [null]
+      56 143 JumpNonZero [61]
+      57 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      58 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      59 223 CallNative [inet::TcpServerSocket.accept]
+      60 48 StoreLocal1 [null]
+      61 221 Call [inet::TcpSocketTest.delay]
+      62 142 Jump [42]
+      63 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      64 24 LoadStr ["\n  Connected.\n"]
+      65 221 Call [sys::OutStream.print]
+      66 133 Pop [null]
+      67 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      68 221 Call [inet::TcpSocket.isClosed]
+      69 131 EqZero [null]
+      70 234 Assert [58]
+      71 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      72 221 Call [inet::TcpSocket.isClosed]
+      73 131 EqZero [null]
+      74 234 Assert [59]
+      75 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      76 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      77 2 LoadI0 [null]
+      78 3 LoadI1 [null]
+      79 223 CallNative [inet::TcpSocket.read]
+      80 131 EqZero [null]
+      81 234 Assert [62]
+      82 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      83 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      84 2 LoadI0 [null]
+      85 3 LoadI1 [null]
+      86 223 CallNative [inet::TcpSocket.read]
+      87 131 EqZero [null]
+      88 234 Assert [63]
+      89 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      90 2 LoadI0 [null]
+      91 8 LoadIntU1 [120]
+      92 170 Store8BitArray [null]
+      93 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      94 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      95 2 LoadI0 [null]
+      96 3 LoadI1 [null]
+      97 223 CallNative [inet::TcpSocket.write]
+      98 3 LoadI1 [null]
+      99 57 IntEq [null]
+      100 234 Assert [67]
+      101 221 Call [inet::TcpSocketTest.delay]
+      102 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      103 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      104 2 LoadI0 [null]
+      105 8 LoadIntU1 [128]
+      106 223 CallNative [inet::TcpSocket.read]
+      107 49 StoreLocal2 [null]
+      108 39 LoadLocal2 [null]
+      109 3 LoadI1 [null]
+      110 57 IntEq [null]
+      111 234 Assert [72]
+      112 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      113 2 LoadI0 [null]
+      114 166 Load8BitArray [null]
+      115 8 LoadIntU1 [120]
+      116 57 IntEq [null]
+      117 234 Assert [73]
+      118 2 LoadI0 [null]
+      119 50 StoreLocal3 [null]
+      120 40 LoadLocal3 [null]
+      121 7 LoadI5 [null]
+      122 153 JumpIntGtEq [133]
+      123 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      124 40 LoadLocal3 [null]
+      125 8 LoadIntU1 [48]
+      126 40 LoadLocal3 [null]
+      127 66 IntAdd [null]
+      128 170 Store8BitArray [null]
+      129 40 LoadLocal3 [null]
+      130 75 IntInc [null]
+      131 50 StoreLocal3 [null]
+      132 142 Jump [120]
+      133 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      134 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      135 2 LoadI0 [null]
+      136 7 LoadI5 [null]
+      137 223 CallNative [inet::TcpSocket.write]
+      138 133 Pop [null]
+      139 221 Call [inet::TcpSocketTest.delay]
+      140 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      141 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      142 2 LoadI0 [null]
+      143 8 LoadIntU1 [128]
+      144 223 CallNative [inet::TcpSocket.read]
+      145 7 LoadI5 [null]
+      146 57 IntEq [null]
+      147 234 Assert [81]
+      148 2 LoadI0 [null]
+      149 50 StoreLocal3 [null]
+      150 40 LoadLocal3 [null]
+      151 7 LoadI5 [null]
+      152 153 JumpIntGtEq [165]
+      153 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      154 40 LoadLocal3 [null]
+      155 166 Load8BitArray [null]
+      156 8 LoadIntU1 [48]
+      157 40 LoadLocal3 [null]
+      158 66 IntAdd [null]
+      159 57 IntEq [null]
+      160 234 Assert [82]
+      161 40 LoadLocal3 [null]
+      162 75 IntInc [null]
+      163 50 StoreLocal3 [null]
+      164 142 Jump [150]
+      165 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      166 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      167 2 LoadI0 [null]
+      168 8 LoadIntU1 [128]
+      169 223 CallNative [inet::TcpSocket.read]
+      170 131 EqZero [null]
+      171 234 Assert [85]
+      172 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      173 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      174 4 LoadI2 [null]
+      175 4 LoadI2 [null]
+      176 223 CallNative [inet::TcpSocket.write]
+      177 133 Pop [null]
+      178 221 Call [inet::TcpSocketTest.delay]
+      179 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      180 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      181 8 LoadIntU1 [100]
+      182 8 LoadIntU1 [10]
+      183 223 CallNative [inet::TcpSocket.read]
+      184 4 LoadI2 [null]
+      185 57 IntEq [null]
+      186 234 Assert [92]
+      187 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      188 8 LoadIntU1 [100]
+      189 8 LoadIntU1 [50]
+      190 170 Store8BitArray [null]
+      191 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      192 8 LoadIntU1 [101]
+      193 8 LoadIntU1 [51]
+      194 170 Store8BitArray [null]
+      195 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      196 221 Call [inet::TcpServerSocket.isClosed]
+      197 131 EqZero [null]
+      198 234 Assert [97]
+      199 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      200 221 Call [inet::TcpSocket.isClosed]
+      201 131 EqZero [null]
+      202 234 Assert [98]
+      203 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      204 221 Call [inet::TcpSocket.isClosed]
+      205 131 EqZero [null]
+      206 234 Assert [99]
+      207 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      208 225 CallNativeVoid [inet::TcpSocket.close]
+      209 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      210 221 Call [inet::TcpSocket.isClosed]
+      211 234 Assert [103]
+      212 221 Call [inet::TcpSocketTest.delay]
+      213 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      214 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      215 2 LoadI0 [null]
+      216 8 LoadIntU1 [128]
+      217 223 CallNative [inet::TcpSocket.read]
+      218 1 LoadIM1 [null]
+      219 57 IntEq [null]
+      220 234 Assert [107]
+      221 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      222 221 Call [inet::TcpSocket.isClosed]
+      223 234 Assert [108]
+      224 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      225 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      226 2 LoadI0 [null]
+      227 8 LoadIntU1 [128]
+      228 223 CallNative [inet::TcpSocket.write]
+      229 1 LoadIM1 [null]
+      230 57 IntEq [null]
+      231 234 Assert [111]
+      232 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      233 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      234 2 LoadI0 [null]
+      235 8 LoadIntU1 [128]
+      236 223 CallNative [inet::TcpSocket.read]
+      237 1 LoadIM1 [null]
+      238 57 IntEq [null]
+      239 234 Assert [112]
+      240 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      241 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      242 2 LoadI0 [null]
+      243 8 LoadIntU1 [128]
+      244 223 CallNative [inet::TcpSocket.write]
+      245 1 LoadIM1 [null]
+      246 57 IntEq [null]
+      247 234 Assert [113]
+      248 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      249 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.out]
+      250 2 LoadI0 [null]
+      251 8 LoadIntU1 [128]
+      252 223 CallNative [inet::TcpSocket.read]
+      253 1 LoadIM1 [null]
+      254 57 IntEq [null]
+      255 234 Assert [114]
+      256 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      257 225 CallNativeVoid [inet::TcpServerSocket.close]
+      258 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      259 24 LoadStr ["testSocket done"]
+      260 221 Call [sys::OutStream.print]
+      261 221 Call [sys::OutStream.nl]
+      262 133 Pop [null]
+      263 226 ReturnVoid [null]
+  method inet::TcpSocketTest.testConnectError name=testConnectError flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=83
+      0 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      1 221 Call [inet::TcpSocket.isClosed]
+      2 234 Assert [127]
+      3 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      4 24 LoadStr ["  Connect to unknown host...\n"]
+      5 221 Call [sys::OutStream.print]
+      6 133 Pop [null]
+      7 162 LoadDataAddr [null]
+      8 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      9 24 LoadStr ["255.255.255.80"]
+      10 221 Call [inet::IpAddr.parse]
+      11 133 Pop [null]
+      12 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      13 162 LoadDataAddr [null]
+      14 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      15 9 LoadIntU2 [7383]
+      16 223 CallNative [inet::TcpSocket.connect]
+      17 144 JumpZero [26]
+      18 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      19 223 CallNative [inet::TcpSocket.finishConnect]
+      20 143 JumpNonZero [23]
+      21 221 Call [inet::TcpSocketTest.delay]
+      22 142 Jump [18]
+      23 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      24 221 Call [sys::OutStream.nl]
+      25 133 Pop [null]
+      26 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      27 221 Call [inet::TcpSocket.isClosed]
+      28 234 Assert [137]
+      29 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      30 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      31 2 LoadI0 [null]
+      32 3 LoadI1 [null]
+      33 223 CallNative [inet::TcpSocket.read]
+      34 2 LoadI0 [null]
+      35 61 IntLt [null]
+      36 234 Assert [138]
+      37 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      38 221 Call [inet::TcpSocket.isClosed]
+      39 234 Assert [139]
+      40 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      41 24 LoadStr ["  Connect to known host, inactive port...\n"]
+      42 221 Call [sys::OutStream.print]
+      43 133 Pop [null]
+      44 162 LoadDataAddr [null]
+      45 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      46 24 LoadStr ["127.0.0.1"]
+      47 221 Call [inet::IpAddr.parse]
+      48 133 Pop [null]
+      49 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      50 162 LoadDataAddr [null]
+      51 199 LoadRefFieldU1 [inet::TcpSocketTest.addr]
+      52 9 LoadIntU2 [1234]
+      53 223 CallNative [inet::TcpSocket.connect]
+      54 144 JumpZero [63]
+      55 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      56 223 CallNative [inet::TcpSocket.finishConnect]
+      57 143 JumpNonZero [60]
+      58 221 Call [inet::TcpSocketTest.delay]
+      59 142 Jump [55]
+      60 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      61 221 Call [sys::OutStream.nl]
+      62 133 Pop [null]
+      63 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      64 221 Call [inet::TcpSocket.isClosed]
+      65 234 Assert [149]
+      66 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      67 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.in]
+      68 2 LoadI0 [null]
+      69 3 LoadI1 [null]
+      70 223 CallNative [inet::TcpSocket.read]
+      71 2 LoadI0 [null]
+      72 61 IntLt [null]
+      73 234 Assert [150]
+      74 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      75 221 Call [inet::TcpSocket.isClosed]
+      76 234 Assert [151]
+      77 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      78 24 LoadStr ["testConnectError done"]
+      79 221 Call [sys::OutStream.print]
+      80 221 Call [sys::OutStream.nl]
+      81 133 Pop [null]
+      82 226 ReturnVoid [null]
+  method inet::TcpSocketTest.delay name=delay flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["."]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 22 LoadLong [100000000L]
+      5 225 CallNativeVoid [sys::Sys.sleep]
+      6 226 ReturnVoid [null]
+  method inet::TcpSocketTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [inet::TcpSocketTest]
+      3 226 ReturnVoid [null]
+  method inet::TcpSocketTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=10
+      0 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.server]
+      1 221 Call [inet::TcpServerSocket._iInit]
+      2 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.c]
+      3 221 Call [inet::TcpSocket._iInit]
+      4 218 LoadDataInlineFieldU1 [inet::TcpSocketTest.s]
+      5 221 Call [inet::TcpSocket._iInit]
+      6 162 LoadDataAddr [null]
+      7 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.addr]
+      8 203 StoreRefFieldU1 [inet::TcpSocketTest.addr]
+      9 226 ReturnVoid [null]
+entry UdpDatagram.ir
+type inet::UdpDatagram name=UdpDatagram flags=16 id=-1 base=sys::Obj
+  slots=10 byName=10
+  method inet::UdpDatagram.getSocketAddr name=getSocketAddr flags=256 rtFlags=1 id=-1
+    ret=void params=(inet::SocketAddr) nativeId=null maxLocals=0
+    code=10
+      0 30 LoadParam1 [null]
+      1 212 LoadInlineFieldU1 [inet::SocketAddr.addr]
+      2 29 LoadParam0 [null]
+      3 199 LoadRefFieldU1 [inet::UdpDatagram.addr]
+      4 221 Call [inet::IpAddr.set]
+      5 30 LoadParam1 [null]
+      6 29 LoadParam0 [null]
+      7 181 Load32BitFieldU1 [inet::UdpDatagram.port]
+      8 176 Store16BitFieldU1 [inet::SocketAddr.port]
+      9 226 ReturnVoid [null]
+  method inet::UdpDatagram.setSocketAddr name=setSocketAddr flags=256 rtFlags=1 id=-1
+    ret=void params=(inet::SocketAddr) nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 212 LoadInlineFieldU1 [inet::SocketAddr.addr]
+      3 203 StoreRefFieldU1 [inet::UdpDatagram.addr]
+      4 29 LoadParam0 [null]
+      5 30 LoadParam1 [null]
+      6 172 Load16BitFieldU1 [inet::SocketAddr.port]
+      7 185 Store32BitFieldU1 [inet::UdpDatagram.port]
+      8 226 ReturnVoid [null]
+  field inet::UdpDatagram.addr name=addr flags=256 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.port name=port flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.buf name=buf flags=256 rtFlags=0 id=-1
+    type=byte[] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.off name=off flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.len name=len flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.scopeId name=scopeId flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpDatagram.flowinfo name=flowinfo flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::UdpDatagram._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+entry UdpSocket.ir
+type inet::UdpSocket name=UdpSocket flags=16 id=-1 base=sys::Obj
+  @javaPeer TRUE true
+  slots=15 byName=15
+  method inet::UdpSocket.maxPacketSize name=maxPacketSize flags=4416 rtFlags=1 id=-1
+    ret=int params=() nativeId=2::13 maxLocals=0
+    code=null
+  method inet::UdpSocket.idealPacketSize name=idealPacketSize flags=4416 rtFlags=1 id=-1
+    ret=int params=() nativeId=2::14 maxLocals=0
+    code=null
+  method inet::UdpSocket.open name=open flags=320 rtFlags=1 id=-1
+    ret=bool params=() nativeId=2::8 maxLocals=0
+    code=null
+  method inet::UdpSocket.bind name=bind flags=320 rtFlags=1 id=-1
+    ret=bool params=(int) nativeId=2::9 maxLocals=0
+    code=null
+  method inet::UdpSocket.join name=join flags=320 rtFlags=1 id=-1
+    ret=bool params=() nativeId=2::16 maxLocals=0
+    code=null
+  method inet::UdpSocket.send name=send flags=320 rtFlags=1 id=-1
+    ret=bool params=(inet::UdpDatagram) nativeId=2::10 maxLocals=0
+    code=null
+  method inet::UdpSocket.receive name=receive flags=320 rtFlags=1 id=-1
+    ret=bool params=(inet::UdpDatagram) nativeId=2::11 maxLocals=0
+    code=null
+  method inet::UdpSocket.isClosed name=isClosed flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [inet::UdpSocket.closed]
+      2 227 ReturnPop [null]
+  method inet::UdpSocket.close name=close flags=320 rtFlags=1 id=-1
+    ret=void params=() nativeId=2::12 maxLocals=0
+    code=null
+  field inet::UdpSocket.READ name=READ flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=inet-25648ba7-1.2.29.kit|UdpSocket.ir:28:34
+    ctorLengthArg=null
+  field inet::UdpSocket.WRITE name=WRITE flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=inet-25648ba7-1.2.29.kit|UdpSocket.ir:30:35
+    ctorLengthArg=null
+  field inet::UdpSocket.closed name=closed flags=512 rtFlags=0 id=-1
+    @javaPublic TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocket.socket name=socket flags=512 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocket.receiveAddr name=receiveAddr flags=528 rtFlags=0 id=-1
+    @javaPublic TRUE true
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method inet::UdpSocket._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 3 LoadI1 [null]
+      2 167 Store8BitFieldU1 [inet::UdpSocket.closed]
+      3 29 LoadParam0 [null]
+      4 1 LoadIM1 [null]
+      5 185 Store32BitFieldU1 [inet::UdpSocket.socket]
+      6 215 LoadParam0InlineFieldU1 [inet::UdpSocket.receiveAddr]
+      7 221 Call [inet::IpAddr._iInit]
+      8 226 ReturnVoid [null]
+entry test/UdpSocketTest.ir
+type inet::UdpSocketTest name=UdpSocketTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=11 byName=11
+  field inet::UdpSocketTest.out name=out flags=4368 rtFlags=0 id=-1
+    type=inet::UdpDatagram arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.in name=in flags=4368 rtFlags=0 id=-1
+    type=inet::UdpDatagram arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.outBuf name=outBuf flags=4368 rtFlags=0 id=-1
+    type=byte[1024] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.inBuf name=inBuf flags=4368 rtFlags=0 id=-1
+    type=byte[1024] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.s name=s flags=4368 rtFlags=0 id=-1
+    type=inet::UdpSocket arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.addr name=addr flags=4368 rtFlags=0 id=-1
+    type=inet::IpAddr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field inet::UdpSocketTest.loopback name=loopback flags=4368 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=10 loc=inet-25648ba7-1.2.29.kit|test/UdpSocketTest.ir:19:22
+  method inet::UdpSocketTest.testSocket name=testSocket flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=307
+      0 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      1 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.outBuf]
+      2 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      3 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      4 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.inBuf]
+      5 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      6 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      7 221 Call [inet::UdpSocket.isClosed]
+      8 234 Assert [36]
+      9 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      10 223 CallNative [inet::UdpSocket.open]
+      11 143 JumpNonZero [15]
+      12 2 LoadI0 [null]
+      13 234 Assert [37]
+      14 226 ReturnVoid [null]
+      15 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      16 221 Call [inet::UdpSocket.isClosed]
+      17 131 EqZero [null]
+      18 234 Assert [38]
+      19 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      20 9 LoadIntU2 [1973]
+      21 223 CallNative [inet::UdpSocket.bind]
+      22 143 JumpNonZero [26]
+      23 2 LoadI0 [null]
+      24 234 Assert [41]
+      25 226 ReturnVoid [null]
+      26 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      27 221 Call [inet::UdpSocket.isClosed]
+      28 131 EqZero [null]
+      29 234 Assert [42]
+      30 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      31 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      32 223 CallNative [inet::UdpSocket.receive]
+      33 144 JumpZero [38]
+      34 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      35 181 Load32BitFieldU1 [inet::UdpDatagram.len]
+      36 131 EqZero [null]
+      37 234 Assert [48]
+      38 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      39 9 LoadIntU2 [1024]
+      40 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      41 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      42 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      43 223 CallNative [inet::UdpSocket.receive]
+      44 131 EqZero [null]
+      45 234 Assert [51]
+      46 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      47 181 Load32BitFieldU1 [inet::UdpDatagram.len]
+      48 131 EqZero [null]
+      49 234 Assert [52]
+      50 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      51 181 Load32BitFieldU1 [inet::UdpDatagram.port]
+      52 1 LoadIM1 [null]
+      53 57 IntEq [null]
+      54 234 Assert [53]
+      55 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      56 199 LoadRefFieldU1 [inet::UdpDatagram.addr]
+      57 131 EqZero [null]
+      58 234 Assert [54]
+      59 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.addr]
+      60 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.loopback]
+      61 221 Call [inet::IpAddr.parse]
+      62 234 Assert [57]
+      63 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      64 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.addr]
+      65 203 StoreRefFieldU1 [inet::UdpDatagram.addr]
+      66 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      67 9 LoadIntU2 [1973]
+      68 185 Store32BitFieldU1 [inet::UdpDatagram.port]
+      69 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      70 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      71 2 LoadI0 [null]
+      72 8 LoadIntU1 [104]
+      73 170 Store8BitArray [null]
+      74 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      75 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      76 3 LoadI1 [null]
+      77 8 LoadIntU1 [105]
+      78 170 Store8BitArray [null]
+      79 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      80 4 LoadI2 [null]
+      81 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      82 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      83 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      84 223 CallNative [inet::UdpSocket.send]
+      85 143 JumpNonZero [89]
+      86 2 LoadI0 [null]
+      87 234 Assert [61]
+      88 226 ReturnVoid [null]
+      89 221 Call [inet::UdpSocketTest.delay]
+      90 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      91 9 LoadIntU2 [1024]
+      92 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      93 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      94 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      95 223 CallNative [inet::UdpSocket.receive]
+      96 143 JumpNonZero [100]
+      97 2 LoadI0 [null]
+      98 234 Assert [66]
+      99 226 ReturnVoid [null]
+      100 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      101 181 Load32BitFieldU1 [inet::UdpDatagram.len]
+      102 4 LoadI2 [null]
+      103 57 IntEq [null]
+      104 234 Assert [67]
+      105 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      106 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      107 2 LoadI0 [null]
+      108 166 Load8BitArray [null]
+      109 8 LoadIntU1 [104]
+      110 57 IntEq [null]
+      111 234 Assert [68]
+      112 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      113 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      114 3 LoadI1 [null]
+      115 166 Load8BitArray [null]
+      116 8 LoadIntU1 [105]
+      117 57 IntEq [null]
+      118 234 Assert [69]
+      119 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      120 181 Load32BitFieldU1 [inet::UdpDatagram.port]
+      121 9 LoadIntU2 [1973]
+      122 57 IntEq [null]
+      123 234 Assert [70]
+      124 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      125 199 LoadRefFieldU1 [inet::UdpDatagram.addr]
+      126 221 Call [inet::IpAddr.toStr]
+      127 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.loopback]
+      128 221 Call [sys::Str.equals]
+      129 234 Assert [71]
+      130 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      131 9 LoadIntU2 [1024]
+      132 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      133 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      134 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      135 223 CallNative [inet::UdpSocket.receive]
+      136 131 EqZero [null]
+      137 234 Assert [75]
+      138 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      139 181 Load32BitFieldU1 [inet::UdpDatagram.len]
+      140 131 EqZero [null]
+      141 234 Assert [76]
+      142 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      143 181 Load32BitFieldU1 [inet::UdpDatagram.port]
+      144 1 LoadIM1 [null]
+      145 57 IntEq [null]
+      146 234 Assert [77]
+      147 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      148 199 LoadRefFieldU1 [inet::UdpDatagram.addr]
+      149 131 EqZero [null]
+      150 234 Assert [78]
+      151 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      152 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      153 8 LoadIntU1 [100]
+      154 8 LoadIntU1 [120]
+      155 170 Store8BitArray [null]
+      156 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      157 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      158 8 LoadIntU1 [101]
+      159 8 LoadIntU1 [121]
+      160 170 Store8BitArray [null]
+      161 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      162 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      163 8 LoadIntU1 [102]
+      164 8 LoadIntU1 [122]
+      165 170 Store8BitArray [null]
+      166 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      167 5 LoadI3 [null]
+      168 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      169 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      170 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      171 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      172 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      173 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      174 8 LoadIntU1 [100]
+      175 185 Store32BitFieldU1 [inet::UdpDatagram.off]
+      176 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      177 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      178 223 CallNative [inet::UdpSocket.send]
+      179 143 JumpNonZero [183]
+      180 2 LoadI0 [null]
+      181 234 Assert [84]
+      182 226 ReturnVoid [null]
+      183 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      184 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.outBuf]
+      185 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      186 221 Call [inet::UdpSocketTest.delay]
+      187 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      188 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      189 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      190 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      191 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      192 8 LoadIntU1 [10]
+      193 185 Store32BitFieldU1 [inet::UdpDatagram.off]
+      194 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      195 5 LoadI3 [null]
+      196 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      197 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      198 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      199 223 CallNative [inet::UdpSocket.receive]
+      200 143 JumpNonZero [204]
+      201 2 LoadI0 [null]
+      202 234 Assert [92]
+      203 226 ReturnVoid [null]
+      204 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      205 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.inBuf]
+      206 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      207 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      208 181 Load32BitFieldU1 [inet::UdpDatagram.len]
+      209 5 LoadI3 [null]
+      210 57 IntEq [null]
+      211 234 Assert [94]
+      212 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      213 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      214 8 LoadIntU1 [10]
+      215 166 Load8BitArray [null]
+      216 8 LoadIntU1 [120]
+      217 57 IntEq [null]
+      218 234 Assert [95]
+      219 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      220 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      221 8 LoadIntU1 [11]
+      222 166 Load8BitArray [null]
+      223 8 LoadIntU1 [121]
+      224 57 IntEq [null]
+      225 234 Assert [96]
+      226 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      227 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      228 8 LoadIntU1 [12]
+      229 166 Load8BitArray [null]
+      230 8 LoadIntU1 [122]
+      231 57 IntEq [null]
+      232 234 Assert [97]
+      233 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      234 181 Load32BitFieldU1 [inet::UdpDatagram.port]
+      235 9 LoadIntU2 [1973]
+      236 57 IntEq [null]
+      237 234 Assert [98]
+      238 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      239 199 LoadRefFieldU1 [inet::UdpDatagram.addr]
+      240 221 Call [inet::IpAddr.toStr]
+      241 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.loopback]
+      242 221 Call [sys::Str.equals]
+      243 234 Assert [99]
+      244 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      245 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      246 2 LoadI0 [null]
+      247 8 LoadIntU1 [97]
+      248 170 Store8BitArray [null]
+      249 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      250 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      251 3 LoadI1 [null]
+      252 8 LoadIntU1 [98]
+      253 170 Store8BitArray [null]
+      254 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      255 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      256 4 LoadI2 [null]
+      257 8 LoadIntU1 [99]
+      258 170 Store8BitArray [null]
+      259 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      260 5 LoadI3 [null]
+      261 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      262 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      263 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      264 223 CallNative [inet::UdpSocket.send]
+      265 143 JumpNonZero [269]
+      266 2 LoadI0 [null]
+      267 234 Assert [103]
+      268 226 ReturnVoid [null]
+      269 221 Call [inet::UdpSocketTest.delay]
+      270 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      271 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      272 199 LoadRefFieldU1 [inet::UdpDatagram.buf]
+      273 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      274 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      275 8 LoadIntU1 [10]
+      276 185 Store32BitFieldU1 [inet::UdpDatagram.off]
+      277 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      278 4 LoadI2 [null]
+      279 185 Store32BitFieldU1 [inet::UdpDatagram.len]
+      280 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      281 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      282 223 CallNative [inet::UdpSocket.receive]
+      283 133 Pop [null]
+      284 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      285 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.inBuf]
+      286 203 StoreRefFieldU1 [inet::UdpDatagram.buf]
+      287 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      288 221 Call [inet::UdpSocket.isClosed]
+      289 131 EqZero [null]
+      290 234 Assert [116]
+      291 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      292 225 CallNativeVoid [inet::UdpSocket.close]
+      293 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      294 221 Call [inet::UdpSocket.isClosed]
+      295 234 Assert [118]
+      296 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      297 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      298 223 CallNative [inet::UdpSocket.send]
+      299 131 EqZero [null]
+      300 234 Assert [119]
+      301 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      302 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      303 223 CallNative [inet::UdpSocket.receive]
+      304 131 EqZero [null]
+      305 234 Assert [120]
+      306 226 ReturnVoid [null]
+  method inet::UdpSocketTest.delay name=delay flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["."]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 22 LoadLong [300000000L]
+      5 225 CallNativeVoid [sys::Sys.sleep]
+      6 226 ReturnVoid [null]
+  method inet::UdpSocketTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [inet::UdpSocketTest]
+      3 226 ReturnVoid [null]
+  method inet::UdpSocketTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=17
+      0 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.out]
+      1 221 Call [inet::UdpDatagram._iInit]
+      2 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.in]
+      3 221 Call [inet::UdpDatagram._iInit]
+      4 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.s]
+      5 221 Call [inet::UdpSocket._iInit]
+      6 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.addr]
+      7 221 Call [inet::IpAddr._iInit]
+      8 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.loopback]
+      9 8 LoadIntU1 [10]
+      10 221 Call [sys::Str._iInit]
+      11 218 LoadDataInlineFieldU1 [inet::UdpSocketTest.loopback]
+      12 24 LoadStr ["127.0.0.1"]
+      13 8 LoadIntU1 [10]
+      14 221 Call [sys::Str.copyFromStr]
+      15 133 Pop [null]
+      16 226 ReturnVoid [null]

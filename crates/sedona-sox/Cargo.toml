@@ -1,0 +1,11 @@
+[package]
+name = "sedona-sox"
+description = "Sedona Dasp/Sox/web client (Rust port of sedona.dasp, sedona.sox, sedona.web)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+libc = "0.2"
+sedona = { path = "../sedona" }
+socket2 = "0.5"

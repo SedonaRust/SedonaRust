@@ -1,0 +1,9 @@
+  ReadKits [9 kits]
+  WriteImage [$OUT/arm-double.scode] (104020 bytes)
+  +----------------------------------
+  |  Data:      9.9kb (10132 bytes)
+  |  Code:    101.6kb (104020 bytes)
+  |  Total:   111.5kb (114152 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

@@ -1,0 +1,2269 @@
+entry test/PrioBoolTest.ir
+type pricomp::PrioBoolTest name=PrioBoolTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field pricomp::PrioBoolTest.b name=b flags=4368 rtFlags=0 id=-1
+    type=pricomp::PrioritizedBool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioBoolTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=157
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      1 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      2 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      3 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      4 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      5 57 IntEq [null]
+      6 234 Assert [31]
+      7 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      8 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      9 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      10 57 IntEq [null]
+      11 234 Assert [32]
+      12 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      13 27 LoadSlot [pricomp::PrioritizedBool.in1]
+      14 3 LoadI1 [null]
+      15 221 Call [sys::Component.setBool]
+      16 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      17 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      18 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      19 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      20 3 LoadI1 [null]
+      21 57 IntEq [null]
+      22 234 Assert [42]
+      23 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      24 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      25 3 LoadI1 [null]
+      26 57 IntEq [null]
+      27 234 Assert [43]
+      28 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      29 27 LoadSlot [pricomp::PrioritizedBool.in1]
+      30 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      31 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      32 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      33 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      34 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      35 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      36 57 IntEq [null]
+      37 234 Assert [48]
+      38 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      39 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      40 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      41 57 IntEq [null]
+      42 234 Assert [49]
+      43 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      44 27 LoadSlot [pricomp::PrioritizedBool.in16]
+      45 2 LoadI0 [null]
+      46 221 Call [sys::Component.setBool]
+      47 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      48 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      49 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      50 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      51 131 EqZero [null]
+      52 234 Assert [54]
+      53 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      54 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      55 8 LoadIntU1 [16]
+      56 57 IntEq [null]
+      57 234 Assert [55]
+      58 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      59 27 LoadSlot [pricomp::PrioritizedBool.in9]
+      60 3 LoadI1 [null]
+      61 221 Call [sys::Component.setBool]
+      62 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      63 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      64 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      65 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      66 3 LoadI1 [null]
+      67 57 IntEq [null]
+      68 234 Assert [60]
+      69 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      70 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      71 8 LoadIntU1 [9]
+      72 57 IntEq [null]
+      73 234 Assert [61]
+      74 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      75 27 LoadSlot [pricomp::PrioritizedBool.in9]
+      76 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      77 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      78 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      79 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      80 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      81 131 EqZero [null]
+      82 234 Assert [66]
+      83 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      84 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      85 8 LoadIntU1 [16]
+      86 57 IntEq [null]
+      87 234 Assert [67]
+      88 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      89 27 LoadSlot [pricomp::PrioritizedBool.in16]
+      90 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      91 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      92 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      93 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      94 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      95 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      96 57 IntEq [null]
+      97 234 Assert [72]
+      98 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      99 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      100 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      101 57 IntEq [null]
+      102 234 Assert [73]
+      103 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      104 222 CallVirtual [pricomp::PrioritizedBool.emergencySetActive]
+      105 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      106 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      107 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      108 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      109 3 LoadI1 [null]
+      110 57 IntEq [null]
+      111 234 Assert [83]
+      112 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      113 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      114 3 LoadI1 [null]
+      115 57 IntEq [null]
+      116 234 Assert [84]
+      117 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      118 222 CallVirtual [pricomp::PrioritizedBool.emergencySetInactive]
+      119 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      120 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      121 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      122 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      123 131 EqZero [null]
+      124 234 Assert [88]
+      125 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      126 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      127 3 LoadI1 [null]
+      128 57 IntEq [null]
+      129 234 Assert [89]
+      130 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      131 222 CallVirtual [pricomp::PrioritizedBool.emergencyAuto]
+      132 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      133 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      134 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      135 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      136 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      137 57 IntEq [null]
+      138 234 Assert [94]
+      139 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      140 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      141 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      142 57 IntEq [null]
+      143 234 Assert [95]
+      144 3 LoadI1 [null]
+      145 9 LoadIntU2 [1000]
+      146 221 Call [pricomp::PrioBoolTest.verifyManualSet]
+      147 3 LoadI1 [null]
+      148 2 LoadI0 [null]
+      149 221 Call [pricomp::PrioBoolTest.verifyManualSet]
+      150 2 LoadI0 [null]
+      151 9 LoadIntU2 [1000]
+      152 221 Call [pricomp::PrioBoolTest.verifyManualSet]
+      153 2 LoadI0 [null]
+      154 2 LoadI0 [null]
+      155 221 Call [pricomp::PrioBoolTest.verifyManualSet]
+      156 226 ReturnVoid [null]
+  method pricomp::PrioBoolTest.verifyManualSet name=verifyManualSet flags=4352 rtFlags=1 id=-1
+    ret=void params=(bool,int) nativeId=null maxLocals=2
+    code=94
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["  Testing manual set "]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      5 29 LoadParam0 [null]
+      6 144 JumpZero [9]
+      7 24 LoadStr ["active"]
+      8 142 Jump [10]
+      9 24 LoadStr ["inactive"]
+      10 221 Call [sys::OutStream.print]
+      11 133 Pop [null]
+      12 30 LoadParam1 [null]
+      13 143 JumpNonZero [19]
+      14 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      15 24 LoadStr [" ended by manualAuto action\n"]
+      16 221 Call [sys::OutStream.print]
+      17 133 Pop [null]
+      18 142 Jump [27]
+      19 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      20 24 LoadStr [" for "]
+      21 221 Call [sys::OutStream.print]
+      22 30 LoadParam1 [null]
+      23 221 Call [sys::OutStream.printInt]
+      24 24 LoadStr [" ms\n"]
+      25 221 Call [sys::OutStream.print]
+      26 133 Pop [null]
+      27 29 LoadParam0 [null]
+      28 144 JumpZero [33]
+      29 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      30 30 LoadParam1 [null]
+      31 222 CallVirtual [pricomp::PrioritizedBool.manualSetActive]
+      32 142 Jump [36]
+      33 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      34 30 LoadParam1 [null]
+      35 222 CallVirtual [pricomp::PrioritizedBool.manualSetInactive]
+      36 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      37 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      38 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      39 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      40 29 LoadParam0 [null]
+      41 57 IntEq [null]
+      42 234 Assert [127]
+      43 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      44 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      45 8 LoadIntU1 [8]
+      46 57 IntEq [null]
+      47 234 Assert [128]
+      48 30 LoadParam1 [null]
+      49 143 JumpNonZero [55]
+      50 224 CallNativeWide [sys::Sys.ticks]
+      51 22 LoadLong [2000000000L]
+      52 86 LongAdd [null]
+      53 56 StoreLocalWide [0]
+      54 142 Jump [58]
+      55 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      56 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      57 56 StoreLocalWide [0]
+      58 224 CallNativeWide [sys::Sys.ticks]
+      59 46 LoadLocalWide [0]
+      60 82 LongLtEq [null]
+      61 144 JumpZero [77]
+      62 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      63 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      64 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      65 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      66 29 LoadParam0 [null]
+      67 57 IntEq [null]
+      68 234 Assert [140]
+      69 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      70 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      71 8 LoadIntU1 [8]
+      72 57 IntEq [null]
+      73 234 Assert [141]
+      74 22 LoadLong [100000000L]
+      75 225 CallNativeVoid [sys::Sys.sleep]
+      76 142 Jump [58]
+      77 30 LoadParam1 [null]
+      78 143 JumpNonZero [81]
+      79 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      80 222 CallVirtual [pricomp::PrioritizedBool.manualAuto]
+      81 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      82 222 CallVirtual [pricomp::PrioritizedBool.execute]
+      83 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      84 163 Load8BitFieldU1 [pricomp::PrioritizedBool.out]
+      85 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      86 57 IntEq [null]
+      87 234 Assert [153]
+      88 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      89 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      90 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      91 57 IntEq [null]
+      92 234 Assert [154]
+      93 226 ReturnVoid [null]
+  method pricomp::PrioBoolTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioBoolTest]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioBoolTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioBoolTest.b]
+      1 221 Call [pricomp::PrioritizedBool._iInit]
+      2 226 ReturnVoid [null]
+entry test/PrioFloatTest.ir
+type pricomp::PrioFloatTest name=PrioFloatTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field pricomp::PrioFloatTest.f name=f flags=4368 rtFlags=0 id=-1
+    type=pricomp::PrioritizedFloat arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioFloatTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=146
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      1 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      2 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      3 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      4 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      5 95 FloatEq [null]
+      6 234 Assert [33]
+      7 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      8 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      9 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      10 57 IntEq [null]
+      11 234 Assert [34]
+      12 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      13 27 LoadSlot [pricomp::PrioritizedFloat.in1]
+      14 13 LoadF1 [null]
+      15 221 Call [sys::Component.setFloat]
+      16 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      17 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      18 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      19 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      20 13 LoadF1 [null]
+      21 95 FloatEq [null]
+      22 234 Assert [44]
+      23 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      24 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      25 3 LoadI1 [null]
+      26 57 IntEq [null]
+      27 234 Assert [45]
+      28 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      29 27 LoadSlot [pricomp::PrioritizedFloat.in1]
+      30 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      31 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      32 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      33 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      34 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      35 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      36 95 FloatEq [null]
+      37 234 Assert [50]
+      38 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      39 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      40 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      41 57 IntEq [null]
+      42 234 Assert [51]
+      43 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      44 27 LoadSlot [pricomp::PrioritizedFloat.in16]
+      45 8 LoadIntU1 [16]
+      46 117 IntToFloat [null]
+      47 221 Call [sys::Component.setFloat]
+      48 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      49 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      50 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      51 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      52 8 LoadIntU1 [16]
+      53 117 IntToFloat [null]
+      54 95 FloatEq [null]
+      55 234 Assert [56]
+      56 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      57 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      58 8 LoadIntU1 [16]
+      59 57 IntEq [null]
+      60 234 Assert [57]
+      61 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      62 27 LoadSlot [pricomp::PrioritizedFloat.in9]
+      63 8 LoadIntU1 [9]
+      64 117 IntToFloat [null]
+      65 221 Call [sys::Component.setFloat]
+      66 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      67 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      68 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      69 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      70 8 LoadIntU1 [9]
+      71 117 IntToFloat [null]
+      72 95 FloatEq [null]
+      73 234 Assert [62]
+      74 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      75 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      76 8 LoadIntU1 [9]
+      77 57 IntEq [null]
+      78 234 Assert [63]
+      79 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      80 27 LoadSlot [pricomp::PrioritizedFloat.in9]
+      81 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      82 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      83 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      84 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      85 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      86 8 LoadIntU1 [16]
+      87 117 IntToFloat [null]
+      88 95 FloatEq [null]
+      89 234 Assert [68]
+      90 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      91 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      92 8 LoadIntU1 [16]
+      93 57 IntEq [null]
+      94 234 Assert [69]
+      95 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      96 27 LoadSlot [pricomp::PrioritizedFloat.in16]
+      97 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      98 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      99 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      100 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      101 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      102 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      103 95 FloatEq [null]
+      104 234 Assert [74]
+      105 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      106 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      107 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      108 57 IntEq [null]
+      109 234 Assert [75]
+      110 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      111 21 LoadFloat [1.5F]
+      112 222 CallVirtual [pricomp::PrioritizedFloat.emergencySet]
+      113 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      114 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      115 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      116 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      117 21 LoadFloat [1.5F]
+      118 95 FloatEq [null]
+      119 234 Assert [85]
+      120 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      121 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      122 3 LoadI1 [null]
+      123 57 IntEq [null]
+      124 234 Assert [86]
+      125 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      126 222 CallVirtual [pricomp::PrioritizedFloat.emergencyAuto]
+      127 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      128 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      129 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      130 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      131 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      132 95 FloatEq [null]
+      133 234 Assert [91]
+      134 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      135 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      136 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      137 57 IntEq [null]
+      138 234 Assert [92]
+      139 21 LoadFloat [8.5F]
+      140 9 LoadIntU2 [1000]
+      141 221 Call [pricomp::PrioFloatTest.verifyManualSet]
+      142 21 LoadFloat [8.5F]
+      143 2 LoadI0 [null]
+      144 221 Call [pricomp::PrioFloatTest.verifyManualSet]
+      145 226 ReturnVoid [null]
+  method pricomp::PrioFloatTest.verifyManualSet name=verifyManualSet flags=4352 rtFlags=1 id=-1
+    ret=void params=(float,int) nativeId=null maxLocals=5
+    code=92
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["  Testing manual set to "]
+      2 221 Call [sys::OutStream.print]
+      3 229 LoadParam0Call [sys::OutStream.printFloat]
+      4 133 Pop [null]
+      5 30 LoadParam1 [null]
+      6 143 JumpNonZero [12]
+      7 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      8 24 LoadStr [" ended by manualAuto action\n"]
+      9 221 Call [sys::OutStream.print]
+      10 133 Pop [null]
+      11 142 Jump [20]
+      12 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      13 24 LoadStr [" for "]
+      14 221 Call [sys::OutStream.print]
+      15 30 LoadParam1 [null]
+      16 221 Call [sys::OutStream.printInt]
+      17 24 LoadStr [" ms\n"]
+      18 221 Call [sys::OutStream.print]
+      19 133 Pop [null]
+      20 29 LoadParam0 [null]
+      21 223 CallNative [sys::Sys.floatToBits]
+      22 47 StoreLocal0 [null]
+      23 37 LoadLocal0 [null]
+      24 118 IntToLong [long]
+      25 8 LoadIntU1 [32]
+      26 93 LongShiftL [null]
+      27 30 LoadParam1 [null]
+      28 118 IntToLong [long]
+      29 88 LongOr [null]
+      30 56 StoreLocalWide [1]
+      31 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      32 46 LoadLocalWide [1]
+      33 222 CallVirtual [pricomp::PrioritizedFloat.manualSet]
+      34 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      35 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      36 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      37 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      38 29 LoadParam0 [null]
+      39 95 FloatEq [null]
+      40 234 Assert [118]
+      41 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      42 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      43 8 LoadIntU1 [8]
+      44 57 IntEq [null]
+      45 234 Assert [119]
+      46 30 LoadParam1 [null]
+      47 143 JumpNonZero [53]
+      48 224 CallNativeWide [sys::Sys.ticks]
+      49 22 LoadLong [2000000000L]
+      50 86 LongAdd [null]
+      51 56 StoreLocalWide [3]
+      52 142 Jump [56]
+      53 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      54 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      55 56 StoreLocalWide [3]
+      56 224 CallNativeWide [sys::Sys.ticks]
+      57 46 LoadLocalWide [3]
+      58 82 LongLtEq [null]
+      59 144 JumpZero [75]
+      60 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      61 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      62 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      63 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      64 29 LoadParam0 [null]
+      65 95 FloatEq [null]
+      66 234 Assert [131]
+      67 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      68 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      69 8 LoadIntU1 [8]
+      70 57 IntEq [null]
+      71 234 Assert [132]
+      72 22 LoadLong [100000000L]
+      73 225 CallNativeVoid [sys::Sys.sleep]
+      74 142 Jump [56]
+      75 30 LoadParam1 [null]
+      76 143 JumpNonZero [79]
+      77 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      78 222 CallVirtual [pricomp::PrioritizedFloat.manualAuto]
+      79 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      80 222 CallVirtual [pricomp::PrioritizedFloat.execute]
+      81 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      82 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.out]
+      83 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      84 95 FloatEq [null]
+      85 234 Assert [144]
+      86 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      87 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      88 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      89 57 IntEq [null]
+      90 234 Assert [145]
+      91 226 ReturnVoid [null]
+  method pricomp::PrioFloatTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioFloatTest]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioFloatTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioFloatTest.f]
+      1 221 Call [pricomp::PrioritizedFloat._iInit]
+      2 226 ReturnVoid [null]
+entry test/PrioIntTest.ir
+type pricomp::PrioIntTest name=PrioIntTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field pricomp::PrioIntTest.f name=f flags=4368 rtFlags=0 id=-1
+    type=pricomp::PrioritizedInt arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioIntTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=141
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      1 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      2 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      3 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      4 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      5 57 IntEq [null]
+      6 234 Assert [32]
+      7 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      8 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      9 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      10 57 IntEq [null]
+      11 234 Assert [33]
+      12 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      13 27 LoadSlot [pricomp::PrioritizedInt.in1]
+      14 3 LoadI1 [null]
+      15 221 Call [sys::Component.setInt]
+      16 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      17 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      18 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      19 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      20 3 LoadI1 [null]
+      21 57 IntEq [null]
+      22 234 Assert [43]
+      23 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      24 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      25 3 LoadI1 [null]
+      26 57 IntEq [null]
+      27 234 Assert [44]
+      28 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      29 27 LoadSlot [pricomp::PrioritizedInt.in1]
+      30 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      31 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      32 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      33 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      34 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      35 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      36 57 IntEq [null]
+      37 234 Assert [49]
+      38 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      39 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      40 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      41 57 IntEq [null]
+      42 234 Assert [50]
+      43 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      44 27 LoadSlot [pricomp::PrioritizedInt.in16]
+      45 8 LoadIntU1 [16]
+      46 221 Call [sys::Component.setInt]
+      47 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      48 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      49 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      50 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      51 8 LoadIntU1 [16]
+      52 57 IntEq [null]
+      53 234 Assert [55]
+      54 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      55 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      56 8 LoadIntU1 [16]
+      57 57 IntEq [null]
+      58 234 Assert [56]
+      59 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      60 27 LoadSlot [pricomp::PrioritizedInt.in9]
+      61 8 LoadIntU1 [9]
+      62 221 Call [sys::Component.setInt]
+      63 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      64 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      65 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      66 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      67 8 LoadIntU1 [9]
+      68 57 IntEq [null]
+      69 234 Assert [61]
+      70 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      71 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      72 8 LoadIntU1 [9]
+      73 57 IntEq [null]
+      74 234 Assert [62]
+      75 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      76 27 LoadSlot [pricomp::PrioritizedInt.in9]
+      77 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      78 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      79 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      80 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      81 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      82 8 LoadIntU1 [16]
+      83 57 IntEq [null]
+      84 234 Assert [67]
+      85 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      86 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      87 8 LoadIntU1 [16]
+      88 57 IntEq [null]
+      89 234 Assert [68]
+      90 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      91 27 LoadSlot [pricomp::PrioritizedInt.in16]
+      92 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      93 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      94 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      95 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      96 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      97 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      98 57 IntEq [null]
+      99 234 Assert [73]
+      100 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      101 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      102 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      103 57 IntEq [null]
+      104 234 Assert [74]
+      105 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      106 3 LoadI1 [null]
+      107 222 CallVirtual [pricomp::PrioritizedInt.emergencySet]
+      108 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      109 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      110 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      111 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      112 3 LoadI1 [null]
+      113 57 IntEq [null]
+      114 234 Assert [84]
+      115 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      116 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      117 3 LoadI1 [null]
+      118 57 IntEq [null]
+      119 234 Assert [85]
+      120 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      121 222 CallVirtual [pricomp::PrioritizedInt.emergencyAuto]
+      122 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      123 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      124 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      125 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      126 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      127 57 IntEq [null]
+      128 234 Assert [90]
+      129 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      130 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      131 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      132 57 IntEq [null]
+      133 234 Assert [91]
+      134 8 LoadIntU1 [8]
+      135 9 LoadIntU2 [1000]
+      136 221 Call [pricomp::PrioIntTest.verifyManualSet]
+      137 8 LoadIntU1 [8]
+      138 2 LoadI0 [null]
+      139 221 Call [pricomp::PrioIntTest.verifyManualSet]
+      140 226 ReturnVoid [null]
+  method pricomp::PrioIntTest.verifyManualSet name=verifyManualSet flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,int) nativeId=null maxLocals=4
+    code=89
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["  Testing manual set to "]
+      2 221 Call [sys::OutStream.print]
+      3 229 LoadParam0Call [sys::OutStream.printInt]
+      4 133 Pop [null]
+      5 30 LoadParam1 [null]
+      6 143 JumpNonZero [12]
+      7 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      8 24 LoadStr [" ended by manualAuto action\n"]
+      9 221 Call [sys::OutStream.print]
+      10 133 Pop [null]
+      11 142 Jump [20]
+      12 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      13 24 LoadStr [" for "]
+      14 221 Call [sys::OutStream.print]
+      15 30 LoadParam1 [null]
+      16 221 Call [sys::OutStream.printInt]
+      17 24 LoadStr [" ms\n"]
+      18 221 Call [sys::OutStream.print]
+      19 133 Pop [null]
+      20 29 LoadParam0 [null]
+      21 118 IntToLong [long]
+      22 8 LoadIntU1 [32]
+      23 93 LongShiftL [null]
+      24 30 LoadParam1 [null]
+      25 118 IntToLong [long]
+      26 88 LongOr [null]
+      27 56 StoreLocalWide [0]
+      28 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      29 46 LoadLocalWide [0]
+      30 222 CallVirtual [pricomp::PrioritizedInt.manualSet]
+      31 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      32 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      33 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      34 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      35 29 LoadParam0 [null]
+      36 57 IntEq [null]
+      37 234 Assert [115]
+      38 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      39 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      40 8 LoadIntU1 [8]
+      41 57 IntEq [null]
+      42 234 Assert [116]
+      43 30 LoadParam1 [null]
+      44 143 JumpNonZero [50]
+      45 224 CallNativeWide [sys::Sys.ticks]
+      46 22 LoadLong [2000000000L]
+      47 86 LongAdd [null]
+      48 56 StoreLocalWide [2]
+      49 142 Jump [53]
+      50 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      51 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      52 56 StoreLocalWide [2]
+      53 224 CallNativeWide [sys::Sys.ticks]
+      54 46 LoadLocalWide [2]
+      55 82 LongLtEq [null]
+      56 144 JumpZero [72]
+      57 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      58 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      59 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      60 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      61 29 LoadParam0 [null]
+      62 57 IntEq [null]
+      63 234 Assert [128]
+      64 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      65 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      66 8 LoadIntU1 [8]
+      67 57 IntEq [null]
+      68 234 Assert [129]
+      69 22 LoadLong [100000000L]
+      70 225 CallNativeVoid [sys::Sys.sleep]
+      71 142 Jump [53]
+      72 30 LoadParam1 [null]
+      73 143 JumpNonZero [76]
+      74 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      75 222 CallVirtual [pricomp::PrioritizedInt.manualAuto]
+      76 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      77 222 CallVirtual [pricomp::PrioritizedInt.execute]
+      78 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      79 181 Load32BitFieldU1 [pricomp::PrioritizedInt.out]
+      80 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      81 57 IntEq [null]
+      82 234 Assert [141]
+      83 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      84 181 Load32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      85 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      86 57 IntEq [null]
+      87 234 Assert [142]
+      88 226 ReturnVoid [null]
+  method pricomp::PrioIntTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioIntTest]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioIntTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [pricomp::PrioIntTest.f]
+      1 221 Call [pricomp::PrioritizedInt._iInit]
+      2 226 ReturnVoid [null]
+entry Prioritized.ir
+type pricomp::Prioritized name=Prioritized flags=17 id=-1 base=sys::Component
+  slots=6 byName=6
+  field pricomp::Prioritized.FB_LEVEL name=FB_LEVEL flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=17 loc=pricomp-b5cd6698-1.2.29.kit|Prioritized.ir:4:38
+    ctorLengthArg=null
+  field pricomp::Prioritized.sourceLevel name=sourceLevel flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @range sedona.Str "in0, emergency, in2, in3, in4, in5, in6, in7, override, in9, in10, in11, in12, in13, in14, in15, in16, fallback"
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::Prioritized.overrideExpTime name=overrideExpTime flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @unit sedona.Str "nanosecond"
+    @readonly TRUE true
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::Prioritized.srcLevelStr name=srcLevelStr flags=4364 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=Literal id=9 type=sys::Str code="in0, emergency, in2, in3, in4, in5, in6, in7, override, in9, in10, in11, in12, in13, in14, in15, in16, fallback" loc=pricomp-b5cd6698-1.2.29.kit|Prioritized.ir:16:46
+    ctorLengthArg=null
+  method pricomp::Prioritized.setToDefault name=setToDefault flags=8576 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=38
+      0 30 LoadParam1 [null]
+      1 208 LoadConstFieldU1 [sys::Slot.type]
+      2 163 Load8BitFieldU1 [sys::Type.id]
+      3 3 LoadI1 [null]
+      4 67 IntSub [null]
+      5 235 Switch [7,12,12,12,17,22,27,32]
+      6 142 Jump [37]
+      7 29 LoadParam0 [null]
+      8 30 LoadParam1 [null]
+      9 17 LoadNullBool [null]
+      10 221 Call [sys::Component.setBool]
+      11 142 Jump [37]
+      12 29 LoadParam0 [null]
+      13 30 LoadParam1 [null]
+      14 28 LoadDefine [sys::Sys.minInt]
+      15 221 Call [sys::Component.setInt]
+      16 142 Jump [37]
+      17 29 LoadParam0 [null]
+      18 30 LoadParam1 [null]
+      19 28 LoadDefine [sys::Sys.minLong]
+      20 221 Call [sys::Component.setLong]
+      21 142 Jump [37]
+      22 29 LoadParam0 [null]
+      23 30 LoadParam1 [null]
+      24 18 LoadNullFloat [null]
+      25 221 Call [sys::Component.setFloat]
+      26 142 Jump [37]
+      27 29 LoadParam0 [null]
+      28 30 LoadParam1 [null]
+      29 19 LoadNullDouble [null]
+      30 221 Call [sys::Component.setDouble]
+      31 142 Jump [37]
+      32 29 LoadParam0 [null]
+      33 30 LoadParam1 [null]
+      34 223 CallNative [sys::Component.getBuf]
+      35 221 Call [sys::Buf.clear]
+      36 142 Jump [37]
+      37 226 ReturnVoid [null]
+  method pricomp::Prioritized._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::Prioritized]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pricomp::Prioritized]
+      5 29 LoadParam0 [null]
+      6 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      7 185 Store32BitFieldU1 [pricomp::Prioritized.sourceLevel]
+      8 29 LoadParam0 [null]
+      9 10 LoadL0 [null]
+      10 194 Store64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      11 226 ReturnVoid [null]
+entry PrioritizedBool.ir
+type pricomp::PrioritizedBool name=PrioritizedBool flags=16 id=-1 base=pricomp::Prioritized
+  slots=32 byName=32
+  field pricomp::PrioritizedBool.NULLVAL name=NULLVAL flags=4364 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=Literal id=8 type=bool code=null loc=pricomp-b5cd6698-1.2.29.kit|PrioritizedBool.ir:4:38
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in5 name=in5 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in6 name=in6 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in7 name=in7 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in8 name=in8 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in9 name=in9 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in10 name=in10 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in11 name=in11 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in12 name=in12 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in13 name=in13 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in14 name=in14 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in15 name=in15 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.in16 name=in16 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.fallback name=fallback flags=1280 rtFlags=2 id=-1
+    @summary sedona.Bool false
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.minActiveTime name=minActiveTime flags=1280 rtFlags=2 id=-1
+    @summary sedona.Bool false
+    @unit sedona.Str "millisecond"
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.minInactiveTime name=minInactiveTime flags=1280 rtFlags=2 id=-1
+    @summary sedona.Bool false
+    @unit sedona.Str "millisecond"
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioritizedBool.emergencySetActive name=emergencySetActive flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in1]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.emergencySetInactive name=emergencySetInactive flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in1]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.emergencyAuto name=emergencyAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in1]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.manualSetActive name=manualSetActive flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=2
+    code=22
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in8]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 30 LoadParam1 [null]
+      5 118 IntToLong [long]
+      6 22 LoadLong [1000000L]
+      7 83 LongMul [null]
+      8 56 StoreLocalWide [0]
+      9 46 LoadLocalWide [0]
+      10 10 LoadL0 [null]
+      11 79 LongGt [null]
+      12 144 JumpZero [17]
+      13 46 LoadLocalWide [0]
+      14 224 CallNativeWide [sys::Sys.ticks]
+      15 86 LongAdd [null]
+      16 56 StoreLocalWide [0]
+      17 29 LoadParam0 [null]
+      18 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      19 46 LoadLocalWide [0]
+      20 221 Call [sys::Component.setLong]
+      21 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.manualSetInactive name=manualSetInactive flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=2
+    code=22
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in8]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 30 LoadParam1 [null]
+      5 118 IntToLong [long]
+      6 22 LoadLong [1000000L]
+      7 83 LongMul [null]
+      8 56 StoreLocalWide [0]
+      9 46 LoadLocalWide [0]
+      10 10 LoadL0 [null]
+      11 79 LongGt [null]
+      12 144 JumpZero [17]
+      13 46 LoadLocalWide [0]
+      14 224 CallNativeWide [sys::Sys.ticks]
+      15 86 LongAdd [null]
+      16 56 StoreLocalWide [0]
+      17 29 LoadParam0 [null]
+      18 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      19 46 LoadLocalWide [0]
+      20 221 Call [sys::Component.setLong]
+      21 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.manualAuto name=manualAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedBool.in8]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      5 10 LoadL0 [null]
+      6 221 Call [sys::Component.setLong]
+      7 226 ReturnVoid [null]
+  method pricomp::PrioritizedBool.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=273
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [pricomp::PrioritizedBool.fallback]
+      2 47 StoreLocal0 [null]
+      3 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      4 48 StoreLocal1 [null]
+      5 29 LoadParam0 [null]
+      6 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      7 10 LoadL0 [null]
+      8 79 LongGt [null]
+      9 144 JumpZero [17]
+      10 224 CallNativeWide [sys::Sys.ticks]
+      11 29 LoadParam0 [null]
+      12 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      13 79 LongGt [null]
+      14 144 JumpZero [17]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [pricomp::PrioritizedBool.manualAuto]
+      17 29 LoadParam0 [null]
+      18 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      19 10 LoadL0 [null]
+      20 79 LongGt [null]
+      21 144 JumpZero [30]
+      22 224 CallNativeWide [sys::Sys.ticks]
+      23 29 LoadParam0 [null]
+      24 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      25 79 LongGt [null]
+      26 144 JumpZero [30]
+      27 29 LoadParam0 [null]
+      28 10 LoadL0 [null]
+      29 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      30 29 LoadParam0 [null]
+      31 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      32 10 LoadL0 [null]
+      33 79 LongGt [null]
+      34 144 JumpZero [43]
+      35 224 CallNativeWide [sys::Sys.ticks]
+      36 29 LoadParam0 [null]
+      37 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      38 79 LongGt [null]
+      39 144 JumpZero [43]
+      40 29 LoadParam0 [null]
+      41 10 LoadL0 [null]
+      42 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      43 29 LoadParam0 [null]
+      44 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      45 10 LoadL0 [null]
+      46 77 LongEq [null]
+      47 144 JumpZero [56]
+      48 29 LoadParam0 [null]
+      49 190 Load64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      50 10 LoadL0 [null]
+      51 77 LongEq [null]
+      52 144 JumpZero [56]
+      53 29 LoadParam0 [null]
+      54 27 LoadSlot [pricomp::PrioritizedBool.in6]
+      55 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      56 29 LoadParam0 [null]
+      57 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in1]
+      58 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      59 150 JumpIntEq [66]
+      60 29 LoadParam0 [null]
+      61 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in1]
+      62 47 StoreLocal0 [null]
+      63 3 LoadI1 [null]
+      64 48 StoreLocal1 [null]
+      65 142 Jump [215]
+      66 29 LoadParam0 [null]
+      67 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in2]
+      68 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      69 150 JumpIntEq [76]
+      70 29 LoadParam0 [null]
+      71 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in2]
+      72 47 StoreLocal0 [null]
+      73 4 LoadI2 [null]
+      74 48 StoreLocal1 [null]
+      75 142 Jump [215]
+      76 29 LoadParam0 [null]
+      77 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in3]
+      78 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      79 150 JumpIntEq [86]
+      80 29 LoadParam0 [null]
+      81 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in3]
+      82 47 StoreLocal0 [null]
+      83 5 LoadI3 [null]
+      84 48 StoreLocal1 [null]
+      85 142 Jump [215]
+      86 29 LoadParam0 [null]
+      87 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in4]
+      88 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      89 150 JumpIntEq [96]
+      90 29 LoadParam0 [null]
+      91 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in4]
+      92 47 StoreLocal0 [null]
+      93 6 LoadI4 [null]
+      94 48 StoreLocal1 [null]
+      95 142 Jump [215]
+      96 29 LoadParam0 [null]
+      97 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in5]
+      98 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      99 150 JumpIntEq [106]
+      100 29 LoadParam0 [null]
+      101 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in5]
+      102 47 StoreLocal0 [null]
+      103 7 LoadI5 [null]
+      104 48 StoreLocal1 [null]
+      105 142 Jump [215]
+      106 29 LoadParam0 [null]
+      107 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in6]
+      108 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      109 150 JumpIntEq [116]
+      110 29 LoadParam0 [null]
+      111 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in6]
+      112 47 StoreLocal0 [null]
+      113 8 LoadIntU1 [6]
+      114 48 StoreLocal1 [null]
+      115 142 Jump [215]
+      116 29 LoadParam0 [null]
+      117 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in7]
+      118 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      119 150 JumpIntEq [126]
+      120 29 LoadParam0 [null]
+      121 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in7]
+      122 47 StoreLocal0 [null]
+      123 8 LoadIntU1 [7]
+      124 48 StoreLocal1 [null]
+      125 142 Jump [215]
+      126 29 LoadParam0 [null]
+      127 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in8]
+      128 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      129 150 JumpIntEq [136]
+      130 29 LoadParam0 [null]
+      131 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in8]
+      132 47 StoreLocal0 [null]
+      133 8 LoadIntU1 [8]
+      134 48 StoreLocal1 [null]
+      135 142 Jump [215]
+      136 29 LoadParam0 [null]
+      137 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in9]
+      138 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      139 150 JumpIntEq [146]
+      140 29 LoadParam0 [null]
+      141 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in9]
+      142 47 StoreLocal0 [null]
+      143 8 LoadIntU1 [9]
+      144 48 StoreLocal1 [null]
+      145 142 Jump [215]
+      146 29 LoadParam0 [null]
+      147 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in10]
+      148 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      149 150 JumpIntEq [156]
+      150 29 LoadParam0 [null]
+      151 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in10]
+      152 47 StoreLocal0 [null]
+      153 8 LoadIntU1 [10]
+      154 48 StoreLocal1 [null]
+      155 142 Jump [215]
+      156 29 LoadParam0 [null]
+      157 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in11]
+      158 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      159 150 JumpIntEq [166]
+      160 29 LoadParam0 [null]
+      161 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in11]
+      162 47 StoreLocal0 [null]
+      163 8 LoadIntU1 [11]
+      164 48 StoreLocal1 [null]
+      165 142 Jump [215]
+      166 29 LoadParam0 [null]
+      167 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in12]
+      168 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      169 150 JumpIntEq [176]
+      170 29 LoadParam0 [null]
+      171 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in12]
+      172 47 StoreLocal0 [null]
+      173 8 LoadIntU1 [12]
+      174 48 StoreLocal1 [null]
+      175 142 Jump [215]
+      176 29 LoadParam0 [null]
+      177 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in13]
+      178 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      179 150 JumpIntEq [186]
+      180 29 LoadParam0 [null]
+      181 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in13]
+      182 47 StoreLocal0 [null]
+      183 8 LoadIntU1 [13]
+      184 48 StoreLocal1 [null]
+      185 142 Jump [215]
+      186 29 LoadParam0 [null]
+      187 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in14]
+      188 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      189 150 JumpIntEq [196]
+      190 29 LoadParam0 [null]
+      191 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in14]
+      192 47 StoreLocal0 [null]
+      193 8 LoadIntU1 [14]
+      194 48 StoreLocal1 [null]
+      195 142 Jump [215]
+      196 29 LoadParam0 [null]
+      197 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in15]
+      198 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      199 150 JumpIntEq [206]
+      200 29 LoadParam0 [null]
+      201 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in15]
+      202 47 StoreLocal0 [null]
+      203 8 LoadIntU1 [15]
+      204 48 StoreLocal1 [null]
+      205 142 Jump [215]
+      206 29 LoadParam0 [null]
+      207 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in16]
+      208 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      209 150 JumpIntEq [215]
+      210 29 LoadParam0 [null]
+      211 163 Load8BitFieldU1 [pricomp::PrioritizedBool.in16]
+      212 47 StoreLocal0 [null]
+      213 8 LoadIntU1 [16]
+      214 48 StoreLocal1 [null]
+      215 37 LoadLocal0 [null]
+      216 29 LoadParam0 [null]
+      217 163 Load8BitFieldU1 [pricomp::PrioritizedBool.prevOut]
+      218 150 JumpIntEq [264]
+      219 37 LoadLocal0 [null]
+      220 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      221 150 JumpIntEq [261]
+      222 37 LoadLocal0 [null]
+      223 144 JumpZero [242]
+      224 29 LoadParam0 [null]
+      225 181 Load32BitFieldU1 [pricomp::PrioritizedBool.minActiveTime]
+      226 2 LoadI0 [null]
+      227 155 JumpIntLtEq [242]
+      228 29 LoadParam0 [null]
+      229 27 LoadSlot [pricomp::PrioritizedBool.in6]
+      230 3 LoadI1 [null]
+      231 221 Call [sys::Component.setBool]
+      232 29 LoadParam0 [null]
+      233 224 CallNativeWide [sys::Sys.ticks]
+      234 29 LoadParam0 [null]
+      235 181 Load32BitFieldU1 [pricomp::PrioritizedBool.minActiveTime]
+      236 118 IntToLong [long]
+      237 22 LoadLong [1000000L]
+      238 83 LongMul [null]
+      239 86 LongAdd [null]
+      240 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      241 142 Jump [261]
+      242 37 LoadLocal0 [null]
+      243 143 JumpNonZero [261]
+      244 29 LoadParam0 [null]
+      245 181 Load32BitFieldU1 [pricomp::PrioritizedBool.minInactiveTime]
+      246 2 LoadI0 [null]
+      247 155 JumpIntLtEq [261]
+      248 29 LoadParam0 [null]
+      249 27 LoadSlot [pricomp::PrioritizedBool.in6]
+      250 2 LoadI0 [null]
+      251 221 Call [sys::Component.setBool]
+      252 29 LoadParam0 [null]
+      253 224 CallNativeWide [sys::Sys.ticks]
+      254 29 LoadParam0 [null]
+      255 181 Load32BitFieldU1 [pricomp::PrioritizedBool.minInactiveTime]
+      256 118 IntToLong [long]
+      257 22 LoadLong [1000000L]
+      258 83 LongMul [null]
+      259 86 LongAdd [null]
+      260 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      261 29 LoadParam0 [null]
+      262 37 LoadLocal0 [null]
+      263 167 Store8BitFieldU1 [pricomp::PrioritizedBool.prevOut]
+      264 29 LoadParam0 [null]
+      265 27 LoadSlot [pricomp::PrioritizedBool.out]
+      266 37 LoadLocal0 [null]
+      267 221 Call [sys::Component.setBool]
+      268 29 LoadParam0 [null]
+      269 27 LoadSlot [pricomp::Prioritized.sourceLevel]
+      270 38 LoadLocal1 [null]
+      271 221 Call [sys::Component.setInt]
+      272 226 ReturnVoid [null]
+  field pricomp::PrioritizedBool.prevOut name=prevOut flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.minActiveEndTime name=minActiveEndTime flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedBool.minInactiveEndTime name=minInactiveEndTime flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioritizedBool._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=72
+      0 229 LoadParam0Call [pricomp::Prioritized._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioritizedBool]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pricomp::PrioritizedBool]
+      5 29 LoadParam0 [null]
+      6 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      7 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in1]
+      8 29 LoadParam0 [null]
+      9 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      10 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in2]
+      11 29 LoadParam0 [null]
+      12 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      13 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in3]
+      14 29 LoadParam0 [null]
+      15 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      16 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in4]
+      17 29 LoadParam0 [null]
+      18 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      19 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in5]
+      20 29 LoadParam0 [null]
+      21 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      22 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in6]
+      23 29 LoadParam0 [null]
+      24 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      25 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in7]
+      26 29 LoadParam0 [null]
+      27 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      28 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in8]
+      29 29 LoadParam0 [null]
+      30 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      31 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in9]
+      32 29 LoadParam0 [null]
+      33 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      34 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in10]
+      35 29 LoadParam0 [null]
+      36 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      37 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in11]
+      38 29 LoadParam0 [null]
+      39 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      40 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in12]
+      41 29 LoadParam0 [null]
+      42 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      43 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in13]
+      44 29 LoadParam0 [null]
+      45 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      46 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in14]
+      47 29 LoadParam0 [null]
+      48 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      49 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in15]
+      50 29 LoadParam0 [null]
+      51 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      52 167 Store8BitFieldU1 [pricomp::PrioritizedBool.in16]
+      53 29 LoadParam0 [null]
+      54 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      55 167 Store8BitFieldU1 [pricomp::PrioritizedBool.fallback]
+      56 29 LoadParam0 [null]
+      57 2 LoadI0 [null]
+      58 185 Store32BitFieldU1 [pricomp::PrioritizedBool.minActiveTime]
+      59 29 LoadParam0 [null]
+      60 2 LoadI0 [null]
+      61 185 Store32BitFieldU1 [pricomp::PrioritizedBool.minInactiveTime]
+      62 29 LoadParam0 [null]
+      63 28 LoadDefine [pricomp::PrioritizedBool.NULLVAL]
+      64 167 Store8BitFieldU1 [pricomp::PrioritizedBool.prevOut]
+      65 29 LoadParam0 [null]
+      66 10 LoadL0 [null]
+      67 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minActiveEndTime]
+      68 29 LoadParam0 [null]
+      69 10 LoadL0 [null]
+      70 194 Store64BitFieldU1 [pricomp::PrioritizedBool.minInactiveEndTime]
+      71 226 ReturnVoid [null]
+entry PrioritizedFloat.ir
+type pricomp::PrioritizedFloat name=PrioritizedFloat flags=16 id=-1 base=pricomp::Prioritized
+  slots=25 byName=25
+  field pricomp::PrioritizedFloat.NULLVAL name=NULLVAL flags=4364 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=8 type=float code=null loc=pricomp-b5cd6698-1.2.29.kit|PrioritizedFloat.ir:4:39
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in5 name=in5 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in6 name=in6 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in7 name=in7 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in8 name=in8 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in9 name=in9 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in10 name=in10 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in11 name=in11 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in12 name=in12 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in13 name=in13 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in14 name=in14 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in15 name=in15 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.in16 name=in16 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.fallback name=fallback flags=1280 rtFlags=2 id=-1
+    @summary sedona.Bool false
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedFloat.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioritizedFloat.emergencySet name=emergencySet flags=8450 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedFloat.in1]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setFloat]
+      4 226 ReturnVoid [null]
+  method pricomp::PrioritizedFloat.emergencyAuto name=emergencyAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedFloat.in1]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioritizedFloat.manualSet name=manualSet flags=8450 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=null maxLocals=2
+    code=27
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedFloat.in8]
+      2 34 LoadParamWide [1]
+      3 8 LoadIntU1 [32]
+      4 94 LongShiftR [null]
+      5 120 LongToInt [int]
+      6 223 CallNative [sys::Sys.bitsToFloat]
+      7 221 Call [sys::Component.setFloat]
+      8 34 LoadParamWide [1]
+      9 22 LoadLong [4294967295L]
+      10 90 LongAnd [null]
+      11 22 LoadLong [1000000L]
+      12 83 LongMul [null]
+      13 56 StoreLocalWide [0]
+      14 46 LoadLocalWide [0]
+      15 10 LoadL0 [null]
+      16 79 LongGt [null]
+      17 144 JumpZero [22]
+      18 46 LoadLocalWide [0]
+      19 224 CallNativeWide [sys::Sys.ticks]
+      20 86 LongAdd [null]
+      21 56 StoreLocalWide [0]
+      22 29 LoadParam0 [null]
+      23 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      24 46 LoadLocalWide [0]
+      25 221 Call [sys::Component.setLong]
+      26 226 ReturnVoid [null]
+  method pricomp::PrioritizedFloat.manualAuto name=manualAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedFloat.in8]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      5 10 LoadL0 [null]
+      6 221 Call [sys::Component.setLong]
+      7 226 ReturnVoid [null]
+  method pricomp::PrioritizedFloat.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=201
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.fallback]
+      2 47 StoreLocal0 [null]
+      3 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      4 48 StoreLocal1 [null]
+      5 29 LoadParam0 [null]
+      6 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      7 10 LoadL0 [null]
+      8 79 LongGt [null]
+      9 144 JumpZero [17]
+      10 224 CallNativeWide [sys::Sys.ticks]
+      11 29 LoadParam0 [null]
+      12 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      13 79 LongGt [null]
+      14 144 JumpZero [17]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [pricomp::PrioritizedFloat.manualAuto]
+      17 29 LoadParam0 [null]
+      18 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in1]
+      19 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      20 96 FloatNotEq [null]
+      21 144 JumpZero [28]
+      22 29 LoadParam0 [null]
+      23 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in1]
+      24 47 StoreLocal0 [null]
+      25 3 LoadI1 [null]
+      26 48 StoreLocal1 [null]
+      27 142 Jump [192]
+      28 29 LoadParam0 [null]
+      29 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in2]
+      30 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      31 96 FloatNotEq [null]
+      32 144 JumpZero [39]
+      33 29 LoadParam0 [null]
+      34 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in2]
+      35 47 StoreLocal0 [null]
+      36 4 LoadI2 [null]
+      37 48 StoreLocal1 [null]
+      38 142 Jump [192]
+      39 29 LoadParam0 [null]
+      40 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in3]
+      41 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      42 96 FloatNotEq [null]
+      43 144 JumpZero [50]
+      44 29 LoadParam0 [null]
+      45 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in3]
+      46 47 StoreLocal0 [null]
+      47 5 LoadI3 [null]
+      48 48 StoreLocal1 [null]
+      49 142 Jump [192]
+      50 29 LoadParam0 [null]
+      51 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in4]
+      52 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      53 96 FloatNotEq [null]
+      54 144 JumpZero [61]
+      55 29 LoadParam0 [null]
+      56 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in4]
+      57 47 StoreLocal0 [null]
+      58 6 LoadI4 [null]
+      59 48 StoreLocal1 [null]
+      60 142 Jump [192]
+      61 29 LoadParam0 [null]
+      62 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in5]
+      63 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      64 96 FloatNotEq [null]
+      65 144 JumpZero [72]
+      66 29 LoadParam0 [null]
+      67 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in5]
+      68 47 StoreLocal0 [null]
+      69 7 LoadI5 [null]
+      70 48 StoreLocal1 [null]
+      71 142 Jump [192]
+      72 29 LoadParam0 [null]
+      73 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in6]
+      74 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      75 96 FloatNotEq [null]
+      76 144 JumpZero [83]
+      77 29 LoadParam0 [null]
+      78 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in6]
+      79 47 StoreLocal0 [null]
+      80 8 LoadIntU1 [6]
+      81 48 StoreLocal1 [null]
+      82 142 Jump [192]
+      83 29 LoadParam0 [null]
+      84 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in7]
+      85 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      86 96 FloatNotEq [null]
+      87 144 JumpZero [94]
+      88 29 LoadParam0 [null]
+      89 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in7]
+      90 47 StoreLocal0 [null]
+      91 8 LoadIntU1 [7]
+      92 48 StoreLocal1 [null]
+      93 142 Jump [192]
+      94 29 LoadParam0 [null]
+      95 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in8]
+      96 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      97 96 FloatNotEq [null]
+      98 144 JumpZero [105]
+      99 29 LoadParam0 [null]
+      100 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in8]
+      101 47 StoreLocal0 [null]
+      102 8 LoadIntU1 [8]
+      103 48 StoreLocal1 [null]
+      104 142 Jump [192]
+      105 29 LoadParam0 [null]
+      106 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in9]
+      107 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      108 96 FloatNotEq [null]
+      109 144 JumpZero [116]
+      110 29 LoadParam0 [null]
+      111 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in9]
+      112 47 StoreLocal0 [null]
+      113 8 LoadIntU1 [9]
+      114 48 StoreLocal1 [null]
+      115 142 Jump [192]
+      116 29 LoadParam0 [null]
+      117 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in10]
+      118 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      119 96 FloatNotEq [null]
+      120 144 JumpZero [127]
+      121 29 LoadParam0 [null]
+      122 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in10]
+      123 47 StoreLocal0 [null]
+      124 8 LoadIntU1 [10]
+      125 48 StoreLocal1 [null]
+      126 142 Jump [192]
+      127 29 LoadParam0 [null]
+      128 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in11]
+      129 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      130 96 FloatNotEq [null]
+      131 144 JumpZero [138]
+      132 29 LoadParam0 [null]
+      133 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in11]
+      134 47 StoreLocal0 [null]
+      135 8 LoadIntU1 [11]
+      136 48 StoreLocal1 [null]
+      137 142 Jump [192]
+      138 29 LoadParam0 [null]
+      139 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in12]
+      140 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      141 96 FloatNotEq [null]
+      142 144 JumpZero [149]
+      143 29 LoadParam0 [null]
+      144 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in12]
+      145 47 StoreLocal0 [null]
+      146 8 LoadIntU1 [12]
+      147 48 StoreLocal1 [null]
+      148 142 Jump [192]
+      149 29 LoadParam0 [null]
+      150 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in13]
+      151 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      152 96 FloatNotEq [null]
+      153 144 JumpZero [160]
+      154 29 LoadParam0 [null]
+      155 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in13]
+      156 47 StoreLocal0 [null]
+      157 8 LoadIntU1 [13]
+      158 48 StoreLocal1 [null]
+      159 142 Jump [192]
+      160 29 LoadParam0 [null]
+      161 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in14]
+      162 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      163 96 FloatNotEq [null]
+      164 144 JumpZero [171]
+      165 29 LoadParam0 [null]
+      166 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in14]
+      167 47 StoreLocal0 [null]
+      168 8 LoadIntU1 [14]
+      169 48 StoreLocal1 [null]
+      170 142 Jump [192]
+      171 29 LoadParam0 [null]
+      172 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in15]
+      173 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      174 96 FloatNotEq [null]
+      175 144 JumpZero [182]
+      176 29 LoadParam0 [null]
+      177 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in15]
+      178 47 StoreLocal0 [null]
+      179 8 LoadIntU1 [15]
+      180 48 StoreLocal1 [null]
+      181 142 Jump [192]
+      182 29 LoadParam0 [null]
+      183 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in16]
+      184 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      185 96 FloatNotEq [null]
+      186 144 JumpZero [192]
+      187 29 LoadParam0 [null]
+      188 181 Load32BitFieldU1 [pricomp::PrioritizedFloat.in16]
+      189 47 StoreLocal0 [null]
+      190 8 LoadIntU1 [16]
+      191 48 StoreLocal1 [null]
+      192 29 LoadParam0 [null]
+      193 27 LoadSlot [pricomp::PrioritizedFloat.out]
+      194 37 LoadLocal0 [null]
+      195 221 Call [sys::Component.setFloat]
+      196 29 LoadParam0 [null]
+      197 27 LoadSlot [pricomp::Prioritized.sourceLevel]
+      198 38 LoadLocal1 [null]
+      199 221 Call [sys::Component.setInt]
+      200 226 ReturnVoid [null]
+  method pricomp::PrioritizedFloat._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=57
+      0 229 LoadParam0Call [pricomp::Prioritized._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioritizedFloat]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pricomp::PrioritizedFloat]
+      5 29 LoadParam0 [null]
+      6 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      7 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in1]
+      8 29 LoadParam0 [null]
+      9 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      10 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in2]
+      11 29 LoadParam0 [null]
+      12 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      13 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in3]
+      14 29 LoadParam0 [null]
+      15 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      16 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in4]
+      17 29 LoadParam0 [null]
+      18 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      19 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in5]
+      20 29 LoadParam0 [null]
+      21 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      22 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in6]
+      23 29 LoadParam0 [null]
+      24 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      25 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in7]
+      26 29 LoadParam0 [null]
+      27 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      28 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in8]
+      29 29 LoadParam0 [null]
+      30 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      31 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in9]
+      32 29 LoadParam0 [null]
+      33 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      34 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in10]
+      35 29 LoadParam0 [null]
+      36 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      37 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in11]
+      38 29 LoadParam0 [null]
+      39 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      40 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in12]
+      41 29 LoadParam0 [null]
+      42 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      43 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in13]
+      44 29 LoadParam0 [null]
+      45 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      46 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in14]
+      47 29 LoadParam0 [null]
+      48 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      49 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in15]
+      50 29 LoadParam0 [null]
+      51 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      52 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.in16]
+      53 29 LoadParam0 [null]
+      54 28 LoadDefine [pricomp::PrioritizedFloat.NULLVAL]
+      55 185 Store32BitFieldU1 [pricomp::PrioritizedFloat.fallback]
+      56 226 ReturnVoid [null]
+entry PrioritizedInt.ir
+type pricomp::PrioritizedInt name=PrioritizedInt flags=16 id=-1 base=pricomp::Prioritized
+  slots=25 byName=25
+  field pricomp::PrioritizedInt.NULLVAL name=NULLVAL flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=-2147483648 loc=pricomp-b5cd6698-1.2.29.kit|PrioritizedInt.ir:4:37
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in5 name=in5 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in6 name=in6 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in7 name=in7 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in8 name=in8 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in9 name=in9 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in10 name=in10 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in11 name=in11 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in12 name=in12 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in13 name=in13 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in14 name=in14 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in15 name=in15 flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.in16 name=in16 flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.fallback name=fallback flags=1280 rtFlags=2 id=-1
+    @summary sedona.Bool false
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pricomp::PrioritizedInt.out name=out flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pricomp::PrioritizedInt.emergencySet name=emergencySet flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedInt.in1]
+      2 30 LoadParam1 [null]
+      3 221 Call [sys::Component.setInt]
+      4 226 ReturnVoid [null]
+  method pricomp::PrioritizedInt.emergencyAuto name=emergencyAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedInt.in1]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 226 ReturnVoid [null]
+  method pricomp::PrioritizedInt.manualSet name=manualSet flags=8450 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=null maxLocals=2
+    code=26
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedInt.in8]
+      2 34 LoadParamWide [1]
+      3 8 LoadIntU1 [32]
+      4 94 LongShiftR [null]
+      5 120 LongToInt [int]
+      6 221 Call [sys::Component.setInt]
+      7 34 LoadParamWide [1]
+      8 22 LoadLong [4294967295L]
+      9 90 LongAnd [null]
+      10 22 LoadLong [1000000L]
+      11 83 LongMul [null]
+      12 56 StoreLocalWide [0]
+      13 46 LoadLocalWide [0]
+      14 10 LoadL0 [null]
+      15 79 LongGt [null]
+      16 144 JumpZero [21]
+      17 46 LoadLocalWide [0]
+      18 224 CallNativeWide [sys::Sys.ticks]
+      19 86 LongAdd [null]
+      20 56 StoreLocalWide [0]
+      21 29 LoadParam0 [null]
+      22 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      23 46 LoadLocalWide [0]
+      24 221 Call [sys::Component.setLong]
+      25 226 ReturnVoid [null]
+  method pricomp::PrioritizedInt.manualAuto name=manualAuto flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pricomp::PrioritizedInt.in8]
+      2 222 CallVirtual [pricomp::Prioritized.setToDefault]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [pricomp::Prioritized.overrideExpTime]
+      5 10 LoadL0 [null]
+      6 221 Call [sys::Component.setLong]
+      7 226 ReturnVoid [null]
+  method pricomp::PrioritizedInt.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=185
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [pricomp::PrioritizedInt.fallback]
+      2 47 StoreLocal0 [null]
+      3 28 LoadDefine [pricomp::Prioritized.FB_LEVEL]
+      4 48 StoreLocal1 [null]
+      5 29 LoadParam0 [null]
+      6 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      7 10 LoadL0 [null]
+      8 79 LongGt [null]
+      9 144 JumpZero [17]
+      10 224 CallNativeWide [sys::Sys.ticks]
+      11 29 LoadParam0 [null]
+      12 190 Load64BitFieldU1 [pricomp::Prioritized.overrideExpTime]
+      13 79 LongGt [null]
+      14 144 JumpZero [17]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [pricomp::PrioritizedInt.manualAuto]
+      17 29 LoadParam0 [null]
+      18 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in1]
+      19 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      20 150 JumpIntEq [27]
+      21 29 LoadParam0 [null]
+      22 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in1]
+      23 47 StoreLocal0 [null]
+      24 3 LoadI1 [null]
+      25 48 StoreLocal1 [null]
+      26 142 Jump [176]
+      27 29 LoadParam0 [null]
+      28 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in2]
+      29 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      30 150 JumpIntEq [37]
+      31 29 LoadParam0 [null]
+      32 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in2]
+      33 47 StoreLocal0 [null]
+      34 4 LoadI2 [null]
+      35 48 StoreLocal1 [null]
+      36 142 Jump [176]
+      37 29 LoadParam0 [null]
+      38 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in3]
+      39 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      40 150 JumpIntEq [47]
+      41 29 LoadParam0 [null]
+      42 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in3]
+      43 47 StoreLocal0 [null]
+      44 5 LoadI3 [null]
+      45 48 StoreLocal1 [null]
+      46 142 Jump [176]
+      47 29 LoadParam0 [null]
+      48 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in4]
+      49 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      50 150 JumpIntEq [57]
+      51 29 LoadParam0 [null]
+      52 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in4]
+      53 47 StoreLocal0 [null]
+      54 6 LoadI4 [null]
+      55 48 StoreLocal1 [null]
+      56 142 Jump [176]
+      57 29 LoadParam0 [null]
+      58 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in5]
+      59 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      60 150 JumpIntEq [67]
+      61 29 LoadParam0 [null]
+      62 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in5]
+      63 47 StoreLocal0 [null]
+      64 7 LoadI5 [null]
+      65 48 StoreLocal1 [null]
+      66 142 Jump [176]
+      67 29 LoadParam0 [null]
+      68 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in6]
+      69 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      70 150 JumpIntEq [77]
+      71 29 LoadParam0 [null]
+      72 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in6]
+      73 47 StoreLocal0 [null]
+      74 8 LoadIntU1 [6]
+      75 48 StoreLocal1 [null]
+      76 142 Jump [176]
+      77 29 LoadParam0 [null]
+      78 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in7]
+      79 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      80 150 JumpIntEq [87]
+      81 29 LoadParam0 [null]
+      82 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in7]
+      83 47 StoreLocal0 [null]
+      84 8 LoadIntU1 [7]
+      85 48 StoreLocal1 [null]
+      86 142 Jump [176]
+      87 29 LoadParam0 [null]
+      88 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in8]
+      89 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      90 150 JumpIntEq [97]
+      91 29 LoadParam0 [null]
+      92 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in8]
+      93 47 StoreLocal0 [null]
+      94 8 LoadIntU1 [8]
+      95 48 StoreLocal1 [null]
+      96 142 Jump [176]
+      97 29 LoadParam0 [null]
+      98 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in9]
+      99 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      100 150 JumpIntEq [107]
+      101 29 LoadParam0 [null]
+      102 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in9]
+      103 47 StoreLocal0 [null]
+      104 8 LoadIntU1 [9]
+      105 48 StoreLocal1 [null]
+      106 142 Jump [176]
+      107 29 LoadParam0 [null]
+      108 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in10]
+      109 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      110 150 JumpIntEq [117]
+      111 29 LoadParam0 [null]
+      112 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in10]
+      113 47 StoreLocal0 [null]
+      114 8 LoadIntU1 [10]
+      115 48 StoreLocal1 [null]
+      116 142 Jump [176]
+      117 29 LoadParam0 [null]
+      118 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in11]
+      119 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      120 150 JumpIntEq [127]
+      121 29 LoadParam0 [null]
+      122 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in11]
+      123 47 StoreLocal0 [null]
+      124 8 LoadIntU1 [11]
+      125 48 StoreLocal1 [null]
+      126 142 Jump [176]
+      127 29 LoadParam0 [null]
+      128 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in12]
+      129 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      130 150 JumpIntEq [137]
+      131 29 LoadParam0 [null]
+      132 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in12]
+      133 47 StoreLocal0 [null]
+      134 8 LoadIntU1 [12]
+      135 48 StoreLocal1 [null]
+      136 142 Jump [176]
+      137 29 LoadParam0 [null]
+      138 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in13]
+      139 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      140 150 JumpIntEq [147]
+      141 29 LoadParam0 [null]
+      142 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in13]
+      143 47 StoreLocal0 [null]
+      144 8 LoadIntU1 [13]
+      145 48 StoreLocal1 [null]
+      146 142 Jump [176]
+      147 29 LoadParam0 [null]
+      148 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in14]
+      149 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      150 150 JumpIntEq [157]
+      151 29 LoadParam0 [null]
+      152 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in14]
+      153 47 StoreLocal0 [null]
+      154 8 LoadIntU1 [14]
+      155 48 StoreLocal1 [null]
+      156 142 Jump [176]
+      157 29 LoadParam0 [null]
+      158 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in15]
+      159 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      160 150 JumpIntEq [167]
+      161 29 LoadParam0 [null]
+      162 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in15]
+      163 47 StoreLocal0 [null]
+      164 8 LoadIntU1 [15]
+      165 48 StoreLocal1 [null]
+      166 142 Jump [176]
+      167 29 LoadParam0 [null]
+      168 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in16]
+      169 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      170 150 JumpIntEq [176]
+      171 29 LoadParam0 [null]
+      172 181 Load32BitFieldU1 [pricomp::PrioritizedInt.in16]
+      173 47 StoreLocal0 [null]
+      174 8 LoadIntU1 [16]
+      175 48 StoreLocal1 [null]
+      176 29 LoadParam0 [null]
+      177 27 LoadSlot [pricomp::PrioritizedInt.out]
+      178 37 LoadLocal0 [null]
+      179 221 Call [sys::Component.setInt]
+      180 29 LoadParam0 [null]
+      181 27 LoadSlot [pricomp::Prioritized.sourceLevel]
+      182 38 LoadLocal1 [null]
+      183 221 Call [sys::Component.setInt]
+      184 226 ReturnVoid [null]
+  method pricomp::PrioritizedInt._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=57
+      0 229 LoadParam0Call [pricomp::Prioritized._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pricomp::PrioritizedInt]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pricomp::PrioritizedInt]
+      5 29 LoadParam0 [null]
+      6 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      7 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in1]
+      8 29 LoadParam0 [null]
+      9 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      10 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in2]
+      11 29 LoadParam0 [null]
+      12 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      13 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in3]
+      14 29 LoadParam0 [null]
+      15 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      16 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in4]
+      17 29 LoadParam0 [null]
+      18 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      19 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in5]
+      20 29 LoadParam0 [null]
+      21 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      22 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in6]
+      23 29 LoadParam0 [null]
+      24 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      25 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in7]
+      26 29 LoadParam0 [null]
+      27 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      28 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in8]
+      29 29 LoadParam0 [null]
+      30 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      31 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in9]
+      32 29 LoadParam0 [null]
+      33 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      34 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in10]
+      35 29 LoadParam0 [null]
+      36 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      37 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in11]
+      38 29 LoadParam0 [null]
+      39 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      40 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in12]
+      41 29 LoadParam0 [null]
+      42 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      43 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in13]
+      44 29 LoadParam0 [null]
+      45 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      46 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in14]
+      47 29 LoadParam0 [null]
+      48 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      49 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in15]
+      50 29 LoadParam0 [null]
+      51 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      52 185 Store32BitFieldU1 [pricomp::PrioritizedInt.in16]
+      53 29 LoadParam0 [null]
+      54 28 LoadDefine [pricomp::PrioritizedInt.NULLVAL]
+      55 185 Store32BitFieldU1 [pricomp::PrioritizedInt.fallback]
+      56 226 ReturnVoid [null]

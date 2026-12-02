@@ -1,0 +1,21 @@
+  Parse [1 files]
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:7:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:12:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:18:5 - 19:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:28:5 - 29:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:34:17 - 34:32: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:36:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:40:42: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:7:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:12:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:18:5 - 19:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:28:5 - 29:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:34:17 - 34:32: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:36:5: Dead Code
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:40:42: Dead Code
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:9:3: Method 'sa14::D.b' never exits
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:21:3: Method 'sa14::D.d' never exits
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:9:3: Method 'sa14::D.b' never exits
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-deadcode/A.sedona:21:3: Method 'sa14::D.d' never exits
+*** FAILED with 4 error(s) and 14 warning(s) ***
+exit=1

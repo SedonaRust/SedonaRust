@@ -1,0 +1,17 @@
+class Bad extends badir::NoBase
+{
+  public static inline sys::Buf buf
+  {
+    .ctorLengthArg = badir::Bad.noSuch
+  }
+
+  public static nosuch::Type f
+
+  public static void m(nosuch::Param)
+  {
+    0:   Call sys::Sys.nope
+    1:   Load8BitFieldU1 badir::Bad.missing
+    2:   Call sys::Sys.nope
+    3:   ReturnVoid
+  }
+}

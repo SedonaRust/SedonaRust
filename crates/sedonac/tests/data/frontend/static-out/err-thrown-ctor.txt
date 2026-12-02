@@ -1,0 +1,2 @@
+  Parse [1 files]
+THROWN java.lang.NullPointerException in Normalize

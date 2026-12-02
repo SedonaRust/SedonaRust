@@ -1,0 +1,6 @@
+  InitStagePlatform [natives.xml]
+  ReadKits [2 kits]
+Cannot read kit.xml manifest
+java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because "this.value" is null
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

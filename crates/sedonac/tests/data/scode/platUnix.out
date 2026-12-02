@@ -1,0 +1,9 @@
+  ReadKits [15 kits]
+  WriteImage [$OUT/platUnix.scode] (134852 bytes)
+  +----------------------------------
+  |  Data:     11.1kb (11380 bytes)
+  |  Code:    131.7kb (134852 bytes)
+  |  Total:   142.8kb (146232 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

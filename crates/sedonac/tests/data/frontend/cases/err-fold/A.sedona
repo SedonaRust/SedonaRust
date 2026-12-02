@@ -1,0 +1,12 @@
+class Foo
+{
+  int m(int x)
+  {
+    int a = x / 0
+    int b = 4 / 0
+    int c = x % 0
+    long d = 7L / 0L
+    float e = x / 0
+    return a + b + c
+  }
+}

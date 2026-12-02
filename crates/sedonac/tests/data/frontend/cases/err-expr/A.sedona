@@ -1,0 +1,28 @@
+class Foo
+{
+  int f
+  void g() {}
+  static int h() { return 0 }
+
+  void m(int p)
+  {
+    int a = 1
+    int a = 2
+    int p = 3
+    int x = f[0]
+    int y = this.nope
+    int z = nope
+    g2()
+    f()
+    this.nope2()
+    h().x
+    Foo.h()
+    dup: a = 3
+    dup: a = 4
+    goto nowhere
+    goto dup
+    for (int i=0; i<3; ++i) { int i = 5 }
+    Sys.out.print("a $a")
+    h("b $a")
+  }
+}

@@ -1,0 +1,187 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	8
+S	<kitManifest name='driver' checksum='b4cc82ce' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='general driver' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.706-05:00'>
+A	name	~null~	~null~	driver
+A	checksum	~null~	~null~	b4cc82ce
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	general driver
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.706-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	3
+S	<type id='0' name='Point' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	Point
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	slot	slot	~null~	~null~	21	4	0
+S	<slot id='0' name='fault' type='bool' default='false'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	fault
+A	type	~null~	~null~	bool
+A	default	~null~	~null~	false
+E	2	slot	slot	~null~	~null~	22	4	0
+S	<slot id='1' name='status' type='int' default='0'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	status
+A	type	~null~	~null~	int
+A	default	~null~	~null~	0
+E	2	slot	slot	~null~	~null~	23	5	1
+S	<slot id='2' name='address' type='int' flags='c' default='0'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	address
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0
+E	3	facets	facets	~null~	~null~	24	0	2
+S	<facets>
+E	4	bool	bool	~null~	~null~	25	2	0
+S	<bool name='defaultOnClone' val='true'>
+A	name	~null~	~null~	defaultOnClone
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	26	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	32	4	1
+S	<type id='1' name='AiPoint' sizeof='52' base='driver::Point'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	AiPoint
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	driver::Point
+E	2	slot	slot	~null~	~null~	33	4	0
+S	<slot id='0' name='out' type='float' default='0.0'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+A	default	~null~	~null~	0.0
+E	1	type	type	~null~	~null~	37	4	3
+S	<type id='2' name='AoPoint' sizeof='72' base='driver::AiPoint'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	AoPoint
+A	sizeof	~null~	~null~	72
+A	base	~null~	~null~	driver::AiPoint
+E	2	slot	slot	~null~	~null~	38	5	1
+S	<slot id='0' name='inMax' type='float' flags='c' default='100.0'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	inMax
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	100.0
+E	3	facets	facets	~null~	~null~	39	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	40	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	43	5	1
+S	<slot id='1' name='inMin' type='float' flags='c' default='0.0'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	inMin
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0.0
+E	3	facets	facets	~null~	~null~	44	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	45	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	48	5	1
+S	<slot id='2' name='in' type='float' flags='c' default='0.0'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0.0
+E	3	facets	facets	~null~	~null~	49	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	50	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	56	4	3
+S	<type id='3' name='Device' sizeof='76' base='sys::Component'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	Device
+A	sizeof	~null~	~null~	76
+A	base	~null~	~null~	sys::Component
+E	2	slot	slot	~null~	~null~	57	4	0
+S	<slot id='0' name='fault' type='bool' default='false'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	fault
+A	type	~null~	~null~	bool
+A	default	~null~	~null~	false
+E	2	slot	slot	~null~	~null~	58	4	0
+S	<slot id='1' name='status' type='int' default='0'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	status
+A	type	~null~	~null~	int
+A	default	~null~	~null~	0
+E	2	slot	slot	~null~	~null~	59	5	1
+S	<slot id='2' name='enable' type='bool' flags='c' default='true'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	enable
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	true
+E	3	facets	facets	~null~	~null~	60	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	61	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	67	4	1
+S	<type id='4' name='DeviceNetwork' sizeof='48' base='sys::Service'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	DeviceNetwork
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Service
+E	2	slot	slot	~null~	~null~	68	5	1
+S	<slot id='0' name='pingTimeSec' type='int' flags='c' default='30'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	pingTimeSec
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	30
+E	3	facets	facets	~null~	~null~	69	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	70	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	71	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	77	4	1
+S	<type id='5' name='DiPoint' sizeof='52' base='driver::Point'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	DiPoint
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	driver::Point
+E	2	slot	slot	~null~	~null~	78	4	0
+S	<slot id='0' name='out' type='bool' default='false'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+A	default	~null~	~null~	false
+E	1	type	type	~null~	~null~	82	4	1
+S	<type id='6' name='DoPoint' sizeof='52' base='driver::Point'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	DoPoint
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	driver::Point
+E	2	slot	slot	~null~	~null~	83	4	0
+S	<slot id='0' name='in' type='bool' default='false'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	in
+A	type	~null~	~null~	bool
+A	default	~null~	~null~	false

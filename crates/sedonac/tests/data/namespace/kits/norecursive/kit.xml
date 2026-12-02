@@ -1,0 +1,5 @@
+<sedonaKit name="norecursive" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <depend on="web 1.2" />
+  <source dir="src" />
+</sedonaKit>

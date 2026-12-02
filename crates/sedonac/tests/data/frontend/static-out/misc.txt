@@ -1,0 +1,10 @@
+  Parse [1 files]
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:6:23: Should use ':=' assignment operator for properties
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:1:1: Class 'Foo' must be final since it declares constructor
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:1:1: Class 'Foo' must be final since it declares constructor
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:1:1: Component class 'Foo' must have a no argument constructor
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:57:27: Heap operators only allowed in sys kit
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:57:38: Heap operators only allowed in sys kit
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:57:58: Heap operators only allowed in sys kit
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:67:1: Class 'Sub' must be final since it declares constructor
+error $ROOT/crates/sedonac/tests/data/frontend/cases/misc/A.sedona:69:3: Invalid args for Foo(int), not ()

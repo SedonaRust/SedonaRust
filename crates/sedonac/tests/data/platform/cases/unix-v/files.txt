@@ -1,0 +1,35 @@
+.par/platformManifest.xml generated
+datetimeStd_DateTimeServiceStd.c 1673 64625a89
+datetimeStd_DateTimeServiceStd.h 371 c3e872e4
+datetimeStd_DateTimeServiceStd_unix.c 757 8c1dc538
+errorcodes.h 1846 ae70cc27
+inet_Crypto_sha1.c 805 03f1b629
+inet_TcpServerSocket_std.c 3074 231a14ad
+inet_TcpSocket_std.c 5560 b94dbb99
+inet_UdpSocket_std.c 10909 9eca65ec
+inet_sha1.c 11746 7db0b616
+inet_sha1.h 3504 8015e667
+inet_util.h 674 ab42e9de
+inet_util_std.c 5063 1d9f9d9a
+inet_util_std.h 4231 abc3a564
+main.c 10196 8d2a2712
+nativetable.c generated
+scode.h 28575 cce313d6
+sedona.h 12024 41c522f3
+sedonaPlatform.h generated
+serial_SerialPort.h 675 0ada0ead
+serial_SerialPortNative_common.c 6127 4adef352
+serial_SerialPortNative_darwin.c 1379 f160d0aa
+serial_SerialPortNative_linux.c 5433 128c3967
+serial_SerialPortNative_unix.h 673 cdc92cde
+sys_Component.c 11865 b3da08af
+sys_FileStore_std.c 9633 0d70b943
+sys_PlatformService_unix.c 1556 fce083cb
+sys_StdOutStream_std.c 817 2a70282b
+sys_Str.c 395 b1492772
+sys_Sys.c 4506 dae1456d
+sys_Sys_std.c 1992 88115029
+sys_Sys_unix.c 1963 c552e1d0
+sys_Test.c 1401 1e69e3d5
+sys_Type.c 677 a75218ea
+vm.c 49605 e9740f5a

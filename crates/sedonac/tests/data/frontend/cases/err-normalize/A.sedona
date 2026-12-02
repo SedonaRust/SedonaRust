@@ -1,0 +1,25 @@
+class Item
+{
+  Item(int x) {}
+}
+
+class Foo
+{
+  Foo(int len, Foo other)
+  {
+    other.arr.length = len
+    s.length = len
+    arr.length = 5
+    nope.length = len
+    x.length = len
+    this.bytes.length = len
+    ok.length = len
+  }
+
+  inline byte[] bytes
+  inline byte[] ok
+  byte[] arr
+  int x
+  static byte[] s
+  inline Item[3] items = {...}
+}

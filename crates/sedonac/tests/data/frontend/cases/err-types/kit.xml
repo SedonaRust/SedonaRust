@@ -1,0 +1,1 @@
+<sedonaKit name='fe2' vendor='fe' description=''><depend on='sys 1.0+' /><depend on='control 1.0+' /><depend on='math 1.0+' /><source dir='.' /></sedonaKit>

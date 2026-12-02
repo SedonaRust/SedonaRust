@@ -1,0 +1,6 @@
+<sedonaKit name='sa12' vendor='sa' description=''>
+  <depend on='sys 1.0+' />
+  <source dir='.' />
+  <native qname='sa12::Nat.a' id='9::0' />
+  <native qname='sa12::Nat.b' id='9::1' />
+</sedonaKit>

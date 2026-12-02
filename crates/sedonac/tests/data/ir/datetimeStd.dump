@@ -1,0 +1,37 @@
+entry DateTimeServiceStd.ir
+type datetimeStd::DateTimeServiceStd name=DateTimeServiceStd flags=16 id=-1 base=datetime::DateTimeService
+  slots=7 byName=7
+  method datetimeStd::DateTimeServiceStd.now name=now flags=8576 rtFlags=1 id=-1
+    ret=long params=() nativeId=null maxLocals=0
+    code=2
+      0 224 CallNativeWide [datetimeStd::DateTimeServiceStd.doNow]
+      1 228 ReturnPopWide [null]
+  method datetimeStd::DateTimeServiceStd.getUtcOffset name=getUtcOffset flags=8576 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=0
+    code=2
+      0 223 CallNative [datetimeStd::DateTimeServiceStd.doGetUtcOffset]
+      1 227 ReturnPop [null]
+  method datetimeStd::DateTimeServiceStd.setClock name=setClock flags=8576 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=null maxLocals=0
+    code=3
+      0 34 LoadParamWide [1]
+      1 225 CallNativeVoid [datetimeStd::DateTimeServiceStd.doSetClock]
+      2 226 ReturnVoid [null]
+  method datetimeStd::DateTimeServiceStd.doNow name=doNow flags=4416 rtFlags=1 id=-1
+    ret=long params=() nativeId=9::0 maxLocals=0
+    code=null
+  method datetimeStd::DateTimeServiceStd.doSetClock name=doSetClock flags=4416 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=9::1 maxLocals=0
+    code=null
+  method datetimeStd::DateTimeServiceStd.doGetUtcOffset name=doGetUtcOffset flags=4416 rtFlags=1 id=-1
+    ret=int params=() nativeId=9::2 maxLocals=0
+    code=null
+  method datetimeStd::DateTimeServiceStd._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [datetime::DateTimeService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [datetimeStd::DateTimeServiceStd]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [datetimeStd::DateTimeServiceStd]
+      5 226 ReturnVoid [null]

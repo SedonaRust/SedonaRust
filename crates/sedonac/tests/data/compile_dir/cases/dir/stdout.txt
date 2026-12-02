@@ -1,0 +1,25 @@
+Compile [test.sax]
+  ConvertAppFile [$HOME/cd/test.sax -> $OUT/test.sab]
+  +----------------------------------
+  |  RAM:     16.5kb (16868 bytes)
+  |  FLASH:    0.6kb (609 bytes)
+  +----------------------------------
+
+Compile [sub]
+Compile [../test.sax]
+  ConvertAppFile [$HOME/cd/test.sax -> $OUT/test.sab]
+  +----------------------------------
+  |  RAM:     16.5kb (16868 bytes)
+  |  FLASH:    0.6kb (609 bytes)
+  +----------------------------------
+
+
+Compile [platUnix.sax]
+  ConvertAppFile [$HOME/cd/platUnix.sax -> $OUT/platUnix.sab]
+  +----------------------------------
+  |  RAM:     16.3kb (16728 bytes)
+  |  FLASH:    0.6kb (566 bytes)
+  +----------------------------------
+
+*** Success! ***
+exit=0

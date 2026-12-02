@@ -1,0 +1,21 @@
+  InitStagePlatform [generic-unix.xml]
+    MakeDir [$OUT/.par/svm]
+    Copy '$HOME/src/native/vm' [5 files]
+    Copy '$HOME/src/kits/sys/native' [9 files]
+    Copy '$HOME/src/kits/sys/native/std' [3 files]
+    Copy '$HOME/src/kits/sys/native/unix' [2 files]
+    Copy '$HOME/src/kits/inet/native' [3 files]
+    Copy '$HOME/src/kits/inet/native/std' [5 files]
+    Copy '$HOME/src/kits/inet/native/sha1' [3 files]
+    Copy '$HOME/src/kits/datetimeStd/native/std' [2 files]
+    Copy '$HOME/src/kits/datetimeStd/native/unix' [1 files]
+    Copy '$HOME/src/kits/serial/native/unix' [4 files]
+    Copy '$HOME/src/kits/serial/native' [4 files]
+  ReadKits [5 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+  StagePlatform
+    Writing [ $OUT/sedonaPlatform.h ]
+    Writing [ $OUT/.par/platformManifest.xml ]
+*** Success! ***
+exit=0

@@ -1,0 +1,608 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	17
+S	<kitManifest name='math' checksum='c22b255c' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Math function block library' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.970-05:00'>
+A	name	~null~	~null~	math
+A	checksum	~null~	~null~	c22b255c
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Math function block library
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.970-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	4
+S	<type id='0' name='Add2' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	Add2
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	21	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	22	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/add.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/add.png
+E	2	slot	slot	~null~	~null~	24	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	25	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	26	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	29	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	30	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	34	4	2
+S	<type id='1' name='Add4' sizeof='56' base='math::Add2'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	Add4
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	math::Add2
+E	2	slot	slot	~null~	~null~	35	3	0
+S	<slot id='0' name='in3' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	in3
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	36	3	0
+S	<slot id='1' name='in4' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in4
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	40	4	4
+S	<type id='2' name='Avg10' sizeof='120' base='sys::Component'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	Avg10
+A	sizeof	~null~	~null~	120
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	41	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	42	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/average.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/average.png
+E	2	slot	slot	~null~	~null~	44	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	45	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	46	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	49	3	0
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	50	5	1
+S	<slot id='2' name='maxTime' type='int' flags='c' default='0'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	maxTime
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0
+E	3	facets	facets	~null~	~null~	51	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	52	2	0
+S	<str name='unit' val='millisecond'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	millisecond
+E	4	bool	bool	~null~	~null~	53	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	59	4	5
+S	<type id='3' name='AvgN' sizeof='60' base='sys::Component'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	AvgN
+A	sizeof	~null~	~null~	60
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	60	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	61	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/average.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/average.png
+E	2	slot	slot	~null~	~null~	63	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	64	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	65	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	68	3	0
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	69	5	1
+S	<slot id='2' name='numSamplesToAvg' type='int' flags='c' default='5'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	numSamplesToAvg
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	5
+E	3	facets	facets	~null~	~null~	70	0	2
+S	<facets>
+E	4	int	int	~null~	~null~	71	2	0
+S	<int name='min' val='1'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	1
+E	4	bool	bool	~null~	~null~	72	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	75	4	1
+S	<slot id='3' name='reset' type='bool' default='false'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	reset
+A	type	~null~	~null~	bool
+A	default	~null~	~null~	false
+E	3	facets	facets	~null~	~null~	76	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	77	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	83	4	5
+S	<type id='4' name='Div2' sizeof='52' base='sys::Component'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	Div2
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	84	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	85	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/divide.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/divide.png
+E	2	slot	slot	~null~	~null~	87	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	88	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	89	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	92	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	93	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	94	3	1
+S	<slot id='3' name='div0' type='bool'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	div0
+A	type	~null~	~null~	bool
+E	3	facets	facets	~null~	~null~	95	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	96	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	102	4	4
+S	<type id='5' name='FloatOffset' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	FloatOffset
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	103	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	104	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/add.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/add.png
+E	2	slot	slot	~null~	~null~	106	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	107	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	108	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	111	3	0
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	112	4	1
+S	<slot id='2' name='offset' type='float' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	offset
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	113	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	114	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	120	4	4
+S	<type id='6' name='Max' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	Max
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	121	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	122	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	124	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	125	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	126	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	129	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	130	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	134	4	4
+S	<type id='7' name='Min' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	7
+A	name	~null~	~null~	Min
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	135	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	136	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	138	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	139	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	140	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	143	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	144	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	148	4	6
+S	<type id='8' name='MinMax' sizeof='52' base='sys::Component'>
+A	id	~null~	~null~	8
+A	name	~null~	~null~	MinMax
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	149	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	150	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/control.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/control.png
+E	2	slot	slot	~null~	~null~	152	3	1
+S	<slot id='0' name='minOut' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	minOut
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	153	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	154	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	157	3	1
+S	<slot id='1' name='maxOut' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	maxOut
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	158	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	159	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	162	3	0
+S	<slot id='2' name='in' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	163	3	0
+S	<slot id='3' name='r' type='bool'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	r
+A	type	~null~	~null~	bool
+E	2	slot	slot	~null~	~null~	164	4	0
+S	<slot id='4' name='reset' type='void' flags='a'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	reset
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	1	type	type	~null~	~null~	168	4	4
+S	<type id='9' name='Mul2' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	9
+A	name	~null~	~null~	Mul2
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	169	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	170	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/multiply.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/multiply.png
+E	2	slot	slot	~null~	~null~	172	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	173	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	174	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	177	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	178	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	182	4	2
+S	<type id='10' name='Mul4' sizeof='56' base='math::Mul2'>
+A	id	~null~	~null~	10
+A	name	~null~	~null~	Mul4
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	math::Mul2
+E	2	slot	slot	~null~	~null~	183	3	0
+S	<slot id='0' name='in3' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	in3
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	184	3	0
+S	<slot id='1' name='in4' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in4
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	188	4	3
+S	<type id='11' name='Neg' sizeof='44' base='sys::Component'>
+A	id	~null~	~null~	11
+A	name	~null~	~null~	Neg
+A	sizeof	~null~	~null~	44
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	189	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	190	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/subtract.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/subtract.png
+E	2	slot	slot	~null~	~null~	192	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	193	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	194	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	197	3	0
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	201	4	4
+S	<type id='12' name='Round' sizeof='56' base='sys::Component'>
+A	id	~null~	~null~	12
+A	name	~null~	~null~	Round
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	202	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	203	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/numericPoint.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/numericPoint.png
+E	2	slot	slot	~null~	~null~	205	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	206	0	2
+S	<facets>
+E	4	bool	bool	~null~	~null~	207	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	4	int	int	~null~	~null~	208	2	0
+S	<int name='precision' val='1'>
+A	name	~null~	~null~	precision
+A	val	~null~	~null~	1
+E	2	slot	slot	~null~	~null~	211	3	1
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	212	0	1
+S	<facets>
+E	4	int	int	~null~	~null~	213	2	0
+S	<int name='precision' val='3'>
+A	name	~null~	~null~	precision
+A	val	~null~	~null~	3
+E	2	slot	slot	~null~	~null~	216	5	1
+S	<slot id='2' name='decimalPlaces' type='int' flags='c' default='0'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	decimalPlaces
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0
+E	3	facets	facets	~null~	~null~	217	0	3
+S	<facets>
+E	4	int	int	~null~	~null~	218	2	0
+S	<int name='min' val='-1'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	-1
+E	4	int	int	~null~	~null~	219	2	0
+S	<int name='max' val='3'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	3
+E	4	bool	bool	~null~	~null~	220	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	226	4	4
+S	<type id='13' name='Sub2' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	13
+A	name	~null~	~null~	Sub2
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	227	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	228	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/subtract.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/subtract.png
+E	2	slot	slot	~null~	~null~	230	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	231	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	232	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	235	3	0
+S	<slot id='1' name='in1' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in1
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	236	3	0
+S	<slot id='2' name='in2' type='float'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	in2
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	240	4	2
+S	<type id='14' name='Sub4' sizeof='56' base='math::Sub2'>
+A	id	~null~	~null~	14
+A	name	~null~	~null~	Sub4
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	math::Sub2
+E	2	slot	slot	~null~	~null~	241	3	0
+S	<slot id='0' name='in3' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	in3
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	242	3	0
+S	<slot id='1' name='in4' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in4
+A	type	~null~	~null~	float
+E	1	type	type	~null~	~null~	246	4	5
+S	<type id='15' name='TimeAvg' sizeof='68' base='sys::Component'>
+A	id	~null~	~null~	15
+A	name	~null~	~null~	TimeAvg
+A	sizeof	~null~	~null~	68
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	247	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	248	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/control/math/average.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/control/math/average.png
+E	2	slot	slot	~null~	~null~	250	3	1
+S	<slot id='0' name='out' type='float'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float
+E	3	facets	facets	~null~	~null~	251	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	252	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	255	3	0
+S	<slot id='1' name='in' type='float'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	in
+A	type	~null~	~null~	float
+E	2	slot	slot	~null~	~null~	256	5	1
+S	<slot id='2' name='time' type='int' flags='c' default='10000'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	time
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	10000
+E	3	facets	facets	~null~	~null~	257	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	258	2	0
+S	<bool name='summary' val='true'>
+A	name	~null~	~null~	summary
+A	val	~null~	~null~	true
+E	4	str	str	~null~	~null~	259	2	0
+S	<str name='unit' val='millisecond'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	millisecond
+E	4	bool	bool	~null~	~null~	260	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	263	4	0
+S	<slot id='3' name='reset' type='void' flags='a'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	reset
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a

@@ -1,0 +1,7 @@
+<!-- no id: no sedonaPlatform.h, no platformId -->
+<sedonaPlatform vendor="Acme">
+  <compile endian="little" blockSize="4" refSize="4">
+    <nativeKit depend="sys 1.0+" />
+    <nativeSource path="/src/kits/sys/native" />
+  </compile>
+</sedonaPlatform>

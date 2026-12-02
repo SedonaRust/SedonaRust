@@ -1,0 +1,29 @@
+<?xml version='1.0'?>
+<sedonaApp>
+<schema>
+  <kit name="sys" checksum="d3984c51" />
+</schema>
+<app>
+  <prop name="appName" val="v&amp;&lt;&gt;\&#x22;&#x27;"/>
+  <!-- /a -->
+  <comp name="a" id="1" type="sys::TestComp">
+    <prop name="z1" val="true"/>
+    <prop name="b1" val="200"/>
+    <prop name="s1" val="65000"/>
+    <prop name="i1" val="-2147483648"/>
+    <prop name="j1" val="-9223372036854775808"/>
+    <prop name="f1" val="0.0"/>
+    <prop name="d1" val="null"/>
+    <prop name="bufA" val="0xca"/>
+    <prop name="str" val="&lt;&amp;\nb"/>
+  </comp>
+  <!-- /b -->
+  <comp name="b" id="5" type="sys::TestComp">
+    <prop name="d1" val="1.0E300"/>
+    <prop name="str" val="\t~"/>
+  </comp>
+</app>
+<links>
+  <link from="/a.i1" to="/b.i2"/>
+</links>
+</sedonaApp>

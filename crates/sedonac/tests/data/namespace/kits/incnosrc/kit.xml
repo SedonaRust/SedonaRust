@@ -1,0 +1,5 @@
+<sedonaKit name="incnosrc" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <include from="nosrc 1.0"><type name="X"/></include>
+  <source dir="src" />
+</sedonaKit>

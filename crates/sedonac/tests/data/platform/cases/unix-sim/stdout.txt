@@ -1,0 +1,8 @@
+  InitStagePlatform [generic-unix.xml]
+  ReadKits [5 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+File $OUT/.par not found
+  StagePlatform
+*** Success! ***
+exit=0

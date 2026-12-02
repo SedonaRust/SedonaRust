@@ -1,0 +1,42 @@
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Running SVM in Platform Mode
+-- MESSAGE [sys::App] starting
+-- MESSAGE [sox::SoxService] started port=1876
+-- MESSAGE [sox::SoxService] DASP Discovery enabled
+-- MESSAGE [web::WebService] started port=8080
+-- MESSAGE [sys::App] running
+-- MESSAGE [sox::SoxService] opened 6700
+-- MESSAGE [sox::SoxService] opened 5101
+-- MESSAGE [sox::SoxService] closed 5101 (e4)
+-- MESSAGE [sox::SoxService] opened 2901
+-- MESSAGE [sox::SoxService] closed 2901 (e4)
+-- MESSAGE [sys::App] saved (566 bytes)
+-- MESSAGE [sys::App] stopping
+Restarting VM
+
+Moving kits.scode.stage to kits.scode
+Moving app.sab.stage to app.sab
+-- MESSAGE [sys::App] starting
+-- MESSAGE [sox::SoxService] started port=1876
+-- MESSAGE [sox::SoxService] DASP Discovery enabled
+-- MESSAGE [web::WebService] started port=8080
+-- MESSAGE [sys::App] running
+-- MESSAGE [sox::SoxService] opened f200
+-- MESSAGE [sys::App] stopping
+Restarting VM
+
+Moving kits.scode.stage to kits.scode
+Moving app.sab.stage to app.sab
+-- MESSAGE [sys::App] starting
+-- MESSAGE [sox::SoxService] started port=1876
+-- MESSAGE [sox::SoxService] DASP Discovery enabled
+-- MESSAGE [web::WebService] started port=8080
+-- MESSAGE [sys::App] running
+-- MESSAGE [sox::SoxService] opened 7c00
+-- MESSAGE [sox::SoxService] closed 7c00 (Recd cmd)

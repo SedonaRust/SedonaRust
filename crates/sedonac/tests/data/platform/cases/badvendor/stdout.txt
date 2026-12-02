@@ -1,0 +1,4 @@
+  InitStagePlatform [badvendor.xml]
+$HOME/fixtures/badvendor.xml: Invalid vendor name 'Ac-me' (must be allphanumeric)
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

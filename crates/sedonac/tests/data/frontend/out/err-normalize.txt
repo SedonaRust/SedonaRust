@@ -1,0 +1,6 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-normalize/A.sedona:10:15: Cannot specify length of field not owned by this instance
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-normalize/A.sedona:10:15: Cannot specify length of field not owned by this instance
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-normalize/A.sedona:11:7: Cannot specify length of static field
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-normalize/A.sedona:12:9: Right hand side of array length assignment must be parameter
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-normalize/A.sedona:24:3: Cannot create an initialized field array of type 'fe5::Item' because its constructor takes arguments

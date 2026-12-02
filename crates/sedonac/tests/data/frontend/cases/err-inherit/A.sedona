@@ -1,0 +1,29 @@
+class Base extends Component
+{
+  virtual void v() {}
+  virtual int sig(int a) { return a }
+  void nonVirtual() {}
+  int field
+  action void act() {}
+  virtual void nonAct() {}
+  virtual void ok() {}
+}
+
+class Sub extends Base
+{
+  override void unknown() {}
+  override int sig(float a) { return 1 }
+  void field() {}
+  void v() {}
+  override void nonVirtual() {}
+  override void act() {}
+  override action void nonAct() {}
+  override void ok() {}
+  int sig2
+}
+
+class Sub2 extends Sub
+{
+  int field
+  override void v() {}
+}

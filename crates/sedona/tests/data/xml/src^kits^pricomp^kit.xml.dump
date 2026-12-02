@@ -1,0 +1,18 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	3
+S	<sedonaKit name='pricomp' vendor='Tridium' description='Priority array component' includeSource='true' doc='true'>
+A	name	~null~	~null~	pricomp
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Priority array component
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys  1.2.2+'>
+A	on	~null~	~null~	sys  1.2.2+
+E	1	source	source	~null~	~null~	19	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	source	source	~null~	~null~	20	2	0
+S	<source dir='test' testonly='true'>
+A	dir	~null~	~null~	test
+A	testonly	~null~	~null~	true

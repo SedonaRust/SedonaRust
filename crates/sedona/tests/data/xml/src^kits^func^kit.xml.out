@@ -1,0 +1,5 @@
+<sedonaKit name="func" vendor="Tridium" description="Basic function block library" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+</sedonaKit>

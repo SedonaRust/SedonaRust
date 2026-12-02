@@ -1,0 +1,5 @@
+Sedona Compiler 1.2.29
+Copyright (c) 2007-2013 Tridium, Inc.
+sedona.version = 1.2.29
+sedona.home    = $HOME
+exit=1

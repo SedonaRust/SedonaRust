@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/sedona", "crates/sedona-sox", "crates/sedonac", "crates/svm", "crates/sedonacert"]
+
+[workspace.package]
+version = "1.2.29"
+edition = "2021"
+license = "AFL-3.0"
+repository = "https://github.com/linsong/sedona"
+
+[profile.release]
+opt-level = 3
+debug = 1

@@ -1,0 +1,5 @@
+usage:
+  sedonacert [options] <host[:port]> <user> <pass>
+options:
+  -ver         print version info and exit
+  -? -help     print this usage synopsis

@@ -1,0 +1,56 @@
+final class N extends Component
+{
+  property bool pb
+  property byte pby
+  property short psh
+  property int p
+  property long pl
+  property float pf
+  property double pd
+  N other
+
+  N() { p := 3; p = 4 }
+
+  void m(Slot s, int v)
+  {
+    pb := true
+    pby := 2
+    psh := 3
+    p := v
+    pl := 5L
+    pf := 1.5f
+    pd := 2.5d
+    p += 2
+    pl -= 3L
+    pf *= 2f
+    pd /= 2d
+    p++
+    ++p
+    p--
+    pf++
+    pd--
+    pl++
+    other.p := 9
+    this.p += 1
+    int x = ++p
+    long y = pl += 2L
+    if (s == N.p) v = 1
+    if (N.pf != s) v = 2
+    Slot t = s
+    if (t == N.pb) v = 3
+    switch (v)
+    {
+      case 1: v = 2
+      case 2:
+      case 3:
+      default: v = 4
+    }
+    switch (v)
+    {
+      case 1:
+      case 2:
+    }
+    Sys.out.print("v=$v").nl()
+  }
+  static void sm(N n) { n.p := 1 }
+}

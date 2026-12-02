@@ -1,0 +1,16 @@
+class N extends Component
+{
+  property int p
+  property float pf
+  N other
+  N get() { return this }
+  void m()
+  {
+    int a = p++
+    int b = p--
+    int c = ++p
+    get().p += 1
+    get().p++
+    other.p := 3
+  }
+}

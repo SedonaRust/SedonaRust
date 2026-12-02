@@ -1,0 +1,4 @@
+<sedonaKit name="platUnix" vendor="Tridium" description="Platform support for Unix based devices" includeSource="true" doc="true">
+ <depend on="sys 1.0+"/>
+ <source dir="."/>
+</sedonaKit>

@@ -1,0 +1,5 @@
+<sedonaKit name='sa21' vendor='sa' description=''>
+  <depend on='sys 1.0+' />
+  <source dir='.' />
+  <native qname='sa21::A.f' id='9::0' />
+</sedonaKit>

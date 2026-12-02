@@ -1,0 +1,5 @@
+<sedonaKit name="includenatives" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <include from="inet 1.2"><type name="TcpSocket"/></include>
+  <source dir="src" />
+</sedonaKit>

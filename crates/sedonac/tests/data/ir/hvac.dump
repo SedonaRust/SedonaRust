@@ -1,0 +1,1784 @@
+entry LSeq.ir
+type hvac::LSeq name=LSeq flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/step.png"
+  slots=31 byName=31
+  field hvac::LSeq.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.inMin name=inMin flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.inMax name=inMax flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.numOuts name=numOuts flags=1280 rtFlags=2 id=-1
+    @min sedona.Int 1
+    @max sedona.Int 16
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.delta name=delta flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.dOn name=dOn flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out1 name=out1 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out2 name=out2 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out3 name=out3 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out4 name=out4 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out5 name=out5 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out6 name=out6 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out7 name=out7 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out8 name=out8 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out9 name=out9 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out10 name=out10 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out11 name=out11 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out12 name=out12 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out13 name=out13 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out14 name=out14 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out15 name=out15 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.out16 name=out16 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.ovfl name=ovfl flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::LSeq.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=2
+      0 229 LoadParam0Call [hvac::LSeq.updateDelta]
+      1 226 ReturnVoid [null]
+  method hvac::LSeq.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=82
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [hvac::LSeq.in]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [hvac::LSeq.min]
+      4 104 FloatSub [null]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [hvac::LSeq.delta]
+      7 102 FloatDiv [null]
+      8 123 FloatToInt [int]
+      9 47 StoreLocal0 [null]
+      10 29 LoadParam0 [null]
+      11 163 Load8BitFieldU1 [hvac::LSeq.dOn]
+      12 37 LoadLocal0 [null]
+      13 155 JumpIntLtEq [34]
+      14 37 LoadLocal0 [null]
+      15 2 LoadI0 [null]
+      16 154 JumpIntLt [34]
+      17 29 LoadParam0 [null]
+      18 181 Load32BitFieldU1 [hvac::LSeq.in]
+      19 29 LoadParam0 [null]
+      20 181 Load32BitFieldU1 [hvac::LSeq.min]
+      21 37 LoadLocal0 [null]
+      22 117 IntToFloat [float]
+      23 21 LoadFloat [0.5F]
+      24 103 FloatAdd [null]
+      25 29 LoadParam0 [null]
+      26 181 Load32BitFieldU1 [hvac::LSeq.delta]
+      27 101 FloatMul [null]
+      28 103 FloatAdd [null]
+      29 97 FloatGt [null]
+      30 144 JumpZero [34]
+      31 37 LoadLocal0 [null]
+      32 75 IntInc [null]
+      33 47 StoreLocal0 [null]
+      34 37 LoadLocal0 [null]
+      35 29 LoadParam0 [null]
+      36 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      37 155 JumpIntLtEq [41]
+      38 29 LoadParam0 [null]
+      39 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      40 47 StoreLocal0 [null]
+      41 29 LoadParam0 [null]
+      42 163 Load8BitFieldU1 [hvac::LSeq.invalidConfig]
+      43 144 JumpZero [46]
+      44 2 LoadI0 [null]
+      45 47 StoreLocal0 [null]
+      46 2 LoadI0 [null]
+      47 48 StoreLocal1 [null]
+      48 38 LoadLocal1 [null]
+      49 8 LoadIntU1 [16]
+      50 153 JumpIntGtEq [69]
+      51 29 LoadParam0 [null]
+      52 29 LoadParam0 [null]
+      53 208 LoadConstFieldU1 [sys::Component.type]
+      54 212 LoadInlineFieldU1 [sys::Type.slots]
+      55 239 LoadSlotId [hvac::LSeq.out1]
+      56 38 LoadLocal1 [null]
+      57 66 IntAdd [null]
+      58 211 LoadConstArray [null]
+      59 38 LoadLocal1 [null]
+      60 3 LoadI1 [null]
+      61 66 IntAdd [null]
+      62 37 LoadLocal0 [null]
+      63 62 IntLtEq [null]
+      64 221 Call [sys::Component.setBool]
+      65 38 LoadLocal1 [null]
+      66 75 IntInc [null]
+      67 48 StoreLocal1 [null]
+      68 142 Jump [48]
+      69 29 LoadParam0 [null]
+      70 27 LoadSlot [hvac::LSeq.dOn]
+      71 37 LoadLocal0 [null]
+      72 221 Call [sys::Component.setInt]
+      73 29 LoadParam0 [null]
+      74 27 LoadSlot [hvac::LSeq.ovfl]
+      75 29 LoadParam0 [null]
+      76 181 Load32BitFieldU1 [hvac::LSeq.in]
+      77 29 LoadParam0 [null]
+      78 181 Load32BitFieldU1 [hvac::LSeq.max]
+      79 97 FloatGt [null]
+      80 221 Call [sys::Component.setBool]
+      81 226 ReturnVoid [null]
+  method hvac::LSeq.changed name=changed flags=384 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=17
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 30 LoadParam1 [null]
+      4 163 Load8BitFieldU1 [sys::Slot.id]
+      5 239 LoadSlotId [hvac::LSeq.inMin]
+      6 150 JumpIntEq [15]
+      7 30 LoadParam1 [null]
+      8 163 Load8BitFieldU1 [sys::Slot.id]
+      9 239 LoadSlotId [hvac::LSeq.inMax]
+      10 150 JumpIntEq [15]
+      11 30 LoadParam1 [null]
+      12 163 Load8BitFieldU1 [sys::Slot.id]
+      13 239 LoadSlotId [hvac::LSeq.numOuts]
+      14 151 JumpIntNotEq [16]
+      15 229 LoadParam0Call [hvac::LSeq.updateDelta]
+      16 226 ReturnVoid [null]
+  method hvac::LSeq.updateDelta name=updateDelta flags=512 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=53
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [hvac::LSeq.inMax]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [hvac::LSeq.inMin]
+      4 97 FloatGt [null]
+      5 144 JumpZero [15]
+      6 29 LoadParam0 [null]
+      7 29 LoadParam0 [null]
+      8 181 Load32BitFieldU1 [hvac::LSeq.inMin]
+      9 185 Store32BitFieldU1 [hvac::LSeq.min]
+      10 29 LoadParam0 [null]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [hvac::LSeq.inMax]
+      13 185 Store32BitFieldU1 [hvac::LSeq.max]
+      14 142 Jump [23]
+      15 29 LoadParam0 [null]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [hvac::LSeq.inMax]
+      18 185 Store32BitFieldU1 [hvac::LSeq.min]
+      19 29 LoadParam0 [null]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [hvac::LSeq.inMin]
+      22 185 Store32BitFieldU1 [hvac::LSeq.max]
+      23 29 LoadParam0 [null]
+      24 2 LoadI0 [null]
+      25 167 Store8BitFieldU1 [hvac::LSeq.invalidConfig]
+      26 29 LoadParam0 [null]
+      27 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      28 144 JumpZero [35]
+      29 29 LoadParam0 [null]
+      30 181 Load32BitFieldU1 [hvac::LSeq.min]
+      31 29 LoadParam0 [null]
+      32 181 Load32BitFieldU1 [hvac::LSeq.max]
+      33 95 FloatEq [null]
+      34 144 JumpZero [38]
+      35 29 LoadParam0 [null]
+      36 3 LoadI1 [null]
+      37 167 Store8BitFieldU1 [hvac::LSeq.invalidConfig]
+      38 29 LoadParam0 [null]
+      39 27 LoadSlot [hvac::LSeq.delta]
+      40 29 LoadParam0 [null]
+      41 181 Load32BitFieldU1 [hvac::LSeq.max]
+      42 29 LoadParam0 [null]
+      43 181 Load32BitFieldU1 [hvac::LSeq.min]
+      44 104 FloatSub [null]
+      45 29 LoadParam0 [null]
+      46 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      47 3 LoadI1 [null]
+      48 66 IntAdd [null]
+      49 117 IntToFloat [float]
+      50 102 FloatDiv [null]
+      51 221 Call [sys::Component.setFloat]
+      52 226 ReturnVoid [null]
+  field hvac::LSeq.min name=min flags=256 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.max name=max flags=256 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeq.invalidConfig name=invalidConfig flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::LSeq._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=19
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::LSeq]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [hvac::LSeq]
+      5 29 LoadParam0 [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [hvac::LSeq.inMin]
+      8 29 LoadParam0 [null]
+      9 8 LoadIntU1 [100]
+      10 117 IntToFloat [null]
+      11 185 Store32BitFieldU1 [hvac::LSeq.inMax]
+      12 29 LoadParam0 [null]
+      13 8 LoadIntU1 [16]
+      14 185 Store32BitFieldU1 [hvac::LSeq.numOuts]
+      15 29 LoadParam0 [null]
+      16 2 LoadI0 [null]
+      17 167 Store8BitFieldU1 [hvac::LSeq.invalidConfig]
+      18 226 ReturnVoid [null]
+entry test/LSeqTest.ir
+type hvac::LSeqTest name=LSeqTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field hvac::LSeqTest.seq name=seq flags=4368 rtFlags=0 id=-1
+    type=hvac::LSeq arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::LSeqTest.b2f name=b2f flags=4368 rtFlags=0 id=-1
+    type=types::B2F arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::LSeqTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=65
+      0 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      1 27 LoadSlot [hvac::LSeq.inMin]
+      2 12 LoadF0 [null]
+      3 221 Call [sys::Component.setFloat]
+      4 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      5 27 LoadSlot [hvac::LSeq.inMax]
+      6 8 LoadIntU1 [100]
+      7 117 IntToFloat [null]
+      8 221 Call [sys::Component.setFloat]
+      9 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      10 27 LoadSlot [hvac::LSeq.numOuts]
+      11 4 LoadI2 [null]
+      12 221 Call [sys::Component.setInt]
+      13 3 LoadI1 [null]
+      14 47 StoreLocal0 [null]
+      15 37 LoadLocal0 [null]
+      16 8 LoadIntU1 [17]
+      17 153 JumpIntGtEq [64]
+      18 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      19 27 LoadSlot [hvac::LSeq.numOuts]
+      20 37 LoadLocal0 [null]
+      21 221 Call [sys::Component.setInt]
+      22 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      23 222 CallVirtual [hvac::LSeq.start]
+      24 2 LoadI0 [null]
+      25 48 StoreLocal1 [null]
+      26 38 LoadLocal1 [null]
+      27 8 LoadIntU1 [100]
+      28 152 JumpIntGt [42]
+      29 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      30 27 LoadSlot [hvac::LSeq.in]
+      31 38 LoadLocal1 [null]
+      32 117 IntToFloat [float]
+      33 221 Call [sys::Component.setFloat]
+      34 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      35 222 CallVirtual [hvac::LSeq.execute]
+      36 3 LoadI1 [null]
+      37 221 Call [hvac::LSeqTest.validateOutputs]
+      38 38 LoadLocal1 [null]
+      39 75 IntInc [null]
+      40 48 StoreLocal1 [null]
+      41 142 Jump [26]
+      42 8 LoadIntU1 [100]
+      43 48 StoreLocal1 [null]
+      44 38 LoadLocal1 [null]
+      45 2 LoadI0 [null]
+      46 154 JumpIntLt [60]
+      47 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      48 27 LoadSlot [hvac::LSeq.in]
+      49 38 LoadLocal1 [null]
+      50 117 IntToFloat [float]
+      51 221 Call [sys::Component.setFloat]
+      52 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      53 222 CallVirtual [hvac::LSeq.execute]
+      54 2 LoadI0 [null]
+      55 221 Call [hvac::LSeqTest.validateOutputs]
+      56 38 LoadLocal1 [null]
+      57 76 IntDec [null]
+      58 48 StoreLocal1 [null]
+      59 142 Jump [44]
+      60 37 LoadLocal0 [null]
+      61 75 IntInc [null]
+      62 47 StoreLocal0 [null]
+      63 142 Jump [15]
+      64 226 ReturnVoid [null]
+  method hvac::LSeqTest.validateOutputs name=validateOutputs flags=4352 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=6
+    code=272
+      0 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      1 181 Load32BitFieldU1 [hvac::LSeq.in]
+      2 47 StoreLocal0 [null]
+      3 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      4 181 Load32BitFieldU1 [hvac::LSeq.max]
+      5 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      6 181 Load32BitFieldU1 [hvac::LSeq.min]
+      7 104 FloatSub [null]
+      8 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      9 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      10 3 LoadI1 [null]
+      11 66 IntAdd [null]
+      12 117 IntToFloat [float]
+      13 102 FloatDiv [null]
+      14 48 StoreLocal1 [null]
+      15 2 LoadI0 [null]
+      16 49 StoreLocal2 [null]
+      17 37 LoadLocal0 [null]
+      18 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      19 181 Load32BitFieldU1 [hvac::LSeq.min]
+      20 104 FloatSub [null]
+      21 38 LoadLocal1 [null]
+      22 102 FloatDiv [null]
+      23 123 FloatToInt [int]
+      24 49 StoreLocal2 [null]
+      25 29 LoadParam0 [null]
+      26 143 JumpNonZero [42]
+      27 37 LoadLocal0 [null]
+      28 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      29 181 Load32BitFieldU1 [hvac::LSeq.min]
+      30 39 LoadLocal2 [null]
+      31 117 IntToFloat [float]
+      32 21 LoadFloat [0.5F]
+      33 103 FloatAdd [null]
+      34 38 LoadLocal1 [null]
+      35 101 FloatMul [null]
+      36 103 FloatAdd [null]
+      37 97 FloatGt [null]
+      38 144 JumpZero [42]
+      39 39 LoadLocal2 [null]
+      40 75 IntInc [null]
+      41 49 StoreLocal2 [null]
+      42 39 LoadLocal2 [null]
+      43 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      44 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      45 155 JumpIntLtEq [49]
+      46 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      47 181 Load32BitFieldU1 [hvac::LSeq.numOuts]
+      48 49 StoreLocal2 [null]
+      49 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      50 163 Load8BitFieldU1 [hvac::LSeq.out1]
+      51 39 LoadLocal2 [null]
+      52 3 LoadI1 [null]
+      53 60 IntGtEq [null]
+      54 57 IntEq [null]
+      55 234 Assert [74]
+      56 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      57 163 Load8BitFieldU1 [hvac::LSeq.out2]
+      58 39 LoadLocal2 [null]
+      59 4 LoadI2 [null]
+      60 60 IntGtEq [null]
+      61 57 IntEq [null]
+      62 234 Assert [75]
+      63 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      64 163 Load8BitFieldU1 [hvac::LSeq.out3]
+      65 39 LoadLocal2 [null]
+      66 5 LoadI3 [null]
+      67 60 IntGtEq [null]
+      68 57 IntEq [null]
+      69 234 Assert [76]
+      70 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      71 163 Load8BitFieldU1 [hvac::LSeq.out4]
+      72 39 LoadLocal2 [null]
+      73 6 LoadI4 [null]
+      74 60 IntGtEq [null]
+      75 57 IntEq [null]
+      76 234 Assert [77]
+      77 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      78 163 Load8BitFieldU1 [hvac::LSeq.out5]
+      79 39 LoadLocal2 [null]
+      80 7 LoadI5 [null]
+      81 60 IntGtEq [null]
+      82 57 IntEq [null]
+      83 234 Assert [78]
+      84 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      85 163 Load8BitFieldU1 [hvac::LSeq.out6]
+      86 39 LoadLocal2 [null]
+      87 8 LoadIntU1 [6]
+      88 60 IntGtEq [null]
+      89 57 IntEq [null]
+      90 234 Assert [79]
+      91 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      92 163 Load8BitFieldU1 [hvac::LSeq.out7]
+      93 39 LoadLocal2 [null]
+      94 8 LoadIntU1 [7]
+      95 60 IntGtEq [null]
+      96 57 IntEq [null]
+      97 234 Assert [80]
+      98 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      99 163 Load8BitFieldU1 [hvac::LSeq.out8]
+      100 39 LoadLocal2 [null]
+      101 8 LoadIntU1 [8]
+      102 60 IntGtEq [null]
+      103 57 IntEq [null]
+      104 234 Assert [81]
+      105 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      106 163 Load8BitFieldU1 [hvac::LSeq.out9]
+      107 39 LoadLocal2 [null]
+      108 8 LoadIntU1 [9]
+      109 60 IntGtEq [null]
+      110 57 IntEq [null]
+      111 234 Assert [82]
+      112 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      113 163 Load8BitFieldU1 [hvac::LSeq.out10]
+      114 39 LoadLocal2 [null]
+      115 8 LoadIntU1 [10]
+      116 60 IntGtEq [null]
+      117 57 IntEq [null]
+      118 234 Assert [83]
+      119 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      120 163 Load8BitFieldU1 [hvac::LSeq.out11]
+      121 39 LoadLocal2 [null]
+      122 8 LoadIntU1 [11]
+      123 60 IntGtEq [null]
+      124 57 IntEq [null]
+      125 234 Assert [84]
+      126 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      127 163 Load8BitFieldU1 [hvac::LSeq.out12]
+      128 39 LoadLocal2 [null]
+      129 8 LoadIntU1 [12]
+      130 60 IntGtEq [null]
+      131 57 IntEq [null]
+      132 234 Assert [85]
+      133 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      134 163 Load8BitFieldU1 [hvac::LSeq.out13]
+      135 39 LoadLocal2 [null]
+      136 8 LoadIntU1 [13]
+      137 60 IntGtEq [null]
+      138 57 IntEq [null]
+      139 234 Assert [86]
+      140 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      141 163 Load8BitFieldU1 [hvac::LSeq.out14]
+      142 39 LoadLocal2 [null]
+      143 8 LoadIntU1 [14]
+      144 60 IntGtEq [null]
+      145 57 IntEq [null]
+      146 234 Assert [87]
+      147 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      148 163 Load8BitFieldU1 [hvac::LSeq.out15]
+      149 39 LoadLocal2 [null]
+      150 8 LoadIntU1 [15]
+      151 60 IntGtEq [null]
+      152 57 IntEq [null]
+      153 234 Assert [88]
+      154 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      155 163 Load8BitFieldU1 [hvac::LSeq.out16]
+      156 39 LoadLocal2 [null]
+      157 8 LoadIntU1 [16]
+      158 60 IntGtEq [null]
+      159 57 IntEq [null]
+      160 234 Assert [89]
+      161 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      162 27 LoadSlot [types::B2F.in1]
+      163 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      164 163 Load8BitFieldU1 [hvac::LSeq.out1]
+      165 221 Call [sys::Component.setBool]
+      166 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      167 27 LoadSlot [types::B2F.in2]
+      168 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      169 163 Load8BitFieldU1 [hvac::LSeq.out2]
+      170 221 Call [sys::Component.setBool]
+      171 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      172 27 LoadSlot [types::B2F.in3]
+      173 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      174 163 Load8BitFieldU1 [hvac::LSeq.out3]
+      175 221 Call [sys::Component.setBool]
+      176 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      177 27 LoadSlot [types::B2F.in4]
+      178 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      179 163 Load8BitFieldU1 [hvac::LSeq.out4]
+      180 221 Call [sys::Component.setBool]
+      181 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      182 27 LoadSlot [types::B2F.in5]
+      183 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      184 163 Load8BitFieldU1 [hvac::LSeq.out5]
+      185 221 Call [sys::Component.setBool]
+      186 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      187 27 LoadSlot [types::B2F.in6]
+      188 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      189 163 Load8BitFieldU1 [hvac::LSeq.out6]
+      190 221 Call [sys::Component.setBool]
+      191 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      192 27 LoadSlot [types::B2F.in7]
+      193 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      194 163 Load8BitFieldU1 [hvac::LSeq.out7]
+      195 221 Call [sys::Component.setBool]
+      196 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      197 27 LoadSlot [types::B2F.in8]
+      198 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      199 163 Load8BitFieldU1 [hvac::LSeq.out8]
+      200 221 Call [sys::Component.setBool]
+      201 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      202 27 LoadSlot [types::B2F.in9]
+      203 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      204 163 Load8BitFieldU1 [hvac::LSeq.out9]
+      205 221 Call [sys::Component.setBool]
+      206 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      207 27 LoadSlot [types::B2F.in10]
+      208 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      209 163 Load8BitFieldU1 [hvac::LSeq.out10]
+      210 221 Call [sys::Component.setBool]
+      211 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      212 27 LoadSlot [types::B2F.in11]
+      213 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      214 163 Load8BitFieldU1 [hvac::LSeq.out11]
+      215 221 Call [sys::Component.setBool]
+      216 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      217 27 LoadSlot [types::B2F.in12]
+      218 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      219 163 Load8BitFieldU1 [hvac::LSeq.out12]
+      220 221 Call [sys::Component.setBool]
+      221 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      222 27 LoadSlot [types::B2F.in13]
+      223 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      224 163 Load8BitFieldU1 [hvac::LSeq.out13]
+      225 221 Call [sys::Component.setBool]
+      226 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      227 27 LoadSlot [types::B2F.in14]
+      228 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      229 163 Load8BitFieldU1 [hvac::LSeq.out14]
+      230 221 Call [sys::Component.setBool]
+      231 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      232 27 LoadSlot [types::B2F.in15]
+      233 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      234 163 Load8BitFieldU1 [hvac::LSeq.out15]
+      235 221 Call [sys::Component.setBool]
+      236 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      237 27 LoadSlot [types::B2F.in16]
+      238 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      239 163 Load8BitFieldU1 [hvac::LSeq.out16]
+      240 221 Call [sys::Component.setBool]
+      241 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      242 222 CallVirtual [types::B2F.execute]
+      243 12 LoadF0 [null]
+      244 50 StoreLocal3 [null]
+      245 3 LoadI1 [null]
+      246 51 StoreLocal4 [null]
+      247 2 LoadI0 [null]
+      248 52 StoreLocal5 [null]
+      249 42 LoadLocal5 [null]
+      250 39 LoadLocal2 [null]
+      251 153 JumpIntGtEq [265]
+      252 40 LoadLocal3 [null]
+      253 41 LoadLocal4 [null]
+      254 117 IntToFloat [float]
+      255 103 FloatAdd [null]
+      256 50 StoreLocal3 [null]
+      257 41 LoadLocal4 [null]
+      258 4 LoadI2 [null]
+      259 63 IntMul [null]
+      260 51 StoreLocal4 [null]
+      261 42 LoadLocal5 [null]
+      262 75 IntInc [null]
+      263 52 StoreLocal5 [null]
+      264 142 Jump [249]
+      265 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      266 181 Load32BitFieldU1 [types::B2F.count]
+      267 39 LoadLocal2 [null]
+      268 117 IntToFloat [float]
+      269 95 FloatEq [null]
+      270 234 Assert [118]
+      271 226 ReturnVoid [null]
+  method hvac::LSeqTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::LSeqTest]
+      3 226 ReturnVoid [null]
+  method hvac::LSeqTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 218 LoadDataInlineFieldU1 [hvac::LSeqTest.seq]
+      1 221 Call [hvac::LSeq._iInit]
+      2 218 LoadDataInlineFieldU1 [hvac::LSeqTest.b2f]
+      3 221 Call [types::B2F._iInit]
+      4 226 ReturnVoid [null]
+entry ReheatSeq.ir
+type hvac::ReheatSeq name=ReheatSeq flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/step.png"
+  slots=14 byName=14
+  field hvac::ReheatSeq.out1 name=out1 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.out2 name=out2 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.out3 name=out3 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.out4 name=out4 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.enable name=enable flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.dOn name=dOn flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.hysteresis name=hysteresis flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.threshold1 name=threshold1 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.threshold2 name=threshold2 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.threshold3 name=threshold3 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeq.threshold4 name=threshold4 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::ReheatSeq.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=107
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [hvac::ReheatSeq.enable]
+      4 143 JumpNonZero [26]
+      5 29 LoadParam0 [null]
+      6 27 LoadSlot [hvac::ReheatSeq.out1]
+      7 2 LoadI0 [null]
+      8 221 Call [sys::Component.setBool]
+      9 29 LoadParam0 [null]
+      10 27 LoadSlot [hvac::ReheatSeq.out2]
+      11 2 LoadI0 [null]
+      12 221 Call [sys::Component.setBool]
+      13 29 LoadParam0 [null]
+      14 27 LoadSlot [hvac::ReheatSeq.out3]
+      15 2 LoadI0 [null]
+      16 221 Call [sys::Component.setBool]
+      17 29 LoadParam0 [null]
+      18 27 LoadSlot [hvac::ReheatSeq.out4]
+      19 2 LoadI0 [null]
+      20 221 Call [sys::Component.setBool]
+      21 29 LoadParam0 [null]
+      22 27 LoadSlot [hvac::ReheatSeq.dOn]
+      23 2 LoadI0 [null]
+      24 221 Call [sys::Component.setInt]
+      25 226 ReturnVoid [null]
+      26 2 LoadI0 [null]
+      27 48 StoreLocal1 [null]
+      28 38 LoadLocal1 [null]
+      29 6 LoadI4 [null]
+      30 153 JumpIntGtEq [102]
+      31 29 LoadParam0 [null]
+      32 29 LoadParam0 [null]
+      33 208 LoadConstFieldU1 [sys::Component.type]
+      34 212 LoadInlineFieldU1 [sys::Type.slots]
+      35 239 LoadSlotId [hvac::ReheatSeq.out1]
+      36 38 LoadLocal1 [null]
+      37 66 IntAdd [null]
+      38 211 LoadConstArray [null]
+      39 223 CallNative [sys::Component.getBool]
+      40 144 JumpZero [72]
+      41 29 LoadParam0 [null]
+      42 181 Load32BitFieldU1 [hvac::ReheatSeq.in]
+      43 29 LoadParam0 [null]
+      44 181 Load32BitFieldU1 [hvac::ReheatSeq.hysteresis]
+      45 103 FloatAdd [null]
+      46 29 LoadParam0 [null]
+      47 29 LoadParam0 [null]
+      48 208 LoadConstFieldU1 [sys::Component.type]
+      49 212 LoadInlineFieldU1 [sys::Type.slots]
+      50 239 LoadSlotId [hvac::ReheatSeq.threshold1]
+      51 38 LoadLocal1 [null]
+      52 66 IntAdd [null]
+      53 211 LoadConstArray [null]
+      54 223 CallNative [sys::Component.getFloat]
+      55 98 FloatGtEq [null]
+      56 144 JumpZero [61]
+      57 37 LoadLocal0 [null]
+      58 75 IntInc [null]
+      59 47 StoreLocal0 [null]
+      60 142 Jump [71]
+      61 29 LoadParam0 [null]
+      62 29 LoadParam0 [null]
+      63 208 LoadConstFieldU1 [sys::Component.type]
+      64 212 LoadInlineFieldU1 [sys::Type.slots]
+      65 239 LoadSlotId [hvac::ReheatSeq.out1]
+      66 38 LoadLocal1 [null]
+      67 66 IntAdd [null]
+      68 211 LoadConstArray [null]
+      69 2 LoadI0 [null]
+      70 221 Call [sys::Component.setBool]
+      71 142 Jump [98]
+      72 29 LoadParam0 [null]
+      73 181 Load32BitFieldU1 [hvac::ReheatSeq.in]
+      74 29 LoadParam0 [null]
+      75 29 LoadParam0 [null]
+      76 208 LoadConstFieldU1 [sys::Component.type]
+      77 212 LoadInlineFieldU1 [sys::Type.slots]
+      78 239 LoadSlotId [hvac::ReheatSeq.threshold1]
+      79 38 LoadLocal1 [null]
+      80 66 IntAdd [null]
+      81 211 LoadConstArray [null]
+      82 223 CallNative [sys::Component.getFloat]
+      83 98 FloatGtEq [null]
+      84 144 JumpZero [98]
+      85 29 LoadParam0 [null]
+      86 29 LoadParam0 [null]
+      87 208 LoadConstFieldU1 [sys::Component.type]
+      88 212 LoadInlineFieldU1 [sys::Type.slots]
+      89 239 LoadSlotId [hvac::ReheatSeq.out1]
+      90 38 LoadLocal1 [null]
+      91 66 IntAdd [null]
+      92 211 LoadConstArray [null]
+      93 3 LoadI1 [null]
+      94 221 Call [sys::Component.setBool]
+      95 37 LoadLocal0 [null]
+      96 75 IntInc [null]
+      97 47 StoreLocal0 [null]
+      98 38 LoadLocal1 [null]
+      99 75 IntInc [null]
+      100 48 StoreLocal1 [null]
+      101 142 Jump [28]
+      102 29 LoadParam0 [null]
+      103 27 LoadSlot [hvac::ReheatSeq.dOn]
+      104 37 LoadLocal0 [null]
+      105 221 Call [sys::Component.setInt]
+      106 226 ReturnVoid [null]
+  method hvac::ReheatSeq._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::ReheatSeq]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [hvac::ReheatSeq]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [hvac::ReheatSeq.dOn]
+      8 226 ReturnVoid [null]
+entry test/ReheatSeqTest.ir
+type hvac::ReheatSeqTest name=ReheatSeqTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=8 byName=8
+  field hvac::ReheatSeqTest.rs name=rs flags=4368 rtFlags=0 id=-1
+    type=hvac::ReheatSeq arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::ReheatSeqTest.in_test name=in_test flags=4364 rtFlags=0 id=-1
+    type=float[10] arrayInit=false ctorLengthParam=-1
+    define=Literal id=13 type=float[10] code={-1.0F,-0.2F,0.2F,0.5F,1.8F,2.4F,1.8F,0.2F,-0.2F,-1.0F} loc=hvac-7264c67c-1.2.29.kit|test/ReheatSeqTest.ir:7:43
+    ctorLengthArg=null
+  field hvac::ReheatSeqTest.outs_test name=outs_test flags=4364 rtFlags=0 id=-1
+    type=int[10] arrayInit=false ctorLengthParam=-1
+    define=Literal id=13 type=int[10] code={0,0,1,1,1,3,3,1,1,0} loc=hvac-7264c67c-1.2.29.kit|test/ReheatSeqTest.ir:9:43
+    ctorLengthArg=null
+  field hvac::ReheatSeqTest.dOn_test name=dOn_test flags=4364 rtFlags=0 id=-1
+    type=int[10] arrayInit=false ctorLengthParam=-1
+    define=Literal id=13 type=int[10] code={0,0,1,1,1,2,2,1,1,0} loc=hvac-7264c67c-1.2.29.kit|test/ReheatSeqTest.ir:11:42
+    ctorLengthArg=null
+  method hvac::ReheatSeqTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=86
+      0 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      1 27 LoadSlot [hvac::ReheatSeq.hysteresis]
+      2 21 LoadFloat [0.5F]
+      3 221 Call [sys::Component.setFloat]
+      4 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      5 27 LoadSlot [hvac::ReheatSeq.threshold1]
+      6 12 LoadF0 [null]
+      7 221 Call [sys::Component.setFloat]
+      8 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      9 27 LoadSlot [hvac::ReheatSeq.threshold2]
+      10 4 LoadI2 [null]
+      11 117 IntToFloat [null]
+      12 221 Call [sys::Component.setFloat]
+      13 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      14 27 LoadSlot [hvac::ReheatSeq.threshold3]
+      15 6 LoadI4 [null]
+      16 117 IntToFloat [null]
+      17 221 Call [sys::Component.setFloat]
+      18 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      19 27 LoadSlot [hvac::ReheatSeq.threshold4]
+      20 8 LoadIntU1 [6]
+      21 117 IntToFloat [null]
+      22 221 Call [sys::Component.setFloat]
+      23 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      24 27 LoadSlot [hvac::ReheatSeq.enable]
+      25 2 LoadI0 [null]
+      26 221 Call [sys::Component.setBool]
+      27 2 LoadI0 [null]
+      28 47 StoreLocal0 [null]
+      29 37 LoadLocal0 [null]
+      30 8 LoadIntU1 [10]
+      31 153 JumpIntGtEq [51]
+      32 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      33 27 LoadSlot [hvac::ReheatSeq.in]
+      34 28 LoadDefine [hvac::ReheatSeqTest.in_test]
+      35 37 LoadLocal0 [null]
+      36 184 Load32BitArray [null]
+      37 221 Call [sys::Component.setFloat]
+      38 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      39 222 CallVirtual [hvac::ReheatSeq.execute]
+      40 221 Call [hvac::ReheatSeqTest.collectOuts]
+      41 131 EqZero [null]
+      42 234 Assert [36]
+      43 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      44 163 Load8BitFieldU1 [hvac::ReheatSeq.dOn]
+      45 131 EqZero [null]
+      46 234 Assert [37]
+      47 37 LoadLocal0 [null]
+      48 75 IntInc [null]
+      49 47 StoreLocal0 [null]
+      50 142 Jump [29]
+      51 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      52 27 LoadSlot [hvac::ReheatSeq.enable]
+      53 3 LoadI1 [null]
+      54 221 Call [sys::Component.setBool]
+      55 2 LoadI0 [null]
+      56 47 StoreLocal0 [null]
+      57 37 LoadLocal0 [null]
+      58 8 LoadIntU1 [10]
+      59 153 JumpIntGtEq [85]
+      60 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      61 27 LoadSlot [hvac::ReheatSeq.in]
+      62 28 LoadDefine [hvac::ReheatSeqTest.in_test]
+      63 37 LoadLocal0 [null]
+      64 184 Load32BitArray [null]
+      65 221 Call [sys::Component.setFloat]
+      66 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      67 222 CallVirtual [hvac::ReheatSeq.execute]
+      68 221 Call [hvac::ReheatSeqTest.collectOuts]
+      69 28 LoadDefine [hvac::ReheatSeqTest.outs_test]
+      70 37 LoadLocal0 [null]
+      71 184 Load32BitArray [null]
+      72 57 IntEq [null]
+      73 234 Assert [46]
+      74 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      75 163 Load8BitFieldU1 [hvac::ReheatSeq.dOn]
+      76 28 LoadDefine [hvac::ReheatSeqTest.dOn_test]
+      77 37 LoadLocal0 [null]
+      78 184 Load32BitArray [null]
+      79 57 IntEq [null]
+      80 234 Assert [47]
+      81 37 LoadLocal0 [null]
+      82 75 IntInc [null]
+      83 47 StoreLocal0 [null]
+      84 142 Jump [57]
+      85 226 ReturnVoid [null]
+  method hvac::ReheatSeqTest.collectOuts name=collectOuts flags=4352 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=1
+    code=32
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      3 163 Load8BitFieldU1 [hvac::ReheatSeq.out1]
+      4 144 JumpZero [9]
+      5 37 LoadLocal0 [null]
+      6 3 LoadI1 [null]
+      7 68 IntOr [null]
+      8 47 StoreLocal0 [null]
+      9 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      10 163 Load8BitFieldU1 [hvac::ReheatSeq.out2]
+      11 144 JumpZero [16]
+      12 37 LoadLocal0 [null]
+      13 4 LoadI2 [null]
+      14 68 IntOr [null]
+      15 47 StoreLocal0 [null]
+      16 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      17 163 Load8BitFieldU1 [hvac::ReheatSeq.out3]
+      18 144 JumpZero [23]
+      19 37 LoadLocal0 [null]
+      20 6 LoadI4 [null]
+      21 68 IntOr [null]
+      22 47 StoreLocal0 [null]
+      23 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      24 163 Load8BitFieldU1 [hvac::ReheatSeq.out4]
+      25 144 JumpZero [30]
+      26 37 LoadLocal0 [null]
+      27 8 LoadIntU1 [8]
+      28 68 IntOr [null]
+      29 47 StoreLocal0 [null]
+      30 37 LoadLocal0 [null]
+      31 227 ReturnPop [null]
+  method hvac::ReheatSeqTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::ReheatSeqTest]
+      3 226 ReturnVoid [null]
+  method hvac::ReheatSeqTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [hvac::ReheatSeqTest.rs]
+      1 221 Call [hvac::ReheatSeq._iInit]
+      2 226 ReturnVoid [null]
+entry Reset.ir
+type hvac::Reset name=Reset flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/math/reset.png"
+  slots=12 byName=12
+  field hvac::Reset.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Reset.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Reset.inMin name=inMin flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Reset.inMax name=inMax flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Reset.outMin name=outMin flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Reset.outMax name=outMax flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::Reset.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=2
+      0 229 LoadParam0Call [hvac::Reset.updateRatio]
+      1 226 ReturnVoid [null]
+  method hvac::Reset.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=39
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [hvac::Reset.in]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [hvac::Reset.inMin]
+      4 100 FloatLtEq [null]
+      5 144 JumpZero [12]
+      6 29 LoadParam0 [null]
+      7 27 LoadSlot [hvac::Reset.out]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [hvac::Reset.outMin]
+      10 221 Call [sys::Component.setFloat]
+      11 142 Jump [38]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [hvac::Reset.in]
+      14 29 LoadParam0 [null]
+      15 181 Load32BitFieldU1 [hvac::Reset.inMax]
+      16 98 FloatGtEq [null]
+      17 144 JumpZero [24]
+      18 29 LoadParam0 [null]
+      19 27 LoadSlot [hvac::Reset.out]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [hvac::Reset.outMax]
+      22 221 Call [sys::Component.setFloat]
+      23 142 Jump [38]
+      24 29 LoadParam0 [null]
+      25 27 LoadSlot [hvac::Reset.out]
+      26 29 LoadParam0 [null]
+      27 181 Load32BitFieldU1 [hvac::Reset.outInRatio]
+      28 29 LoadParam0 [null]
+      29 181 Load32BitFieldU1 [hvac::Reset.in]
+      30 29 LoadParam0 [null]
+      31 181 Load32BitFieldU1 [hvac::Reset.inMin]
+      32 104 FloatSub [null]
+      33 101 FloatMul [null]
+      34 29 LoadParam0 [null]
+      35 181 Load32BitFieldU1 [hvac::Reset.outMin]
+      36 103 FloatAdd [null]
+      37 221 Call [sys::Component.setFloat]
+      38 226 ReturnVoid [null]
+  method hvac::Reset.changed name=changed flags=384 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=21
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 30 LoadParam1 [null]
+      4 163 Load8BitFieldU1 [sys::Slot.id]
+      5 239 LoadSlotId [hvac::Reset.inMin]
+      6 150 JumpIntEq [19]
+      7 30 LoadParam1 [null]
+      8 163 Load8BitFieldU1 [sys::Slot.id]
+      9 239 LoadSlotId [hvac::Reset.inMax]
+      10 150 JumpIntEq [19]
+      11 30 LoadParam1 [null]
+      12 163 Load8BitFieldU1 [sys::Slot.id]
+      13 239 LoadSlotId [hvac::Reset.outMin]
+      14 150 JumpIntEq [19]
+      15 30 LoadParam1 [null]
+      16 163 Load8BitFieldU1 [sys::Slot.id]
+      17 239 LoadSlotId [hvac::Reset.outMax]
+      18 151 JumpIntNotEq [20]
+      19 229 LoadParam0Call [hvac::Reset.updateRatio]
+      20 226 ReturnVoid [null]
+  method hvac::Reset.updateRatio name=updateRatio flags=512 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=24
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [hvac::Reset.inMax]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [hvac::Reset.inMin]
+      4 95 FloatEq [null]
+      5 144 JumpZero [10]
+      6 29 LoadParam0 [null]
+      7 12 LoadF0 [null]
+      8 185 Store32BitFieldU1 [hvac::Reset.outInRatio]
+      9 142 Jump [23]
+      10 29 LoadParam0 [null]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [hvac::Reset.outMax]
+      13 29 LoadParam0 [null]
+      14 181 Load32BitFieldU1 [hvac::Reset.outMin]
+      15 104 FloatSub [null]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [hvac::Reset.inMax]
+      18 29 LoadParam0 [null]
+      19 181 Load32BitFieldU1 [hvac::Reset.inMin]
+      20 104 FloatSub [null]
+      21 102 FloatDiv [null]
+      22 185 Store32BitFieldU1 [hvac::Reset.outInRatio]
+      23 226 ReturnVoid [null]
+  field hvac::Reset.outInRatio name=outInRatio flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::Reset._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=20
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::Reset]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [hvac::Reset]
+      5 29 LoadParam0 [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [hvac::Reset.inMin]
+      8 29 LoadParam0 [null]
+      9 9 LoadIntU2 [4095]
+      10 117 IntToFloat [null]
+      11 185 Store32BitFieldU1 [hvac::Reset.inMax]
+      12 29 LoadParam0 [null]
+      13 12 LoadF0 [null]
+      14 185 Store32BitFieldU1 [hvac::Reset.outMin]
+      15 29 LoadParam0 [null]
+      16 8 LoadIntU1 [100]
+      17 117 IntToFloat [null]
+      18 185 Store32BitFieldU1 [hvac::Reset.outMax]
+      19 226 ReturnVoid [null]
+entry test/ResetTest.ir
+type hvac::ResetTest name=ResetTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field hvac::ResetTest.reset name=reset flags=4368 rtFlags=0 id=-1
+    type=hvac::Reset arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::ResetTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=25
+      0 8 LoadIntU1 [100]
+      1 117 IntToFloat [null]
+      2 221 Call [hvac::ResetTest.validateReset]
+      3 9 LoadIntU2 [4000]
+      4 117 IntToFloat [null]
+      5 221 Call [hvac::ResetTest.validateReset]
+      6 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      7 27 LoadSlot [hvac::Reset.inMax]
+      8 9 LoadIntU2 [2000]
+      9 117 IntToFloat [null]
+      10 221 Call [sys::Component.setFloat]
+      11 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      12 27 LoadSlot [hvac::Reset.inMin]
+      13 8 LoadIntU1 [100]
+      14 117 IntToFloat [null]
+      15 221 Call [sys::Component.setFloat]
+      16 12 LoadF0 [null]
+      17 221 Call [hvac::ResetTest.validateReset]
+      18 9 LoadIntU2 [1000]
+      19 117 IntToFloat [null]
+      20 221 Call [hvac::ResetTest.validateReset]
+      21 9 LoadIntU2 [1900]
+      22 117 IntToFloat [null]
+      23 221 Call [hvac::ResetTest.validateReset]
+      24 226 ReturnVoid [null]
+  method hvac::ResetTest.validateReset name=validateReset flags=4352 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=6
+    code=70
+      0 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      1 222 CallVirtual [hvac::Reset.start]
+      2 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      3 181 Load32BitFieldU1 [hvac::Reset.inMax]
+      4 47 StoreLocal0 [null]
+      5 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      6 181 Load32BitFieldU1 [hvac::Reset.inMin]
+      7 48 StoreLocal1 [null]
+      8 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      9 181 Load32BitFieldU1 [hvac::Reset.outMax]
+      10 49 StoreLocal2 [null]
+      11 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      12 181 Load32BitFieldU1 [hvac::Reset.outMin]
+      13 50 StoreLocal3 [null]
+      14 29 LoadParam0 [null]
+      15 37 LoadLocal0 [null]
+      16 97 FloatGt [null]
+      17 144 JumpZero [20]
+      18 37 LoadLocal0 [null]
+      19 35 StoreParam [0]
+      20 29 LoadParam0 [null]
+      21 38 LoadLocal1 [null]
+      22 99 FloatLt [null]
+      23 144 JumpZero [26]
+      24 38 LoadLocal1 [null]
+      25 35 StoreParam [0]
+      26 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      27 27 LoadSlot [hvac::Reset.in]
+      28 229 LoadParam0Call [sys::Component.setFloat]
+      29 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      30 222 CallVirtual [hvac::Reset.execute]
+      31 29 LoadParam0 [null]
+      32 38 LoadLocal1 [null]
+      33 104 FloatSub [null]
+      34 37 LoadLocal0 [null]
+      35 38 LoadLocal1 [null]
+      36 104 FloatSub [null]
+      37 102 FloatDiv [null]
+      38 51 StoreLocal4 [null]
+      39 40 LoadLocal3 [null]
+      40 41 LoadLocal4 [null]
+      41 39 LoadLocal2 [null]
+      42 40 LoadLocal3 [null]
+      43 104 FloatSub [null]
+      44 101 FloatMul [null]
+      45 103 FloatAdd [null]
+      46 51 StoreLocal4 [null]
+      47 12 LoadF0 [null]
+      48 52 StoreLocal5 [null]
+      49 41 LoadLocal4 [null]
+      50 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      51 181 Load32BitFieldU1 [hvac::Reset.out]
+      52 98 FloatGtEq [null]
+      53 144 JumpZero [60]
+      54 41 LoadLocal4 [null]
+      55 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      56 181 Load32BitFieldU1 [hvac::Reset.out]
+      57 104 FloatSub [null]
+      58 52 StoreLocal5 [null]
+      59 142 Jump [65]
+      60 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      61 181 Load32BitFieldU1 [hvac::Reset.out]
+      62 41 LoadLocal4 [null]
+      63 104 FloatSub [null]
+      64 52 StoreLocal5 [null]
+      65 42 LoadLocal5 [null]
+      66 21 LoadFloat [1.0E-5F]
+      67 99 FloatLt [null]
+      68 234 Assert [51]
+      69 226 ReturnVoid [null]
+  method hvac::ResetTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::ResetTest]
+      3 226 ReturnVoid [null]
+  method hvac::ResetTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [hvac::ResetTest.reset]
+      1 221 Call [hvac::Reset._iInit]
+      2 226 ReturnVoid [null]
+entry Tstat.ir
+type hvac::Tstat name=Tstat flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=9 byName=9
+  field hvac::Tstat.diff name=diff flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.isHeating name=isHeating flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.sp name=sp flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.cv name=cv flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.raise name=raise flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field hvac::Tstat.lower name=lower flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::Tstat.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=86
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [hvac::Tstat.diff]
+      2 4 LoadI2 [null]
+      3 117 IntToFloat [null]
+      4 102 FloatDiv [null]
+      5 47 StoreLocal0 [null]
+      6 29 LoadParam0 [null]
+      7 181 Load32BitFieldU1 [hvac::Tstat.sp]
+      8 37 LoadLocal0 [null]
+      9 103 FloatAdd [null]
+      10 48 StoreLocal1 [null]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [hvac::Tstat.sp]
+      13 37 LoadLocal0 [null]
+      14 104 FloatSub [null]
+      15 49 StoreLocal2 [null]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [hvac::Tstat.cv]
+      18 38 LoadLocal1 [null]
+      19 97 FloatGt [null]
+      20 144 JumpZero [30]
+      21 29 LoadParam0 [null]
+      22 27 LoadSlot [hvac::Tstat.lower]
+      23 3 LoadI1 [null]
+      24 221 Call [sys::Component.setBool]
+      25 29 LoadParam0 [null]
+      26 27 LoadSlot [hvac::Tstat.raise]
+      27 2 LoadI0 [null]
+      28 221 Call [sys::Component.setBool]
+      29 142 Jump [71]
+      30 29 LoadParam0 [null]
+      31 181 Load32BitFieldU1 [hvac::Tstat.cv]
+      32 39 LoadLocal2 [null]
+      33 99 FloatLt [null]
+      34 144 JumpZero [44]
+      35 29 LoadParam0 [null]
+      36 27 LoadSlot [hvac::Tstat.lower]
+      37 2 LoadI0 [null]
+      38 221 Call [sys::Component.setBool]
+      39 29 LoadParam0 [null]
+      40 27 LoadSlot [hvac::Tstat.raise]
+      41 3 LoadI1 [null]
+      42 221 Call [sys::Component.setBool]
+      43 142 Jump [71]
+      44 29 LoadParam0 [null]
+      45 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      46 144 JumpZero [58]
+      47 29 LoadParam0 [null]
+      48 181 Load32BitFieldU1 [hvac::Tstat.cv]
+      49 29 LoadParam0 [null]
+      50 181 Load32BitFieldU1 [hvac::Tstat.sp]
+      51 99 FloatLt [null]
+      52 144 JumpZero [58]
+      53 29 LoadParam0 [null]
+      54 27 LoadSlot [hvac::Tstat.lower]
+      55 2 LoadI0 [null]
+      56 221 Call [sys::Component.setBool]
+      57 142 Jump [71]
+      58 29 LoadParam0 [null]
+      59 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      60 144 JumpZero [71]
+      61 29 LoadParam0 [null]
+      62 181 Load32BitFieldU1 [hvac::Tstat.cv]
+      63 29 LoadParam0 [null]
+      64 181 Load32BitFieldU1 [hvac::Tstat.sp]
+      65 97 FloatGt [null]
+      66 144 JumpZero [71]
+      67 29 LoadParam0 [null]
+      68 27 LoadSlot [hvac::Tstat.raise]
+      69 2 LoadI0 [null]
+      70 221 Call [sys::Component.setBool]
+      71 29 LoadParam0 [null]
+      72 163 Load8BitFieldU1 [hvac::Tstat.isHeating]
+      73 144 JumpZero [80]
+      74 29 LoadParam0 [null]
+      75 27 LoadSlot [hvac::Tstat.out]
+      76 29 LoadParam0 [null]
+      77 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      78 221 Call [sys::Component.setBool]
+      79 142 Jump [85]
+      80 29 LoadParam0 [null]
+      81 27 LoadSlot [hvac::Tstat.out]
+      82 29 LoadParam0 [null]
+      83 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      84 221 Call [sys::Component.setBool]
+      85 226 ReturnVoid [null]
+  method hvac::Tstat._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::Tstat]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [hvac::Tstat]
+      5 29 LoadParam0 [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [hvac::Tstat.diff]
+      8 29 LoadParam0 [null]
+      9 2 LoadI0 [null]
+      10 167 Store8BitFieldU1 [hvac::Tstat.isHeating]
+      11 226 ReturnVoid [null]
+entry test/TstatTest.ir
+type hvac::TstatTest name=TstatTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field hvac::TstatTest.tstat name=tstat flags=4368 rtFlags=0 id=-1
+    type=hvac::Tstat arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method hvac::TstatTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 8 LoadIntU1 [50]
+      1 117 IntToFloat [null]
+      2 6 LoadI4 [null]
+      3 117 IntToFloat [null]
+      4 221 Call [hvac::TstatTest.validateControl]
+      5 226 ReturnVoid [null]
+  method hvac::TstatTest.absValue name=absValue flags=4352 rtFlags=1 id=-1
+    ret=float params=(float) nativeId=null maxLocals=0
+    code=11
+      0 29 LoadParam0 [null]
+      1 12 LoadF0 [null]
+      2 99 FloatLt [null]
+      3 144 JumpZero [9]
+      4 1 LoadIM1 [null]
+      5 117 IntToFloat [null]
+      6 29 LoadParam0 [null]
+      7 101 FloatMul [null]
+      8 227 ReturnPop [null]
+      9 29 LoadParam0 [null]
+      10 227 ReturnPop [null]
+  method hvac::TstatTest.validateControl name=validateControl flags=4352 rtFlags=1 id=-1
+    ret=void params=(float,float) nativeId=null maxLocals=1
+    code=280
+      0 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      1 27 LoadSlot [hvac::Tstat.sp]
+      2 229 LoadParam0Call [sys::Component.setFloat]
+      3 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      4 27 LoadSlot [hvac::Tstat.diff]
+      5 30 LoadParam1 [null]
+      6 221 Call [sys::Component.setFloat]
+      7 30 LoadParam1 [null]
+      8 4 LoadI2 [null]
+      9 117 IntToFloat [null]
+      10 102 FloatDiv [null]
+      11 47 StoreLocal0 [null]
+      12 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      13 27 LoadSlot [hvac::Tstat.cv]
+      14 229 LoadParam0Call [sys::Component.setFloat]
+      15 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      16 222 CallVirtual [hvac::Tstat.execute]
+      17 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      18 163 Load8BitFieldU1 [hvac::Tstat.out]
+      19 131 EqZero [null]
+      20 234 Assert [39]
+      21 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      22 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      23 131 EqZero [null]
+      24 234 Assert [40]
+      25 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      26 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      27 131 EqZero [null]
+      28 234 Assert [41]
+      29 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      30 27 LoadSlot [hvac::Tstat.isHeating]
+      31 3 LoadI1 [null]
+      32 221 Call [sys::Component.setBool]
+      33 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      34 27 LoadSlot [hvac::Tstat.cv]
+      35 29 LoadParam0 [null]
+      36 37 LoadLocal0 [null]
+      37 104 FloatSub [null]
+      38 21 LoadFloat [0.001F]
+      39 104 FloatSub [null]
+      40 221 Call [sys::Component.setFloat]
+      41 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      42 222 CallVirtual [hvac::Tstat.execute]
+      43 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      44 163 Load8BitFieldU1 [hvac::Tstat.out]
+      45 234 Assert [46]
+      46 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      47 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      48 234 Assert [47]
+      49 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      50 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      51 131 EqZero [null]
+      52 234 Assert [48]
+      53 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      54 27 LoadSlot [hvac::Tstat.cv]
+      55 29 LoadParam0 [null]
+      56 37 LoadLocal0 [null]
+      57 104 FloatSub [null]
+      58 221 Call [sys::Component.setFloat]
+      59 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      60 222 CallVirtual [hvac::Tstat.execute]
+      61 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      62 163 Load8BitFieldU1 [hvac::Tstat.out]
+      63 234 Assert [52]
+      64 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      65 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      66 234 Assert [53]
+      67 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      68 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      69 131 EqZero [null]
+      70 234 Assert [54]
+      71 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      72 27 LoadSlot [hvac::Tstat.cv]
+      73 229 LoadParam0Call [sys::Component.setFloat]
+      74 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      75 222 CallVirtual [hvac::Tstat.execute]
+      76 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      77 163 Load8BitFieldU1 [hvac::Tstat.out]
+      78 234 Assert [58]
+      79 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      80 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      81 234 Assert [59]
+      82 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      83 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      84 131 EqZero [null]
+      85 234 Assert [60]
+      86 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      87 27 LoadSlot [hvac::Tstat.cv]
+      88 29 LoadParam0 [null]
+      89 21 LoadFloat [0.001F]
+      90 103 FloatAdd [null]
+      91 221 Call [sys::Component.setFloat]
+      92 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      93 222 CallVirtual [hvac::Tstat.execute]
+      94 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      95 163 Load8BitFieldU1 [hvac::Tstat.out]
+      96 131 EqZero [null]
+      97 234 Assert [64]
+      98 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      99 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      100 131 EqZero [null]
+      101 234 Assert [65]
+      102 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      103 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      104 131 EqZero [null]
+      105 234 Assert [66]
+      106 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      107 27 LoadSlot [hvac::Tstat.cv]
+      108 29 LoadParam0 [null]
+      109 37 LoadLocal0 [null]
+      110 103 FloatAdd [null]
+      111 21 LoadFloat [0.001F]
+      112 103 FloatAdd [null]
+      113 221 Call [sys::Component.setFloat]
+      114 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      115 222 CallVirtual [hvac::Tstat.execute]
+      116 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      117 163 Load8BitFieldU1 [hvac::Tstat.out]
+      118 131 EqZero [null]
+      119 234 Assert [70]
+      120 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      121 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      122 131 EqZero [null]
+      123 234 Assert [71]
+      124 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      125 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      126 234 Assert [72]
+      127 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      128 27 LoadSlot [hvac::Tstat.cv]
+      129 229 LoadParam0Call [sys::Component.setFloat]
+      130 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      131 222 CallVirtual [hvac::Tstat.execute]
+      132 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      133 163 Load8BitFieldU1 [hvac::Tstat.out]
+      134 131 EqZero [null]
+      135 234 Assert [76]
+      136 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      137 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      138 131 EqZero [null]
+      139 234 Assert [77]
+      140 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      141 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      142 234 Assert [78]
+      143 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      144 27 LoadSlot [hvac::Tstat.cv]
+      145 29 LoadParam0 [null]
+      146 21 LoadFloat [0.001F]
+      147 104 FloatSub [null]
+      148 221 Call [sys::Component.setFloat]
+      149 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      150 222 CallVirtual [hvac::Tstat.execute]
+      151 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      152 163 Load8BitFieldU1 [hvac::Tstat.out]
+      153 131 EqZero [null]
+      154 234 Assert [82]
+      155 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      156 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      157 131 EqZero [null]
+      158 234 Assert [83]
+      159 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      160 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      161 131 EqZero [null]
+      162 234 Assert [84]
+      163 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      164 27 LoadSlot [hvac::Tstat.isHeating]
+      165 2 LoadI0 [null]
+      166 221 Call [sys::Component.setBool]
+      167 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      168 27 LoadSlot [hvac::Tstat.cv]
+      169 29 LoadParam0 [null]
+      170 37 LoadLocal0 [null]
+      171 104 FloatSub [null]
+      172 21 LoadFloat [0.001F]
+      173 104 FloatSub [null]
+      174 221 Call [sys::Component.setFloat]
+      175 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      176 222 CallVirtual [hvac::Tstat.execute]
+      177 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      178 163 Load8BitFieldU1 [hvac::Tstat.out]
+      179 131 EqZero [null]
+      180 234 Assert [89]
+      181 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      182 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      183 234 Assert [90]
+      184 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      185 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      186 131 EqZero [null]
+      187 234 Assert [91]
+      188 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      189 27 LoadSlot [hvac::Tstat.cv]
+      190 229 LoadParam0Call [sys::Component.setFloat]
+      191 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      192 222 CallVirtual [hvac::Tstat.execute]
+      193 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      194 163 Load8BitFieldU1 [hvac::Tstat.out]
+      195 131 EqZero [null]
+      196 234 Assert [95]
+      197 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      198 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      199 234 Assert [96]
+      200 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      201 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      202 131 EqZero [null]
+      203 234 Assert [97]
+      204 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      205 27 LoadSlot [hvac::Tstat.cv]
+      206 29 LoadParam0 [null]
+      207 21 LoadFloat [0.001F]
+      208 103 FloatAdd [null]
+      209 221 Call [sys::Component.setFloat]
+      210 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      211 222 CallVirtual [hvac::Tstat.execute]
+      212 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      213 163 Load8BitFieldU1 [hvac::Tstat.out]
+      214 131 EqZero [null]
+      215 234 Assert [101]
+      216 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      217 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      218 131 EqZero [null]
+      219 234 Assert [102]
+      220 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      221 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      222 131 EqZero [null]
+      223 234 Assert [103]
+      224 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      225 27 LoadSlot [hvac::Tstat.cv]
+      226 29 LoadParam0 [null]
+      227 37 LoadLocal0 [null]
+      228 103 FloatAdd [null]
+      229 21 LoadFloat [0.001F]
+      230 103 FloatAdd [null]
+      231 221 Call [sys::Component.setFloat]
+      232 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      233 222 CallVirtual [hvac::Tstat.execute]
+      234 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      235 163 Load8BitFieldU1 [hvac::Tstat.out]
+      236 234 Assert [107]
+      237 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      238 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      239 131 EqZero [null]
+      240 234 Assert [108]
+      241 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      242 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      243 234 Assert [109]
+      244 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      245 27 LoadSlot [hvac::Tstat.cv]
+      246 229 LoadParam0Call [sys::Component.setFloat]
+      247 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      248 222 CallVirtual [hvac::Tstat.execute]
+      249 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      250 163 Load8BitFieldU1 [hvac::Tstat.out]
+      251 234 Assert [113]
+      252 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      253 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      254 131 EqZero [null]
+      255 234 Assert [114]
+      256 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      257 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      258 234 Assert [115]
+      259 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      260 27 LoadSlot [hvac::Tstat.cv]
+      261 29 LoadParam0 [null]
+      262 21 LoadFloat [0.001F]
+      263 104 FloatSub [null]
+      264 221 Call [sys::Component.setFloat]
+      265 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      266 222 CallVirtual [hvac::Tstat.execute]
+      267 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      268 163 Load8BitFieldU1 [hvac::Tstat.out]
+      269 131 EqZero [null]
+      270 234 Assert [119]
+      271 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      272 163 Load8BitFieldU1 [hvac::Tstat.raise]
+      273 131 EqZero [null]
+      274 234 Assert [120]
+      275 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      276 163 Load8BitFieldU1 [hvac::Tstat.lower]
+      277 131 EqZero [null]
+      278 234 Assert [121]
+      279 226 ReturnVoid [null]
+  method hvac::TstatTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [hvac::TstatTest]
+      3 226 ReturnVoid [null]
+  method hvac::TstatTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [hvac::TstatTest.tstat]
+      1 221 Call [hvac::Tstat._iInit]
+      2 226 ReturnVoid [null]

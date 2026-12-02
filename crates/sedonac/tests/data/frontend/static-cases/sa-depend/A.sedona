@@ -1,0 +1,11 @@
+class Rt extends TBase
+{
+  TItem f
+  TItem m(TItem p)
+  {
+    TItem loc = p
+    TItem.sm()
+    int x = loc.v
+    return null
+  }
+}

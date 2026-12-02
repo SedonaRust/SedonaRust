@@ -1,0 +1,19 @@
+<?xml version='1.0'?>
+<kitManifest
+   name="serial"
+   checksum="87314b6e"
+   hasNatives="true"
+   doc="true"
+   version="1.2.29"
+   vendor="Tridium"
+   description="Serial I/O support"
+   buildHost="Umuts-MacBook-Pro.local"
+   buildTime="2026-12-01T13:43:09.475Z"
+>
+
+<!-- Dependencies -->
+<depends>
+  <depend on="sys 1.2+"/>
+</depends>
+
+</kitManifest>

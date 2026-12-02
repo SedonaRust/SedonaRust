@@ -1,0 +1,20 @@
+<kitManifest name="web" checksum="671fe803" hasNatives="false" doc="true" version="1.2.29" vendor="Tridium" description="Web service and servlet engine" buildHost="Umuts-MacBook-Pro.local" buildTime="2026-12-01T08:43:09.502-05:00">
+ <depends>
+  <depend on="sys 1.2+"/>
+  <depend on="inet 1.2+"/>
+  <depend on="sox 1.2+"/>
+ </depends>
+ <type id="0" name="Weblet" sizeof="40" flags="a" base="sys::Component"/>
+ <type id="1" name="SpyRESTWeblet" sizeof="40" base="web::Weblet"/>
+ <type id="2" name="SpyWeblet" sizeof="40" base="web::Weblet"/>
+ <type id="3" name="WebService" sizeof="12084" base="sys::Service">
+  <facets>
+   <str name="niagaraIcon" val="module://icons/x16/web.png"/>
+  </facets>
+  <slot id="0" name="port" type="short" flags="c" default="80">
+   <facets>
+    <bool name="config" val="true"/>
+   </facets>
+  </slot>
+ </type>
+</kitManifest>

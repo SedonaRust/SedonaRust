@@ -1,0 +1,801 @@
+== kit $ROOT/src/kits/basicSchedule/kit.xml
+-- init
+kitdef basicSchedule vendor=Tridium version=1.2.29 description=basic schedule functions includeSource=true doc=true loc=$ROOT/src/kits/basicSchedule/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/basicSchedule/kit.xml:19
+depend datetime 1.2+ loc=$ROOT/src/kits/basicSchedule/kit.xml:20
+source $ROOT/src/kits/basicSchedule/DailyScheduleFloat.sedona testOnly=false
+source $ROOT/src/kits/basicSchedule/DailySchedule.sedona testOnly=false
+source $ROOT/src/kits/basicSchedule/DailyScheduleBool.sedona testOnly=false
+source $ROOT/src/kits/basicSchedule/test/DailyScheduleBoolTest.sedona testOnly=true
+source $ROOT/src/kits/basicSchedule/test/DailyScheduleFloatTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/basicSchedule/kit.xml:19 types=65
+kit datetime version=1.2.29 file=datetime-3a280dce-1.2.29.kit loc=$ROOT/src/kits/basicSchedule/kit.xml:20 types=5
+nskits datetime sys
+asttypes 0
+== kit $ROOT/src/kits/communityWebServer/kit.xml
+-- init
+kitdef communityWebServer vendor=community version=1.2.29 description=Simple Web Server mainly to serve static files includeSource=true doc=true loc=$ROOT/src/kits/communityWebServer/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/communityWebServer/kit.xml:16
+depend inet 1.2+ loc=$ROOT/src/kits/communityWebServer/kit.xml:17
+depend sox 1.2+ loc=$ROOT/src/kits/communityWebServer/kit.xml:18
+depend web 1.2+ loc=$ROOT/src/kits/communityWebServer/kit.xml:19
+source $ROOT/src/kits/communityWebServer/StaticFileWeblet.sedona testOnly=false
+source $ROOT/src/kits/communityWebServer/test/StrUtilTest.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/communityWebServer/kit.xml:16 types=65
+kit inet version=1.2.29 file=inet-25648ba7-1.2.29.kit loc=$ROOT/src/kits/communityWebServer/kit.xml:17 types=11
+kit sox version=1.2.29 file=sox-397a84dd-1.2.29.kit loc=$ROOT/src/kits/communityWebServer/kit.xml:18 types=10
+kit web version=1.2.29 file=web-671fe803-1.2.29.kit loc=$ROOT/src/kits/communityWebServer/kit.xml:19 types=11
+nskits inet web sys sox
+asttypes 0
+== kit $ROOT/src/kits/control/kit.xml
+-- init
+kitdef control vendor=Tridium version=1.2.29 description=Basic function block library includeSource=true doc=true loc=$ROOT/src/kits/control/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/control/kit.xml:16
+source $ROOT/src/kits/control/DemuxI2B4.sedona testOnly=false
+source $ROOT/src/kits/control/LP.sedona testOnly=false
+source $ROOT/src/kits/control/MinMax.sedona testOnly=false
+source $ROOT/src/kits/control/ASW.sedona testOnly=false
+source $ROOT/src/kits/control/Or4.sedona testOnly=false
+source $ROOT/src/kits/control/Hysteresis.sedona testOnly=false
+source $ROOT/src/kits/control/OneShot.sedona testOnly=false
+source $ROOT/src/kits/control/Tstat.sedona testOnly=false
+source $ROOT/src/kits/control/IRamp.sedona testOnly=false
+source $ROOT/src/kits/control/Mul4.sedona testOnly=false
+source $ROOT/src/kits/control/ADemux2.sedona testOnly=false
+source $ROOT/src/kits/control/Linearize.sedona testOnly=false
+source $ROOT/src/kits/control/F2B.sedona testOnly=false
+source $ROOT/src/kits/control/TickTock.sedona testOnly=false
+source $ROOT/src/kits/control/Limiter.sedona testOnly=false
+source $ROOT/src/kits/control/L2F.sedona testOnly=false
+source $ROOT/src/kits/control/Or2.sedona testOnly=false
+source $ROOT/src/kits/control/Max.sedona testOnly=false
+source $ROOT/src/kits/control/ConstBool.sedona testOnly=false
+source $ROOT/src/kits/control/Min.sedona testOnly=false
+source $ROOT/src/kits/control/Avg10.sedona testOnly=false
+source $ROOT/src/kits/control/Ramp.sedona testOnly=false
+source $ROOT/src/kits/control/DlyOn.sedona testOnly=false
+source $ROOT/src/kits/control/TimeAvg.sedona testOnly=false
+source $ROOT/src/kits/control/SRLatch.sedona testOnly=false
+source $ROOT/src/kits/control/Not.sedona testOnly=false
+source $ROOT/src/kits/control/Mul2.sedona testOnly=false
+source $ROOT/src/kits/control/Timer.sedona testOnly=false
+source $ROOT/src/kits/control/B2F.sedona testOnly=false
+source $ROOT/src/kits/control/Sub4.sedona testOnly=false
+source $ROOT/src/kits/control/I2F.sedona testOnly=false
+source $ROOT/src/kits/control/ASW4.sedona testOnly=false
+source $ROOT/src/kits/control/Reset.sedona testOnly=false
+source $ROOT/src/kits/control/Round.sedona testOnly=false
+source $ROOT/src/kits/control/Add4.sedona testOnly=false
+source $ROOT/src/kits/control/LSeq.sedona testOnly=false
+source $ROOT/src/kits/control/Count.sedona testOnly=false
+source $ROOT/src/kits/control/Cmpr.sedona testOnly=false
+source $ROOT/src/kits/control/ISW.sedona testOnly=false
+source $ROOT/src/kits/control/And4.sedona testOnly=false
+source $ROOT/src/kits/control/FloatOffset.sedona testOnly=false
+source $ROOT/src/kits/control/Xor.sedona testOnly=false
+source $ROOT/src/kits/control/UpDn.sedona testOnly=false
+source $ROOT/src/kits/control/BSW.sedona testOnly=false
+source $ROOT/src/kits/control/ReheatSeq.sedona testOnly=false
+source $ROOT/src/kits/control/B2P.sedona testOnly=false
+source $ROOT/src/kits/control/WriteFloat.sedona testOnly=false
+source $ROOT/src/kits/control/WriteBool.sedona testOnly=false
+source $ROOT/src/kits/control/ConstFloat.sedona testOnly=false
+source $ROOT/src/kits/control/WriteInt.sedona testOnly=false
+source $ROOT/src/kits/control/Sub2.sedona testOnly=false
+source $ROOT/src/kits/control/AvgN.sedona testOnly=false
+source $ROOT/src/kits/control/DlyOff.sedona testOnly=false
+source $ROOT/src/kits/control/Freq.sedona testOnly=false
+source $ROOT/src/kits/control/And2.sedona testOnly=false
+source $ROOT/src/kits/control/ConstInt.sedona testOnly=false
+source $ROOT/src/kits/control/Div2.sedona testOnly=false
+source $ROOT/src/kits/control/Neg.sedona testOnly=false
+source $ROOT/src/kits/control/F2I.sedona testOnly=false
+source $ROOT/src/kits/control/Add2.sedona testOnly=false
+source $ROOT/src/kits/control/test/Or4Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/UpDnTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/SwTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/TstatTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/BSWTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/F2B_B2FTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/FreqTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/F2I_I2FTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/SRLatchTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/And4Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/LinearizeTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/LSeqTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/OneShotTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/LPTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/HysterTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/LimiterTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/WriteTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/MathTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/SSTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/LogicTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/And2Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/CountTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/RampTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/ConstTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/DemuxI2B4Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/AvgNTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/TimeAvgTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/TickTockTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/Or2Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/DlyOnOffTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/ADemux2Test.sedona testOnly=true
+source $ROOT/src/kits/control/test/NotTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/ReheatSeqTest.sedona testOnly=true
+source $ROOT/src/kits/control/test/TimerTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/control/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/datetime/kit.xml
+-- init
+kitdef datetime vendor=Tridium version=1.2.29 description=date time functions includeSource=true doc=true loc=$ROOT/src/kits/datetime/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/datetime/kit.xml:19
+source $ROOT/src/kits/datetime/Month.sedona testOnly=false
+source $ROOT/src/kits/datetime/DateTimeService.sedona testOnly=false
+source $ROOT/src/kits/datetime/DateTime.sedona testOnly=false
+source $ROOT/src/kits/datetime/DayOfWeek.sedona testOnly=false
+source $ROOT/src/kits/datetime/test/DateTimeTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/datetime/kit.xml:19 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/datetimeStd/kit.xml
+-- init
+kitdef datetimeStd vendor=Tridium version=1.2.29 description=date time OS service using stdlib includeSource=true doc=true loc=$ROOT/src/kits/datetimeStd/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/datetimeStd/kit.xml:18
+depend datetime 1.2+ loc=$ROOT/src/kits/datetimeStd/kit.xml:19
+native datetimeStd::DateTimeServiceStd.doNow = 9::0 loc=$ROOT/src/kits/datetimeStd/kit.xml:22
+native datetimeStd::DateTimeServiceStd.doSetClock = 9::1 loc=$ROOT/src/kits/datetimeStd/kit.xml:23
+native datetimeStd::DateTimeServiceStd.doGetUtcOffset = 9::2 loc=$ROOT/src/kits/datetimeStd/kit.xml:24
+source $ROOT/src/kits/datetimeStd/DateTimeServiceStd.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/datetimeStd/kit.xml:18 types=65
+kit datetime version=1.2.29 file=datetime-3a280dce-1.2.29.kit loc=$ROOT/src/kits/datetimeStd/kit.xml:19 types=5
+nskits datetime sys
+asttypes 0
+== kit $ROOT/src/kits/driver/kit.xml
+-- init
+kitdef driver vendor=Tridium version=1.2.29 description=general driver includeSource=true doc=true loc=$ROOT/src/kits/driver/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/driver/kit.xml:15
+source $ROOT/src/kits/driver/AiPoint.sedona testOnly=false
+source $ROOT/src/kits/driver/Point.sedona testOnly=false
+source $ROOT/src/kits/driver/Status.sedona testOnly=false
+source $ROOT/src/kits/driver/AoPoint.sedona testOnly=false
+source $ROOT/src/kits/driver/DeviceNetwork.sedona testOnly=false
+source $ROOT/src/kits/driver/DoPoint.sedona testOnly=false
+source $ROOT/src/kits/driver/DiPoint.sedona testOnly=false
+source $ROOT/src/kits/driver/Device.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/driver/kit.xml:15 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/func/kit.xml
+-- init
+kitdef func vendor=Tridium version=1.2.29 description=Basic function block library includeSource=true doc=true loc=$ROOT/src/kits/func/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/func/kit.xml:16
+source $ROOT/src/kits/func/LP.sedona testOnly=false
+source $ROOT/src/kits/func/Hysteresis.sedona testOnly=false
+source $ROOT/src/kits/func/IRamp.sedona testOnly=false
+source $ROOT/src/kits/func/Linearize.sedona testOnly=false
+source $ROOT/src/kits/func/TickTock.sedona testOnly=false
+source $ROOT/src/kits/func/Limiter.sedona testOnly=false
+source $ROOT/src/kits/func/Ramp.sedona testOnly=false
+source $ROOT/src/kits/func/SRLatch.sedona testOnly=false
+source $ROOT/src/kits/func/Count.sedona testOnly=false
+source $ROOT/src/kits/func/Cmpr.sedona testOnly=false
+source $ROOT/src/kits/func/UpDn.sedona testOnly=false
+source $ROOT/src/kits/func/Freq.sedona testOnly=false
+source $ROOT/src/kits/func/test/UpDnTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/FreqTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/SRLatchTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/CmprTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/LinearizeTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/LPTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/HysterTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/LimiterTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/CountTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/RampTest.sedona testOnly=true
+source $ROOT/src/kits/func/test/TickTockTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/func/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/hvac/kit.xml
+-- init
+kitdef hvac vendor=Tridium version=1.2.29 description=HVAC function block library includeSource=true doc=true loc=$ROOT/src/kits/hvac/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/hvac/kit.xml:16
+depend types 1.2+ loc=$ROOT/src/kits/hvac/kit.xml:17
+source $ROOT/src/kits/hvac/Tstat.sedona testOnly=false
+source $ROOT/src/kits/hvac/Reset.sedona testOnly=false
+source $ROOT/src/kits/hvac/LSeq.sedona testOnly=false
+source $ROOT/src/kits/hvac/ReheatSeq.sedona testOnly=false
+source $ROOT/src/kits/hvac/test/TstatTest.sedona testOnly=true
+source $ROOT/src/kits/hvac/test/LSeqTest.sedona testOnly=true
+source $ROOT/src/kits/hvac/test/ResetTest.sedona testOnly=true
+source $ROOT/src/kits/hvac/test/ReheatSeqTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/hvac/kit.xml:16 types=65
+kit types version=1.2.29 file=types-10936551-1.2.29.kit loc=$ROOT/src/kits/hvac/kit.xml:17 types=15
+nskits types sys
+asttypes 0
+== kit $ROOT/src/kits/inet/kit.xml
+-- init
+kitdef inet vendor=Tridium version=1.2.29 description=IP and UDP/TCP Socket APIs includeSource=true doc=true loc=$ROOT/src/kits/inet/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/inet/kit.xml:16
+native inet::TcpSocket.connect = 2::0 loc=$ROOT/src/kits/inet/kit.xml:23
+native inet::TcpSocket.finishConnect = 2::1 loc=$ROOT/src/kits/inet/kit.xml:24
+native inet::TcpSocket.write = 2::2 loc=$ROOT/src/kits/inet/kit.xml:25
+native inet::TcpSocket.read = 2::3 loc=$ROOT/src/kits/inet/kit.xml:26
+native inet::TcpSocket.close = 2::4 loc=$ROOT/src/kits/inet/kit.xml:27
+native inet::TcpServerSocket.bind = 2::5 loc=$ROOT/src/kits/inet/kit.xml:29
+native inet::TcpServerSocket.accept = 2::6 loc=$ROOT/src/kits/inet/kit.xml:30
+native inet::TcpServerSocket.close = 2::7 loc=$ROOT/src/kits/inet/kit.xml:31
+native inet::UdpSocket.open = 2::8 loc=$ROOT/src/kits/inet/kit.xml:33
+native inet::UdpSocket.bind = 2::9 loc=$ROOT/src/kits/inet/kit.xml:34
+native inet::UdpSocket.send = 2::10 loc=$ROOT/src/kits/inet/kit.xml:35
+native inet::UdpSocket.receive = 2::11 loc=$ROOT/src/kits/inet/kit.xml:36
+native inet::UdpSocket.close = 2::12 loc=$ROOT/src/kits/inet/kit.xml:37
+native inet::UdpSocket.maxPacketSize = 2::13 loc=$ROOT/src/kits/inet/kit.xml:38
+native inet::UdpSocket.idealPacketSize = 2::14 loc=$ROOT/src/kits/inet/kit.xml:39
+native inet::Crypto.sha1 = 2::15 loc=$ROOT/src/kits/inet/kit.xml:41
+native inet::UdpSocket.join = 2::16 loc=$ROOT/src/kits/inet/kit.xml:43
+source $ROOT/src/kits/inet/IpAddr.sedona testOnly=false
+source $ROOT/src/kits/inet/Crypto.sedona testOnly=false
+source $ROOT/src/kits/inet/TcpSocket.sedona testOnly=false
+source $ROOT/src/kits/inet/SocketAddr.sedona testOnly=false
+source $ROOT/src/kits/inet/UdpSocket.sedona testOnly=false
+source $ROOT/src/kits/inet/UdpDatagram.sedona testOnly=false
+source $ROOT/src/kits/inet/TcpServerSocket.sedona testOnly=false
+source $ROOT/src/kits/inet/test/CryptoTest.sedona testOnly=true
+source $ROOT/src/kits/inet/test/IpAddrTest.sedona testOnly=true
+source $ROOT/src/kits/inet/test/TcpSocketTest.sedona testOnly=true
+source $ROOT/src/kits/inet/test/UdpSocketTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/inet/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/logManager/kit.xml
+-- init
+kitdef logManager vendor=Tridium version=1.2.29 description=Support for managing logs includeSource=true doc=true loc=$ROOT/src/kits/logManager/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/logManager/kit.xml:8
+source $ROOT/src/kits/logManager/LogMgr.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/logManager/kit.xml:8 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/logic/kit.xml
+-- init
+kitdef logic vendor=Tridium version=1.2.29 description=Logic function block library includeSource=true doc=true loc=$ROOT/src/kits/logic/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/logic/kit.xml:16
+source $ROOT/src/kits/logic/DemuxI2B4.sedona testOnly=false
+source $ROOT/src/kits/logic/ASW.sedona testOnly=false
+source $ROOT/src/kits/logic/Or4.sedona testOnly=false
+source $ROOT/src/kits/logic/ADemux2.sedona testOnly=false
+source $ROOT/src/kits/logic/Or2.sedona testOnly=false
+source $ROOT/src/kits/logic/Not.sedona testOnly=false
+source $ROOT/src/kits/logic/ASW4.sedona testOnly=false
+source $ROOT/src/kits/logic/ISW.sedona testOnly=false
+source $ROOT/src/kits/logic/And4.sedona testOnly=false
+source $ROOT/src/kits/logic/Xor.sedona testOnly=false
+source $ROOT/src/kits/logic/BSW.sedona testOnly=false
+source $ROOT/src/kits/logic/B2P.sedona testOnly=false
+source $ROOT/src/kits/logic/And2.sedona testOnly=false
+source $ROOT/src/kits/logic/test/Or4Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/SwTest.sedona testOnly=true
+source $ROOT/src/kits/logic/test/B2PTest.sedona testOnly=true
+source $ROOT/src/kits/logic/test/BSWTest.sedona testOnly=true
+source $ROOT/src/kits/logic/test/And4Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/LogicTest.sedona testOnly=true
+source $ROOT/src/kits/logic/test/And2Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/DemuxI2B4Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/Or2Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/ADemux2Test.sedona testOnly=true
+source $ROOT/src/kits/logic/test/NotTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/logic/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/math/kit.xml
+-- init
+kitdef math vendor=Tridium version=1.2.29 description=Math function block library includeSource=true doc=true loc=$ROOT/src/kits/math/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/math/kit.xml:16
+source $ROOT/src/kits/math/MinMax.sedona testOnly=false
+source $ROOT/src/kits/math/Mul4.sedona testOnly=false
+source $ROOT/src/kits/math/Max.sedona testOnly=false
+source $ROOT/src/kits/math/Min.sedona testOnly=false
+source $ROOT/src/kits/math/Avg10.sedona testOnly=false
+source $ROOT/src/kits/math/TimeAvg.sedona testOnly=false
+source $ROOT/src/kits/math/Mul2.sedona testOnly=false
+source $ROOT/src/kits/math/Sub4.sedona testOnly=false
+source $ROOT/src/kits/math/Round.sedona testOnly=false
+source $ROOT/src/kits/math/Add4.sedona testOnly=false
+source $ROOT/src/kits/math/FloatOffset.sedona testOnly=false
+source $ROOT/src/kits/math/Sub2.sedona testOnly=false
+source $ROOT/src/kits/math/AvgN.sedona testOnly=false
+source $ROOT/src/kits/math/Div2.sedona testOnly=false
+source $ROOT/src/kits/math/Neg.sedona testOnly=false
+source $ROOT/src/kits/math/Add2.sedona testOnly=false
+source $ROOT/src/kits/math/test/MathTest.sedona testOnly=true
+source $ROOT/src/kits/math/test/SSTest.sedona testOnly=true
+source $ROOT/src/kits/math/test/AvgNTest.sedona testOnly=true
+source $ROOT/src/kits/math/test/TimeAvgTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/math/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/pricomp/kit.xml
+-- init
+kitdef pricomp vendor=Tridium version=1.2.29 description=Priority array component includeSource=true doc=true loc=$ROOT/src/kits/pricomp/kit.xml
+depend sys 1.2.2+ loc=$ROOT/src/kits/pricomp/kit.xml:16
+source $ROOT/src/kits/pricomp/PrioritizedBool.sedona testOnly=false
+source $ROOT/src/kits/pricomp/Prioritized.sedona testOnly=false
+source $ROOT/src/kits/pricomp/PrioritizedInt.sedona testOnly=false
+source $ROOT/src/kits/pricomp/PrioritizedFloat.sedona testOnly=false
+source $ROOT/src/kits/pricomp/test/PrioBoolTest.sedona testOnly=true
+source $ROOT/src/kits/pricomp/test/PrioFloatTest.sedona testOnly=true
+source $ROOT/src/kits/pricomp/test/PrioIntTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/pricomp/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/pstore/kit.xml
+-- init
+kitdef pstore vendor=Tridium version=1.2.29 description=Persistent random access, block storage for app data includeSource=true doc=true loc=$ROOT/src/kits/pstore/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/pstore/kit.xml:16
+source $ROOT/src/kits/pstore/PstoreService.sedona testOnly=false
+source $ROOT/src/kits/pstore/PstoreFile.sedona testOnly=false
+source $ROOT/src/kits/pstore/test/TestPstoreFile.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/pstore/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/serial/kit.xml
+-- init
+kitdef serial vendor=Tridium version=1.2.29 description=Serial I/O support includeSource=true doc=true loc=$ROOT/src/kits/serial/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/serial/kit.xml:16
+native serial::SerialPortNative.doInitNative = 3::0 loc=$ROOT/src/kits/serial/kit.xml:23
+native serial::SerialPortNative.doCloseNative = 3::1 loc=$ROOT/src/kits/serial/kit.xml:24
+native serial::SerialPortNative.doReadNative = 3::2 loc=$ROOT/src/kits/serial/kit.xml:25
+native serial::SerialPortNative.doWriteNative = 3::3 loc=$ROOT/src/kits/serial/kit.xml:26
+native serial::SerialPortNative.doReadBytesNative = 3::4 loc=$ROOT/src/kits/serial/kit.xml:27
+native serial::SerialPortNative.doWriteBytesNative = 3::5 loc=$ROOT/src/kits/serial/kit.xml:28
+source $ROOT/src/kits/serial/SerialPortGeneric.sedona testOnly=false
+source $ROOT/src/kits/serial/SerialPortEmu.sedona testOnly=false
+source $ROOT/src/kits/serial/SerialPortNative.sedona testOnly=false
+source $ROOT/src/kits/serial/SerialPort.sedona testOnly=false
+source $ROOT/src/kits/serial/test/SerialTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/serial/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/sox/kit.xml
+-- init
+kitdef sox vendor=Tridium version=1.2.29 description=Sox service for remote management includeSource=true doc=true loc=$ROOT/src/kits/sox/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/sox/kit.xml:16
+depend inet 1.2.6+ loc=$ROOT/src/kits/sox/kit.xml:17
+source $ROOT/src/kits/sox/SoxCert.sedona testOnly=false
+source $ROOT/src/kits/sox/SendWindow.sedona testOnly=false
+source $ROOT/src/kits/sox/SoxSession.sedona testOnly=false
+source $ROOT/src/kits/sox/FileTransfer.sedona testOnly=false
+source $ROOT/src/kits/sox/Dasp.sedona testOnly=false
+source $ROOT/src/kits/sox/SoxCommands.sedona testOnly=false
+source $ROOT/src/kits/sox/SoxService.sedona testOnly=false
+source $ROOT/src/kits/sox/ReceiveWindow.sedona testOnly=false
+source $ROOT/src/kits/sox/test/SoxTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/sox/kit.xml:16 types=65
+kit inet version=1.2.29 file=inet-25648ba7-1.2.29.kit loc=$ROOT/src/kits/sox/kit.xml:17 types=11
+nskits inet sys
+asttypes 0
+== kit $ROOT/src/kits/soxcert/kit.xml
+-- init
+kitdef soxcert vendor=Tridium version=1.2.29 description=Kit for use in sox certification tests includeSource=true doc=true loc=$ROOT/src/kits/soxcert/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/soxcert/kit.xml:20
+source $ROOT/src/kits/soxcert/CertComp.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/soxcert/kit.xml:20 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/sys/kit.xml
+-- init
+kitdef sys vendor=Tridium version=1.2.29 description=Sedona core system module includeSource=true doc=true loc=$ROOT/src/kits/sys/kit.xml
+native sys::Sys.platformType = 0::0 loc=$ROOT/src/kits/sys/kit.xml:25
+native sys::Sys.copy = 0::1 loc=$ROOT/src/kits/sys/kit.xml:26
+native sys::Sys.malloc = 0::2 loc=$ROOT/src/kits/sys/kit.xml:27
+native sys::Sys.free = 0::3 loc=$ROOT/src/kits/sys/kit.xml:28
+native sys::Sys.intStr = 0::4 loc=$ROOT/src/kits/sys/kit.xml:29
+native sys::Sys.hexStr = 0::5 loc=$ROOT/src/kits/sys/kit.xml:30
+native sys::Sys.longStr = 0::6 loc=$ROOT/src/kits/sys/kit.xml:31
+native sys::Sys.longHexStr = 0::7 loc=$ROOT/src/kits/sys/kit.xml:32
+native sys::Sys.floatStr = 0::8 loc=$ROOT/src/kits/sys/kit.xml:33
+native sys::Sys.doubleStr = 0::9 loc=$ROOT/src/kits/sys/kit.xml:34
+native sys::Sys.floatToBits = 0::10 loc=$ROOT/src/kits/sys/kit.xml:35
+native sys::Sys.doubleToBits = 0::11 loc=$ROOT/src/kits/sys/kit.xml:36
+native sys::Sys.bitsToFloat = 0::12 loc=$ROOT/src/kits/sys/kit.xml:37
+native sys::Sys.bitsToDouble = 0::13 loc=$ROOT/src/kits/sys/kit.xml:38
+native sys::Sys.ticks = 0::14 loc=$ROOT/src/kits/sys/kit.xml:39
+native sys::Sys.sleep = 0::15 loc=$ROOT/src/kits/sys/kit.xml:40
+native sys::Sys.compareBytes = 0::16 loc=$ROOT/src/kits/sys/kit.xml:41
+native sys::Sys.setBytes = 0::17 loc=$ROOT/src/kits/sys/kit.xml:42
+native sys::Sys.andBytes = 0::18 loc=$ROOT/src/kits/sys/kit.xml:43
+native sys::Sys.orBytes = 0::19 loc=$ROOT/src/kits/sys/kit.xml:44
+native sys::Sys.scodeAddr = 0::20 loc=$ROOT/src/kits/sys/kit.xml:45
+native sys::Sys.rand = 0::21 loc=$ROOT/src/kits/sys/kit.xml:46
+native sys::Component.invokeVoid = 0::22 loc=$ROOT/src/kits/sys/kit.xml:48
+native sys::Component.invokeBool = 0::23 loc=$ROOT/src/kits/sys/kit.xml:49
+native sys::Component.invokeInt = 0::24 loc=$ROOT/src/kits/sys/kit.xml:50
+native sys::Component.invokeLong = 0::25 loc=$ROOT/src/kits/sys/kit.xml:51
+native sys::Component.invokeFloat = 0::26 loc=$ROOT/src/kits/sys/kit.xml:52
+native sys::Component.invokeDouble = 0::27 loc=$ROOT/src/kits/sys/kit.xml:53
+native sys::Component.invokeBuf = 0::28 loc=$ROOT/src/kits/sys/kit.xml:54
+native sys::Component.getBool = 0::29 loc=$ROOT/src/kits/sys/kit.xml:55
+native sys::Component.getInt = 0::30 loc=$ROOT/src/kits/sys/kit.xml:56
+native sys::Component.getLong = 0::31 loc=$ROOT/src/kits/sys/kit.xml:57
+native sys::Component.getFloat = 0::32 loc=$ROOT/src/kits/sys/kit.xml:58
+native sys::Component.getDouble = 0::33 loc=$ROOT/src/kits/sys/kit.xml:59
+native sys::Component.getBuf = 0::34 loc=$ROOT/src/kits/sys/kit.xml:60
+native sys::Component.doSetBool = 0::35 loc=$ROOT/src/kits/sys/kit.xml:61
+native sys::Component.doSetInt = 0::36 loc=$ROOT/src/kits/sys/kit.xml:62
+native sys::Component.doSetLong = 0::37 loc=$ROOT/src/kits/sys/kit.xml:63
+native sys::Component.doSetFloat = 0::38 loc=$ROOT/src/kits/sys/kit.xml:64
+native sys::Component.doSetDouble = 0::39 loc=$ROOT/src/kits/sys/kit.xml:65
+native sys::Type.malloc = 0::40 loc=$ROOT/src/kits/sys/kit.xml:67
+native sys::StdOutStream.doWrite = 0::41 loc=$ROOT/src/kits/sys/kit.xml:69
+native sys::StdOutStream.doWriteBytes = 0::42 loc=$ROOT/src/kits/sys/kit.xml:70
+native sys::StdOutStream.doFlush = 0::43 loc=$ROOT/src/kits/sys/kit.xml:71
+native sys::FileStore.doSize = 0::44 loc=$ROOT/src/kits/sys/kit.xml:73
+native sys::FileStore.doOpen = 0::45 loc=$ROOT/src/kits/sys/kit.xml:74
+native sys::FileStore.doRead = 0::46 loc=$ROOT/src/kits/sys/kit.xml:75
+native sys::FileStore.doReadBytes = 0::47 loc=$ROOT/src/kits/sys/kit.xml:76
+native sys::FileStore.doWrite = 0::48 loc=$ROOT/src/kits/sys/kit.xml:77
+native sys::FileStore.doWriteBytes = 0::49 loc=$ROOT/src/kits/sys/kit.xml:78
+native sys::FileStore.doTell = 0::50 loc=$ROOT/src/kits/sys/kit.xml:79
+native sys::FileStore.doSeek = 0::51 loc=$ROOT/src/kits/sys/kit.xml:80
+native sys::FileStore.doFlush = 0::52 loc=$ROOT/src/kits/sys/kit.xml:81
+native sys::FileStore.doClose = 0::53 loc=$ROOT/src/kits/sys/kit.xml:82
+native sys::FileStore.rename = 0::54 loc=$ROOT/src/kits/sys/kit.xml:83
+native sys::FileStore.doFsync = 0::60 loc=$ROOT/src/kits/sys/kit.xml:84
+native sys::FileStore.remove = 0::61 loc=$ROOT/src/kits/sys/kit.xml:85
+native sys::Test.doMain = 0::55 loc=$ROOT/src/kits/sys/kit.xml:87
+native sys::Str.fromBytes = 0::56 loc=$ROOT/src/kits/sys/kit.xml:89
+native sys::PlatformService.doPlatformId = 0::57 loc=$ROOT/src/kits/sys/kit.xml:91
+native sys::PlatformService.getPlatVersion = 0::58 loc=$ROOT/src/kits/sys/kit.xml:92
+native sys::PlatformService.getNativeMemAvailable = 0::59 loc=$ROOT/src/kits/sys/kit.xml:93
+source $ROOT/src/kits/sys/Virtual.sedona testOnly=false
+source $ROOT/src/kits/sys/Link.sedona testOnly=false
+source $ROOT/src/kits/sys/Log.sedona testOnly=false
+source $ROOT/src/kits/sys/Kit.sedona testOnly=false
+source $ROOT/src/kits/sys/BufInStream.sedona testOnly=false
+source $ROOT/src/kits/sys/Err.sedona testOnly=false
+source $ROOT/src/kits/sys/MemoryFileStore.sedona testOnly=false
+source $ROOT/src/kits/sys/File.sedona testOnly=false
+source $ROOT/src/kits/sys/Str.sedona testOnly=false
+source $ROOT/src/kits/sys/Units.sedona testOnly=false
+source $ROOT/src/kits/sys/Service.sedona testOnly=false
+source $ROOT/src/kits/sys/UserService.sedona testOnly=false
+source $ROOT/src/kits/sys/User.sedona testOnly=false
+source $ROOT/src/kits/sys/Slot.sedona testOnly=false
+source $ROOT/src/kits/sys/Sys.sedona testOnly=false
+source $ROOT/src/kits/sys/FileStore.sedona testOnly=false
+source $ROOT/src/kits/sys/InStream.sedona testOnly=false
+source $ROOT/src/kits/sys/Test.sedona testOnly=false
+source $ROOT/src/kits/sys/BufOutStream.sedona testOnly=false
+source $ROOT/src/kits/sys/PlatformService.sedona testOnly=false
+source $ROOT/src/kits/sys/OutStream.sedona testOnly=false
+source $ROOT/src/kits/sys/App.sedona testOnly=false
+source $ROOT/src/kits/sys/Component.sedona testOnly=false
+source $ROOT/src/kits/sys/Type.sedona testOnly=false
+source $ROOT/src/kits/sys/Watch.sedona testOnly=false
+source $ROOT/src/kits/sys/Folder.sedona testOnly=false
+source $ROOT/src/kits/sys/RateFolder.sedona testOnly=false
+source $ROOT/src/kits/sys/Buf.sedona testOnly=false
+source $ROOT/src/kits/sys/Obj.sedona testOnly=false
+source $ROOT/src/kits/sys/test/ArrayTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/ActionTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/CompTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/InheritTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/BufTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/UserTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/TestComp.sedona testOnly=true
+source $ROOT/src/kits/sys/test/BoolTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/StrTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/LongTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/IntTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/FloatTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/SysTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/FieldTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/StmtTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/DoubleTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/OptimizeTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/AppTest.sedona testOnly=true
+source $ROOT/src/kits/sys/test/ExprTest.sedona testOnly=true
+source $ROOT/src/kits/sys/debug/AppDbg.sedona testOnly=true
+-- resolve
+nskits
+asttypes 0
+== kit $ROOT/src/kits/timing/kit.xml
+-- init
+kitdef timing vendor=Tridium version=1.2.29 description=Timing function block library includeSource=true doc=true loc=$ROOT/src/kits/timing/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/timing/kit.xml:16
+source $ROOT/src/kits/timing/OneShot.sedona testOnly=false
+source $ROOT/src/kits/timing/DlyOn.sedona testOnly=false
+source $ROOT/src/kits/timing/Timer.sedona testOnly=false
+source $ROOT/src/kits/timing/DlyOff.sedona testOnly=false
+source $ROOT/src/kits/timing/test/OneShotTest.sedona testOnly=true
+source $ROOT/src/kits/timing/test/DlyOnOffTest.sedona testOnly=true
+source $ROOT/src/kits/timing/test/TimerTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/timing/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/types/kit.xml
+-- init
+kitdef types vendor=Tridium version=1.2.29 description=Basic types and constants includeSource=true doc=true loc=$ROOT/src/kits/types/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/types/kit.xml:16
+source $ROOT/src/kits/types/F2B.sedona testOnly=false
+source $ROOT/src/kits/types/L2F.sedona testOnly=false
+source $ROOT/src/kits/types/ConstBool.sedona testOnly=false
+source $ROOT/src/kits/types/B2F.sedona testOnly=false
+source $ROOT/src/kits/types/I2F.sedona testOnly=false
+source $ROOT/src/kits/types/WriteFloat.sedona testOnly=false
+source $ROOT/src/kits/types/WriteBool.sedona testOnly=false
+source $ROOT/src/kits/types/ConstFloat.sedona testOnly=false
+source $ROOT/src/kits/types/WriteInt.sedona testOnly=false
+source $ROOT/src/kits/types/ConstInt.sedona testOnly=false
+source $ROOT/src/kits/types/F2I.sedona testOnly=false
+source $ROOT/src/kits/types/test/F2B_B2FTest.sedona testOnly=true
+source $ROOT/src/kits/types/test/F2I_I2FTest.sedona testOnly=true
+source $ROOT/src/kits/types/test/WriteTest.sedona testOnly=true
+source $ROOT/src/kits/types/test/ConstTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/types/kit.xml:16 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/src/kits/web/kit.xml
+-- init
+kitdef web vendor=Tridium version=1.2.29 description=Web service and servlet engine includeSource=true doc=true loc=$ROOT/src/kits/web/kit.xml
+depend sys 1.2+ loc=$ROOT/src/kits/web/kit.xml:16
+depend inet 1.2+ loc=$ROOT/src/kits/web/kit.xml:17
+depend sox 1.2+ loc=$ROOT/src/kits/web/kit.xml:18
+source $ROOT/src/kits/web/Path.sedona testOnly=false
+source $ROOT/src/kits/web/Weblet.sedona testOnly=false
+source $ROOT/src/kits/web/HttpCode.sedona testOnly=false
+source $ROOT/src/kits/web/SpyWeblet.sedona testOnly=false
+source $ROOT/src/kits/web/WebService.sedona testOnly=false
+source $ROOT/src/kits/web/SpyRESTWeblet.sedona testOnly=false
+source $ROOT/src/kits/web/WebParams.sedona testOnly=false
+source $ROOT/src/kits/web/WebReq.sedona testOnly=false
+source $ROOT/src/kits/web/WebRes.sedona testOnly=false
+source $ROOT/src/kits/web/Base64.sedona testOnly=false
+source $ROOT/src/kits/web/Handler.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/src/kits/web/kit.xml:16 types=65
+kit inet version=1.2.29 file=inet-25648ba7-1.2.29.kit loc=$ROOT/src/kits/web/kit.xml:17 types=11
+kit sox version=1.2.29 file=sox-397a84dd-1.2.29.kit loc=$ROOT/src/kits/web/kit.xml:18 types=10
+nskits inet sys sox
+asttypes 0
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml
+-- init
+kitdef acmeOk vendor=Acme version=1.2.29 description=x includeSource=true doc=true loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml:2
+depend inet 1.2+ loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml:3
+native acmeOk::Foo.bar = 9::3 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml:4
+source $ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/src/Foo.sedona testOnly=false
+source $ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/test/FooTest2.sedona testOnly=true
+source $ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/test/FooTest.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml:2 types=65
+kit inet version=1.2.29 file=inet-25648ba7-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/acmeok/kit.xml:3 types=11
+nskits inet sys
+asttypes 0
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/baddepend/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/baddepend/kit.xml:2: Invalid depend attr on='sys !!'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/baddepend/kit.xml:2: Invalid depend attr on='sys !!'
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/badname/kit.xml
+-- init
+FAILED Invalid kit name 'bad-name'. Valid characters: [a-zA-Z0-9_]
+error Invalid kit name 'bad-name'. Valid characters: [a-zA-Z0-9_]
+kitdef bad-name vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/badname/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/badname/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/badname/src/Foo.sedona testOnly=false
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/badnative/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/badnative/kit.xml:3: Invalid id format
+error $ROOT/crates/sedonac/tests/data/namespace/kits/badnative/kit.xml:3: Invalid id format
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/kit.xml: Invalid vendor name 'Bad-Vendor' (must be allphanumeric)
+error $ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/kit.xml: Invalid vendor name 'Bad-Vendor' (must be allphanumeric)
+kitdef badvendor vendor=Bad-Vendor version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/badvendor/src/Foo.sedona testOnly=false
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/badversion/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/badversion/kit.xml:1: Invalid attr version = '1.x'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/badversion/kit.xml:1: Invalid attr version = '1.x'
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml
+-- init
+kitdef cycle vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:2
+depend cyca 1.0 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:3
+depend cycb 1.0 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:4
+source $ROOT/crates/sedonac/tests/data/namespace/kits/cycle/src/Foo.sedona testOnly=false
+-- resolve
+THROWN java.lang.StackOverflowError
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:2 types=65
+kit cyca version=1.0 file=cyca-0000beef-1.0.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:3 types=0
+kit cycb version=1.0 file=cycb-0000beef-1.0.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/cycle/kit.xml:4 types=0
+nskits cyca cycb sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/kit.xml
+-- init
+kitdef danglinglink vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/src/Foo.sedona testOnly=false
+source $ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/src/Bar.sedona testOnly=false
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/danglinglink/kit.xml:2 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml
+-- init
+kitdef incauto vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml:2
+depend datetime 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml:3
+include basicSchedule 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml:4 types=[DailyScheduleBool, DailyScheduleFloat]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/incauto/src/Foo.sedona testOnly=false
+-- resolve
+[WARNING] Auto-Including 'basicSchedule::DailySchedule' from kit basicSchedule-7fdca638-1.2.29.kit. 'DailyScheduleBool' depends on it.
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml:2 types=65
+kit datetime version=1.2.29 file=datetime-3a280dce-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incauto/kit.xml:3 types=5
+nskits datetime sys
+asttypes 3
+include basicSchedule 1.2 source=basicSchedule types={DailyScheduleBool=source/DailyScheduleBool.sedona, DailyScheduleFloat=source/DailyScheduleFloat.sedona, DailySchedule=source/DailySchedule.sedona}
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/kit.xml
+-- init
+kitdef includenatives vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/kit.xml:2
+include inet 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/kit.xml:3 types=[TcpSocket]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/src/Foo.sedona testOnly=false
+-- resolve
+FAILED Cannot include types from kits that have natives: inet-25648ba7-1.2.29.kit
+error Cannot include types from kits that have natives: inet-25648ba7-1.2.29.kit
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includenatives/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml
+-- init
+kitdef includes vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:2
+include sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:3 types=[Obj]
+include inet 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:4 types=[Bar, Foo]
+include inet 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:5 types=[Baz]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/includes/src/Foo.sedona testOnly=false
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:3: Cannot include and depend on the same kit: 'sys'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:3: Cannot include and depend on the same kit: 'sys'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:5: Duplicate <include> directive for kit: 'inet 1.2'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/includes/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml
+-- init
+kitdef incmissing vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml:2
+include control 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml:3 types=[Nope, Sub2, Add2]
+include logic 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml:4 types=[And2]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/src/Foo.sedona testOnly=false
+-- resolve
+FAILED <include> error: type 'Nope' was not defined in any source files from kit 'control-808b7db3-1.2.29.kit'
+error <include> error: type 'Nope' was not defined in any source files from kit 'control-808b7db3-1.2.29.kit'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incmissing/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml
+-- init
+kitdef incnorecursive vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml:2
+include basicSchedule 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml:3 types=[DailySchedule]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/src/Foo.sedona testOnly=false
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml: Dependency on 'datetime' required through 'basicSchedule'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml: Dependency on 'datetime' required through 'basicSchedule'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnorecursive/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/kit.xml
+-- init
+kitdef incnosrc vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/kit.xml:2
+include nosrc 1.0 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/kit.xml:3 types=[X]
+source $ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/src/Foo.sedona testOnly=false
+-- resolve
+FAILED <include> error: Kit 'nosrc' does not include source files.
+error <include> error: Kit 'nosrc' does not include source files.
+error <include> error: type 'X' was not defined in any source files from kit 'nosrc-0000beef-1.0.kit'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/incnosrc/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml
+-- init
+kitdef missingdep vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:2
+depend nosuchkit 1.0 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:3
+depend inet 9.0 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:4
+source $ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/src/Foo.sedona testOnly=false
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:3: Missing kit dependency 'nosuchkit 1.0'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:3: Missing kit dependency 'nosuchkit 1.0'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:4: Missing kit dependency 'inet 9.0'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/noname/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/noname/kit.xml:1: Missing attr 'name'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/noname/kit.xml:1: Missing attr 'name'
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml
+-- init
+kitdef norecursive vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml:2
+depend web 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml:3
+source $ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/src/Foo.sedona testOnly=false
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml: Dependency on 'inet' required through 'web'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml: Dependency on 'inet' required through 'web'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml: Dependency on 'sox' required through 'web'
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml:2 types=65
+kit web version=1.2.29 file=web-671fe803-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/norecursive/kit.xml:3 types=11
+nskits web sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/nosource/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/nosource/kit.xml:1: Must specify at least one <source> element
+error $ROOT/crates/sedonac/tests/data/namespace/kits/nosource/kit.xml:1: Must specify at least one <source> element
+kitdef nosource vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/nosource/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/nosource/kit.xml:2
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml
+-- init
+kitdef nosys vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml
+depend inet 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/nosys/src/Foo.sedona testOnly=false
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml:1: Must declare dependency on 'sys'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml:1: Must declare dependency on 'sys'
+kit inet version=1.2.29 file=inet-25648ba7-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/nosys/kit.xml:2 types=11
+nskits inet
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/prefix/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/prefix/kit.xml: Kit name 'foo' must be prefixed with vendor name 'Acme'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/prefix/kit.xml: Kit name 'foo' must be prefixed with vendor name 'Acme'
+kitdef foo vendor=Acme version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/prefix/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/prefix/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/prefix/src/Foo.sedona testOnly=false
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml
+-- init
+kitdef testboth vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/testboth/src/Foo.sedona testOnly=true
+-- resolve
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml:3: Attributes 'test' and 'testonly' cannot both be present. Use 'testonly'.
+error $ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml:3: Attributes 'test' and 'testonly' cannot both be present. Use 'testonly'.
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testboth/kit.xml:2 types=65
+nskits sys
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/kit.xml
+-- init
+[WARNING] $ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/kit.xml:3: The 'test' attribute is deprecated. Use 'testonly' instead. 
+kitdef testdeprecated vendor=Tridium version=1.2.29 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/kit.xml:2
+source $ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/src/Foo.sedona testOnly=true
+-- resolve
+kit sys version=1.2.29 file=sys-d3984c51-1.2.29.kit loc=$ROOT/crates/sedonac/tests/data/namespace/kits/testdeprecated/kit.xml:2 types=65
+nskits sys
+asttypes 0
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/unknowndir/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/unknowndir/kit.xml:3: Unknown source directory 'nope'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/unknowndir/kit.xml:3: Unknown source directory 'nope'
+kitdef unknowndir vendor=Tridium version=1.0 description=x includeSource=false doc=false loc=$ROOT/crates/sedonac/tests/data/namespace/kits/unknowndir/kit.xml
+depend sys 1.2 loc=$ROOT/crates/sedonac/tests/data/namespace/kits/unknowndir/kit.xml:2
+== kit $ROOT/crates/sedonac/tests/data/namespace/kits/unresolvedvar/kit.xml
+-- init
+FAILED $ROOT/crates/sedonac/tests/data/namespace/kits/unresolvedvar/kit.xml:1: Could not resolve variable version = '${nope}'
+error $ROOT/crates/sedonac/tests/data/namespace/kits/unresolvedvar/kit.xml:1: Could not resolve variable version = '${nope}'

@@ -1,0 +1,7 @@
+<kitManifest name="datetimeStd" checksum="fc5628d7" hasNatives="true" doc="true" version="1.2.29" vendor="Tridium" description="date time OS service using stdlib" buildHost="Umuts-MacBook-Pro.local" buildTime="2026-12-01T08:43:09.773-05:00">
+ <depends>
+  <depend on="sys 1.2+"/>
+  <depend on="datetime 1.2+"/>
+ </depends>
+ <type id="0" name="DateTimeServiceStd" sizeof="128" base="datetime::DateTimeService"/>
+</kitManifest>

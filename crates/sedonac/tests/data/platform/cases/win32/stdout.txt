@@ -1,0 +1,7 @@
+  InitStagePlatform [generic-win32.xml]
+  ReadKits [4 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+  StagePlatform
+*** Success! ***
+exit=0

@@ -1,0 +1,7 @@
+
+lang:  java
+data:  $DATA/tools/scode.txt
+in:    $DATA/tools/java.tmpl
+out:   $OUT/gen.java
+done!
+

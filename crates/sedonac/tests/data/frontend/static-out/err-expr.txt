@@ -1,0 +1,15 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:10:9: Variable 'a' already defined in scope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:10:9: Variable 'a' already defined in scope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:11:9: Variable 'p' already defined in scope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:12:14: Cannot use [] operator on 'int'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:13:18: Unknown field: fe6::Foo.nope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:14:13: Unknown var: nope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:15:5: Unknown method 'fe6::Foo.g2'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:16:5: Cannot call field 'fe6::Foo.f' as method
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:17:10: Unknown method 'fe6::Foo.nope2'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:18:9: Unknown field: int.x
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:21:10: Duplicate label 'dup'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:24:35: Variable 'i' already defined in scope
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:26:5: String interpolation requires that 'fe6::Foo.h' return OutStream
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-expr/A.sedona:22:5: Unknown label 'nowhere'

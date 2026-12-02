@@ -1,0 +1,17 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	1
+S	<kitManifest name='serial' checksum='87314b6e' hasNatives='true' doc='true' version='1.2.29' vendor='Tridium' description='Serial I/O support' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.475-05:00'>
+A	name	~null~	~null~	serial
+A	checksum	~null~	~null~	87314b6e
+A	hasNatives	~null~	~null~	true
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Serial I/O support
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.475-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+

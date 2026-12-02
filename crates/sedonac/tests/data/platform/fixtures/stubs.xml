@@ -1,0 +1,20 @@
+<!-- stub generation (-stageSim), native patches, file sources, manifest includes,
+     embedded manifest, resolved platform id -->
+<sedonaPlatform vendor="Acme" id="acme-stubs-${stage.nativeChecksum}">
+  <compile endian="big" blockSize="8" refSize="4" debug="false" test="false"
+           armDouble="true" embedManifest="true">
+    <nativeKit depend="sys 1.0+" />
+    <nativeKit depend="inet 1.0+" />
+    <nativeKit depend="datetimeStd 1.0+" />
+    <nativeSource path="/src/native/vm" />
+    <nativeSource file="/src/kits/sys/native/sys_Str.c" />
+    <nativeSource file="/src/kits/sys/native/sys_Sys.c" />
+    <nativePatch qname="sys::Sys.ticks" />
+    <nativePatch qname="inet::TcpSocket.connect" />
+  </compile>
+  <manifestInclude path="include.xml">
+    <extra a="b"><inner/></extra>
+    <more/>
+  </manifestInclude>
+  <manifestInclude/>
+</sedonaPlatform>

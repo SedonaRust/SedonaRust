@@ -1,0 +1,38 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:46:1: Component class 'CompCtor' must have a no argument constructor
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:46:1: Component class 'CompCtor' must have a no argument constructor
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:7:1: Class 'M' must be abstract since it contains abstract methods
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:9:3: Cannot use 'inline' modifier on method
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:10:3: Cannot use 'const' modifier on method
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:11:3: Cannot use 'property' modifier on method
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:12:3: Invalid combination of 'native' and 'abstract' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:13:3: Invalid combination of 'native' and 'virtual' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:14:3: Invalid combination of 'native' and 'override' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:15:3: Cannot use 'static' modifier on action
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:15:3: Invalid combination of 'static' and 'virtual' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:16:3: Invalid combination of 'private' and 'virtual' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:16:3: Actions must be public
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:17:3: Invalid combination of 'static' and 'abstract' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:18:3: Invalid combination of 'static' and 'virtual' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:19:3: Invalid combination of 'static' and 'override' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:20:3: Invalid combination of 'abstract' and 'override' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:21:3: Return type must be int, not byte
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:22:12: Parameter type must be int, not short
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:22:21: Parameter type must be int, not byte
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:23:3: Action 'sa4::M.m15' must be have void return type
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:24:3: Unsupported argument type 'sys::Str' for action 'sa4::M.m16'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:25:3: Action 'sa4::M.m17' can't have more than one parameter
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:26:19: Parameter type must be int, not byte
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:26:3: Unsupported argument type 'byte' for action 'sa4::M.m18'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:27:3: Invalid combination of 'public' and 'protected' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:28:3: Invalid combination of 'public' and 'private' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:29:3: Invalid combination of 'public' and 'internal' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:30:3: Invalid combination of 'protected' and 'private' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:31:3: Invalid combination of 'protected' and 'internal' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:32:3: Invalid combination of 'private' and 'internal' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:33:3: Invalid combination of 'private' and 'abstract' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:34:3: Invalid combination of 'private' and 'virtual' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:35:3: Invalid combination of 'public' and 'protected' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:36:3: Invalid combination of 'private' and 'internal' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:40:3: Virtual methods can only be used on sys::Virtual subclasses
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-methods/A.sedona:42:1: Class 'NotFinal' must be final since it declares constructor

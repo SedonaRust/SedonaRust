@@ -1,0 +1,26 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	6
+S	<sedonaKit name='communityWebServer' vendor='community' description='Simple Web Server mainly to serve static files' includeSource='true' doc='true'>
+A	name	~null~	~null~	communityWebServer
+A	vendor	~null~	~null~	community
+A	description	~null~	~null~	Simple Web Server mainly to serve static files
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	depend	depend	~null~	~null~	17	1	0
+S	<depend on='inet 1.2+'>
+A	on	~null~	~null~	inet 1.2+
+E	1	depend	depend	~null~	~null~	18	1	0
+S	<depend on='sox 1.2+'>
+A	on	~null~	~null~	sox 1.2+
+E	1	depend	depend	~null~	~null~	19	1	0
+S	<depend on='web 1.2+'>
+A	on	~null~	~null~	web 1.2+
+E	1	source	source	~null~	~null~	22	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	source	source	~null~	~null~	23	1	0
+S	<source dir='test'>
+A	dir	~null~	~null~	test

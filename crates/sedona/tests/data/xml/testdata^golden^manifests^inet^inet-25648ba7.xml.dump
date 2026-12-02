@@ -1,0 +1,17 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	1
+S	<kitManifest name='inet' checksum='25648ba7' hasNatives='true' doc='true' version='1.2.29' vendor='Tridium' description='IP and UDP/TCP Socket APIs' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.405-05:00'>
+A	name	~null~	~null~	inet
+A	checksum	~null~	~null~	25648ba7
+A	hasNatives	~null~	~null~	true
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	IP and UDP/TCP Socket APIs
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.405-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+

@@ -1,0 +1,186 @@
+P	UTF-8	false
+E	0	sedonaApp	sedonaApp	~null~	~null~	4	0	3
+S	<sedonaApp>
+E	1	schema	schema	~null~	~null~	5	0	16
+S	<schema>
+E	2	kit	kit	~null~	~null~	6	1	0
+S	<kit name='sys'>
+A	name	~null~	~null~	sys
+E	2	kit	kit	~null~	~null~	7	1	0
+S	<kit name='sox'>
+A	name	~null~	~null~	sox
+E	2	kit	kit	~null~	~null~	8	1	0
+S	<kit name='inet'>
+A	name	~null~	~null~	inet
+E	2	kit	kit	~null~	~null~	9	1	0
+S	<kit name='web'>
+A	name	~null~	~null~	web
+E	2	kit	kit	~null~	~null~	10	1	0
+S	<kit name='pstore'>
+A	name	~null~	~null~	pstore
+E	2	kit	kit	~null~	~null~	11	1	0
+S	<kit name='datetime'>
+A	name	~null~	~null~	datetime
+E	2	kit	kit	~null~	~null~	12	1	0
+S	<kit name='datetimeStd'>
+A	name	~null~	~null~	datetimeStd
+E	2	kit	kit	~null~	~null~	13	1	0
+S	<kit name='basicSchedule'>
+A	name	~null~	~null~	basicSchedule
+E	2	kit	kit	~null~	~null~	14	1	0
+S	<kit name='platWin32'>
+A	name	~null~	~null~	platWin32
+E	2	kit	kit	~null~	~null~	17	1	0
+S	<kit name='func'>
+A	name	~null~	~null~	func
+E	2	kit	kit	~null~	~null~	18	1	0
+S	<kit name='hvac'>
+A	name	~null~	~null~	hvac
+E	2	kit	kit	~null~	~null~	19	1	0
+S	<kit name='logic'>
+A	name	~null~	~null~	logic
+E	2	kit	kit	~null~	~null~	20	1	0
+S	<kit name='math'>
+A	name	~null~	~null~	math
+E	2	kit	kit	~null~	~null~	21	1	0
+S	<kit name='timing'>
+A	name	~null~	~null~	timing
+E	2	kit	kit	~null~	~null~	22	1	0
+S	<kit name='types'>
+A	name	~null~	~null~	types
+E	2	kit	kit	~null~	~null~	23	1	0
+S	<kit name='pricomp'>
+A	name	~null~	~null~	pricomp
+E	1	app	app	~null~	~null~	25	0	3
+S	<app>
+E	2	prop	prop	~null~	~null~	26	2	0
+S	<prop name='appName' val='demo'>
+A	name	~null~	~null~	appName
+A	val	~null~	~null~	demo
+E	2	comp	comp	~null~	~null~	28	3	7
+S	<comp name='service' id='1' type='sys::Folder'>
+A	name	~null~	~null~	service
+A	id	~null~	~null~	1
+A	type	~null~	~null~	sys::Folder
+E	3	prop	prop	~null~	~null~	29	2	0
+S	<prop name='meta' val='33685505'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	33685505
+E	3	comp	comp	~null~	~null~	31	2	0
+S	<comp name='plat' type='platWin32::Win32PlatformService'>
+A	name	~null~	~null~	plat
+A	type	~null~	~null~	platWin32::Win32PlatformService
+E	3	comp	comp	~null~	~null~	33	3	2
+S	<comp name='users' id='3' type='sys::UserService'>
+A	name	~null~	~null~	users
+A	id	~null~	~null~	3
+A	type	~null~	~null~	sys::UserService
+E	4	prop	prop	~null~	~null~	34	2	0
+S	<prop name='meta' val='17367041'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	17367041
+E	4	comp	comp	~null~	~null~	36	3	3
+S	<comp name='admin' id='4' type='sys::User'>
+A	name	~null~	~null~	admin
+A	id	~null~	~null~	4
+A	type	~null~	~null~	sys::User
+E	5	prop	prop	~null~	~null~	37	2	0
+S	<prop name='cred' val='hE49ksThgAeLkWB3NUU1NWeDO54='>
+A	name	~null~	~null~	cred
+A	val	~null~	~null~	hE49ksThgAeLkWB3NUU1NWeDO54=
+E	5	prop	prop	~null~	~null~	38	2	0
+S	<prop name='perm' val='2147483647'>
+A	name	~null~	~null~	perm
+A	val	~null~	~null~	2147483647
+E	5	prop	prop	~null~	~null~	39	2	0
+S	<prop name='prov' val='255'>
+A	name	~null~	~null~	prov
+A	val	~null~	~null~	255
+E	3	comp	comp	~null~	~null~	43	3	1
+S	<comp name='sox' id='5' type='sox::SoxService'>
+A	name	~null~	~null~	sox
+A	id	~null~	~null~	5
+A	type	~null~	~null~	sox::SoxService
+E	4	prop	prop	~null~	~null~	44	2	0
+S	<prop name='meta' val='17104897'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	17104897
+E	3	comp	comp	~null~	~null~	47	3	2
+S	<comp name='web' id='6' type='web::WebService'>
+A	name	~null~	~null~	web
+A	id	~null~	~null~	6
+A	type	~null~	~null~	web::WebService
+E	4	prop	prop	~null~	~null~	48	2	0
+S	<prop name='meta' val='16842753'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	16842753
+E	4	prop	prop	~null~	~null~	49	2	0
+S	<prop name='port' val='8080'>
+A	name	~null~	~null~	port
+A	val	~null~	~null~	8080
+E	3	comp	comp	~null~	~null~	52	2	0
+S	<comp name='pstore' type='pstore::PstoreService'>
+A	name	~null~	~null~	pstore
+A	type	~null~	~null~	pstore::PstoreService
+E	3	comp	comp	~null~	~null~	55	2	1
+S	<comp name='time' type='datetimeStd::DateTimeServiceStd'>
+A	name	~null~	~null~	time
+A	type	~null~	~null~	datetimeStd::DateTimeServiceStd
+E	4	prop	prop	~null~	~null~	56	2	0
+S	<prop name='osUtcOffset' val='true'>
+A	name	~null~	~null~	osUtcOffset
+A	val	~null~	~null~	true
+E	2	comp	comp	~null~	~null~	61	3	4
+S	<comp name='play' id='10' type='sys::Folder'>
+A	name	~null~	~null~	play
+A	id	~null~	~null~	10
+A	type	~null~	~null~	sys::Folder
+E	3	prop	prop	~null~	~null~	62	2	0
+S	<prop name='meta' val='34013185'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	34013185
+E	3	comp	comp	~null~	~null~	64	3	3
+S	<comp name='rampA' id='7' type='func::Ramp'>
+A	name	~null~	~null~	rampA
+A	id	~null~	~null~	7
+A	type	~null~	~null~	func::Ramp
+E	4	prop	prop	~null~	~null~	65	2	0
+S	<prop name='meta' val='67371009'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	67371009
+E	4	prop	prop	~null~	~null~	66	2	0
+S	<prop name='min' val='20.00000'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	20.00000
+E	4	prop	prop	~null~	~null~	67	2	0
+S	<prop name='max' val='80.00000'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	80.00000
+E	3	comp	comp	~null~	~null~	70	3	1
+S	<comp name='rampB' id='8' type='func::Ramp'>
+A	name	~null~	~null~	rampB
+A	id	~null~	~null~	8
+A	type	~null~	~null~	func::Ramp
+E	4	prop	prop	~null~	~null~	71	2	0
+S	<prop name='meta' val='68288513'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	68288513
+E	3	comp	comp	~null~	~null~	74	3	1
+S	<comp name='adder' id='2' type='math::Add2'>
+A	name	~null~	~null~	adder
+A	id	~null~	~null~	2
+A	type	~null~	~null~	math::Add2
+E	4	prop	prop	~null~	~null~	75	2	0
+S	<prop name='meta' val='386662401'>
+A	name	~null~	~null~	meta
+A	val	~null~	~null~	386662401
+E	1	links	links	~null~	~null~	79	0	2
+S	<links>
+E	2	link	link	~null~	~null~	80	2	0
+S	<link from='/play/rampB.out' to='/play/adder.in2'>
+A	from	~null~	~null~	/play/rampB.out
+A	to	~null~	~null~	/play/adder.in2
+E	2	link	link	~null~	~null~	81	2	0
+S	<link from='/play/rampA.out' to='/play/adder.in1'>
+A	from	~null~	~null~	/play/rampA.out
+A	to	~null~	~null~	/play/adder.in1

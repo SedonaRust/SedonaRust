@@ -1,0 +1,6 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-arrays/A.sedona:3:3: Unsized array 'a1' must have length assigned in constructor
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-arrays/A.sedona:3:3: Unsized array 'a1' must have length assigned in constructor
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-arrays/A.sedona:4:3: The class 'Arr' can only have have one unsized array
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-arrays/A.sedona:15:15: Constructor argument must be literal or define
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-arrays/A.sedona:16:3: Cannot use constructor on non-inline field 'u3'

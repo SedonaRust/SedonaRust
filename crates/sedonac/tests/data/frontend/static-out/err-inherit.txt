@@ -1,0 +1,13 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:17:3: Must use 'override' keyword to override 'fe4::Base.v'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:17:3: Must use 'override' keyword to override 'fe4::Base.v'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:15:3: Overridden method 'sig' has different signature than 'fe4::Base.sig'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:18:3: Cannot override non-virtual method 'fe4::Base.nonVirtual'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:16:3: Slot name 'field' conflicts with inherited slot 'fe4::Base.field'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:19:3: 'fe4::Sub.act' must be decalred as an action because it overrides action 'fe4::Base.act'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:20:3: 'fe4::Sub.nonAct' cannot be declared an action because it overrides non-action 'fe4::Base.nonAct'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:14:3: Override of unknown method 'unknown'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:19:3: Override of unknown method 'act'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:20:3: Override of unknown method 'nonAct'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:27:3: Slot name 'field' conflicts with inherited slot 'fe4::Sub.field'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-inherit/A.sedona:28:3: Cannot override non-virtual method 'fe4::Sub.v'

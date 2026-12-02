@@ -1,0 +1,32 @@
+class S
+{
+  int x
+  int[] arr
+  int[4] arr4
+  Str[4] strs
+  static void sv() {}
+  void stmts(int p)
+  {
+    x + 1
+    byte b = 0
+    short sh = 1
+    if (p) { x = 1 }
+    for (; p; ) { break }
+    foreach (int i : p) {}
+    foreach (int i : arr) {}
+    foreach (int i : arr, true) {}
+    foreach (Str i : arr4) {}
+    foreach (Str s : strs) {}
+    while (p) { x = 2 }
+    do { x = 3 } while (p)
+    assert(p)
+    switch (true) { case 1: x = 4 }
+    switch (p) { case x: x = 5; case 1: x = 6; case 1: x = 7 }
+    return
+  }
+  int r1() { x = 1 }
+  int r2() { return true }
+  Str r3() { return null }
+  float r4() { return null }
+  int r5() { return null }
+}

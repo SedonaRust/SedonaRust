@@ -1,0 +1,6 @@
+  Parse [11 files]
+  WriteKit [$OUT/kits/inet/inet-25648ba7-1.2.29.kit]
+  WriteManifest [$OUT/manifests/inet/inet-25648ba7.xml]
+  WriteDoc [$OUT/api/inet]
+*** Success! ***
+exit=0

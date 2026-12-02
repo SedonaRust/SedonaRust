@@ -1,0 +1,8 @@
+<sedonaKit name="communityWebServer" vendor="community" description="Simple Web Server mainly to serve static files" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <depend on="inet 1.2+"/>
+ <depend on="sox 1.2+"/>
+ <depend on="web 1.2+"/>
+ <source dir="."/>
+ <source dir="test"/>
+</sedonaKit>

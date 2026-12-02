@@ -1,0 +1,62 @@
+P	UTF-8	false
+E	0	sedonaPlatform	sedonaPlatform	~null~	~null~	7	2	2
+S	<sedonaPlatform vendor='Tridium' id='tridium-generic-win32-${sedona.env.version}'>
+A	vendor	~null~	~null~	Tridium
+A	id	~null~	~null~	tridium-generic-win32-${sedona.env.version}
+E	1	compile	compile	~null~	~null~	9	6	14
+S	<compile endian='little' blockSize='4' refSize='4' debug='true' test='true' embedManifest='true'>
+A	endian	~null~	~null~	little
+A	blockSize	~null~	~null~	4
+A	refSize	~null~	~null~	4
+A	debug	~null~	~null~	true
+A	test	~null~	~null~	true
+A	embedManifest	~null~	~null~	true
+E	2	nativeKit	nativeKit	~null~	~null~	12	1	0
+S	<nativeKit depend='sys 1.0+'>
+A	depend	~null~	~null~	sys 1.0+
+E	2	nativeKit	nativeKit	~null~	~null~	13	1	0
+S	<nativeKit depend='inet 1.0+'>
+A	depend	~null~	~null~	inet 1.0+
+E	2	nativeKit	nativeKit	~null~	~null~	14	1	0
+S	<nativeKit depend='datetimeStd 1.0+'>
+A	depend	~null~	~null~	datetimeStd 1.0+
+E	2	nativeKit	nativeKit	~null~	~null~	15	1	0
+S	<nativeKit depend='platWin32 1.0+'>
+A	depend	~null~	~null~	platWin32 1.0+
+E	2	nativeSource	nativeSource	~null~	~null~	18	1	0
+S	<nativeSource path='/src/native/vm'>
+A	path	~null~	~null~	/src/native/vm
+E	2	nativeSource	nativeSource	~null~	~null~	19	1	0
+S	<nativeSource path='/src/kits/sys/native'>
+A	path	~null~	~null~	/src/kits/sys/native
+E	2	nativeSource	nativeSource	~null~	~null~	20	1	0
+S	<nativeSource path='/src/kits/sys/native/std'>
+A	path	~null~	~null~	/src/kits/sys/native/std
+E	2	nativeSource	nativeSource	~null~	~null~	21	1	0
+S	<nativeSource path='/src/kits/sys/native/win32'>
+A	path	~null~	~null~	/src/kits/sys/native/win32
+E	2	nativeSource	nativeSource	~null~	~null~	22	1	0
+S	<nativeSource path='/src/kits/inet/native'>
+A	path	~null~	~null~	/src/kits/inet/native
+E	2	nativeSource	nativeSource	~null~	~null~	23	1	0
+S	<nativeSource path='/src/kits/inet/native/std'>
+A	path	~null~	~null~	/src/kits/inet/native/std
+E	2	nativeSource	nativeSource	~null~	~null~	24	1	0
+S	<nativeSource path='/src/kits/inet/native/sha1'>
+A	path	~null~	~null~	/src/kits/inet/native/sha1
+E	2	nativeSource	nativeSource	~null~	~null~	25	1	0
+S	<nativeSource path='/src/kits/datetimeStd/native/std'>
+A	path	~null~	~null~	/src/kits/datetimeStd/native/std
+E	2	nativeSource	nativeSource	~null~	~null~	26	1	0
+S	<nativeSource path='/src/kits/datetimeStd/native/default'>
+A	path	~null~	~null~	/src/kits/datetimeStd/native/default
+E	2	nativeSource	nativeSource	~null~	~null~	27	1	0
+S	<nativeSource path='/platforms/src/generic/win32/native'>
+A	path	~null~	~null~	/platforms/src/generic/win32/native
+E	1	manifestInclude	manifestInclude	~null~	~null~	31	0	1
+S	<manifestInclude>
+E	2	schemes	schemes	~null~	~null~	32	0	1
+S	<schemes>
+E	3	scheme	scheme	~null~	~null~	34	1	0
+S	<scheme id='m'>
+A	id	~null~	~null~	m

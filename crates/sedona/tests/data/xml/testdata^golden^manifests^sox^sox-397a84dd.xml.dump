@@ -1,0 +1,248 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	4
+S	<kitManifest name='sox' checksum='397a84dd' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Sox service for remote management' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.437-05:00'>
+A	name	~null~	~null~	sox
+A	checksum	~null~	~null~	397a84dd
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Sox service for remote management
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.437-05:00
+E	1	depends	depends	~null~	~null~	15	0	2
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	2	depend	depend	~null~	~null~	17	1	0
+S	<depend on='inet 1.2.6+'>
+A	on	~null~	~null~	inet 1.2.6+
+E	1	type	type	~null~	~null~	21	4	14
+S	<type id='0' name='SoxCert' sizeof='72' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	SoxCert
+A	sizeof	~null~	~null~	72
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	22	0	1
+S	<facets>
+E	3	bool	bool	~null~	~null~	23	2	0
+S	<bool name='palette' val='false'>
+A	name	~null~	~null~	palette
+A	val	~null~	~null~	false
+E	2	slot	slot	~null~	~null~	25	5	1
+S	<slot id='0' name='z' type='bool' flags='c' default='true'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	z
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	true
+E	3	facets	facets	~null~	~null~	26	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	27	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	30	5	1
+S	<slot id='1' name='b' type='byte' flags='c' default='171'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	b
+A	type	~null~	~null~	byte
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	171
+E	3	facets	facets	~null~	~null~	31	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	32	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	35	4	0
+S	<slot id='2' name='s' type='short' default='52719'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	s
+A	type	~null~	~null~	short
+A	default	~null~	~null~	52719
+E	2	slot	slot	~null~	~null~	36	4	0
+S	<slot id='3' name='i' type='int' default='-889275714'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	i
+A	type	~null~	~null~	int
+A	default	~null~	~null~	-889275714
+E	2	slot	slot	~null~	~null~	37	4	0
+S	<slot id='4' name='l' type='long' default='-3819410105021120785'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	l
+A	type	~null~	~null~	long
+A	default	~null~	~null~	-3819410105021120785
+E	2	slot	slot	~null~	~null~	38	4	0
+S	<slot id='5' name='f' type='float' default='2.04'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	f
+A	type	~null~	~null~	float
+A	default	~null~	~null~	2.04
+E	2	slot	slot	~null~	~null~	39	4	0
+S	<slot id='6' name='d' type='double' default='256.0'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	d
+A	type	~null~	~null~	double
+A	default	~null~	~null~	256.0
+E	2	slot	slot	~null~	~null~	40	3	1
+S	<slot id='7' name='buf' type='sys::Buf'>
+A	id	~null~	~null~	7
+A	name	~null~	~null~	buf
+A	type	~null~	~null~	sys::Buf
+E	3	facets	facets	~null~	~null~	41	0	1
+S	<facets>
+E	4	int	int	~null~	~null~	42	2	0
+S	<int name='max' val='4'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	4
+E	2	slot	slot	~null~	~null~	45	4	0
+S	<slot id='8' name='av' type='void' flags='a'>
+A	id	~null~	~null~	8
+A	name	~null~	~null~	av
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	46	4	0
+S	<slot id='9' name='ai' type='int' flags='a'>
+A	id	~null~	~null~	9
+A	name	~null~	~null~	ai
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	47	4	0
+S	<slot id='10' name='ad' type='double' flags='a'>
+A	id	~null~	~null~	10
+A	name	~null~	~null~	ad
+A	type	~null~	~null~	double
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	48	4	0
+S	<slot id='11' name='abuf' type='sys::Buf' flags='a'>
+A	id	~null~	~null~	11
+A	name	~null~	~null~	abuf
+A	type	~null~	~null~	sys::Buf
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	49	4	0
+S	<slot id='12' name='name2buf' type='void' flags='a'>
+A	id	~null~	~null~	12
+A	name	~null~	~null~	name2buf
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	1	type	type	~null~	~null~	53	4	3
+S	<type id='1' name='SoxService' sizeof='3524' base='sys::Service'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	SoxService
+A	sizeof	~null~	~null~	3524
+A	base	~null~	~null~	sys::Service
+E	2	slot	slot	~null~	~null~	54	5	1
+S	<slot id='0' name='port' type='short' flags='c' default='1876'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	port
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	1876
+E	3	facets	facets	~null~	~null~	55	0	2
+S	<facets>
+E	4	bool	bool	~null~	~null~	56	2	0
+S	<bool name='defaultOnClone' val='true'>
+A	name	~null~	~null~	defaultOnClone
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	57	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	60	5	1
+S	<slot id='1' name='receiveMax' type='byte' flags='c' default='8'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	receiveMax
+A	type	~null~	~null~	byte
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	8
+E	3	facets	facets	~null~	~null~	61	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	62	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	65	5	1
+S	<slot id='2' name='eventsPerSec' type='short' flags='c' default='100'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	eventsPerSec
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	100
+E	3	facets	facets	~null~	~null~	66	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	67	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	73	4	11
+S	<type id='2' name='SoxTest' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	SoxTest
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	74	0	1
+S	<facets>
+E	3	bool	bool	~null~	~null~	75	2	0
+S	<bool name='testonly' val='true'>
+A	name	~null~	~null~	testonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	77	3	0
+S	<slot id='0' name='verifies' type='int'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	verifies
+A	type	~null~	~null~	int
+E	2	slot	slot	~null~	~null~	78	3	0
+S	<slot id='1' name='failures' type='int'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	failures
+A	type	~null~	~null~	int
+E	2	slot	slot	~null~	~null~	79	4	0
+S	<slot id='2' name='verifyTrue' type='void' flags='a'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	verifyTrue
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	80	4	0
+S	<slot id='3' name='changeProps' type='int' flags='a'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	changeProps
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	81	4	0
+S	<slot id='4' name='verifySub' type='int' flags='a'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	verifySub
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	82	4	0
+S	<slot id='5' name='verifyAdd' type='int' flags='a'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	verifyAdd
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	83	4	0
+S	<slot id='6' name='verifyRename' type='int' flags='a'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	verifyRename
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	84	4	0
+S	<slot id='7' name='verifyReorderCallback' type='int' flags='a'>
+A	id	~null~	~null~	7
+A	name	~null~	~null~	verifyReorderCallback
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	85	4	0
+S	<slot id='8' name='verifyDelete' type='int' flags='a'>
+A	id	~null~	~null~	8
+A	name	~null~	~null~	verifyDelete
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	86	4	0
+S	<slot id='9' name='verifyClose' type='int' flags='a'>
+A	id	~null~	~null~	9
+A	name	~null~	~null~	verifyClose
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a

@@ -1,0 +1,216 @@
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Running all svm tests...
+-- svm test basicSchedule::DailyScheduleBoolTest.test [77 verifies]
+-- svm test basicSchedule::DailyScheduleFloatTest.test [77 verifies]
+-- svm test datetime::DateTimeTest.test [318 verifies]
+-- svm test datetime::DateTimeTest.test14817 [18 verifies]
+-- svm test func::CmprTest.test [18 verifies]
+-- svm test func::CountTest.test [56 verifies]
+-- svm test func::FreqTest.test [4 verifies]
+-- svm test func::HysterTest.test [16 verifies]
+-- svm test func::LPTest.test    test setpoint: 50.000000  max 10 sec @50 exec/sec  control time = 2820 ms
+ [1 verifies]
+-- svm test func::LimiterTest.test [87 verifies]
+-- svm test func::LinearizeTest.test [110 verifies]
+-- svm test func::RampTest.test  TRIANGLE, 1.000000 sec test
+  SAWTOOTH, 1.000000 sec test
+  TRIANGLE, 2.000000 sec test
+  SAWTOOTH, 2.000000 sec test
+  IRamp: 0.500000 sec test
+  IRamp: 1.000000 sec test
+  IRamp: 1.500000 sec test
+  IRamp: 2.500000 sec test
+  IRamp: 0.500000 sec test
+  IRamp: 2.000000 sec test
+  IRamp: 2.500000 sec test
+ [411 verifies]
+-- svm test func::SRLatchTest.test [11 verifies]
+-- svm test func::TickTockTest.test    ticks/sec = 7
+    count = 7
+    time = 1000000000
+    freq.pps = 7.142857
+    freq.ppm = 428.571411
+ [3 verifies]
+-- svm test func::UpDnTest.test [13 verifies]
+-- svm test hvac::LSeqTest.test [54944 verifies]
+-- svm test hvac::ReheatSeqTest.test [40 verifies]
+-- svm test hvac::ResetTest.test [5 verifies]
+-- svm test hvac::TstatTest.test [42 verifies]
+-- svm test inet::CryptoTest.testSha1 [40 verifies]
+-- svm test inet::IpAddrTest.testParse [28 verifies]
+-- svm test inet::IpAddrTest.testSet [6 verifies]
+-- svm test inet::IpAddrTest.testLoad [5 verifies]
+-- svm test inet::TcpSocketTest.testSocket  Connecting to myself....
+  Connected.
+....testSocket done
+ [29 verifies]
+-- svm test inet::TcpSocketTest.testConnectError  Connect to unknown host...
+....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+  Connect to known host, inactive port...
+
+testConnectError done
+ [7 verifies]
+-- svm test inet::UdpSocketTest.testSocket...  send error! UDP socket is closed
+ [27 verifies]
+-- svm test logic::ADemux2Test.test [8 verifies]
+-- svm test logic::And2Test.test [9 verifies]
+-- svm test logic::And4Test.test [257 verifies]
+-- svm test logic::B2PTest.test [6 verifies]
+-- svm test logic::BSWTest.test [23 verifies]
+-- svm test logic::DemuxI2B4Test.test [16 verifies]
+-- svm test logic::LogicTest.test [29 verifies]
+-- svm test logic::NotTest.test [3 verifies]
+-- svm test logic::Or2Test.test [9 verifies]
+-- svm test logic::Or4Test.test [257 verifies]
+-- svm test logic::SwTest.test [66 verifies]
+-- svm test math::AvgNTest.test [27 verifies]
+-- svm test math::MathTest.test-- MESSAGE [sys::App] running
+  >> Waiting for app to reach steady state..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+ [47 verifies]
+-- svm test math::TimeAvgTest.test-- MESSAGE [sys::App] running
+  >> Waiting for app to reach steady state
+ [5 verifies]
+-- svm test pricomp::PrioBoolTest.test  Testing manual set active for 1000 ms
+  Testing manual set active ended by manualAuto action
+  Testing manual set inactive for 1000 ms
+  Testing manual set inactive ended by manualAuto action
+ [156 verifies]
+-- svm test pricomp::PrioFloatTest.test  Testing manual set to 8.500000 for 1000 ms
+  Testing manual set to 8.500000 ended by manualAuto action
+ [86 verifies]
+-- svm test pricomp::PrioIntTest.test  Testing manual set to 8 for 1000 ms
+  Testing manual set to 8 ended by manualAuto action
+ [86 verifies]
+-- svm test sys::ActionTest.testAbstract [12 verifies]
+-- svm test sys::ActionTest.testBool [10 verifies]
+-- svm test sys::ActionTest.testInt [10 verifies]
+-- svm test sys::ActionTest.testLong [10 verifies]
+-- svm test sys::ActionTest.testFloat [10 verifies]
+-- svm test sys::ActionTest.testDouble [10 verifies]
+-- svm test sys::ActionTest.testBuf [10 verifies]
+-- svm test sys::AppTest.test--> serialize/deserialize app
+ [264 verifies]
+-- svm test sys::ArrayTest.testPrimitives [70 verifies]
+-- svm test sys::ArrayTest.testObjs [218 verifies]
+-- svm test sys::ArrayTest.testForeach [46 verifies]
+-- svm test sys::ArrayTest.testAssigns [28 verifies]
+-- svm test sys::ArrayTest.testArraysInterned [3 verifies]
+-- svm test sys::ArrayTest.testArrayLiterals [19 verifies]
+-- svm test sys::BoolTest.testNull [4 verifies]
+-- svm test sys::BoolTest.testCondNot [2 verifies]
+-- svm test sys::BoolTest.testCondOr [10 verifies]
+-- svm test sys::BoolTest.testCondAnd [11 verifies]
+-- svm test sys::BoolTest.testIfStmts [3 verifies]
+-- svm test sys::BoolTest.testTernary [4 verifies]
+-- svm test sys::BoolTest.testBitwise [6 verifies]
+-- svm test sys::BufTest.testCopy [9 verifies]
+-- svm test sys::BufTest.testWrite [709 verifies]
+-- svm test sys::BufTest.testWriteBytes [11 verifies]
+-- svm test sys::BufTest.testBinaryOut [38 verifies]
+-- svm test sys::BufTest.testBinaryIn [24 verifies]
+-- svm test sys::BufTest.testLiterals [11 verifies]
+-- svm test sys::BufTest.testPrint [16 verifies]
+-- svm test sys::BufTest.testPrintInt [16 verifies]
+-- svm test sys::BufTest.testPrintLong [21 verifies]
+-- svm test sys::BufTest.testPrintFloat [14 verifies]
+-- svm test sys::CompTest.testPrimitives [36 verifies]
+-- svm test sys::CompTest.testKitAndTypes [25 verifies]
+-- svm test sys::CompTest.testTypeIs [10 verifies]
+-- svm test sys::CompTest.testTypeSizeof [3 verifies]
+-- svm test sys::CompTest.testSlots [608 verifies]
+-- svm test sys::CompTest.testImplicitSets [0 verifies]
+-- svm test sys::DoubleTest.testOps [19 verifies]
+-- svm test sys::DoubleTest.testAssigns [30 verifies]
+-- svm test sys::ExprTest.testSafeNav [16 verifies]
+-- svm test sys::ExprTest.testElvis [4 verifies]
+-- svm test sys::ExprTest.test_23145 [1 verifies]
+-- svm test sys::FieldTest.testDefines [13 verifies]
+-- svm test sys::FieldTest.testStaticInit [14 verifies]
+-- svm test sys::FieldTest.testStaticAccess [12 verifies]
+-- svm test sys::FieldTest.testInstanceInit [35 verifies]
+-- svm test sys::FieldTest.testInstanceAccess [48 verifies]
+-- svm test sys::FieldTest.testAssigns [42 verifies]
+-- svm test sys::FloatTest.testOps [19 verifies]
+-- svm test sys::FloatTest.testAssigns [30 verifies]
+-- svm test sys::InheritTest.testFieldInit [20 verifies]
+-- svm test sys::InheritTest.testFieldAccess [18 verifies]
+-- svm test sys::InheritTest.testVirtualMethods [22 verifies]
+-- svm test sys::IntTest.testOps [23 verifies]
+-- svm test sys::IntTest.testAssigns [53 verifies]
+-- svm test sys::IntTest.testCasts [12 verifies]
+-- svm test sys::IntTest.testByte [4 verifies]
+-- svm test sys::IntTest.testShort [5 verifies]
+-- svm test sys::LongTest.testOps [19 verifies]
+-- svm test sys::LongTest.testStack [2 verifies]
+-- svm test sys::LongTest.testAssigns [51 verifies]
+-- svm test sys::LongTest.testTime [8 verifies]
+-- svm test sys::OptimizeTest.testNegate [1 verifies]
+-- svm test sys::OptimizeTest.testMul [5 verifies]
+-- svm test sys::OptimizeTest.testDiv [5 verifies]
+-- svm test sys::OptimizeTest.testMod [3 verifies]
+-- svm test sys::OptimizeTest.testAdd [5 verifies]
+-- svm test sys::OptimizeTest.testSub [5 verifies]
+-- svm test sys::OptimizeTest.testBits [10 verifies]
+-- svm test sys::OptimizeTest.testCompound [1 verifies]
+-- svm test sys::OptimizeTest.testJumpInt [16 verifies]
+-- svm test sys::OptimizeTest.testJumpIntZero [4 verifies]
+-- svm test sys::OptimizeTest.testLiterals [3 verifies]
+-- svm test sys::OptimizeTest.testIntIdentity [8 verifies]
+-- svm test sys::OptimizeTest.testLongIdentity [8 verifies]
+-- svm test sys::OptimizeTest.testFloatIdentity [3 verifies]
+-- svm test sys::OptimizeTest.testDoubleIdentity [3 verifies]
+-- svm test sys::OptimizeTest.testInline [1 verifies]
+-- svm test sys::OptimizeTest.testEqZero [10 verifies]
+-- svm test sys::StmtTest.testVars [1 verifies]
+-- svm test sys::StmtTest.testIf [20 verifies]
+-- svm test sys::StmtTest.testWhile [21 verifies]
+-- svm test sys::StmtTest.testDoWhile [10 verifies]
+-- svm test sys::StmtTest.testFor [11 verifies]
+-- svm test sys::StmtTest.testSwitch [18 verifies]
+-- svm test sys::StmtTest.testGoto [3 verifies]
+-- svm test sys::StrTest.testEquals [6 verifies]
+-- svm test sys::StrTest.testEqualsRegion [9 verifies]
+-- svm test sys::StrTest.testStartsWith [6 verifies]
+-- svm test sys::StrTest.testIndex [3 verifies]
+-- svm test sys::StrTest.testSet [6 verifies]
+-- svm test sys::StrTest.testLength [3 verifies]
+-- svm test sys::StrTest.testTrim [7 verifies]
+-- svm test sys::StrTest.testSuffix [4 verifies]
+-- svm test sys::StrTest.testParseInt [9 verifies]
+-- svm test sys::StrTest.testInterpolation [4 verifies]
+-- svm test sys::SysTest.testDefines [1 verifies]
+-- svm test sys::SysTest.testSizeof [8 verifies]
+-- svm test sys::SysTest.testBytes [5150 verifies]
+-- svm test sys::SysTest.testLogs [3 verifies]
+-- svm test sys::SysTest.testTime [2 verifies]
+-- svm test sys::UserTest.testHas [17 verifies]
+-- svm test timing::DlyOnOffTest.test [4 verifies]
+-- svm test timing::OneShotTest.test	Testing non-retriggerable pulse
+	Testing retriggerable pulse
+	Testing clear() action
+ [8 verifies]
+-- svm test timing::TimerTest.test  Test #0
+  Test #1
+  Test #2
+  Test #3
+  Test #4
+ [249 verifies]
+-- svm test types::ConstTest.test [14 verifies]
+-- svm test types::F2B_B2FTest.test [656 verifies]
+-- svm test types::F2I_I2FTest.test [21 verifies]
+-- svm test types::WriteTest.test [31 verifies]
+
+VM Completed
+Total Time       = 141080 ms
+Assert Successes = 66710
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--

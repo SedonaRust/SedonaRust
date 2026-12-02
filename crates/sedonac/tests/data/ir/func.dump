@@ -1,0 +1,4429 @@
+entry Cmpr.ir
+type func::Cmpr name=Cmpr flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/logic/lessThan.png"
+  slots=7 byName=7
+  field func::Cmpr.xgy name=xgy flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Cmpr.xey name=xey flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Cmpr.xly name=xly flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Cmpr.x name=x flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Cmpr.y name=y flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Cmpr.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=25
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [func::Cmpr.xgy]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::Cmpr.x]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [func::Cmpr.y]
+      6 97 FloatGt [null]
+      7 221 Call [sys::Component.setBool]
+      8 29 LoadParam0 [null]
+      9 27 LoadSlot [func::Cmpr.xey]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [func::Cmpr.x]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [func::Cmpr.y]
+      14 95 FloatEq [null]
+      15 221 Call [sys::Component.setBool]
+      16 29 LoadParam0 [null]
+      17 27 LoadSlot [func::Cmpr.xly]
+      18 29 LoadParam0 [null]
+      19 181 Load32BitFieldU1 [func::Cmpr.x]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [func::Cmpr.y]
+      22 99 FloatLt [null]
+      23 221 Call [sys::Component.setBool]
+      24 226 ReturnVoid [null]
+  method func::Cmpr._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Cmpr]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Cmpr]
+      5 226 ReturnVoid [null]
+entry test/CmprTest.ir
+type func::CmprTest name=CmprTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field func::CmprTest.cmpr name=cmpr flags=4368 rtFlags=0 id=-1
+    type=func::Cmpr arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::CmprTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=127
+      0 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      1 27 LoadSlot [func::Cmpr.y]
+      2 8 LoadIntU1 [10]
+      3 117 IntToFloat [null]
+      4 221 Call [sys::Component.setFloat]
+      5 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      6 27 LoadSlot [func::Cmpr.x]
+      7 8 LoadIntU1 [9]
+      8 117 IntToFloat [null]
+      9 221 Call [sys::Component.setFloat]
+      10 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      11 222 CallVirtual [func::Cmpr.execute]
+      12 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      13 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      14 131 EqZero [null]
+      15 234 Assert [22]
+      16 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      17 163 Load8BitFieldU1 [func::Cmpr.xey]
+      18 131 EqZero [null]
+      19 234 Assert [23]
+      20 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      21 163 Load8BitFieldU1 [func::Cmpr.xly]
+      22 3 LoadI1 [null]
+      23 57 IntEq [null]
+      24 234 Assert [24]
+      25 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      26 27 LoadSlot [func::Cmpr.x]
+      27 8 LoadIntU1 [10]
+      28 117 IntToFloat [null]
+      29 221 Call [sys::Component.setFloat]
+      30 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      31 222 CallVirtual [func::Cmpr.execute]
+      32 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      33 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      34 131 EqZero [null]
+      35 234 Assert [27]
+      36 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      37 163 Load8BitFieldU1 [func::Cmpr.xey]
+      38 3 LoadI1 [null]
+      39 57 IntEq [null]
+      40 234 Assert [28]
+      41 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      42 163 Load8BitFieldU1 [func::Cmpr.xly]
+      43 131 EqZero [null]
+      44 234 Assert [29]
+      45 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      46 27 LoadSlot [func::Cmpr.x]
+      47 8 LoadIntU1 [11]
+      48 117 IntToFloat [null]
+      49 221 Call [sys::Component.setFloat]
+      50 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      51 222 CallVirtual [func::Cmpr.execute]
+      52 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      53 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      54 3 LoadI1 [null]
+      55 57 IntEq [null]
+      56 234 Assert [32]
+      57 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      58 163 Load8BitFieldU1 [func::Cmpr.xey]
+      59 131 EqZero [null]
+      60 234 Assert [33]
+      61 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      62 163 Load8BitFieldU1 [func::Cmpr.xly]
+      63 131 EqZero [null]
+      64 234 Assert [34]
+      65 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      66 27 LoadSlot [func::Cmpr.y]
+      67 21 LoadFloat [-10.0F]
+      68 221 Call [sys::Component.setFloat]
+      69 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      70 27 LoadSlot [func::Cmpr.x]
+      71 21 LoadFloat [-9.0F]
+      72 221 Call [sys::Component.setFloat]
+      73 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      74 222 CallVirtual [func::Cmpr.execute]
+      75 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      76 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      77 3 LoadI1 [null]
+      78 57 IntEq [null]
+      79 234 Assert [39]
+      80 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      81 163 Load8BitFieldU1 [func::Cmpr.xey]
+      82 131 EqZero [null]
+      83 234 Assert [40]
+      84 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      85 163 Load8BitFieldU1 [func::Cmpr.xly]
+      86 131 EqZero [null]
+      87 234 Assert [41]
+      88 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      89 27 LoadSlot [func::Cmpr.x]
+      90 21 LoadFloat [-10.0F]
+      91 221 Call [sys::Component.setFloat]
+      92 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      93 222 CallVirtual [func::Cmpr.execute]
+      94 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      95 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      96 131 EqZero [null]
+      97 234 Assert [44]
+      98 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      99 163 Load8BitFieldU1 [func::Cmpr.xey]
+      100 3 LoadI1 [null]
+      101 57 IntEq [null]
+      102 234 Assert [45]
+      103 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      104 163 Load8BitFieldU1 [func::Cmpr.xly]
+      105 131 EqZero [null]
+      106 234 Assert [46]
+      107 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      108 27 LoadSlot [func::Cmpr.x]
+      109 21 LoadFloat [-11.0F]
+      110 221 Call [sys::Component.setFloat]
+      111 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      112 222 CallVirtual [func::Cmpr.execute]
+      113 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      114 163 Load8BitFieldU1 [func::Cmpr.xgy]
+      115 131 EqZero [null]
+      116 234 Assert [49]
+      117 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      118 163 Load8BitFieldU1 [func::Cmpr.xey]
+      119 131 EqZero [null]
+      120 234 Assert [50]
+      121 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      122 163 Load8BitFieldU1 [func::Cmpr.xly]
+      123 3 LoadI1 [null]
+      124 57 IntEq [null]
+      125 234 Assert [51]
+      126 226 ReturnVoid [null]
+  method func::CmprTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::CmprTest]
+      3 226 ReturnVoid [null]
+  method func::CmprTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::CmprTest.cmpr]
+      1 221 Call [func::Cmpr._iInit]
+      2 226 ReturnVoid [null]
+entry Count.ir
+type func::Count name=Count flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/step.png"
+  slots=11 byName=11
+  field func::Count.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Count.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Count.preset name=preset flags=1280 rtFlags=2 id=-1
+    @min sedona.Int 0
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Count.dir name=dir flags=1280 rtFlags=2 id=-1
+    @falseText sedona.Str "down"
+    @defaultOnClone TRUE true
+    @config TRUE true
+    @trueText sedona.Str "up"
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Count.enable name=enable flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Count.r name=r flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Count.reset name=reset flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=10
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [func::Count.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::Count.preset]
+      4 221 Call [sys::Component.setInt]
+      5 29 LoadParam0 [null]
+      6 29 LoadParam0 [null]
+      7 163 Load8BitFieldU1 [func::Count.in]
+      8 167 Store8BitFieldU1 [func::Count.lastIn]
+      9 226 ReturnVoid [null]
+  method func::Count.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 222 CallVirtual [func::Count.reset]
+      2 226 ReturnVoid [null]
+  method func::Count.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=44
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::Count.enable]
+      2 143 JumpNonZero [4]
+      3 226 ReturnVoid [null]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [func::Count.out]
+      6 47 StoreLocal0 [null]
+      7 29 LoadParam0 [null]
+      8 163 Load8BitFieldU1 [func::Count.lastIn]
+      9 131 EqZero [null]
+      10 29 LoadParam0 [null]
+      11 163 Load8BitFieldU1 [func::Count.in]
+      12 70 IntAnd [null]
+      13 144 JumpZero [29]
+      14 29 LoadParam0 [null]
+      15 163 Load8BitFieldU1 [func::Count.dir]
+      16 144 JumpZero [21]
+      17 37 LoadLocal0 [null]
+      18 75 IntInc [null]
+      19 47 StoreLocal0 [null]
+      20 142 Jump [24]
+      21 37 LoadLocal0 [null]
+      22 76 IntDec [null]
+      23 47 StoreLocal0 [null]
+      24 37 LoadLocal0 [null]
+      25 2 LoadI0 [null]
+      26 153 JumpIntGtEq [29]
+      27 2 LoadI0 [null]
+      28 47 StoreLocal0 [null]
+      29 29 LoadParam0 [null]
+      30 163 Load8BitFieldU1 [func::Count.r]
+      31 144 JumpZero [35]
+      32 29 LoadParam0 [null]
+      33 181 Load32BitFieldU1 [func::Count.preset]
+      34 47 StoreLocal0 [null]
+      35 29 LoadParam0 [null]
+      36 27 LoadSlot [func::Count.out]
+      37 37 LoadLocal0 [null]
+      38 221 Call [sys::Component.setInt]
+      39 29 LoadParam0 [null]
+      40 29 LoadParam0 [null]
+      41 163 Load8BitFieldU1 [func::Count.in]
+      42 167 Store8BitFieldU1 [func::Count.lastIn]
+      43 226 ReturnVoid [null]
+  field func::Count.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Count._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Count]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Count]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 185 Store32BitFieldU1 [func::Count.preset]
+      8 29 LoadParam0 [null]
+      9 3 LoadI1 [null]
+      10 167 Store8BitFieldU1 [func::Count.dir]
+      11 226 ReturnVoid [null]
+entry test/CountTest.ir
+type func::CountTest name=CountTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field func::CountTest.c name=c flags=4368 rtFlags=0 id=-1
+    type=func::Count arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::CountTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=150
+      0 221 Call [func::CountTest.inFalse]
+      1 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      2 27 LoadSlot [func::Count.preset]
+      3 8 LoadIntU1 [19]
+      4 221 Call [sys::Component.setInt]
+      5 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      6 222 CallVirtual [func::Count.reset]
+      7 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      8 181 Load32BitFieldU1 [func::Count.out]
+      9 8 LoadIntU1 [19]
+      10 57 IntEq [null]
+      11 234 Assert [24]
+      12 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      13 27 LoadSlot [func::Count.preset]
+      14 2 LoadI0 [null]
+      15 221 Call [sys::Component.setInt]
+      16 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      17 222 CallVirtual [func::Count.reset]
+      18 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      19 27 LoadSlot [func::Count.enable]
+      20 3 LoadI1 [null]
+      21 221 Call [sys::Component.setBool]
+      22 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      23 222 CallVirtual [func::Count.execute]
+      24 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      25 181 Load32BitFieldU1 [func::Count.out]
+      26 131 EqZero [null]
+      27 234 Assert [31]
+      28 3 LoadI1 [null]
+      29 48 StoreLocal1 [null]
+      30 38 LoadLocal1 [null]
+      31 8 LoadIntU1 [10]
+      32 152 JumpIntGt [44]
+      33 221 Call [func::CountTest.inTrue]
+      34 221 Call [func::CountTest.inFalse]
+      35 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      36 181 Load32BitFieldU1 [func::Count.out]
+      37 38 LoadLocal1 [null]
+      38 57 IntEq [null]
+      39 234 Assert [38]
+      40 38 LoadLocal1 [null]
+      41 75 IntInc [null]
+      42 48 StoreLocal1 [null]
+      43 142 Jump [30]
+      44 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      45 181 Load32BitFieldU1 [func::Count.out]
+      46 8 LoadIntU1 [10]
+      47 57 IntEq [null]
+      48 234 Assert [40]
+      49 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      50 27 LoadSlot [func::Count.dir]
+      51 2 LoadI0 [null]
+      52 221 Call [sys::Component.setBool]
+      53 8 LoadIntU1 [9]
+      54 48 StoreLocal1 [null]
+      55 38 LoadLocal1 [null]
+      56 20 LoadInt [-2]
+      57 154 JumpIntLt [76]
+      58 221 Call [func::CountTest.inTrue]
+      59 221 Call [func::CountTest.inFalse]
+      60 38 LoadLocal1 [null]
+      61 2 LoadI0 [null]
+      62 154 JumpIntLt [65]
+      63 38 LoadLocal1 [null]
+      64 142 Jump [66]
+      65 2 LoadI0 [null]
+      66 49 StoreLocal2 [null]
+      67 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      68 181 Load32BitFieldU1 [func::Count.out]
+      69 39 LoadLocal2 [null]
+      70 57 IntEq [null]
+      71 234 Assert [49]
+      72 38 LoadLocal1 [null]
+      73 76 IntDec [null]
+      74 48 StoreLocal1 [null]
+      75 142 Jump [55]
+      76 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      77 181 Load32BitFieldU1 [func::Count.out]
+      78 131 EqZero [null]
+      79 234 Assert [51]
+      80 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      81 27 LoadSlot [func::Count.r]
+      82 3 LoadI1 [null]
+      83 221 Call [sys::Component.setBool]
+      84 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      85 27 LoadSlot [func::Count.preset]
+      86 8 LoadIntU1 [19]
+      87 221 Call [sys::Component.setInt]
+      88 3 LoadI1 [null]
+      89 48 StoreLocal1 [null]
+      90 38 LoadLocal1 [null]
+      91 8 LoadIntU1 [10]
+      92 152 JumpIntGt [104]
+      93 221 Call [func::CountTest.inTrue]
+      94 221 Call [func::CountTest.inFalse]
+      95 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      96 181 Load32BitFieldU1 [func::Count.out]
+      97 8 LoadIntU1 [19]
+      98 57 IntEq [null]
+      99 234 Assert [60]
+      100 38 LoadLocal1 [null]
+      101 75 IntInc [null]
+      102 48 StoreLocal1 [null]
+      103 142 Jump [90]
+      104 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      105 27 LoadSlot [func::Count.r]
+      106 2 LoadI0 [null]
+      107 221 Call [sys::Component.setBool]
+      108 3 LoadI1 [null]
+      109 48 StoreLocal1 [null]
+      110 38 LoadLocal1 [null]
+      111 8 LoadIntU1 [10]
+      112 152 JumpIntGt [126]
+      113 221 Call [func::CountTest.inTrue]
+      114 221 Call [func::CountTest.inFalse]
+      115 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      116 181 Load32BitFieldU1 [func::Count.out]
+      117 8 LoadIntU1 [19]
+      118 38 LoadLocal1 [null]
+      119 67 IntSub [null]
+      120 57 IntEq [null]
+      121 234 Assert [70]
+      122 38 LoadLocal1 [null]
+      123 75 IntInc [null]
+      124 48 StoreLocal1 [null]
+      125 142 Jump [110]
+      126 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      127 27 LoadSlot [func::Count.enable]
+      128 2 LoadI0 [null]
+      129 221 Call [sys::Component.setBool]
+      130 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      131 181 Load32BitFieldU1 [func::Count.out]
+      132 47 StoreLocal0 [null]
+      133 8 LoadIntU1 [9]
+      134 48 StoreLocal1 [null]
+      135 38 LoadLocal1 [null]
+      136 2 LoadI0 [null]
+      137 154 JumpIntLt [149]
+      138 221 Call [func::CountTest.inTrue]
+      139 221 Call [func::CountTest.inFalse]
+      140 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      141 181 Load32BitFieldU1 [func::Count.out]
+      142 37 LoadLocal0 [null]
+      143 57 IntEq [null]
+      144 234 Assert [80]
+      145 38 LoadLocal1 [null]
+      146 76 IntDec [null]
+      147 48 StoreLocal1 [null]
+      148 142 Jump [135]
+      149 226 ReturnVoid [null]
+  method func::CountTest.inTrue name=inTrue flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      1 27 LoadSlot [func::Count.in]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      5 222 CallVirtual [func::Count.execute]
+      6 226 ReturnVoid [null]
+  method func::CountTest.inFalse name=inFalse flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      1 27 LoadSlot [func::Count.in]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      5 222 CallVirtual [func::Count.execute]
+      6 226 ReturnVoid [null]
+  method func::CountTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::CountTest]
+      3 226 ReturnVoid [null]
+  method func::CountTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::CountTest.c]
+      1 221 Call [func::Count._iInit]
+      2 226 ReturnVoid [null]
+entry Freq.ir
+type func::Freq name=Freq flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=10 byName=10
+  field func::Freq.pps name=pps flags=1280 rtFlags=0 id=-1
+    @unit sedona.Str "per_second"
+    @readonly TRUE true
+    @precision sedona.Int 3
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Freq.ppm name=ppm flags=1280 rtFlags=0 id=-1
+    @unit sedona.Str "per_minute"
+    @readonly TRUE true
+    @precision sedona.Int 3
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Freq.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Freq.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [func::Freq.in]
+      3 167 Store8BitFieldU1 [func::Freq.lastIn]
+      4 29 LoadParam0 [null]
+      5 2 LoadI0 [null]
+      6 167 Store8BitFieldU1 [func::Freq.completeCycle]
+      7 226 ReturnVoid [null]
+  method func::Freq.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=47
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::Freq.in]
+      2 144 JumpZero [42]
+      3 29 LoadParam0 [null]
+      4 163 Load8BitFieldU1 [func::Freq.lastIn]
+      5 143 JumpNonZero [42]
+      6 224 CallNativeWide [sys::Sys.ticks]
+      7 56 StoreLocalWide [0]
+      8 29 LoadParam0 [null]
+      9 163 Load8BitFieldU1 [func::Freq.completeCycle]
+      10 143 JumpNonZero [15]
+      11 29 LoadParam0 [null]
+      12 3 LoadI1 [null]
+      13 167 Store8BitFieldU1 [func::Freq.completeCycle]
+      14 142 Jump [39]
+      15 46 LoadLocalWide [0]
+      16 29 LoadParam0 [null]
+      17 190 Load64BitFieldU1 [func::Freq.lastEdge]
+      18 87 LongSub [null]
+      19 121 LongToFloat [float]
+      20 49 StoreLocal2 [null]
+      21 39 LoadLocal2 [null]
+      22 12 LoadF0 [null]
+      23 96 FloatNotEq [null]
+      24 144 JumpZero [39]
+      25 29 LoadParam0 [null]
+      26 27 LoadSlot [func::Freq.pps]
+      27 28 LoadDefine [func::Freq.float1sec]
+      28 39 LoadLocal2 [null]
+      29 102 FloatDiv [null]
+      30 221 Call [sys::Component.setFloat]
+      31 29 LoadParam0 [null]
+      32 27 LoadSlot [func::Freq.ppm]
+      33 29 LoadParam0 [null]
+      34 181 Load32BitFieldU1 [func::Freq.pps]
+      35 8 LoadIntU1 [60]
+      36 117 IntToFloat [null]
+      37 101 FloatMul [null]
+      38 221 Call [sys::Component.setFloat]
+      39 29 LoadParam0 [null]
+      40 46 LoadLocalWide [0]
+      41 194 Store64BitFieldU1 [func::Freq.lastEdge]
+      42 29 LoadParam0 [null]
+      43 29 LoadParam0 [null]
+      44 163 Load8BitFieldU1 [func::Freq.in]
+      45 167 Store8BitFieldU1 [func::Freq.lastIn]
+      46 226 ReturnVoid [null]
+  field func::Freq.completeCycle name=completeCycle flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Freq.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Freq.lastEdge name=lastEdge flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Freq.float1sec name=float1sec flags=4620 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=5 type=float code=1.0E9F loc=func-821b7396-1.2.29.kit|Freq.ir:87:42
+    ctorLengthArg=null
+  method func::Freq._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Freq]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Freq]
+      5 29 LoadParam0 [null]
+      6 10 LoadL0 [null]
+      7 194 Store64BitFieldU1 [func::Freq.lastEdge]
+      8 226 ReturnVoid [null]
+entry test/FreqTest.ir
+type func::FreqTest name=FreqTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=8 byName=8
+  field func::FreqTest.f name=f flags=4368 rtFlags=0 id=-1
+    type=func::Freq arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::FreqTest.appPeriod name=appPeriod flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::FreqTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=51
+      0 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      1 27 LoadSlot [sys::App.scanPeriod]
+      2 8 LoadIntU1 [50]
+      3 221 Call [sys::Component.setInt]
+      4 162 LoadDataAddr [null]
+      5 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      6 181 Load32BitFieldU1 [sys::App.scanPeriod]
+      7 118 IntToLong [long]
+      8 22 LoadLong [1000000L]
+      9 83 LongMul [null]
+      10 194 Store64BitFieldU1 [func::FreqTest.appPeriod]
+      11 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      12 222 CallVirtual [func::Freq.start]
+      13 6 LoadI4 [null]
+      14 3 LoadI1 [null]
+      15 221 Call [func::FreqTest.doBurst]
+      16 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      17 181 Load32BitFieldU1 [func::Freq.pps]
+      18 7 LoadI5 [null]
+      19 117 IntToFloat [null]
+      20 13 LoadF1 [null]
+      21 221 Call [func::FreqTest.isApprox]
+      22 234 Assert [33]
+      23 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      24 181 Load32BitFieldU1 [func::Freq.ppm]
+      25 9 LoadIntU2 [300]
+      26 117 IntToFloat [null]
+      27 8 LoadIntU1 [60]
+      28 117 IntToFloat [null]
+      29 221 Call [func::FreqTest.isApprox]
+      30 234 Assert [34]
+      31 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      32 222 CallVirtual [func::Freq.start]
+      33 6 LoadI4 [null]
+      34 2 LoadI0 [null]
+      35 221 Call [func::FreqTest.doBurst]
+      36 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      37 181 Load32BitFieldU1 [func::Freq.pps]
+      38 21 LoadFloat [2.5F]
+      39 21 LoadFloat [0.5F]
+      40 221 Call [func::FreqTest.isApprox]
+      41 234 Assert [40]
+      42 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      43 181 Load32BitFieldU1 [func::Freq.ppm]
+      44 8 LoadIntU1 [150]
+      45 117 IntToFloat [null]
+      46 8 LoadIntU1 [30]
+      47 117 IntToFloat [null]
+      48 221 Call [func::FreqTest.isApprox]
+      49 234 Assert [41]
+      50 226 ReturnVoid [null]
+  method func::FreqTest.doBurst name=doBurst flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,bool) nativeId=null maxLocals=1
+    code=28
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 29 LoadParam0 [null]
+      4 153 JumpIntGtEq [27]
+      5 3 LoadI1 [null]
+      6 221 Call [func::FreqTest.doCycle]
+      7 3 LoadI1 [null]
+      8 221 Call [func::FreqTest.doCycle]
+      9 2 LoadI0 [null]
+      10 221 Call [func::FreqTest.doCycle]
+      11 2 LoadI0 [null]
+      12 221 Call [func::FreqTest.doCycle]
+      13 30 LoadParam1 [null]
+      14 143 JumpNonZero [23]
+      15 2 LoadI0 [null]
+      16 221 Call [func::FreqTest.doCycle]
+      17 2 LoadI0 [null]
+      18 221 Call [func::FreqTest.doCycle]
+      19 2 LoadI0 [null]
+      20 221 Call [func::FreqTest.doCycle]
+      21 2 LoadI0 [null]
+      22 221 Call [func::FreqTest.doCycle]
+      23 37 LoadLocal0 [null]
+      24 75 IntInc [null]
+      25 47 StoreLocal0 [null]
+      26 142 Jump [2]
+      27 226 ReturnVoid [null]
+  method func::FreqTest.doCycle name=doCycle flags=4352 rtFlags=1 id=-1
+    ret=void params=(bool) nativeId=null maxLocals=2
+    code=15
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 162 LoadDataAddr [null]
+      2 190 Load64BitFieldU1 [func::FreqTest.appPeriod]
+      3 86 LongAdd [null]
+      4 56 StoreLocalWide [0]
+      5 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      6 27 LoadSlot [func::Freq.in]
+      7 229 LoadParam0Call [sys::Component.setBool]
+      8 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      9 222 CallVirtual [func::Freq.execute]
+      10 46 LoadLocalWide [0]
+      11 224 CallNativeWide [sys::Sys.ticks]
+      12 87 LongSub [null]
+      13 225 CallNativeVoid [sys::Sys.sleep]
+      14 226 ReturnVoid [null]
+  method func::FreqTest.isApprox name=isApprox flags=4352 rtFlags=1 id=-1
+    ret=bool params=(float,float,float) nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 104 FloatSub [null]
+      4 98 FloatGtEq [null]
+      5 144 JumpZero [14]
+      6 29 LoadParam0 [null]
+      7 30 LoadParam1 [null]
+      8 31 LoadParam2 [null]
+      9 103 FloatAdd [null]
+      10 100 FloatLtEq [null]
+      11 144 JumpZero [14]
+      12 3 LoadI1 [null]
+      13 142 Jump [15]
+      14 2 LoadI0 [null]
+      15 227 ReturnPop [null]
+  method func::FreqTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::FreqTest]
+      3 226 ReturnVoid [null]
+  method func::FreqTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 218 LoadDataInlineFieldU1 [func::FreqTest.f]
+      1 221 Call [func::Freq._iInit]
+      2 162 LoadDataAddr [null]
+      3 10 LoadL0 [null]
+      4 194 Store64BitFieldU1 [func::FreqTest.appPeriod]
+      5 226 ReturnVoid [null]
+entry test/HysterTest.ir
+type func::HysterTest name=HysterTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field func::HysterTest.h name=h flags=4368 rtFlags=0 id=-1
+    type=func::Hysteresis arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::HysterTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=83
+      0 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      1 27 LoadSlot [func::Hysteresis.risingEdge]
+      2 8 LoadIntU1 [10]
+      3 117 IntToFloat [null]
+      4 221 Call [sys::Component.setFloat]
+      5 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      6 27 LoadSlot [func::Hysteresis.fallingEdge]
+      7 4 LoadI2 [null]
+      8 117 IntToFloat [null]
+      9 221 Call [sys::Component.setFloat]
+      10 12 LoadF0 [null]
+      11 2 LoadI0 [null]
+      12 221 Call [func::HysterTest.hysCheck]
+      13 4 LoadI2 [null]
+      14 117 IntToFloat [null]
+      15 2 LoadI0 [null]
+      16 221 Call [func::HysterTest.hysCheck]
+      17 5 LoadI3 [null]
+      18 117 IntToFloat [null]
+      19 2 LoadI0 [null]
+      20 221 Call [func::HysterTest.hysCheck]
+      21 8 LoadIntU1 [9]
+      22 117 IntToFloat [null]
+      23 2 LoadI0 [null]
+      24 221 Call [func::HysterTest.hysCheck]
+      25 8 LoadIntU1 [10]
+      26 117 IntToFloat [null]
+      27 3 LoadI1 [null]
+      28 221 Call [func::HysterTest.hysCheck]
+      29 8 LoadIntU1 [9]
+      30 117 IntToFloat [null]
+      31 3 LoadI1 [null]
+      32 221 Call [func::HysterTest.hysCheck]
+      33 5 LoadI3 [null]
+      34 117 IntToFloat [null]
+      35 3 LoadI1 [null]
+      36 221 Call [func::HysterTest.hysCheck]
+      37 4 LoadI2 [null]
+      38 117 IntToFloat [null]
+      39 2 LoadI0 [null]
+      40 221 Call [func::HysterTest.hysCheck]
+      41 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      42 27 LoadSlot [func::Hysteresis.risingEdge]
+      43 4 LoadI2 [null]
+      44 117 IntToFloat [null]
+      45 221 Call [sys::Component.setFloat]
+      46 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      47 27 LoadSlot [func::Hysteresis.fallingEdge]
+      48 8 LoadIntU1 [10]
+      49 117 IntToFloat [null]
+      50 221 Call [sys::Component.setFloat]
+      51 12 LoadF0 [null]
+      52 3 LoadI1 [null]
+      53 221 Call [func::HysterTest.hysCheck]
+      54 4 LoadI2 [null]
+      55 117 IntToFloat [null]
+      56 3 LoadI1 [null]
+      57 221 Call [func::HysterTest.hysCheck]
+      58 5 LoadI3 [null]
+      59 117 IntToFloat [null]
+      60 3 LoadI1 [null]
+      61 221 Call [func::HysterTest.hysCheck]
+      62 8 LoadIntU1 [9]
+      63 117 IntToFloat [null]
+      64 3 LoadI1 [null]
+      65 221 Call [func::HysterTest.hysCheck]
+      66 8 LoadIntU1 [10]
+      67 117 IntToFloat [null]
+      68 2 LoadI0 [null]
+      69 221 Call [func::HysterTest.hysCheck]
+      70 8 LoadIntU1 [9]
+      71 117 IntToFloat [null]
+      72 2 LoadI0 [null]
+      73 221 Call [func::HysterTest.hysCheck]
+      74 5 LoadI3 [null]
+      75 117 IntToFloat [null]
+      76 2 LoadI0 [null]
+      77 221 Call [func::HysterTest.hysCheck]
+      78 4 LoadI2 [null]
+      79 117 IntToFloat [null]
+      80 3 LoadI1 [null]
+      81 221 Call [func::HysterTest.hysCheck]
+      82 226 ReturnVoid [null]
+  method func::HysterTest.hysCheck name=hysCheck flags=4352 rtFlags=1 id=-1
+    ret=void params=(float,bool) nativeId=null maxLocals=0
+    code=11
+      0 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      1 27 LoadSlot [func::Hysteresis.in]
+      2 229 LoadParam0Call [sys::Component.setFloat]
+      3 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      4 222 CallVirtual [func::Hysteresis.execute]
+      5 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      6 163 Load8BitFieldU1 [func::Hysteresis.out]
+      7 30 LoadParam1 [null]
+      8 57 IntEq [null]
+      9 234 Assert [51]
+      10 226 ReturnVoid [null]
+  method func::HysterTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::HysterTest]
+      3 226 ReturnVoid [null]
+  method func::HysterTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::HysterTest.h]
+      1 221 Call [func::Hysteresis._iInit]
+      2 226 ReturnVoid [null]
+entry Hysteresis.ir
+type func::Hysteresis name=Hysteresis flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/hysteresis.png"
+  slots=6 byName=6
+  field func::Hysteresis.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Hysteresis.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Hysteresis.risingEdge name=risingEdge flags=1280 rtFlags=2 id=-1
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Hysteresis.fallingEdge name=fallingEdge flags=1280 rtFlags=2 id=-1
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Hysteresis.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=50
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [func::Hysteresis.risingEdge]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::Hysteresis.fallingEdge]
+      4 99 FloatLt [null]
+      5 144 JumpZero [28]
+      6 29 LoadParam0 [null]
+      7 181 Load32BitFieldU1 [func::Hysteresis.in]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [func::Hysteresis.risingEdge]
+      10 100 FloatLtEq [null]
+      11 144 JumpZero [17]
+      12 29 LoadParam0 [null]
+      13 27 LoadSlot [func::Hysteresis.out]
+      14 3 LoadI1 [null]
+      15 221 Call [sys::Component.setBool]
+      16 142 Jump [27]
+      17 29 LoadParam0 [null]
+      18 181 Load32BitFieldU1 [func::Hysteresis.in]
+      19 29 LoadParam0 [null]
+      20 181 Load32BitFieldU1 [func::Hysteresis.fallingEdge]
+      21 98 FloatGtEq [null]
+      22 144 JumpZero [27]
+      23 29 LoadParam0 [null]
+      24 27 LoadSlot [func::Hysteresis.out]
+      25 2 LoadI0 [null]
+      26 221 Call [sys::Component.setBool]
+      27 142 Jump [49]
+      28 29 LoadParam0 [null]
+      29 181 Load32BitFieldU1 [func::Hysteresis.in]
+      30 29 LoadParam0 [null]
+      31 181 Load32BitFieldU1 [func::Hysteresis.risingEdge]
+      32 98 FloatGtEq [null]
+      33 144 JumpZero [39]
+      34 29 LoadParam0 [null]
+      35 27 LoadSlot [func::Hysteresis.out]
+      36 3 LoadI1 [null]
+      37 221 Call [sys::Component.setBool]
+      38 142 Jump [49]
+      39 29 LoadParam0 [null]
+      40 181 Load32BitFieldU1 [func::Hysteresis.in]
+      41 29 LoadParam0 [null]
+      42 181 Load32BitFieldU1 [func::Hysteresis.fallingEdge]
+      43 100 FloatLtEq [null]
+      44 144 JumpZero [49]
+      45 29 LoadParam0 [null]
+      46 27 LoadSlot [func::Hysteresis.out]
+      47 2 LoadI0 [null]
+      48 221 Call [sys::Component.setBool]
+      49 226 ReturnVoid [null]
+  method func::Hysteresis._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=17
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Hysteresis]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Hysteresis]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [func::Hysteresis.out]
+      8 29 LoadParam0 [null]
+      9 8 LoadIntU1 [50]
+      10 117 IntToFloat [null]
+      11 185 Store32BitFieldU1 [func::Hysteresis.risingEdge]
+      12 29 LoadParam0 [null]
+      13 8 LoadIntU1 [50]
+      14 117 IntToFloat [null]
+      15 185 Store32BitFieldU1 [func::Hysteresis.fallingEdge]
+      16 226 ReturnVoid [null]
+entry IRamp.ir
+type func::IRamp name=IRamp flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/sine.png"
+  slots=10 byName=10
+  field func::IRamp.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::IRamp.min name=min flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::IRamp.max name=max flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::IRamp.delta name=delta flags=1280 rtFlags=2 id=-1
+    @min sedona.Int 1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::IRamp.secs name=secs flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "second"
+    @min sedona.Int 1
+    @config TRUE true
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::IRamp.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [func::IRamp.out]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::IRamp.min]
+      4 221 Call [sys::Component.setInt]
+      5 29 LoadParam0 [null]
+      6 10 LoadL0 [null]
+      7 194 Store64BitFieldU1 [func::IRamp.lastUpdate]
+      8 226 ReturnVoid [null]
+  method func::IRamp.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=58
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 46 LoadLocalWide [0]
+      3 29 LoadParam0 [null]
+      4 190 Load64BitFieldU1 [func::IRamp.lastUpdate]
+      5 87 LongSub [null]
+      6 29 LoadParam0 [null]
+      7 190 Load64BitFieldU1 [func::IRamp.secs]
+      8 22 LoadLong [1000000000L]
+      9 83 LongMul [null]
+      10 81 LongLt [null]
+      11 144 JumpZero [13]
+      12 226 ReturnVoid [null]
+      13 29 LoadParam0 [null]
+      14 46 LoadLocalWide [0]
+      15 194 Store64BitFieldU1 [func::IRamp.lastUpdate]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [func::IRamp.out]
+      18 49 StoreLocal2 [null]
+      19 29 LoadParam0 [null]
+      20 163 Load8BitFieldU1 [func::IRamp.firstHalf]
+      21 144 JumpZero [28]
+      22 39 LoadLocal2 [null]
+      23 29 LoadParam0 [null]
+      24 181 Load32BitFieldU1 [func::IRamp.delta]
+      25 66 IntAdd [null]
+      26 49 StoreLocal2 [null]
+      27 142 Jump [33]
+      28 39 LoadLocal2 [null]
+      29 29 LoadParam0 [null]
+      30 181 Load32BitFieldU1 [func::IRamp.delta]
+      31 67 IntSub [null]
+      32 49 StoreLocal2 [null]
+      33 39 LoadLocal2 [null]
+      34 29 LoadParam0 [null]
+      35 181 Load32BitFieldU1 [func::IRamp.min]
+      36 153 JumpIntGtEq [43]
+      37 29 LoadParam0 [null]
+      38 181 Load32BitFieldU1 [func::IRamp.min]
+      39 49 StoreLocal2 [null]
+      40 29 LoadParam0 [null]
+      41 3 LoadI1 [null]
+      42 167 Store8BitFieldU1 [func::IRamp.firstHalf]
+      43 39 LoadLocal2 [null]
+      44 29 LoadParam0 [null]
+      45 181 Load32BitFieldU1 [func::IRamp.max]
+      46 155 JumpIntLtEq [53]
+      47 29 LoadParam0 [null]
+      48 181 Load32BitFieldU1 [func::IRamp.max]
+      49 49 StoreLocal2 [null]
+      50 29 LoadParam0 [null]
+      51 2 LoadI0 [null]
+      52 167 Store8BitFieldU1 [func::IRamp.firstHalf]
+      53 29 LoadParam0 [null]
+      54 27 LoadSlot [func::IRamp.out]
+      55 39 LoadLocal2 [null]
+      56 221 Call [sys::Component.setInt]
+      57 226 ReturnVoid [null]
+  field func::IRamp.firstHalf name=firstHalf flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::IRamp.lastUpdate name=lastUpdate flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::IRamp._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=21
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::IRamp]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::IRamp]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 185 Store32BitFieldU1 [func::IRamp.min]
+      8 29 LoadParam0 [null]
+      9 8 LoadIntU1 [100]
+      10 185 Store32BitFieldU1 [func::IRamp.max]
+      11 29 LoadParam0 [null]
+      12 3 LoadI1 [null]
+      13 185 Store32BitFieldU1 [func::IRamp.delta]
+      14 29 LoadParam0 [null]
+      15 11 LoadL1 [null]
+      16 194 Store64BitFieldU1 [func::IRamp.secs]
+      17 29 LoadParam0 [null]
+      18 3 LoadI1 [null]
+      19 167 Store8BitFieldU1 [func::IRamp.firstHalf]
+      20 226 ReturnVoid [null]
+entry LP.ir
+type func::LP name=LP flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/numericPoint.png"
+  slots=28 byName=28
+  field func::LP.enable name=enable flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.sp name=sp flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.cv name=cv flags=1280 rtFlags=0 id=-1
+    @precision sedona.Int 3
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.kp name=kp flags=1280 rtFlags=2 id=-1
+    @min sedona.Float 0.0
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.ki name=ki flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "per_minute"
+    @min sedona.Float 0.0
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.kd name=kd flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "second"
+    @min sedona.Float 0.0
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.max name=max flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.min name=min flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.bias name=bias flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.maxDelta name=maxDelta flags=1280 rtFlags=2 id=-1
+    @min sedona.Float 0.0
+    @config TRUE true
+    @precision sedona.Int 6
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.direct name=direct flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.exTime name=exTime flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "millisecond"
+    @min sedona.Int 0
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::LP.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=10
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [func::LP.ki]
+      3 185 Store32BitFieldU1 [func::LP.kiOld]
+      4 29 LoadParam0 [null]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [func::LP.kp]
+      7 185 Store32BitFieldU1 [func::LP.kpOld]
+      8 229 LoadParam0Call [func::LP.computeConstants]
+      9 226 ReturnVoid [null]
+  method func::LP.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=11
+    code=233
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::LP.enable]
+      2 143 JumpNonZero [4]
+      3 226 ReturnVoid [null]
+      4 224 CallNativeWide [sys::Sys.ticks]
+      5 56 StoreLocalWide [0]
+      6 46 LoadLocalWide [0]
+      7 29 LoadParam0 [null]
+      8 190 Load64BitFieldU1 [func::LP.lastExecTime]
+      9 87 LongSub [null]
+      10 56 StoreLocalWide [2]
+      11 46 LoadLocalWide [2]
+      12 29 LoadParam0 [null]
+      13 190 Load64BitFieldU1 [func::LP.executeTime]
+      14 81 LongLt [null]
+      15 144 JumpZero [17]
+      16 226 ReturnVoid [null]
+      17 29 LoadParam0 [null]
+      18 46 LoadLocalWide [0]
+      19 194 Store64BitFieldU1 [func::LP.lastExecTime]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [func::LP.kp]
+      22 12 LoadF0 [null]
+      23 95 FloatEq [null]
+      24 144 JumpZero [26]
+      25 226 ReturnVoid [null]
+      26 46 LoadLocalWide [2]
+      27 121 LongToFloat [float]
+      28 28 LoadDefine [func::LP.float1sec]
+      29 102 FloatDiv [null]
+      30 51 StoreLocal4 [null]
+      31 29 LoadParam0 [null]
+      32 181 Load32BitFieldU1 [func::LP.sp]
+      33 29 LoadParam0 [null]
+      34 181 Load32BitFieldU1 [func::LP.cv]
+      35 104 FloatSub [null]
+      36 52 StoreLocal5 [null]
+      37 29 LoadParam0 [null]
+      38 181 Load32BitFieldU1 [func::LP.ki]
+      39 12 LoadF0 [null]
+      40 96 FloatNotEq [null]
+      41 144 JumpZero [102]
+      42 41 LoadLocal4 [null]
+      43 42 LoadLocal5 [null]
+      44 101 FloatMul [null]
+      45 55 StoreLocal [10]
+      46 29 LoadParam0 [null]
+      47 136 Dup [null]
+      48 181 Load32BitFieldU1 [func::LP.errorSum]
+      49 45 LoadLocal [10]
+      50 103 FloatAdd [null]
+      51 185 Store32BitFieldU1 [func::LP.errorSum]
+      52 29 LoadParam0 [null]
+      53 163 Load8BitFieldU1 [func::LP.direct]
+      54 144 JumpZero [81]
+      55 29 LoadParam0 [null]
+      56 181 Load32BitFieldU1 [func::LP.errorSum]
+      57 105 FloatNeg [null]
+      58 29 LoadParam0 [null]
+      59 181 Load32BitFieldU1 [func::LP.scaledMax]
+      60 97 FloatGt [null]
+      61 144 JumpZero [68]
+      62 29 LoadParam0 [null]
+      63 29 LoadParam0 [null]
+      64 181 Load32BitFieldU1 [func::LP.scaledMax]
+      65 105 FloatNeg [null]
+      66 185 Store32BitFieldU1 [func::LP.errorSum]
+      67 142 Jump [80]
+      68 29 LoadParam0 [null]
+      69 181 Load32BitFieldU1 [func::LP.errorSum]
+      70 105 FloatNeg [null]
+      71 29 LoadParam0 [null]
+      72 181 Load32BitFieldU1 [func::LP.scaledMin]
+      73 99 FloatLt [null]
+      74 144 JumpZero [80]
+      75 29 LoadParam0 [null]
+      76 29 LoadParam0 [null]
+      77 181 Load32BitFieldU1 [func::LP.scaledMin]
+      78 105 FloatNeg [null]
+      79 185 Store32BitFieldU1 [func::LP.errorSum]
+      80 142 Jump [102]
+      81 29 LoadParam0 [null]
+      82 181 Load32BitFieldU1 [func::LP.errorSum]
+      83 29 LoadParam0 [null]
+      84 181 Load32BitFieldU1 [func::LP.scaledMax]
+      85 97 FloatGt [null]
+      86 144 JumpZero [92]
+      87 29 LoadParam0 [null]
+      88 29 LoadParam0 [null]
+      89 181 Load32BitFieldU1 [func::LP.scaledMax]
+      90 185 Store32BitFieldU1 [func::LP.errorSum]
+      91 142 Jump [102]
+      92 29 LoadParam0 [null]
+      93 181 Load32BitFieldU1 [func::LP.errorSum]
+      94 29 LoadParam0 [null]
+      95 181 Load32BitFieldU1 [func::LP.scaledMin]
+      96 99 FloatLt [null]
+      97 144 JumpZero [102]
+      98 29 LoadParam0 [null]
+      99 29 LoadParam0 [null]
+      100 181 Load32BitFieldU1 [func::LP.scaledMin]
+      101 185 Store32BitFieldU1 [func::LP.errorSum]
+      102 42 LoadLocal5 [null]
+      103 29 LoadParam0 [null]
+      104 181 Load32BitFieldU1 [func::LP.kp]
+      105 101 FloatMul [null]
+      106 53 StoreLocal6 [null]
+      107 29 LoadParam0 [null]
+      108 181 Load32BitFieldU1 [func::LP.kp]
+      109 29 LoadParam0 [null]
+      110 181 Load32BitFieldU1 [func::LP.ki]
+      111 101 FloatMul [null]
+      112 29 LoadParam0 [null]
+      113 181 Load32BitFieldU1 [func::LP.errorSum]
+      114 101 FloatMul [null]
+      115 8 LoadIntU1 [60]
+      116 117 IntToFloat [null]
+      117 102 FloatDiv [null]
+      118 54 StoreLocal7 [null]
+      119 29 LoadParam0 [null]
+      120 181 Load32BitFieldU1 [func::LP.kp]
+      121 29 LoadParam0 [null]
+      122 181 Load32BitFieldU1 [func::LP.kd]
+      123 101 FloatMul [null]
+      124 42 LoadLocal5 [null]
+      125 29 LoadParam0 [null]
+      126 181 Load32BitFieldU1 [func::LP.lastError]
+      127 104 FloatSub [null]
+      128 101 FloatMul [null]
+      129 41 LoadLocal4 [null]
+      130 102 FloatDiv [null]
+      131 55 StoreLocal [8]
+      132 29 LoadParam0 [null]
+      133 42 LoadLocal5 [null]
+      134 185 Store32BitFieldU1 [func::LP.lastError]
+      135 43 LoadLocal6 [null]
+      136 44 LoadLocal7 [null]
+      137 103 FloatAdd [null]
+      138 45 LoadLocal [8]
+      139 103 FloatAdd [null]
+      140 55 StoreLocal [9]
+      141 29 LoadParam0 [null]
+      142 163 Load8BitFieldU1 [func::LP.direct]
+      143 144 JumpZero [147]
+      144 45 LoadLocal [9]
+      145 105 FloatNeg [null]
+      146 55 StoreLocal [9]
+      147 29 LoadParam0 [null]
+      148 181 Load32BitFieldU1 [func::LP.ki]
+      149 12 LoadF0 [null]
+      150 95 FloatEq [null]
+      151 144 JumpZero [157]
+      152 45 LoadLocal [9]
+      153 29 LoadParam0 [null]
+      154 181 Load32BitFieldU1 [func::LP.bias]
+      155 103 FloatAdd [null]
+      156 55 StoreLocal [9]
+      157 45 LoadLocal [9]
+      158 29 LoadParam0 [null]
+      159 181 Load32BitFieldU1 [func::LP.max]
+      160 97 FloatGt [null]
+      161 144 JumpZero [166]
+      162 29 LoadParam0 [null]
+      163 181 Load32BitFieldU1 [func::LP.max]
+      164 55 StoreLocal [9]
+      165 142 Jump [174]
+      166 45 LoadLocal [9]
+      167 29 LoadParam0 [null]
+      168 181 Load32BitFieldU1 [func::LP.min]
+      169 99 FloatLt [null]
+      170 144 JumpZero [174]
+      171 29 LoadParam0 [null]
+      172 181 Load32BitFieldU1 [func::LP.min]
+      173 55 StoreLocal [9]
+      174 29 LoadParam0 [null]
+      175 181 Load32BitFieldU1 [func::LP.maxDelta]
+      176 12 LoadF0 [null]
+      177 96 FloatNotEq [null]
+      178 144 JumpZero [228]
+      179 29 LoadParam0 [null]
+      180 181 Load32BitFieldU1 [func::LP.out]
+      181 45 LoadLocal [9]
+      182 97 FloatGt [null]
+      183 144 JumpZero [206]
+      184 29 LoadParam0 [null]
+      185 181 Load32BitFieldU1 [func::LP.out]
+      186 45 LoadLocal [9]
+      187 104 FloatSub [null]
+      188 29 LoadParam0 [null]
+      189 181 Load32BitFieldU1 [func::LP.maxDelta]
+      190 97 FloatGt [null]
+      191 144 JumpZero [201]
+      192 29 LoadParam0 [null]
+      193 27 LoadSlot [func::LP.out]
+      194 29 LoadParam0 [null]
+      195 181 Load32BitFieldU1 [func::LP.out]
+      196 29 LoadParam0 [null]
+      197 181 Load32BitFieldU1 [func::LP.maxDelta]
+      198 104 FloatSub [null]
+      199 221 Call [sys::Component.setFloat]
+      200 142 Jump [205]
+      201 29 LoadParam0 [null]
+      202 27 LoadSlot [func::LP.out]
+      203 45 LoadLocal [9]
+      204 221 Call [sys::Component.setFloat]
+      205 142 Jump [227]
+      206 45 LoadLocal [9]
+      207 29 LoadParam0 [null]
+      208 181 Load32BitFieldU1 [func::LP.out]
+      209 104 FloatSub [null]
+      210 29 LoadParam0 [null]
+      211 181 Load32BitFieldU1 [func::LP.maxDelta]
+      212 97 FloatGt [null]
+      213 144 JumpZero [223]
+      214 29 LoadParam0 [null]
+      215 27 LoadSlot [func::LP.out]
+      216 29 LoadParam0 [null]
+      217 181 Load32BitFieldU1 [func::LP.out]
+      218 29 LoadParam0 [null]
+      219 181 Load32BitFieldU1 [func::LP.maxDelta]
+      220 103 FloatAdd [null]
+      221 221 Call [sys::Component.setFloat]
+      222 142 Jump [227]
+      223 29 LoadParam0 [null]
+      224 27 LoadSlot [func::LP.out]
+      225 45 LoadLocal [9]
+      226 221 Call [sys::Component.setFloat]
+      227 142 Jump [232]
+      228 29 LoadParam0 [null]
+      229 27 LoadSlot [func::LP.out]
+      230 45 LoadLocal [9]
+      231 221 Call [sys::Component.setFloat]
+      232 226 ReturnVoid [null]
+  method func::LP.changed name=changed flags=8576 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=85
+      0 30 LoadParam1 [null]
+      1 163 Load8BitFieldU1 [sys::Slot.id]
+      2 239 LoadSlotId [func::LP.kp]
+      3 150 JumpIntEq [24]
+      4 30 LoadParam1 [null]
+      5 163 Load8BitFieldU1 [sys::Slot.id]
+      6 239 LoadSlotId [func::LP.ki]
+      7 150 JumpIntEq [24]
+      8 30 LoadParam1 [null]
+      9 163 Load8BitFieldU1 [sys::Slot.id]
+      10 239 LoadSlotId [func::LP.kd]
+      11 150 JumpIntEq [24]
+      12 30 LoadParam1 [null]
+      13 163 Load8BitFieldU1 [sys::Slot.id]
+      14 239 LoadSlotId [func::LP.max]
+      15 150 JumpIntEq [24]
+      16 30 LoadParam1 [null]
+      17 163 Load8BitFieldU1 [sys::Slot.id]
+      18 239 LoadSlotId [func::LP.min]
+      19 150 JumpIntEq [24]
+      20 30 LoadParam1 [null]
+      21 163 Load8BitFieldU1 [sys::Slot.id]
+      22 239 LoadSlotId [func::LP.exTime]
+      23 151 JumpIntNotEq [25]
+      24 229 LoadParam0Call [func::LP.computeConstants]
+      25 30 LoadParam1 [null]
+      26 163 Load8BitFieldU1 [sys::Slot.id]
+      27 239 LoadSlotId [func::LP.kp]
+      28 151 JumpIntNotEq [53]
+      29 29 LoadParam0 [null]
+      30 181 Load32BitFieldU1 [func::LP.kp]
+      31 12 LoadF0 [null]
+      32 96 FloatNotEq [null]
+      33 144 JumpZero [49]
+      34 29 LoadParam0 [null]
+      35 181 Load32BitFieldU1 [func::LP.kpOld]
+      36 12 LoadF0 [null]
+      37 96 FloatNotEq [null]
+      38 144 JumpZero [49]
+      39 29 LoadParam0 [null]
+      40 29 LoadParam0 [null]
+      41 181 Load32BitFieldU1 [func::LP.errorSum]
+      42 29 LoadParam0 [null]
+      43 181 Load32BitFieldU1 [func::LP.kpOld]
+      44 101 FloatMul [null]
+      45 29 LoadParam0 [null]
+      46 181 Load32BitFieldU1 [func::LP.kp]
+      47 102 FloatDiv [null]
+      48 185 Store32BitFieldU1 [func::LP.errorSum]
+      49 29 LoadParam0 [null]
+      50 29 LoadParam0 [null]
+      51 181 Load32BitFieldU1 [func::LP.kp]
+      52 185 Store32BitFieldU1 [func::LP.kpOld]
+      53 30 LoadParam1 [null]
+      54 163 Load8BitFieldU1 [sys::Slot.id]
+      55 239 LoadSlotId [func::LP.ki]
+      56 151 JumpIntNotEq [81]
+      57 29 LoadParam0 [null]
+      58 181 Load32BitFieldU1 [func::LP.ki]
+      59 12 LoadF0 [null]
+      60 96 FloatNotEq [null]
+      61 144 JumpZero [77]
+      62 29 LoadParam0 [null]
+      63 181 Load32BitFieldU1 [func::LP.kiOld]
+      64 12 LoadF0 [null]
+      65 96 FloatNotEq [null]
+      66 144 JumpZero [77]
+      67 29 LoadParam0 [null]
+      68 29 LoadParam0 [null]
+      69 181 Load32BitFieldU1 [func::LP.errorSum]
+      70 29 LoadParam0 [null]
+      71 181 Load32BitFieldU1 [func::LP.kiOld]
+      72 101 FloatMul [null]
+      73 29 LoadParam0 [null]
+      74 181 Load32BitFieldU1 [func::LP.ki]
+      75 102 FloatDiv [null]
+      76 185 Store32BitFieldU1 [func::LP.errorSum]
+      77 29 LoadParam0 [null]
+      78 29 LoadParam0 [null]
+      79 181 Load32BitFieldU1 [func::LP.ki]
+      80 185 Store32BitFieldU1 [func::LP.kiOld]
+      81 29 LoadParam0 [null]
+      82 30 LoadParam1 [null]
+      83 221 Call [sys::Component.changed]
+      84 226 ReturnVoid [null]
+  method func::LP.computeConstants name=computeConstants flags=512 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=44
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [func::LP.exTime]
+      3 118 IntToLong [long]
+      4 22 LoadLong [1000000L]
+      5 83 LongMul [null]
+      6 194 Store64BitFieldU1 [func::LP.executeTime]
+      7 29 LoadParam0 [null]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [func::LP.kp]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [func::LP.ki]
+      12 101 FloatMul [null]
+      13 8 LoadIntU1 [60]
+      14 117 IntToFloat [null]
+      15 102 FloatDiv [null]
+      16 185 Store32BitFieldU1 [func::LP.kPkIconst]
+      17 29 LoadParam0 [null]
+      18 181 Load32BitFieldU1 [func::LP.kPkIconst]
+      19 12 LoadF0 [null]
+      20 95 FloatEq [null]
+      21 144 JumpZero [29]
+      22 29 LoadParam0 [null]
+      23 12 LoadF0 [null]
+      24 185 Store32BitFieldU1 [func::LP.scaledMax]
+      25 29 LoadParam0 [null]
+      26 12 LoadF0 [null]
+      27 185 Store32BitFieldU1 [func::LP.scaledMin]
+      28 142 Jump [43]
+      29 29 LoadParam0 [null]
+      30 29 LoadParam0 [null]
+      31 181 Load32BitFieldU1 [func::LP.max]
+      32 29 LoadParam0 [null]
+      33 181 Load32BitFieldU1 [func::LP.kPkIconst]
+      34 102 FloatDiv [null]
+      35 185 Store32BitFieldU1 [func::LP.scaledMax]
+      36 29 LoadParam0 [null]
+      37 29 LoadParam0 [null]
+      38 181 Load32BitFieldU1 [func::LP.min]
+      39 29 LoadParam0 [null]
+      40 181 Load32BitFieldU1 [func::LP.kPkIconst]
+      41 102 FloatDiv [null]
+      42 185 Store32BitFieldU1 [func::LP.scaledMin]
+      43 226 ReturnVoid [null]
+  field func::LP.executeTime name=executeTime flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.kPkIconst name=kPkIconst flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.kpOld name=kpOld flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.kiOld name=kiOld flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.scaledMax name=scaledMax flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.scaledMin name=scaledMin flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.float1sec name=float1sec flags=4620 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=5 type=float code=1.0E9F loc=func-821b7396-1.2.29.kit|LP.ir:461:42
+    ctorLengthArg=null
+  field func::LP.lastExecTime name=lastExecTime flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.errorSum name=errorSum flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LP.lastError name=lastError flags=512 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::LP._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=52
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::LP]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::LP]
+      5 29 LoadParam0 [null]
+      6 3 LoadI1 [null]
+      7 167 Store8BitFieldU1 [func::LP.enable]
+      8 29 LoadParam0 [null]
+      9 12 LoadF0 [null]
+      10 185 Store32BitFieldU1 [func::LP.sp]
+      11 29 LoadParam0 [null]
+      12 12 LoadF0 [null]
+      13 185 Store32BitFieldU1 [func::LP.cv]
+      14 29 LoadParam0 [null]
+      15 13 LoadF1 [null]
+      16 185 Store32BitFieldU1 [func::LP.kp]
+      17 29 LoadParam0 [null]
+      18 12 LoadF0 [null]
+      19 185 Store32BitFieldU1 [func::LP.ki]
+      20 29 LoadParam0 [null]
+      21 12 LoadF0 [null]
+      22 185 Store32BitFieldU1 [func::LP.kd]
+      23 29 LoadParam0 [null]
+      24 8 LoadIntU1 [100]
+      25 117 IntToFloat [null]
+      26 185 Store32BitFieldU1 [func::LP.max]
+      27 29 LoadParam0 [null]
+      28 12 LoadF0 [null]
+      29 185 Store32BitFieldU1 [func::LP.min]
+      30 29 LoadParam0 [null]
+      31 12 LoadF0 [null]
+      32 185 Store32BitFieldU1 [func::LP.bias]
+      33 29 LoadParam0 [null]
+      34 12 LoadF0 [null]
+      35 185 Store32BitFieldU1 [func::LP.maxDelta]
+      36 29 LoadParam0 [null]
+      37 3 LoadI1 [null]
+      38 167 Store8BitFieldU1 [func::LP.direct]
+      39 29 LoadParam0 [null]
+      40 9 LoadIntU2 [1000]
+      41 185 Store32BitFieldU1 [func::LP.exTime]
+      42 29 LoadParam0 [null]
+      43 10 LoadL0 [null]
+      44 194 Store64BitFieldU1 [func::LP.lastExecTime]
+      45 29 LoadParam0 [null]
+      46 12 LoadF0 [null]
+      47 185 Store32BitFieldU1 [func::LP.errorSum]
+      48 29 LoadParam0 [null]
+      49 12 LoadF0 [null]
+      50 185 Store32BitFieldU1 [func::LP.lastError]
+      51 226 ReturnVoid [null]
+entry test/LPTest.ir
+type func::LPTest name=LPTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field func::LPTest.lp name=lp flags=4368 rtFlags=0 id=-1
+    type=func::LP arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::LPTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 8 LoadIntU1 [50]
+      1 117 IntToFloat [null]
+      2 221 Call [func::LPTest.validateControl]
+      3 226 ReturnVoid [null]
+  method func::LPTest.absValue name=absValue flags=4352 rtFlags=1 id=-1
+    ret=float params=(float) nativeId=null maxLocals=0
+    code=11
+      0 29 LoadParam0 [null]
+      1 12 LoadF0 [null]
+      2 99 FloatLt [null]
+      3 144 JumpZero [9]
+      4 1 LoadIM1 [null]
+      5 117 IntToFloat [null]
+      6 29 LoadParam0 [null]
+      7 101 FloatMul [null]
+      8 227 ReturnPop [null]
+      9 29 LoadParam0 [null]
+      10 227 ReturnPop [null]
+  method func::LPTest.validateControl name=validateControl flags=4352 rtFlags=1 id=-1
+    ret=void params=(float) nativeId=null maxLocals=6
+    code=127
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["    test setpoint: "]
+      2 221 Call [sys::OutStream.print]
+      3 229 LoadParam0Call [sys::OutStream.printFloat]
+      4 24 LoadStr ["  max 10 sec @50 exec/sec "]
+      5 221 Call [sys::OutStream.print]
+      6 133 Pop [null]
+      7 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      8 27 LoadSlot [func::LP.sp]
+      9 229 LoadParam0Call [sys::Component.setFloat]
+      10 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      11 27 LoadSlot [func::LP.cv]
+      12 12 LoadF0 [null]
+      13 221 Call [sys::Component.setFloat]
+      14 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      15 27 LoadSlot [func::LP.kp]
+      16 21 LoadFloat [0.8F]
+      17 221 Call [sys::Component.setFloat]
+      18 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      19 27 LoadSlot [func::LP.ki]
+      20 9 LoadIntU2 [500]
+      21 117 IntToFloat [null]
+      22 221 Call [sys::Component.setFloat]
+      23 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      24 27 LoadSlot [func::LP.exTime]
+      25 8 LoadIntU1 [20]
+      26 221 Call [sys::Component.setInt]
+      27 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      28 27 LoadSlot [func::LP.enable]
+      29 3 LoadI1 [null]
+      30 221 Call [sys::Component.setBool]
+      31 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      32 27 LoadSlot [func::LP.direct]
+      33 2 LoadI0 [null]
+      34 221 Call [sys::Component.setBool]
+      35 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      36 27 LoadSlot [func::LP.max]
+      37 8 LoadIntU1 [100]
+      38 117 IntToFloat [null]
+      39 221 Call [sys::Component.setFloat]
+      40 224 CallNativeWide [sys::Sys.ticks]
+      41 56 StoreLocalWide [0]
+      42 2 LoadI0 [null]
+      43 49 StoreLocal2 [null]
+      44 12 LoadF0 [null]
+      45 50 StoreLocal3 [null]
+      46 2 LoadI0 [null]
+      47 51 StoreLocal4 [null]
+      48 12 LoadF0 [null]
+      49 52 StoreLocal5 [null]
+      50 224 CallNativeWide [sys::Sys.ticks]
+      51 46 LoadLocalWide [0]
+      52 87 LongSub [null]
+      53 22 LoadLong [10000000000L]
+      54 81 LongLt [null]
+      55 144 JumpZero [60]
+      56 39 LoadLocal2 [null]
+      57 143 JumpNonZero [60]
+      58 3 LoadI1 [null]
+      59 142 Jump [61]
+      60 2 LoadI0 [null]
+      61 144 JumpZero [98]
+      62 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      63 222 CallVirtual [func::LP.execute]
+      64 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      65 27 LoadSlot [func::LP.cv]
+      66 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      67 181 Load32BitFieldU1 [func::LP.out]
+      68 221 Call [sys::Component.setFloat]
+      69 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      70 181 Load32BitFieldU1 [func::LP.out]
+      71 42 LoadLocal5 [null]
+      72 96 FloatNotEq [null]
+      73 144 JumpZero [97]
+      74 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      75 181 Load32BitFieldU1 [func::LP.out]
+      76 52 StoreLocal5 [null]
+      77 29 LoadParam0 [null]
+      78 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      79 181 Load32BitFieldU1 [func::LP.out]
+      80 104 FloatSub [null]
+      81 221 Call [func::LPTest.absValue]
+      82 50 StoreLocal3 [null]
+      83 40 LoadLocal3 [null]
+      84 21 LoadFloat [0.001F]
+      85 99 FloatLt [null]
+      86 144 JumpZero [91]
+      87 41 LoadLocal4 [null]
+      88 75 IntInc [null]
+      89 51 StoreLocal4 [null]
+      90 142 Jump [93]
+      91 2 LoadI0 [null]
+      92 51 StoreLocal4 [null]
+      93 41 LoadLocal4 [null]
+      94 7 LoadI5 [null]
+      95 60 IntGtEq [null]
+      96 49 StoreLocal2 [null]
+      97 142 Jump [50]
+      98 39 LoadLocal2 [null]
+      99 144 JumpZero [115]
+      100 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      101 24 LoadStr [" control time = "]
+      102 221 Call [sys::OutStream.print]
+      103 224 CallNativeWide [sys::Sys.ticks]
+      104 46 LoadLocalWide [0]
+      105 87 LongSub [null]
+      106 22 LoadLong [1000000L]
+      107 84 LongDiv [null]
+      108 120 LongToInt [int]
+      109 221 Call [sys::OutStream.printInt]
+      110 24 LoadStr [" ms"]
+      111 221 Call [sys::OutStream.print]
+      112 221 Call [sys::OutStream.nl]
+      113 133 Pop [null]
+      114 142 Jump [122]
+      115 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      116 24 LoadStr [" deltaValue = "]
+      117 221 Call [sys::OutStream.print]
+      118 40 LoadLocal3 [null]
+      119 221 Call [sys::OutStream.printFloat]
+      120 221 Call [sys::OutStream.nl]
+      121 133 Pop [null]
+      122 39 LoadLocal2 [null]
+      123 3 LoadI1 [null]
+      124 57 IntEq [null]
+      125 234 Assert [76]
+      126 226 ReturnVoid [null]
+  method func::LPTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::LPTest]
+      3 226 ReturnVoid [null]
+  method func::LPTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::LPTest.lp]
+      1 221 Call [func::LP._iInit]
+      2 226 ReturnVoid [null]
+entry Limiter.ir
+type func::Limiter name=Limiter flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/limit.png"
+  slots=6 byName=6
+  field func::Limiter.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Limiter.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Limiter.lowLmt name=lowLmt flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Limiter.highLmt name=highLmt flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Limiter.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=30
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [func::Limiter.in]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::Limiter.highLmt]
+      4 97 FloatGt [null]
+      5 144 JumpZero [12]
+      6 29 LoadParam0 [null]
+      7 27 LoadSlot [func::Limiter.out]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [func::Limiter.highLmt]
+      10 221 Call [sys::Component.setFloat]
+      11 142 Jump [29]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [func::Limiter.in]
+      14 29 LoadParam0 [null]
+      15 181 Load32BitFieldU1 [func::Limiter.lowLmt]
+      16 99 FloatLt [null]
+      17 144 JumpZero [24]
+      18 29 LoadParam0 [null]
+      19 27 LoadSlot [func::Limiter.out]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [func::Limiter.lowLmt]
+      22 221 Call [sys::Component.setFloat]
+      23 142 Jump [29]
+      24 29 LoadParam0 [null]
+      25 27 LoadSlot [func::Limiter.out]
+      26 29 LoadParam0 [null]
+      27 181 Load32BitFieldU1 [func::Limiter.in]
+      28 221 Call [sys::Component.setFloat]
+      29 226 ReturnVoid [null]
+  method func::Limiter._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Limiter]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Limiter]
+      5 226 ReturnVoid [null]
+entry test/LimiterTest.ir
+type func::LimiterTest name=LimiterTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=6 byName=6
+  field func::LimiterTest.l name=l flags=4368 rtFlags=0 id=-1
+    type=func::Limiter arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LimiterTest.MIN name=MIN flags=4364 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=5 type=float code=0.0F loc=func-821b7396-1.2.29.kit|test/LimiterTest.ir:7:35
+    ctorLengthArg=null
+  field func::LimiterTest.MAX name=MAX flags=4364 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=5 type=float code=8.0F loc=func-821b7396-1.2.29.kit|test/LimiterTest.ir:9:35
+    ctorLengthArg=null
+  method func::LimiterTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=41
+      0 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      1 27 LoadSlot [func::Limiter.lowLmt]
+      2 28 LoadDefine [func::LimiterTest.MIN]
+      3 221 Call [sys::Component.setFloat]
+      4 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      5 27 LoadSlot [func::Limiter.highLmt]
+      6 28 LoadDefine [func::LimiterTest.MAX]
+      7 221 Call [sys::Component.setFloat]
+      8 21 LoadFloat [-6.0F]
+      9 47 StoreLocal0 [null]
+      10 37 LoadLocal0 [null]
+      11 8 LoadIntU1 [20]
+      12 117 IntToFloat [null]
+      13 99 FloatLt [null]
+      14 144 JumpZero [40]
+      15 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      16 27 LoadSlot [func::Limiter.in]
+      17 37 LoadLocal0 [null]
+      18 221 Call [sys::Component.setFloat]
+      19 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      20 222 CallVirtual [func::Limiter.execute]
+      21 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      22 181 Load32BitFieldU1 [func::Limiter.out]
+      23 28 LoadDefine [func::LimiterTest.MIN]
+      24 98 FloatGtEq [null]
+      25 144 JumpZero [33]
+      26 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      27 181 Load32BitFieldU1 [func::Limiter.out]
+      28 28 LoadDefine [func::LimiterTest.MAX]
+      29 100 FloatLtEq [null]
+      30 144 JumpZero [33]
+      31 3 LoadI1 [null]
+      32 142 Jump [34]
+      33 2 LoadI0 [null]
+      34 234 Assert [30]
+      35 37 LoadLocal0 [null]
+      36 21 LoadFloat [0.3F]
+      37 103 FloatAdd [null]
+      38 47 StoreLocal0 [null]
+      39 142 Jump [10]
+      40 226 ReturnVoid [null]
+  method func::LimiterTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::LimiterTest]
+      3 226 ReturnVoid [null]
+  method func::LimiterTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::LimiterTest.l]
+      1 221 Call [func::Limiter._iInit]
+      2 226 ReturnVoid [null]
+entry Linearize.ir
+type func::Linearize name=Linearize flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/xy.png"
+  slots=26 byName=26
+  field func::Linearize.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x0 name=x0 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y0 name=y0 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x1 name=x1 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y1 name=y1 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x2 name=x2 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y2 name=y2 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x3 name=x3 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y3 name=y3 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x4 name=x4 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y4 name=y4 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x5 name=x5 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y5 name=y5 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x6 name=x6 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y6 name=y6 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x7 name=x7 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y7 name=y7 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x8 name=x8 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y8 name=y8 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.x9 name=x9 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Linearize.y9 name=y9 flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Linearize.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=419
+      0 29 LoadParam0 [null]
+      1 20 LoadInt [2147483647]
+      2 223 CallNative [sys::Sys.bitsToFloat]
+      3 185 Store32BitFieldU1 [func::Linearize.tmp]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [func::Linearize.x1]
+      6 29 LoadParam0 [null]
+      7 181 Load32BitFieldU1 [func::Linearize.x0]
+      8 97 FloatGt [null]
+      9 144 JumpZero [209]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [func::Linearize.in]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [func::Linearize.x0]
+      14 98 FloatGtEq [null]
+      15 144 JumpZero [32]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [func::Linearize.in]
+      18 29 LoadParam0 [null]
+      19 181 Load32BitFieldU1 [func::Linearize.x1]
+      20 100 FloatLtEq [null]
+      21 144 JumpZero [32]
+      22 29 LoadParam0 [null]
+      23 29 LoadParam0 [null]
+      24 181 Load32BitFieldU1 [func::Linearize.y1]
+      25 29 LoadParam0 [null]
+      26 181 Load32BitFieldU1 [func::Linearize.y0]
+      27 29 LoadParam0 [null]
+      28 181 Load32BitFieldU1 [func::Linearize.x1]
+      29 29 LoadParam0 [null]
+      30 181 Load32BitFieldU1 [func::Linearize.x0]
+      31 222 CallVirtual [func::Linearize.convert]
+      32 29 LoadParam0 [null]
+      33 181 Load32BitFieldU1 [func::Linearize.in]
+      34 29 LoadParam0 [null]
+      35 181 Load32BitFieldU1 [func::Linearize.x1]
+      36 97 FloatGt [null]
+      37 144 JumpZero [54]
+      38 29 LoadParam0 [null]
+      39 181 Load32BitFieldU1 [func::Linearize.in]
+      40 29 LoadParam0 [null]
+      41 181 Load32BitFieldU1 [func::Linearize.x2]
+      42 100 FloatLtEq [null]
+      43 144 JumpZero [54]
+      44 29 LoadParam0 [null]
+      45 29 LoadParam0 [null]
+      46 181 Load32BitFieldU1 [func::Linearize.y2]
+      47 29 LoadParam0 [null]
+      48 181 Load32BitFieldU1 [func::Linearize.y1]
+      49 29 LoadParam0 [null]
+      50 181 Load32BitFieldU1 [func::Linearize.x2]
+      51 29 LoadParam0 [null]
+      52 181 Load32BitFieldU1 [func::Linearize.x1]
+      53 222 CallVirtual [func::Linearize.convert]
+      54 29 LoadParam0 [null]
+      55 181 Load32BitFieldU1 [func::Linearize.in]
+      56 29 LoadParam0 [null]
+      57 181 Load32BitFieldU1 [func::Linearize.x2]
+      58 97 FloatGt [null]
+      59 144 JumpZero [76]
+      60 29 LoadParam0 [null]
+      61 181 Load32BitFieldU1 [func::Linearize.in]
+      62 29 LoadParam0 [null]
+      63 181 Load32BitFieldU1 [func::Linearize.x3]
+      64 100 FloatLtEq [null]
+      65 144 JumpZero [76]
+      66 29 LoadParam0 [null]
+      67 29 LoadParam0 [null]
+      68 181 Load32BitFieldU1 [func::Linearize.y3]
+      69 29 LoadParam0 [null]
+      70 181 Load32BitFieldU1 [func::Linearize.y2]
+      71 29 LoadParam0 [null]
+      72 181 Load32BitFieldU1 [func::Linearize.x3]
+      73 29 LoadParam0 [null]
+      74 181 Load32BitFieldU1 [func::Linearize.x2]
+      75 222 CallVirtual [func::Linearize.convert]
+      76 29 LoadParam0 [null]
+      77 181 Load32BitFieldU1 [func::Linearize.in]
+      78 29 LoadParam0 [null]
+      79 181 Load32BitFieldU1 [func::Linearize.x3]
+      80 97 FloatGt [null]
+      81 144 JumpZero [98]
+      82 29 LoadParam0 [null]
+      83 181 Load32BitFieldU1 [func::Linearize.in]
+      84 29 LoadParam0 [null]
+      85 181 Load32BitFieldU1 [func::Linearize.x4]
+      86 100 FloatLtEq [null]
+      87 144 JumpZero [98]
+      88 29 LoadParam0 [null]
+      89 29 LoadParam0 [null]
+      90 181 Load32BitFieldU1 [func::Linearize.y4]
+      91 29 LoadParam0 [null]
+      92 181 Load32BitFieldU1 [func::Linearize.y3]
+      93 29 LoadParam0 [null]
+      94 181 Load32BitFieldU1 [func::Linearize.x4]
+      95 29 LoadParam0 [null]
+      96 181 Load32BitFieldU1 [func::Linearize.x3]
+      97 222 CallVirtual [func::Linearize.convert]
+      98 29 LoadParam0 [null]
+      99 181 Load32BitFieldU1 [func::Linearize.in]
+      100 29 LoadParam0 [null]
+      101 181 Load32BitFieldU1 [func::Linearize.x4]
+      102 97 FloatGt [null]
+      103 144 JumpZero [120]
+      104 29 LoadParam0 [null]
+      105 181 Load32BitFieldU1 [func::Linearize.in]
+      106 29 LoadParam0 [null]
+      107 181 Load32BitFieldU1 [func::Linearize.x5]
+      108 100 FloatLtEq [null]
+      109 144 JumpZero [120]
+      110 29 LoadParam0 [null]
+      111 29 LoadParam0 [null]
+      112 181 Load32BitFieldU1 [func::Linearize.y5]
+      113 29 LoadParam0 [null]
+      114 181 Load32BitFieldU1 [func::Linearize.y4]
+      115 29 LoadParam0 [null]
+      116 181 Load32BitFieldU1 [func::Linearize.x5]
+      117 29 LoadParam0 [null]
+      118 181 Load32BitFieldU1 [func::Linearize.x4]
+      119 222 CallVirtual [func::Linearize.convert]
+      120 29 LoadParam0 [null]
+      121 181 Load32BitFieldU1 [func::Linearize.in]
+      122 29 LoadParam0 [null]
+      123 181 Load32BitFieldU1 [func::Linearize.x5]
+      124 97 FloatGt [null]
+      125 144 JumpZero [142]
+      126 29 LoadParam0 [null]
+      127 181 Load32BitFieldU1 [func::Linearize.in]
+      128 29 LoadParam0 [null]
+      129 181 Load32BitFieldU1 [func::Linearize.x6]
+      130 100 FloatLtEq [null]
+      131 144 JumpZero [142]
+      132 29 LoadParam0 [null]
+      133 29 LoadParam0 [null]
+      134 181 Load32BitFieldU1 [func::Linearize.y6]
+      135 29 LoadParam0 [null]
+      136 181 Load32BitFieldU1 [func::Linearize.y5]
+      137 29 LoadParam0 [null]
+      138 181 Load32BitFieldU1 [func::Linearize.x6]
+      139 29 LoadParam0 [null]
+      140 181 Load32BitFieldU1 [func::Linearize.x5]
+      141 222 CallVirtual [func::Linearize.convert]
+      142 29 LoadParam0 [null]
+      143 181 Load32BitFieldU1 [func::Linearize.in]
+      144 29 LoadParam0 [null]
+      145 181 Load32BitFieldU1 [func::Linearize.x6]
+      146 97 FloatGt [null]
+      147 144 JumpZero [164]
+      148 29 LoadParam0 [null]
+      149 181 Load32BitFieldU1 [func::Linearize.in]
+      150 29 LoadParam0 [null]
+      151 181 Load32BitFieldU1 [func::Linearize.x7]
+      152 100 FloatLtEq [null]
+      153 144 JumpZero [164]
+      154 29 LoadParam0 [null]
+      155 29 LoadParam0 [null]
+      156 181 Load32BitFieldU1 [func::Linearize.y7]
+      157 29 LoadParam0 [null]
+      158 181 Load32BitFieldU1 [func::Linearize.y6]
+      159 29 LoadParam0 [null]
+      160 181 Load32BitFieldU1 [func::Linearize.x7]
+      161 29 LoadParam0 [null]
+      162 181 Load32BitFieldU1 [func::Linearize.x6]
+      163 222 CallVirtual [func::Linearize.convert]
+      164 29 LoadParam0 [null]
+      165 181 Load32BitFieldU1 [func::Linearize.in]
+      166 29 LoadParam0 [null]
+      167 181 Load32BitFieldU1 [func::Linearize.x7]
+      168 97 FloatGt [null]
+      169 144 JumpZero [186]
+      170 29 LoadParam0 [null]
+      171 181 Load32BitFieldU1 [func::Linearize.in]
+      172 29 LoadParam0 [null]
+      173 181 Load32BitFieldU1 [func::Linearize.x8]
+      174 100 FloatLtEq [null]
+      175 144 JumpZero [186]
+      176 29 LoadParam0 [null]
+      177 29 LoadParam0 [null]
+      178 181 Load32BitFieldU1 [func::Linearize.y8]
+      179 29 LoadParam0 [null]
+      180 181 Load32BitFieldU1 [func::Linearize.y7]
+      181 29 LoadParam0 [null]
+      182 181 Load32BitFieldU1 [func::Linearize.x8]
+      183 29 LoadParam0 [null]
+      184 181 Load32BitFieldU1 [func::Linearize.x7]
+      185 222 CallVirtual [func::Linearize.convert]
+      186 29 LoadParam0 [null]
+      187 181 Load32BitFieldU1 [func::Linearize.in]
+      188 29 LoadParam0 [null]
+      189 181 Load32BitFieldU1 [func::Linearize.x8]
+      190 97 FloatGt [null]
+      191 144 JumpZero [208]
+      192 29 LoadParam0 [null]
+      193 181 Load32BitFieldU1 [func::Linearize.in]
+      194 29 LoadParam0 [null]
+      195 181 Load32BitFieldU1 [func::Linearize.x9]
+      196 100 FloatLtEq [null]
+      197 144 JumpZero [208]
+      198 29 LoadParam0 [null]
+      199 29 LoadParam0 [null]
+      200 181 Load32BitFieldU1 [func::Linearize.y9]
+      201 29 LoadParam0 [null]
+      202 181 Load32BitFieldU1 [func::Linearize.y8]
+      203 29 LoadParam0 [null]
+      204 181 Load32BitFieldU1 [func::Linearize.x9]
+      205 29 LoadParam0 [null]
+      206 181 Load32BitFieldU1 [func::Linearize.x8]
+      207 222 CallVirtual [func::Linearize.convert]
+      208 142 Jump [413]
+      209 29 LoadParam0 [null]
+      210 181 Load32BitFieldU1 [func::Linearize.x1]
+      211 29 LoadParam0 [null]
+      212 181 Load32BitFieldU1 [func::Linearize.x0]
+      213 99 FloatLt [null]
+      214 144 JumpZero [413]
+      215 29 LoadParam0 [null]
+      216 181 Load32BitFieldU1 [func::Linearize.in]
+      217 29 LoadParam0 [null]
+      218 181 Load32BitFieldU1 [func::Linearize.x9]
+      219 97 FloatGt [null]
+      220 144 JumpZero [237]
+      221 29 LoadParam0 [null]
+      222 181 Load32BitFieldU1 [func::Linearize.in]
+      223 29 LoadParam0 [null]
+      224 181 Load32BitFieldU1 [func::Linearize.x8]
+      225 100 FloatLtEq [null]
+      226 144 JumpZero [237]
+      227 29 LoadParam0 [null]
+      228 29 LoadParam0 [null]
+      229 181 Load32BitFieldU1 [func::Linearize.y9]
+      230 29 LoadParam0 [null]
+      231 181 Load32BitFieldU1 [func::Linearize.y8]
+      232 29 LoadParam0 [null]
+      233 181 Load32BitFieldU1 [func::Linearize.x9]
+      234 29 LoadParam0 [null]
+      235 181 Load32BitFieldU1 [func::Linearize.x8]
+      236 222 CallVirtual [func::Linearize.convert]
+      237 29 LoadParam0 [null]
+      238 181 Load32BitFieldU1 [func::Linearize.in]
+      239 29 LoadParam0 [null]
+      240 181 Load32BitFieldU1 [func::Linearize.x8]
+      241 97 FloatGt [null]
+      242 144 JumpZero [259]
+      243 29 LoadParam0 [null]
+      244 181 Load32BitFieldU1 [func::Linearize.in]
+      245 29 LoadParam0 [null]
+      246 181 Load32BitFieldU1 [func::Linearize.x7]
+      247 100 FloatLtEq [null]
+      248 144 JumpZero [259]
+      249 29 LoadParam0 [null]
+      250 29 LoadParam0 [null]
+      251 181 Load32BitFieldU1 [func::Linearize.y8]
+      252 29 LoadParam0 [null]
+      253 181 Load32BitFieldU1 [func::Linearize.y7]
+      254 29 LoadParam0 [null]
+      255 181 Load32BitFieldU1 [func::Linearize.x8]
+      256 29 LoadParam0 [null]
+      257 181 Load32BitFieldU1 [func::Linearize.x7]
+      258 222 CallVirtual [func::Linearize.convert]
+      259 29 LoadParam0 [null]
+      260 181 Load32BitFieldU1 [func::Linearize.in]
+      261 29 LoadParam0 [null]
+      262 181 Load32BitFieldU1 [func::Linearize.x7]
+      263 97 FloatGt [null]
+      264 144 JumpZero [281]
+      265 29 LoadParam0 [null]
+      266 181 Load32BitFieldU1 [func::Linearize.in]
+      267 29 LoadParam0 [null]
+      268 181 Load32BitFieldU1 [func::Linearize.x6]
+      269 100 FloatLtEq [null]
+      270 144 JumpZero [281]
+      271 29 LoadParam0 [null]
+      272 29 LoadParam0 [null]
+      273 181 Load32BitFieldU1 [func::Linearize.y7]
+      274 29 LoadParam0 [null]
+      275 181 Load32BitFieldU1 [func::Linearize.y6]
+      276 29 LoadParam0 [null]
+      277 181 Load32BitFieldU1 [func::Linearize.x7]
+      278 29 LoadParam0 [null]
+      279 181 Load32BitFieldU1 [func::Linearize.x6]
+      280 222 CallVirtual [func::Linearize.convert]
+      281 29 LoadParam0 [null]
+      282 181 Load32BitFieldU1 [func::Linearize.in]
+      283 29 LoadParam0 [null]
+      284 181 Load32BitFieldU1 [func::Linearize.x6]
+      285 97 FloatGt [null]
+      286 144 JumpZero [303]
+      287 29 LoadParam0 [null]
+      288 181 Load32BitFieldU1 [func::Linearize.in]
+      289 29 LoadParam0 [null]
+      290 181 Load32BitFieldU1 [func::Linearize.x5]
+      291 100 FloatLtEq [null]
+      292 144 JumpZero [303]
+      293 29 LoadParam0 [null]
+      294 29 LoadParam0 [null]
+      295 181 Load32BitFieldU1 [func::Linearize.y6]
+      296 29 LoadParam0 [null]
+      297 181 Load32BitFieldU1 [func::Linearize.y4]
+      298 29 LoadParam0 [null]
+      299 181 Load32BitFieldU1 [func::Linearize.x6]
+      300 29 LoadParam0 [null]
+      301 181 Load32BitFieldU1 [func::Linearize.x5]
+      302 222 CallVirtual [func::Linearize.convert]
+      303 29 LoadParam0 [null]
+      304 181 Load32BitFieldU1 [func::Linearize.in]
+      305 29 LoadParam0 [null]
+      306 181 Load32BitFieldU1 [func::Linearize.x5]
+      307 97 FloatGt [null]
+      308 144 JumpZero [325]
+      309 29 LoadParam0 [null]
+      310 181 Load32BitFieldU1 [func::Linearize.in]
+      311 29 LoadParam0 [null]
+      312 181 Load32BitFieldU1 [func::Linearize.x4]
+      313 100 FloatLtEq [null]
+      314 144 JumpZero [325]
+      315 29 LoadParam0 [null]
+      316 29 LoadParam0 [null]
+      317 181 Load32BitFieldU1 [func::Linearize.y5]
+      318 29 LoadParam0 [null]
+      319 181 Load32BitFieldU1 [func::Linearize.y4]
+      320 29 LoadParam0 [null]
+      321 181 Load32BitFieldU1 [func::Linearize.x5]
+      322 29 LoadParam0 [null]
+      323 181 Load32BitFieldU1 [func::Linearize.x4]
+      324 222 CallVirtual [func::Linearize.convert]
+      325 29 LoadParam0 [null]
+      326 181 Load32BitFieldU1 [func::Linearize.in]
+      327 29 LoadParam0 [null]
+      328 181 Load32BitFieldU1 [func::Linearize.x4]
+      329 97 FloatGt [null]
+      330 144 JumpZero [347]
+      331 29 LoadParam0 [null]
+      332 181 Load32BitFieldU1 [func::Linearize.in]
+      333 29 LoadParam0 [null]
+      334 181 Load32BitFieldU1 [func::Linearize.x3]
+      335 100 FloatLtEq [null]
+      336 144 JumpZero [347]
+      337 29 LoadParam0 [null]
+      338 29 LoadParam0 [null]
+      339 181 Load32BitFieldU1 [func::Linearize.y4]
+      340 29 LoadParam0 [null]
+      341 181 Load32BitFieldU1 [func::Linearize.y3]
+      342 29 LoadParam0 [null]
+      343 181 Load32BitFieldU1 [func::Linearize.x4]
+      344 29 LoadParam0 [null]
+      345 181 Load32BitFieldU1 [func::Linearize.x3]
+      346 222 CallVirtual [func::Linearize.convert]
+      347 29 LoadParam0 [null]
+      348 181 Load32BitFieldU1 [func::Linearize.in]
+      349 29 LoadParam0 [null]
+      350 181 Load32BitFieldU1 [func::Linearize.x3]
+      351 97 FloatGt [null]
+      352 144 JumpZero [369]
+      353 29 LoadParam0 [null]
+      354 181 Load32BitFieldU1 [func::Linearize.in]
+      355 29 LoadParam0 [null]
+      356 181 Load32BitFieldU1 [func::Linearize.x2]
+      357 100 FloatLtEq [null]
+      358 144 JumpZero [369]
+      359 29 LoadParam0 [null]
+      360 29 LoadParam0 [null]
+      361 181 Load32BitFieldU1 [func::Linearize.y3]
+      362 29 LoadParam0 [null]
+      363 181 Load32BitFieldU1 [func::Linearize.y2]
+      364 29 LoadParam0 [null]
+      365 181 Load32BitFieldU1 [func::Linearize.x3]
+      366 29 LoadParam0 [null]
+      367 181 Load32BitFieldU1 [func::Linearize.x2]
+      368 222 CallVirtual [func::Linearize.convert]
+      369 29 LoadParam0 [null]
+      370 181 Load32BitFieldU1 [func::Linearize.in]
+      371 29 LoadParam0 [null]
+      372 181 Load32BitFieldU1 [func::Linearize.x2]
+      373 97 FloatGt [null]
+      374 144 JumpZero [391]
+      375 29 LoadParam0 [null]
+      376 181 Load32BitFieldU1 [func::Linearize.in]
+      377 29 LoadParam0 [null]
+      378 181 Load32BitFieldU1 [func::Linearize.x1]
+      379 100 FloatLtEq [null]
+      380 144 JumpZero [391]
+      381 29 LoadParam0 [null]
+      382 29 LoadParam0 [null]
+      383 181 Load32BitFieldU1 [func::Linearize.y2]
+      384 29 LoadParam0 [null]
+      385 181 Load32BitFieldU1 [func::Linearize.y1]
+      386 29 LoadParam0 [null]
+      387 181 Load32BitFieldU1 [func::Linearize.x2]
+      388 29 LoadParam0 [null]
+      389 181 Load32BitFieldU1 [func::Linearize.x1]
+      390 222 CallVirtual [func::Linearize.convert]
+      391 29 LoadParam0 [null]
+      392 181 Load32BitFieldU1 [func::Linearize.in]
+      393 29 LoadParam0 [null]
+      394 181 Load32BitFieldU1 [func::Linearize.x1]
+      395 97 FloatGt [null]
+      396 144 JumpZero [413]
+      397 29 LoadParam0 [null]
+      398 181 Load32BitFieldU1 [func::Linearize.in]
+      399 29 LoadParam0 [null]
+      400 181 Load32BitFieldU1 [func::Linearize.x0]
+      401 100 FloatLtEq [null]
+      402 144 JumpZero [413]
+      403 29 LoadParam0 [null]
+      404 29 LoadParam0 [null]
+      405 181 Load32BitFieldU1 [func::Linearize.y1]
+      406 29 LoadParam0 [null]
+      407 181 Load32BitFieldU1 [func::Linearize.y0]
+      408 29 LoadParam0 [null]
+      409 181 Load32BitFieldU1 [func::Linearize.x1]
+      410 29 LoadParam0 [null]
+      411 181 Load32BitFieldU1 [func::Linearize.x0]
+      412 222 CallVirtual [func::Linearize.convert]
+      413 29 LoadParam0 [null]
+      414 27 LoadSlot [func::Linearize.out]
+      415 29 LoadParam0 [null]
+      416 181 Load32BitFieldU1 [func::Linearize.tmp]
+      417 221 Call [sys::Component.setFloat]
+      418 226 ReturnVoid [null]
+  method func::Linearize.convert name=convert flags=8448 rtFlags=1 id=-1
+    ret=void params=(float,float,float,float) nativeId=null maxLocals=2
+    code=23
+      0 30 LoadParam1 [null]
+      1 31 LoadParam2 [null]
+      2 104 FloatSub [null]
+      3 32 LoadParam3 [null]
+      4 33 LoadParam [4]
+      5 104 FloatSub [null]
+      6 102 FloatDiv [null]
+      7 47 StoreLocal0 [null]
+      8 31 LoadParam2 [null]
+      9 37 LoadLocal0 [null]
+      10 33 LoadParam [4]
+      11 101 FloatMul [null]
+      12 104 FloatSub [null]
+      13 48 StoreLocal1 [null]
+      14 29 LoadParam0 [null]
+      15 37 LoadLocal0 [null]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [func::Linearize.in]
+      18 101 FloatMul [null]
+      19 38 LoadLocal1 [null]
+      20 103 FloatAdd [null]
+      21 185 Store32BitFieldU1 [func::Linearize.tmp]
+      22 226 ReturnVoid [null]
+  field func::Linearize.tmp name=tmp flags=256 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Linearize._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Linearize]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Linearize]
+      5 226 ReturnVoid [null]
+entry test/LinearizeTest.ir
+type func::LinearizeTest name=LinearizeTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=13 byName=13
+  field func::LinearizeTest.l name=l flags=4368 rtFlags=0 id=-1
+    type=func::Linearize arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LinearizeTest.NUM_FUNCS name=NUM_FUNCS flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=5 loc=func-821b7396-1.2.29.kit|test/LinearizeTest.ir:7:39
+    ctorLengthArg=null
+  field func::LinearizeTest.PARAM_VALUE name=PARAM_VALUE flags=4364 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=5 type=float code=3.1415F loc=func-821b7396-1.2.29.kit|test/LinearizeTest.ir:9:43
+    ctorLengthArg=null
+  field func::LinearizeTest.x name=x flags=4368 rtFlags=0 id=-1
+    type=float[10] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::LinearizeTest.y name=y flags=4368 rtFlags=0 id=-1
+    type=float[10] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::LinearizeTest.multifunc name=multifunc flags=4352 rtFlags=1 id=-1
+    ret=float params=(int,float,float) nativeId=null maxLocals=0
+    code=27
+      0 29 LoadParam0 [null]
+      1 235 Switch [4,6,10,14,18]
+      2 12 LoadF0 [null]
+      3 227 ReturnPop [null]
+      4 30 LoadParam1 [null]
+      5 227 ReturnPop [null]
+      6 30 LoadParam1 [null]
+      7 31 LoadParam2 [null]
+      8 103 FloatAdd [null]
+      9 227 ReturnPop [null]
+      10 30 LoadParam1 [null]
+      11 31 LoadParam2 [null]
+      12 104 FloatSub [null]
+      13 227 ReturnPop [null]
+      14 30 LoadParam1 [null]
+      15 31 LoadParam2 [null]
+      16 101 FloatMul [null]
+      17 227 ReturnPop [null]
+      18 30 LoadParam1 [null]
+      19 31 LoadParam2 [null]
+      20 101 FloatMul [null]
+      21 31 LoadParam2 [null]
+      22 101 FloatMul [null]
+      23 31 LoadParam2 [null]
+      24 101 FloatMul [null]
+      25 227 ReturnPop [null]
+      26 142 Jump [2]
+  method func::LinearizeTest.initTable name=initTable flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,float) nativeId=null maxLocals=2
+    code=155
+      0 21 LoadFloat [-3.0F]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 38 LoadLocal1 [null]
+      5 8 LoadIntU1 [10]
+      6 153 JumpIntGtEq [28]
+      7 218 LoadDataInlineFieldU1 [func::LinearizeTest.x]
+      8 38 LoadLocal1 [null]
+      9 37 LoadLocal0 [null]
+      10 188 Store32BitArray [null]
+      11 218 LoadDataInlineFieldU1 [func::LinearizeTest.y]
+      12 38 LoadLocal1 [null]
+      13 29 LoadParam0 [null]
+      14 30 LoadParam1 [null]
+      15 218 LoadDataInlineFieldU1 [func::LinearizeTest.x]
+      16 38 LoadLocal1 [null]
+      17 184 Load32BitArray [null]
+      18 221 Call [func::LinearizeTest.multifunc]
+      19 188 Store32BitArray [null]
+      20 37 LoadLocal0 [null]
+      21 13 LoadF1 [null]
+      22 103 FloatAdd [null]
+      23 47 StoreLocal0 [null]
+      24 38 LoadLocal1 [null]
+      25 75 IntInc [null]
+      26 48 StoreLocal1 [null]
+      27 142 Jump [4]
+      28 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      29 27 LoadSlot [func::Linearize.x0]
+      30 21 LoadFloat [-3.0F]
+      31 221 Call [sys::Component.setFloat]
+      32 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      33 27 LoadSlot [func::Linearize.x1]
+      34 21 LoadFloat [-2.0F]
+      35 221 Call [sys::Component.setFloat]
+      36 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      37 27 LoadSlot [func::Linearize.x2]
+      38 1 LoadIM1 [null]
+      39 117 IntToFloat [null]
+      40 221 Call [sys::Component.setFloat]
+      41 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      42 27 LoadSlot [func::Linearize.x3]
+      43 12 LoadF0 [null]
+      44 221 Call [sys::Component.setFloat]
+      45 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      46 27 LoadSlot [func::Linearize.x4]
+      47 13 LoadF1 [null]
+      48 221 Call [sys::Component.setFloat]
+      49 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      50 27 LoadSlot [func::Linearize.x5]
+      51 4 LoadI2 [null]
+      52 117 IntToFloat [null]
+      53 221 Call [sys::Component.setFloat]
+      54 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      55 27 LoadSlot [func::Linearize.x6]
+      56 5 LoadI3 [null]
+      57 117 IntToFloat [null]
+      58 221 Call [sys::Component.setFloat]
+      59 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      60 27 LoadSlot [func::Linearize.x7]
+      61 6 LoadI4 [null]
+      62 117 IntToFloat [null]
+      63 221 Call [sys::Component.setFloat]
+      64 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      65 27 LoadSlot [func::Linearize.x8]
+      66 7 LoadI5 [null]
+      67 117 IntToFloat [null]
+      68 221 Call [sys::Component.setFloat]
+      69 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      70 27 LoadSlot [func::Linearize.x9]
+      71 8 LoadIntU1 [6]
+      72 117 IntToFloat [null]
+      73 221 Call [sys::Component.setFloat]
+      74 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      75 27 LoadSlot [func::Linearize.y0]
+      76 29 LoadParam0 [null]
+      77 30 LoadParam1 [null]
+      78 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      79 181 Load32BitFieldU1 [func::Linearize.x0]
+      80 221 Call [func::LinearizeTest.multifunc]
+      81 221 Call [sys::Component.setFloat]
+      82 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      83 27 LoadSlot [func::Linearize.y1]
+      84 29 LoadParam0 [null]
+      85 30 LoadParam1 [null]
+      86 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      87 181 Load32BitFieldU1 [func::Linearize.x1]
+      88 221 Call [func::LinearizeTest.multifunc]
+      89 221 Call [sys::Component.setFloat]
+      90 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      91 27 LoadSlot [func::Linearize.y2]
+      92 29 LoadParam0 [null]
+      93 30 LoadParam1 [null]
+      94 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      95 181 Load32BitFieldU1 [func::Linearize.x2]
+      96 221 Call [func::LinearizeTest.multifunc]
+      97 221 Call [sys::Component.setFloat]
+      98 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      99 27 LoadSlot [func::Linearize.y3]
+      100 29 LoadParam0 [null]
+      101 30 LoadParam1 [null]
+      102 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      103 181 Load32BitFieldU1 [func::Linearize.x3]
+      104 221 Call [func::LinearizeTest.multifunc]
+      105 221 Call [sys::Component.setFloat]
+      106 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      107 27 LoadSlot [func::Linearize.y4]
+      108 29 LoadParam0 [null]
+      109 30 LoadParam1 [null]
+      110 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      111 181 Load32BitFieldU1 [func::Linearize.x4]
+      112 221 Call [func::LinearizeTest.multifunc]
+      113 221 Call [sys::Component.setFloat]
+      114 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      115 27 LoadSlot [func::Linearize.y5]
+      116 29 LoadParam0 [null]
+      117 30 LoadParam1 [null]
+      118 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      119 181 Load32BitFieldU1 [func::Linearize.x5]
+      120 221 Call [func::LinearizeTest.multifunc]
+      121 221 Call [sys::Component.setFloat]
+      122 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      123 27 LoadSlot [func::Linearize.y6]
+      124 29 LoadParam0 [null]
+      125 30 LoadParam1 [null]
+      126 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      127 181 Load32BitFieldU1 [func::Linearize.x6]
+      128 221 Call [func::LinearizeTest.multifunc]
+      129 221 Call [sys::Component.setFloat]
+      130 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      131 27 LoadSlot [func::Linearize.y7]
+      132 29 LoadParam0 [null]
+      133 30 LoadParam1 [null]
+      134 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      135 181 Load32BitFieldU1 [func::Linearize.x7]
+      136 221 Call [func::LinearizeTest.multifunc]
+      137 221 Call [sys::Component.setFloat]
+      138 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      139 27 LoadSlot [func::Linearize.y8]
+      140 29 LoadParam0 [null]
+      141 30 LoadParam1 [null]
+      142 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      143 181 Load32BitFieldU1 [func::Linearize.x8]
+      144 221 Call [func::LinearizeTest.multifunc]
+      145 221 Call [sys::Component.setFloat]
+      146 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      147 27 LoadSlot [func::Linearize.y9]
+      148 29 LoadParam0 [null]
+      149 30 LoadParam1 [null]
+      150 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      151 181 Load32BitFieldU1 [func::Linearize.x9]
+      152 221 Call [func::LinearizeTest.multifunc]
+      153 221 Call [sys::Component.setFloat]
+      154 226 ReturnVoid [null]
+  method func::LinearizeTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=27
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 28 LoadDefine [func::LinearizeTest.NUM_FUNCS]
+      4 153 JumpIntGtEq [26]
+      5 37 LoadLocal0 [null]
+      6 28 LoadDefine [func::LinearizeTest.PARAM_VALUE]
+      7 221 Call [func::LinearizeTest.initTable]
+      8 37 LoadLocal0 [null]
+      9 28 LoadDefine [func::LinearizeTest.PARAM_VALUE]
+      10 21 LoadFloat [-3.0F]
+      11 8 LoadIntU1 [6]
+      12 117 IntToFloat [null]
+      13 13 LoadF1 [null]
+      14 221 Call [func::LinearizeTest.checkValues]
+      15 37 LoadLocal0 [null]
+      16 28 LoadDefine [func::LinearizeTest.PARAM_VALUE]
+      17 21 LoadFloat [-2.9F]
+      18 8 LoadIntU1 [6]
+      19 117 IntToFloat [null]
+      20 21 LoadFloat [0.7F]
+      21 221 Call [func::LinearizeTest.checkValues]
+      22 37 LoadLocal0 [null]
+      23 75 IntInc [null]
+      24 47 StoreLocal0 [null]
+      25 142 Jump [2]
+      26 226 ReturnVoid [null]
+  method func::LinearizeTest.getPrevIdx name=getPrevIdx flags=4352 rtFlags=1 id=-1
+    ret=int params=(float) nativeId=null maxLocals=1
+    code=21
+      0 3 LoadI1 [null]
+      1 47 StoreLocal0 [null]
+      2 37 LoadLocal0 [null]
+      3 8 LoadIntU1 [10]
+      4 153 JumpIntGtEq [19]
+      5 218 LoadDataInlineFieldU1 [func::LinearizeTest.x]
+      6 37 LoadLocal0 [null]
+      7 184 Load32BitArray [null]
+      8 29 LoadParam0 [null]
+      9 97 FloatGt [null]
+      10 144 JumpZero [15]
+      11 37 LoadLocal0 [null]
+      12 3 LoadI1 [null]
+      13 67 IntSub [null]
+      14 227 ReturnPop [null]
+      15 37 LoadLocal0 [null]
+      16 75 IntInc [null]
+      17 47 StoreLocal0 [null]
+      18 142 Jump [2]
+      19 1 LoadIM1 [null]
+      20 227 ReturnPop [null]
+  method func::LinearizeTest.checkValues name=checkValues flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,float,float,float,float) nativeId=null maxLocals=9
+    code=83
+      0 31 LoadParam2 [null]
+      1 48 StoreLocal1 [null]
+      2 38 LoadLocal1 [null]
+      3 32 LoadParam3 [null]
+      4 99 FloatLt [null]
+      5 144 JumpZero [82]
+      6 38 LoadLocal1 [null]
+      7 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      8 181 Load32BitFieldU1 [func::Linearize.x0]
+      9 99 FloatLt [null]
+      10 143 JumpNonZero [16]
+      11 38 LoadLocal1 [null]
+      12 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      13 181 Load32BitFieldU1 [func::Linearize.x9]
+      14 97 FloatGt [null]
+      15 144 JumpZero [17]
+      16 142 Jump [77]
+      17 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      18 27 LoadSlot [func::Linearize.in]
+      19 38 LoadLocal1 [null]
+      20 221 Call [sys::Component.setFloat]
+      21 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      22 222 CallVirtual [func::Linearize.execute]
+      23 29 LoadParam0 [null]
+      24 30 LoadParam1 [null]
+      25 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      26 181 Load32BitFieldU1 [func::Linearize.in]
+      27 221 Call [func::LinearizeTest.multifunc]
+      28 47 StoreLocal0 [null]
+      29 38 LoadLocal1 [null]
+      30 221 Call [func::LinearizeTest.getPrevIdx]
+      31 49 StoreLocal2 [null]
+      32 218 LoadDataInlineFieldU1 [func::LinearizeTest.y]
+      33 39 LoadLocal2 [null]
+      34 184 Load32BitArray [null]
+      35 50 StoreLocal3 [null]
+      36 218 LoadDataInlineFieldU1 [func::LinearizeTest.y]
+      37 39 LoadLocal2 [null]
+      38 3 LoadI1 [null]
+      39 66 IntAdd [null]
+      40 184 Load32BitArray [null]
+      41 51 StoreLocal4 [null]
+      42 40 LoadLocal3 [null]
+      43 41 LoadLocal4 [null]
+      44 97 FloatGt [null]
+      45 144 JumpZero [52]
+      46 40 LoadLocal3 [null]
+      47 55 StoreLocal [8]
+      48 41 LoadLocal4 [null]
+      49 50 StoreLocal3 [null]
+      50 45 LoadLocal [8]
+      51 51 StoreLocal4 [null]
+      52 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      53 181 Load32BitFieldU1 [func::Linearize.out]
+      54 8 LoadIntU1 [6]
+      55 221 Call [func::LinearizeTest.round]
+      56 52 StoreLocal5 [null]
+      57 40 LoadLocal3 [null]
+      58 8 LoadIntU1 [6]
+      59 221 Call [func::LinearizeTest.round]
+      60 53 StoreLocal6 [null]
+      61 41 LoadLocal4 [null]
+      62 8 LoadIntU1 [6]
+      63 221 Call [func::LinearizeTest.round]
+      64 54 StoreLocal7 [null]
+      65 42 LoadLocal5 [null]
+      66 43 LoadLocal6 [null]
+      67 98 FloatGtEq [null]
+      68 144 JumpZero [75]
+      69 42 LoadLocal5 [null]
+      70 44 LoadLocal7 [null]
+      71 100 FloatLtEq [null]
+      72 144 JumpZero [75]
+      73 3 LoadI1 [null]
+      74 142 Jump [76]
+      75 2 LoadI0 [null]
+      76 234 Assert [151]
+      77 38 LoadLocal1 [null]
+      78 33 LoadParam [4]
+      79 103 FloatAdd [null]
+      80 48 StoreLocal1 [null]
+      81 142 Jump [2]
+      82 226 ReturnVoid [null]
+  method func::LinearizeTest.round name=round flags=4352 rtFlags=1 id=-1
+    ret=float params=(float,int) nativeId=null maxLocals=2
+    code=34
+      0 2 LoadI0 [null]
+      1 48 StoreLocal1 [null]
+      2 38 LoadLocal1 [null]
+      3 30 LoadParam1 [null]
+      4 153 JumpIntGtEq [14]
+      5 29 LoadParam0 [null]
+      6 8 LoadIntU1 [10]
+      7 117 IntToFloat [null]
+      8 101 FloatMul [null]
+      9 35 StoreParam [0]
+      10 38 LoadLocal1 [null]
+      11 75 IntInc [null]
+      12 48 StoreLocal1 [null]
+      13 142 Jump [2]
+      14 29 LoadParam0 [null]
+      15 123 FloatToInt [int]
+      16 117 IntToFloat [float]
+      17 47 StoreLocal0 [null]
+      18 2 LoadI0 [null]
+      19 48 StoreLocal1 [null]
+      20 38 LoadLocal1 [null]
+      21 30 LoadParam1 [null]
+      22 153 JumpIntGtEq [32]
+      23 37 LoadLocal0 [null]
+      24 8 LoadIntU1 [10]
+      25 117 IntToFloat [null]
+      26 102 FloatDiv [null]
+      27 47 StoreLocal0 [null]
+      28 38 LoadLocal1 [null]
+      29 75 IntInc [null]
+      30 48 StoreLocal1 [null]
+      31 142 Jump [20]
+      32 37 LoadLocal0 [null]
+      33 227 ReturnPop [null]
+  method func::LinearizeTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::LinearizeTest]
+      3 226 ReturnVoid [null]
+  method func::LinearizeTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::LinearizeTest.l]
+      1 221 Call [func::Linearize._iInit]
+      2 226 ReturnVoid [null]
+entry Ramp.ir
+type func::Ramp name=Ramp flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/sine.png"
+  slots=13 byName=13
+  field func::Ramp.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Ramp.min name=min flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Ramp.max name=max flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Ramp.period name=period flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "second"
+    @min sedona.Int 0
+    @config TRUE true
+    @precision sedona.Int 0
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Ramp.rampType name=rampType flags=1280 rtFlags=2 id=-1
+    @falseText sedona.Str "sawtooth"
+    @config TRUE true
+    @trueText sedona.Str "triangle"
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Ramp.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=15
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [func::Ramp.period]
+      3 21 LoadFloat [1.0E9F]
+      4 101 FloatMul [null]
+      5 124 FloatToLong [long]
+      6 194 Store64BitFieldU1 [func::Ramp.periodInNanos]
+      7 29 LoadParam0 [null]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [func::Ramp.max]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [func::Ramp.min]
+      12 104 FloatSub [null]
+      13 185 Store32BitFieldU1 [func::Ramp.range]
+      14 226 ReturnVoid [null]
+  method func::Ramp.changed name=changed flags=8576 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=30
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 30 LoadParam1 [null]
+      4 163 Load8BitFieldU1 [sys::Slot.id]
+      5 239 LoadSlotId [func::Ramp.period]
+      6 151 JumpIntNotEq [14]
+      7 29 LoadParam0 [null]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [func::Ramp.period]
+      10 21 LoadFloat [1.0E9F]
+      11 101 FloatMul [null]
+      12 124 FloatToLong [long]
+      13 194 Store64BitFieldU1 [func::Ramp.periodInNanos]
+      14 30 LoadParam1 [null]
+      15 163 Load8BitFieldU1 [sys::Slot.id]
+      16 239 LoadSlotId [func::Ramp.min]
+      17 150 JumpIntEq [22]
+      18 30 LoadParam1 [null]
+      19 163 Load8BitFieldU1 [sys::Slot.id]
+      20 239 LoadSlotId [func::Ramp.max]
+      21 151 JumpIntNotEq [29]
+      22 29 LoadParam0 [null]
+      23 29 LoadParam0 [null]
+      24 181 Load32BitFieldU1 [func::Ramp.max]
+      25 29 LoadParam0 [null]
+      26 181 Load32BitFieldU1 [func::Ramp.min]
+      27 104 FloatSub [null]
+      28 185 Store32BitFieldU1 [func::Ramp.range]
+      29 226 ReturnVoid [null]
+  method func::Ramp.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=5
+    code=53
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [func::Ramp.period]
+      2 12 LoadF0 [null]
+      3 95 FloatEq [null]
+      4 144 JumpZero [11]
+      5 29 LoadParam0 [null]
+      6 27 LoadSlot [func::Ramp.out]
+      7 29 LoadParam0 [null]
+      8 181 Load32BitFieldU1 [func::Ramp.min]
+      9 221 Call [sys::Component.setFloat]
+      10 226 ReturnVoid [null]
+      11 224 CallNativeWide [sys::Sys.ticks]
+      12 56 StoreLocalWide [0]
+      13 46 LoadLocalWide [0]
+      14 29 LoadParam0 [null]
+      15 190 Load64BitFieldU1 [func::Ramp.periodInNanos]
+      16 85 LongMod [null]
+      17 56 StoreLocalWide [2]
+      18 46 LoadLocalWide [2]
+      19 121 LongToFloat [float]
+      20 29 LoadParam0 [null]
+      21 190 Load64BitFieldU1 [func::Ramp.periodInNanos]
+      22 121 LongToFloat [float]
+      23 102 FloatDiv [null]
+      24 51 StoreLocal4 [null]
+      25 29 LoadParam0 [null]
+      26 163 Load8BitFieldU1 [func::Ramp.rampType]
+      27 28 LoadDefine [func::Ramp.TRIANGLE]
+      28 151 JumpIntNotEq [42]
+      29 41 LoadLocal4 [null]
+      30 21 LoadFloat [0.5F]
+      31 97 FloatGt [null]
+      32 144 JumpZero [37]
+      33 13 LoadF1 [null]
+      34 41 LoadLocal4 [null]
+      35 104 FloatSub [null]
+      36 51 StoreLocal4 [null]
+      37 41 LoadLocal4 [null]
+      38 4 LoadI2 [null]
+      39 117 IntToFloat [null]
+      40 101 FloatMul [null]
+      41 51 StoreLocal4 [null]
+      42 29 LoadParam0 [null]
+      43 27 LoadSlot [func::Ramp.out]
+      44 41 LoadLocal4 [null]
+      45 29 LoadParam0 [null]
+      46 181 Load32BitFieldU1 [func::Ramp.range]
+      47 101 FloatMul [null]
+      48 29 LoadParam0 [null]
+      49 181 Load32BitFieldU1 [func::Ramp.min]
+      50 103 FloatAdd [null]
+      51 221 Call [sys::Component.setFloat]
+      52 226 ReturnVoid [null]
+  field func::Ramp.TRIANGLE name=TRIANGLE flags=4364 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=Literal id=1 type=bool code=true loc=func-821b7396-1.2.29.kit|Ramp.ir:136:39
+    ctorLengthArg=null
+  field func::Ramp.SAWTOOTH name=SAWTOOTH flags=4364 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=Literal id=2 type=bool code=false loc=func-821b7396-1.2.29.kit|Ramp.ir:138:39
+    ctorLengthArg=null
+  field func::Ramp.range name=range flags=256 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::Ramp.periodInNanos name=periodInNanos flags=256 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::Ramp._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=20
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::Ramp]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::Ramp]
+      5 29 LoadParam0 [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [func::Ramp.min]
+      8 29 LoadParam0 [null]
+      9 8 LoadIntU1 [100]
+      10 117 IntToFloat [null]
+      11 185 Store32BitFieldU1 [func::Ramp.max]
+      12 29 LoadParam0 [null]
+      13 8 LoadIntU1 [10]
+      14 117 IntToFloat [null]
+      15 185 Store32BitFieldU1 [func::Ramp.period]
+      16 29 LoadParam0 [null]
+      17 28 LoadDefine [func::Ramp.TRIANGLE]
+      18 167 Store8BitFieldU1 [func::Ramp.rampType]
+      19 226 ReturnVoid [null]
+entry test/RampTest.ir
+type func::RampTest name=RampTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=12 byName=12
+  field func::RampTest.r name=r flags=4368 rtFlags=0 id=-1
+    type=func::Ramp arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::RampTest.ir name=ir flags=4368 rtFlags=0 id=-1
+    type=func::IRamp arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::RampTest.MAXTESTPTS name=MAXTESTPTS flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=100 loc=func-821b7396-1.2.29.kit|test/RampTest.ir:9:40
+    ctorLengthArg=null
+  field func::RampTest.signal name=signal flags=4368 rtFlags=0 id=-1
+    type=float[func::RampTest.MAXTESTPTS] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::RampTest.tsig name=tsig flags=4368 rtFlags=0 id=-1
+    type=long[func::RampTest.MAXTESTPTS] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::RampTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=110
+      0 21 LoadFloat [0.05F]
+      1 47 StoreLocal0 [null]
+      2 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      3 27 LoadSlot [func::Ramp.min]
+      4 8 LoadIntU1 [12]
+      5 117 IntToFloat [null]
+      6 221 Call [sys::Component.setFloat]
+      7 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      8 27 LoadSlot [func::Ramp.max]
+      9 8 LoadIntU1 [24]
+      10 117 IntToFloat [null]
+      11 221 Call [sys::Component.setFloat]
+      12 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      13 27 LoadSlot [func::Ramp.period]
+      14 13 LoadF1 [null]
+      15 221 Call [sys::Component.setFloat]
+      16 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      17 27 LoadSlot [func::Ramp.rampType]
+      18 28 LoadDefine [func::Ramp.TRIANGLE]
+      19 221 Call [sys::Component.setBool]
+      20 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      21 28 LoadDefine [func::RampTest.MAXTESTPTS]
+      22 37 LoadLocal0 [null]
+      23 221 Call [func::RampTest.analyze]
+      24 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      25 27 LoadSlot [func::Ramp.rampType]
+      26 28 LoadDefine [func::Ramp.SAWTOOTH]
+      27 221 Call [sys::Component.setBool]
+      28 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      29 28 LoadDefine [func::RampTest.MAXTESTPTS]
+      30 37 LoadLocal0 [null]
+      31 221 Call [func::RampTest.analyze]
+      32 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      33 27 LoadSlot [func::Ramp.min]
+      34 8 LoadIntU1 [12]
+      35 117 IntToFloat [null]
+      36 221 Call [sys::Component.setFloat]
+      37 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      38 27 LoadSlot [func::Ramp.max]
+      39 8 LoadIntU1 [24]
+      40 117 IntToFloat [null]
+      41 221 Call [sys::Component.setFloat]
+      42 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      43 27 LoadSlot [func::Ramp.period]
+      44 4 LoadI2 [null]
+      45 117 IntToFloat [null]
+      46 221 Call [sys::Component.setFloat]
+      47 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      48 27 LoadSlot [func::Ramp.rampType]
+      49 28 LoadDefine [func::Ramp.TRIANGLE]
+      50 221 Call [sys::Component.setBool]
+      51 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      52 28 LoadDefine [func::RampTest.MAXTESTPTS]
+      53 37 LoadLocal0 [null]
+      54 221 Call [func::RampTest.analyze]
+      55 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      56 27 LoadSlot [func::Ramp.rampType]
+      57 28 LoadDefine [func::Ramp.SAWTOOTH]
+      58 221 Call [sys::Component.setBool]
+      59 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      60 28 LoadDefine [func::RampTest.MAXTESTPTS]
+      61 37 LoadLocal0 [null]
+      62 221 Call [func::RampTest.analyze]
+      63 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      64 27 LoadSlot [func::IRamp.min]
+      65 8 LoadIntU1 [12]
+      66 221 Call [sys::Component.setInt]
+      67 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      68 27 LoadSlot [func::IRamp.max]
+      69 8 LoadIntU1 [24]
+      70 221 Call [sys::Component.setInt]
+      71 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      72 27 LoadSlot [func::IRamp.delta]
+      73 4 LoadI2 [null]
+      74 221 Call [sys::Component.setInt]
+      75 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      76 27 LoadSlot [func::IRamp.secs]
+      77 11 LoadL1 [null]
+      78 221 Call [sys::Component.setLong]
+      79 8 LoadIntU1 [14]
+      80 22 LoadLong [500000000L]
+      81 221 Call [func::RampTest.IwaveChk]
+      82 8 LoadIntU1 [14]
+      83 22 LoadLong [1000000000L]
+      84 221 Call [func::RampTest.IwaveChk]
+      85 8 LoadIntU1 [16]
+      86 22 LoadLong [1500000000L]
+      87 221 Call [func::RampTest.IwaveChk]
+      88 8 LoadIntU1 [18]
+      89 22 LoadLong [2500000000L]
+      90 221 Call [func::RampTest.IwaveChk]
+      91 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      92 27 LoadSlot [func::IRamp.delta]
+      93 5 LoadI3 [null]
+      94 221 Call [sys::Component.setInt]
+      95 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      96 27 LoadSlot [func::IRamp.secs]
+      97 4 LoadI2 [null]
+      98 118 IntToLong [null]
+      99 221 Call [sys::Component.setLong]
+      100 8 LoadIntU1 [15]
+      101 22 LoadLong [500000000L]
+      102 221 Call [func::RampTest.IwaveChk]
+      103 8 LoadIntU1 [15]
+      104 22 LoadLong [2000000000L]
+      105 221 Call [func::RampTest.IwaveChk]
+      106 8 LoadIntU1 [18]
+      107 22 LoadLong [2500000000L]
+      108 221 Call [func::RampTest.IwaveChk]
+      109 226 ReturnVoid [null]
+  method func::RampTest.analyze name=analyze flags=4352 rtFlags=1 id=-1
+    ret=void params=(func::Ramp,int,float) nativeId=null maxLocals=7
+    code=156
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::Ramp.rampType]
+      2 28 LoadDefine [func::Ramp.SAWTOOTH]
+      3 151 JumpIntNotEq [6]
+      4 24 LoadStr ["SAWTOOTH"]
+      5 142 Jump [7]
+      6 24 LoadStr ["TRIANGLE"]
+      7 47 StoreLocal0 [null]
+      8 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      9 24 LoadStr ["  "]
+      10 221 Call [sys::OutStream.print]
+      11 37 LoadLocal0 [null]
+      12 221 Call [sys::OutStream.print]
+      13 24 LoadStr [", "]
+      14 221 Call [sys::OutStream.print]
+      15 29 LoadParam0 [null]
+      16 181 Load32BitFieldU1 [func::Ramp.period]
+      17 221 Call [sys::OutStream.printFloat]
+      18 24 LoadStr [" sec test\n"]
+      19 221 Call [sys::OutStream.print]
+      20 133 Pop [null]
+      21 30 LoadParam1 [null]
+      22 28 LoadDefine [func::RampTest.MAXTESTPTS]
+      23 62 IntLtEq [null]
+      24 234 Assert [76]
+      25 29 LoadParam0 [null]
+      26 181 Load32BitFieldU1 [func::Ramp.max]
+      27 29 LoadParam0 [null]
+      28 181 Load32BitFieldU1 [func::Ramp.min]
+      29 104 FloatSub [null]
+      30 31 LoadParam2 [null]
+      31 101 FloatMul [null]
+      32 48 StoreLocal1 [null]
+      33 29 LoadParam0 [null]
+      34 181 Load32BitFieldU1 [func::Ramp.period]
+      35 124 FloatToLong [long]
+      36 22 LoadLong [1000000000L]
+      37 83 LongMul [null]
+      38 30 LoadParam1 [null]
+      39 118 IntToLong [long]
+      40 84 LongDiv [null]
+      41 56 StoreLocalWide [2]
+      42 2 LoadI0 [null]
+      43 51 StoreLocal4 [null]
+      44 41 LoadLocal4 [null]
+      45 30 LoadParam1 [null]
+      46 153 JumpIntGtEq [64]
+      47 46 LoadLocalWide [2]
+      48 225 CallNativeVoid [sys::Sys.sleep]
+      49 29 LoadParam0 [null]
+      50 222 CallVirtual [func::Ramp.execute]
+      51 218 LoadDataInlineFieldU1 [func::RampTest.signal]
+      52 41 LoadLocal4 [null]
+      53 29 LoadParam0 [null]
+      54 181 Load32BitFieldU1 [func::Ramp.out]
+      55 188 Store32BitArray [null]
+      56 218 LoadDataInlineFieldU1 [func::RampTest.tsig]
+      57 41 LoadLocal4 [null]
+      58 224 CallNativeWide [sys::Sys.ticks]
+      59 197 Store64BitArray [null]
+      60 41 LoadLocal4 [null]
+      61 75 IntInc [null]
+      62 51 StoreLocal4 [null]
+      63 142 Jump [44]
+      64 2 LoadI0 [null]
+      65 51 StoreLocal4 [null]
+      66 41 LoadLocal4 [null]
+      67 30 LoadParam1 [null]
+      68 153 JumpIntGtEq [155]
+      69 29 LoadParam0 [null]
+      70 218 LoadDataInlineFieldU1 [func::RampTest.tsig]
+      71 41 LoadLocal4 [null]
+      72 193 Load64BitArray [null]
+      73 221 Call [func::RampTest.calcValue]
+      74 52 StoreLocal5 [null]
+      75 29 LoadParam0 [null]
+      76 163 Load8BitFieldU1 [func::Ramp.rampType]
+      77 28 LoadDefine [func::Ramp.SAWTOOTH]
+      78 151 JumpIntNotEq [120]
+      79 218 LoadDataInlineFieldU1 [func::RampTest.signal]
+      80 41 LoadLocal4 [null]
+      81 184 Load32BitArray [null]
+      82 29 LoadParam0 [null]
+      83 181 Load32BitFieldU1 [func::Ramp.max]
+      84 38 LoadLocal1 [null]
+      85 4 LoadI2 [null]
+      86 117 IntToFloat [null]
+      87 102 FloatDiv [null]
+      88 221 Call [func::RampTest.approx]
+      89 144 JumpZero [120]
+      90 42 LoadLocal5 [null]
+      91 29 LoadParam0 [null]
+      92 181 Load32BitFieldU1 [func::Ramp.min]
+      93 38 LoadLocal1 [null]
+      94 4 LoadI2 [null]
+      95 117 IntToFloat [null]
+      96 102 FloatDiv [null]
+      97 221 Call [func::RampTest.approx]
+      98 144 JumpZero [120]
+      99 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      100 24 LoadStr ["    Allowing: "]
+      101 221 Call [sys::OutStream.print]
+      102 218 LoadDataInlineFieldU1 [func::RampTest.signal]
+      103 41 LoadLocal4 [null]
+      104 184 Load32BitArray [null]
+      105 221 Call [sys::OutStream.printFloat]
+      106 24 LoadStr [" != "]
+      107 221 Call [sys::OutStream.print]
+      108 42 LoadLocal5 [null]
+      109 221 Call [sys::OutStream.printFloat]
+      110 24 LoadStr ["   t="]
+      111 221 Call [sys::OutStream.print]
+      112 218 LoadDataInlineFieldU1 [func::RampTest.tsig]
+      113 41 LoadLocal4 [null]
+      114 193 Load64BitArray [null]
+      115 221 Call [sys::OutStream.printLong]
+      116 24 LoadStr ["\n"]
+      117 221 Call [sys::OutStream.print]
+      118 133 Pop [null]
+      119 142 Jump [151]
+      120 218 LoadDataInlineFieldU1 [func::RampTest.signal]
+      121 41 LoadLocal4 [null]
+      122 184 Load32BitArray [null]
+      123 42 LoadLocal5 [null]
+      124 38 LoadLocal1 [null]
+      125 221 Call [func::RampTest.approx]
+      126 53 StoreLocal6 [null]
+      127 43 LoadLocal6 [null]
+      128 143 JumpNonZero [149]
+      129 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      130 24 LoadStr ["    Failed: "]
+      131 221 Call [sys::OutStream.print]
+      132 218 LoadDataInlineFieldU1 [func::RampTest.signal]
+      133 41 LoadLocal4 [null]
+      134 184 Load32BitArray [null]
+      135 221 Call [sys::OutStream.printFloat]
+      136 24 LoadStr [" != "]
+      137 221 Call [sys::OutStream.print]
+      138 42 LoadLocal5 [null]
+      139 221 Call [sys::OutStream.printFloat]
+      140 24 LoadStr ["   t="]
+      141 221 Call [sys::OutStream.print]
+      142 218 LoadDataInlineFieldU1 [func::RampTest.tsig]
+      143 41 LoadLocal4 [null]
+      144 193 Load64BitArray [null]
+      145 221 Call [sys::OutStream.printLong]
+      146 24 LoadStr ["\n"]
+      147 221 Call [sys::OutStream.print]
+      148 133 Pop [null]
+      149 43 LoadLocal6 [null]
+      150 234 Assert [112]
+      151 41 LoadLocal4 [null]
+      152 75 IntInc [null]
+      153 51 StoreLocal4 [null]
+      154 142 Jump [66]
+      155 226 ReturnVoid [null]
+  method func::RampTest.calcValue name=calcValue flags=4352 rtFlags=1 id=-1
+    ret=float params=(func::Ramp,long) nativeId=null maxLocals=6
+    code=46
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [func::Ramp.max]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::Ramp.min]
+      4 104 FloatSub [null]
+      5 47 StoreLocal0 [null]
+      6 29 LoadParam0 [null]
+      7 181 Load32BitFieldU1 [func::Ramp.period]
+      8 124 FloatToLong [long]
+      9 22 LoadLong [1000000000L]
+      10 83 LongMul [null]
+      11 56 StoreLocalWide [1]
+      12 34 LoadParamWide [1]
+      13 46 LoadLocalWide [1]
+      14 85 LongMod [null]
+      15 56 StoreLocalWide [3]
+      16 46 LoadLocalWide [3]
+      17 121 LongToFloat [float]
+      18 46 LoadLocalWide [1]
+      19 121 LongToFloat [float]
+      20 102 FloatDiv [null]
+      21 52 StoreLocal5 [null]
+      22 29 LoadParam0 [null]
+      23 163 Load8BitFieldU1 [func::Ramp.rampType]
+      24 28 LoadDefine [func::Ramp.TRIANGLE]
+      25 151 JumpIntNotEq [39]
+      26 42 LoadLocal5 [null]
+      27 21 LoadFloat [0.5F]
+      28 97 FloatGt [null]
+      29 144 JumpZero [34]
+      30 13 LoadF1 [null]
+      31 42 LoadLocal5 [null]
+      32 104 FloatSub [null]
+      33 52 StoreLocal5 [null]
+      34 42 LoadLocal5 [null]
+      35 4 LoadI2 [null]
+      36 117 IntToFloat [null]
+      37 101 FloatMul [null]
+      38 52 StoreLocal5 [null]
+      39 42 LoadLocal5 [null]
+      40 37 LoadLocal0 [null]
+      41 101 FloatMul [null]
+      42 29 LoadParam0 [null]
+      43 181 Load32BitFieldU1 [func::Ramp.min]
+      44 103 FloatAdd [null]
+      45 227 ReturnPop [null]
+  method func::RampTest.IwaveChk name=IwaveChk flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,long) nativeId=null maxLocals=8
+    code=50
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["  IRamp: "]
+      2 221 Call [sys::OutStream.print]
+      3 34 LoadParamWide [1]
+      4 121 LongToFloat [float]
+      5 21 LoadFloat [1.0E9F]
+      6 102 FloatDiv [null]
+      7 221 Call [sys::OutStream.printFloat]
+      8 24 LoadStr [" sec test\n"]
+      9 221 Call [sys::OutStream.print]
+      10 133 Pop [null]
+      11 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      12 190 Load64BitFieldU1 [func::IRamp.secs]
+      13 22 LoadLong [1000000000L]
+      14 83 LongMul [null]
+      15 56 StoreLocalWide [0]
+      16 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      17 222 CallVirtual [func::IRamp.start]
+      18 224 CallNativeWide [sys::Sys.ticks]
+      19 56 StoreLocalWide [2]
+      20 46 LoadLocalWide [2]
+      21 34 LoadParamWide [1]
+      22 86 LongAdd [null]
+      23 56 StoreLocalWide [4]
+      24 46 LoadLocalWide [2]
+      25 46 LoadLocalWide [4]
+      26 81 LongLt [null]
+      27 144 JumpZero [44]
+      28 46 LoadLocalWide [2]
+      29 46 LoadLocalWide [0]
+      30 86 LongAdd [null]
+      31 56 StoreLocalWide [6]
+      32 46 LoadLocalWide [2]
+      33 46 LoadLocalWide [6]
+      34 81 LongLt [null]
+      35 144 JumpZero [39]
+      36 224 CallNativeWide [sys::Sys.ticks]
+      37 56 StoreLocalWide [2]
+      38 142 Jump [32]
+      39 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      40 222 CallVirtual [func::IRamp.execute]
+      41 224 CallNativeWide [sys::Sys.ticks]
+      42 56 StoreLocalWide [2]
+      43 142 Jump [24]
+      44 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      45 181 Load32BitFieldU1 [func::IRamp.out]
+      46 29 LoadParam0 [null]
+      47 57 IntEq [null]
+      48 234 Assert [167]
+      49 226 ReturnVoid [null]
+  method func::RampTest.approx name=approx flags=4352 rtFlags=1 id=-1
+    ret=bool params=(float,float,float) nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 104 FloatSub [null]
+      4 97 FloatGt [null]
+      5 144 JumpZero [14]
+      6 29 LoadParam0 [null]
+      7 30 LoadParam1 [null]
+      8 31 LoadParam2 [null]
+      9 103 FloatAdd [null]
+      10 99 FloatLt [null]
+      11 144 JumpZero [14]
+      12 3 LoadI1 [null]
+      13 142 Jump [15]
+      14 2 LoadI0 [null]
+      15 227 ReturnPop [null]
+  method func::RampTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::RampTest]
+      3 226 ReturnVoid [null]
+  method func::RampTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 218 LoadDataInlineFieldU1 [func::RampTest.r]
+      1 221 Call [func::Ramp._iInit]
+      2 218 LoadDataInlineFieldU1 [func::RampTest.ir]
+      3 221 Call [func::IRamp._iInit]
+      4 226 ReturnVoid [null]
+entry SRLatch.ir
+type func::SRLatch name=SRLatch flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=8 byName=8
+  field func::SRLatch.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::SRLatch.s name=s flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::SRLatch.r name=r flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::SRLatch.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [func::SRLatch.s]
+      3 167 Store8BitFieldU1 [func::SRLatch.lastSet]
+      4 29 LoadParam0 [null]
+      5 29 LoadParam0 [null]
+      6 163 Load8BitFieldU1 [func::SRLatch.r]
+      7 167 Store8BitFieldU1 [func::SRLatch.lastReset]
+      8 226 ReturnVoid [null]
+  method func::SRLatch.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=29
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::SRLatch.s]
+      2 144 JumpZero [10]
+      3 29 LoadParam0 [null]
+      4 163 Load8BitFieldU1 [func::SRLatch.lastSet]
+      5 143 JumpNonZero [10]
+      6 29 LoadParam0 [null]
+      7 27 LoadSlot [func::SRLatch.out]
+      8 3 LoadI1 [null]
+      9 221 Call [sys::Component.setBool]
+      10 29 LoadParam0 [null]
+      11 163 Load8BitFieldU1 [func::SRLatch.r]
+      12 144 JumpZero [20]
+      13 29 LoadParam0 [null]
+      14 163 Load8BitFieldU1 [func::SRLatch.lastReset]
+      15 143 JumpNonZero [20]
+      16 29 LoadParam0 [null]
+      17 27 LoadSlot [func::SRLatch.out]
+      18 2 LoadI0 [null]
+      19 221 Call [sys::Component.setBool]
+      20 29 LoadParam0 [null]
+      21 29 LoadParam0 [null]
+      22 163 Load8BitFieldU1 [func::SRLatch.s]
+      23 167 Store8BitFieldU1 [func::SRLatch.lastSet]
+      24 29 LoadParam0 [null]
+      25 29 LoadParam0 [null]
+      26 163 Load8BitFieldU1 [func::SRLatch.r]
+      27 167 Store8BitFieldU1 [func::SRLatch.lastReset]
+      28 226 ReturnVoid [null]
+  field func::SRLatch.lastSet name=lastSet flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::SRLatch.lastReset name=lastReset flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::SRLatch._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::SRLatch]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::SRLatch]
+      5 226 ReturnVoid [null]
+entry test/SRLatchTest.ir
+type func::SRLatchTest name=SRLatchTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field func::SRLatchTest.srl name=srl flags=4368 rtFlags=0 id=-1
+    type=func::SRLatch arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::SRLatchTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=120
+      0 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      1 27 LoadSlot [func::SRLatch.s]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      5 27 LoadSlot [func::SRLatch.r]
+      6 2 LoadI0 [null]
+      7 221 Call [sys::Component.setBool]
+      8 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      9 222 CallVirtual [func::SRLatch.execute]
+      10 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      11 163 Load8BitFieldU1 [func::SRLatch.out]
+      12 3 LoadI1 [null]
+      13 57 IntEq [null]
+      14 234 Assert [22]
+      15 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      16 222 CallVirtual [func::SRLatch.execute]
+      17 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      18 163 Load8BitFieldU1 [func::SRLatch.out]
+      19 3 LoadI1 [null]
+      20 57 IntEq [null]
+      21 234 Assert [24]
+      22 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      23 27 LoadSlot [func::SRLatch.s]
+      24 2 LoadI0 [null]
+      25 221 Call [sys::Component.setBool]
+      26 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      27 222 CallVirtual [func::SRLatch.execute]
+      28 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      29 163 Load8BitFieldU1 [func::SRLatch.out]
+      30 3 LoadI1 [null]
+      31 57 IntEq [null]
+      32 234 Assert [27]
+      33 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      34 27 LoadSlot [func::SRLatch.r]
+      35 3 LoadI1 [null]
+      36 221 Call [sys::Component.setBool]
+      37 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      38 222 CallVirtual [func::SRLatch.execute]
+      39 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      40 163 Load8BitFieldU1 [func::SRLatch.out]
+      41 131 EqZero [null]
+      42 234 Assert [31]
+      43 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      44 222 CallVirtual [func::SRLatch.execute]
+      45 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      46 163 Load8BitFieldU1 [func::SRLatch.out]
+      47 131 EqZero [null]
+      48 234 Assert [33]
+      49 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      50 27 LoadSlot [func::SRLatch.r]
+      51 2 LoadI0 [null]
+      52 221 Call [sys::Component.setBool]
+      53 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      54 222 CallVirtual [func::SRLatch.execute]
+      55 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      56 163 Load8BitFieldU1 [func::SRLatch.out]
+      57 131 EqZero [null]
+      58 234 Assert [36]
+      59 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      60 27 LoadSlot [func::SRLatch.s]
+      61 3 LoadI1 [null]
+      62 221 Call [sys::Component.setBool]
+      63 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      64 27 LoadSlot [func::SRLatch.r]
+      65 3 LoadI1 [null]
+      66 221 Call [sys::Component.setBool]
+      67 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      68 222 CallVirtual [func::SRLatch.execute]
+      69 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      70 163 Load8BitFieldU1 [func::SRLatch.out]
+      71 131 EqZero [null]
+      72 234 Assert [41]
+      73 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      74 27 LoadSlot [func::SRLatch.r]
+      75 2 LoadI0 [null]
+      76 221 Call [sys::Component.setBool]
+      77 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      78 222 CallVirtual [func::SRLatch.execute]
+      79 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      80 163 Load8BitFieldU1 [func::SRLatch.out]
+      81 131 EqZero [null]
+      82 234 Assert [44]
+      83 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      84 27 LoadSlot [func::SRLatch.r]
+      85 3 LoadI1 [null]
+      86 221 Call [sys::Component.setBool]
+      87 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      88 27 LoadSlot [func::SRLatch.s]
+      89 2 LoadI0 [null]
+      90 221 Call [sys::Component.setBool]
+      91 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      92 222 CallVirtual [func::SRLatch.execute]
+      93 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      94 163 Load8BitFieldU1 [func::SRLatch.out]
+      95 131 EqZero [null]
+      96 234 Assert [49]
+      97 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      98 27 LoadSlot [func::SRLatch.s]
+      99 3 LoadI1 [null]
+      100 221 Call [sys::Component.setBool]
+      101 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      102 222 CallVirtual [func::SRLatch.execute]
+      103 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      104 163 Load8BitFieldU1 [func::SRLatch.out]
+      105 3 LoadI1 [null]
+      106 57 IntEq [null]
+      107 234 Assert [52]
+      108 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      109 27 LoadSlot [func::SRLatch.s]
+      110 2 LoadI0 [null]
+      111 221 Call [sys::Component.setBool]
+      112 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      113 222 CallVirtual [func::SRLatch.execute]
+      114 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      115 163 Load8BitFieldU1 [func::SRLatch.out]
+      116 3 LoadI1 [null]
+      117 57 IntEq [null]
+      118 234 Assert [55]
+      119 226 ReturnVoid [null]
+  method func::SRLatchTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::SRLatchTest]
+      3 226 ReturnVoid [null]
+  method func::SRLatchTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::SRLatchTest.srl]
+      1 221 Call [func::SRLatch._iInit]
+      2 226 ReturnVoid [null]
+entry TickTock.ir
+type func::TickTock name=TickTock flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/sine.png"
+  slots=7 byName=7
+  field func::TickTock.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::TickTock.ticksPerSec name=ticksPerSec flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "per_second"
+    @min sedona.Int 1
+    @max sedona.Int 10
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::TickTock.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 22 LoadLong [500000000L]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [func::TickTock.ticksPerSec]
+      4 118 IntToLong [long]
+      5 84 LongDiv [null]
+      6 194 Store64BitFieldU1 [func::TickTock.halfPeriod]
+      7 226 ReturnVoid [null]
+  method func::TickTock.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=13
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [func::TickTock.out]
+      2 224 CallNativeWide [sys::Sys.ticks]
+      3 29 LoadParam0 [null]
+      4 190 Load64BitFieldU1 [func::TickTock.halfPeriod]
+      5 84 LongDiv [null]
+      6 4 LoadI2 [null]
+      7 118 IntToLong [null]
+      8 85 LongMod [null]
+      9 10 LoadL0 [null]
+      10 77 LongEq [null]
+      11 221 Call [sys::Component.setBool]
+      12 226 ReturnVoid [null]
+  method func::TickTock.changed name=changed flags=384 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=15
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 30 LoadParam1 [null]
+      4 163 Load8BitFieldU1 [sys::Slot.id]
+      5 239 LoadSlotId [func::TickTock.ticksPerSec]
+      6 151 JumpIntNotEq [14]
+      7 29 LoadParam0 [null]
+      8 22 LoadLong [500000000L]
+      9 29 LoadParam0 [null]
+      10 181 Load32BitFieldU1 [func::TickTock.ticksPerSec]
+      11 118 IntToLong [long]
+      12 84 LongDiv [null]
+      13 194 Store64BitFieldU1 [func::TickTock.halfPeriod]
+      14 226 ReturnVoid [null]
+  field func::TickTock.halfPeriod name=halfPeriod flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::TickTock._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::TickTock]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::TickTock]
+      5 29 LoadParam0 [null]
+      6 3 LoadI1 [null]
+      7 185 Store32BitFieldU1 [func::TickTock.ticksPerSec]
+      8 226 ReturnVoid [null]
+entry test/TickTockTest.ir
+type func::TickTockTest name=TickTockTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=8 byName=8
+  field func::TickTockTest.tickTock name=tickTock flags=4368 rtFlags=0 id=-1
+    type=func::TickTock arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::TickTockTest.freq name=freq flags=4368 rtFlags=0 id=-1
+    type=func::Freq arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::TickTockTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=7
+      0 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      1 222 CallVirtual [func::TickTock.start]
+      2 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      3 222 CallVirtual [func::Freq.start]
+      4 8 LoadIntU1 [7]
+      5 221 Call [func::TickTockTest.validate]
+      6 226 ReturnVoid [null]
+  method func::TickTockTest.validate name=validate flags=4352 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=7
+    code=105
+      0 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      1 163 Load8BitFieldU1 [func::TickTock.out]
+      2 47 StoreLocal0 [null]
+      3 37 LoadLocal0 [null]
+      4 48 StoreLocal1 [null]
+      5 2 LoadI0 [null]
+      6 49 StoreLocal2 [null]
+      7 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      8 27 LoadSlot [func::Freq.in]
+      9 37 LoadLocal0 [null]
+      10 221 Call [sys::Component.setBool]
+      11 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      12 27 LoadSlot [func::TickTock.ticksPerSec]
+      13 229 LoadParam0Call [sys::Component.setInt]
+      14 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      15 221 Call [func::TickTockTest.waitForNextFallingEdge]
+      16 224 CallNativeWide [sys::Sys.ticks]
+      17 56 StoreLocalWide [3]
+      18 39 LoadLocal2 [null]
+      19 29 LoadParam0 [null]
+      20 154 JumpIntLt [23]
+      21 37 LoadLocal0 [null]
+      22 144 JumpZero [25]
+      23 3 LoadI1 [null]
+      24 142 Jump [26]
+      25 2 LoadI0 [null]
+      26 144 JumpZero [49]
+      27 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      28 222 CallVirtual [func::TickTock.execute]
+      29 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      30 163 Load8BitFieldU1 [func::TickTock.out]
+      31 47 StoreLocal0 [null]
+      32 37 LoadLocal0 [null]
+      33 144 JumpZero [40]
+      34 37 LoadLocal0 [null]
+      35 38 LoadLocal1 [null]
+      36 150 JumpIntEq [40]
+      37 39 LoadLocal2 [null]
+      38 75 IntInc [null]
+      39 49 StoreLocal2 [null]
+      40 37 LoadLocal0 [null]
+      41 48 StoreLocal1 [null]
+      42 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      43 27 LoadSlot [func::Freq.in]
+      44 37 LoadLocal0 [null]
+      45 221 Call [sys::Component.setBool]
+      46 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      47 222 CallVirtual [func::Freq.execute]
+      48 142 Jump [18]
+      49 224 CallNativeWide [sys::Sys.ticks]
+      50 46 LoadLocalWide [3]
+      51 87 LongSub [null]
+      52 56 StoreLocalWide [5]
+      53 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      54 222 CallVirtual [func::Freq.execute]
+      55 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      56 24 LoadStr ["    ticks/sec = "]
+      57 221 Call [sys::OutStream.print]
+      58 229 LoadParam0Call [sys::OutStream.printInt]
+      59 221 Call [sys::OutStream.nl]
+      60 133 Pop [null]
+      61 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      62 24 LoadStr ["    count = "]
+      63 221 Call [sys::OutStream.print]
+      64 39 LoadLocal2 [null]
+      65 221 Call [sys::OutStream.printInt]
+      66 221 Call [sys::OutStream.nl]
+      67 133 Pop [null]
+      68 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      69 24 LoadStr ["    time = "]
+      70 221 Call [sys::OutStream.print]
+      71 46 LoadLocalWide [5]
+      72 120 LongToInt [int]
+      73 221 Call [sys::OutStream.printInt]
+      74 221 Call [sys::OutStream.nl]
+      75 133 Pop [null]
+      76 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      77 24 LoadStr ["    freq.pps = "]
+      78 221 Call [sys::OutStream.print]
+      79 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      80 181 Load32BitFieldU1 [func::Freq.pps]
+      81 221 Call [sys::OutStream.printFloat]
+      82 221 Call [sys::OutStream.nl]
+      83 133 Pop [null]
+      84 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      85 24 LoadStr ["    freq.ppm = "]
+      86 221 Call [sys::OutStream.print]
+      87 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      88 181 Load32BitFieldU1 [func::Freq.ppm]
+      89 221 Call [sys::OutStream.printFloat]
+      90 221 Call [sys::OutStream.nl]
+      91 133 Pop [null]
+      92 39 LoadLocal2 [null]
+      93 29 LoadParam0 [null]
+      94 57 IntEq [null]
+      95 234 Assert [65]
+      96 46 LoadLocalWide [5]
+      97 22 LoadLong [1050000000L]
+      98 81 LongLt [null]
+      99 234 Assert [66]
+      100 46 LoadLocalWide [5]
+      101 22 LoadLong [950000000L]
+      102 79 LongGt [null]
+      103 234 Assert [67]
+      104 226 ReturnVoid [null]
+  method func::TickTockTest.waitForNextRisingEdge name=waitForNextRisingEdge flags=4352 rtFlags=1 id=-1
+    ret=void params=(func::TickTock) nativeId=null maxLocals=2
+    code=33
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 22 LoadLong [2000000000L]
+      2 86 LongAdd [null]
+      3 56 StoreLocalWide [0]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [func::TickTock.out]
+      6 144 JumpZero [13]
+      7 224 CallNativeWide [sys::Sys.ticks]
+      8 46 LoadLocalWide [0]
+      9 81 LongLt [null]
+      10 144 JumpZero [13]
+      11 3 LoadI1 [null]
+      12 142 Jump [14]
+      13 2 LoadI0 [null]
+      14 144 JumpZero [18]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [func::TickTock.execute]
+      17 142 Jump [4]
+      18 29 LoadParam0 [null]
+      19 163 Load8BitFieldU1 [func::TickTock.out]
+      20 143 JumpNonZero [27]
+      21 224 CallNativeWide [sys::Sys.ticks]
+      22 46 LoadLocalWide [0]
+      23 81 LongLt [null]
+      24 144 JumpZero [27]
+      25 3 LoadI1 [null]
+      26 142 Jump [28]
+      27 2 LoadI0 [null]
+      28 144 JumpZero [32]
+      29 29 LoadParam0 [null]
+      30 222 CallVirtual [func::TickTock.execute]
+      31 142 Jump [18]
+      32 226 ReturnVoid [null]
+  method func::TickTockTest.waitForNextFallingEdge name=waitForNextFallingEdge flags=4352 rtFlags=1 id=-1
+    ret=void params=(func::TickTock) nativeId=null maxLocals=2
+    code=33
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 22 LoadLong [2000000000L]
+      2 86 LongAdd [null]
+      3 56 StoreLocalWide [0]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [func::TickTock.out]
+      6 143 JumpNonZero [13]
+      7 224 CallNativeWide [sys::Sys.ticks]
+      8 46 LoadLocalWide [0]
+      9 81 LongLt [null]
+      10 144 JumpZero [13]
+      11 3 LoadI1 [null]
+      12 142 Jump [14]
+      13 2 LoadI0 [null]
+      14 144 JumpZero [18]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [func::TickTock.execute]
+      17 142 Jump [4]
+      18 29 LoadParam0 [null]
+      19 163 Load8BitFieldU1 [func::TickTock.out]
+      20 144 JumpZero [27]
+      21 224 CallNativeWide [sys::Sys.ticks]
+      22 46 LoadLocalWide [0]
+      23 81 LongLt [null]
+      24 144 JumpZero [27]
+      25 3 LoadI1 [null]
+      26 142 Jump [28]
+      27 2 LoadI0 [null]
+      28 144 JumpZero [32]
+      29 29 LoadParam0 [null]
+      30 222 CallVirtual [func::TickTock.execute]
+      31 142 Jump [18]
+      32 226 ReturnVoid [null]
+  method func::TickTockTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::TickTockTest]
+      3 226 ReturnVoid [null]
+  method func::TickTockTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 218 LoadDataInlineFieldU1 [func::TickTockTest.tickTock]
+      1 221 Call [func::TickTock._iInit]
+      2 218 LoadDataInlineFieldU1 [func::TickTockTest.freq]
+      3 221 Call [func::Freq._iInit]
+      4 226 ReturnVoid [null]
+entry UpDn.ir
+type func::UpDn name=UpDn flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=11 byName=11
+  field func::UpDn.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.ovr name=ovr flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.rst name=rst flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.cDwn name=cDwn flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.limit name=limit flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field func::UpDn.holdAtLimit name=holdAtLimit flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::UpDn.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [func::UpDn.in]
+      3 167 Store8BitFieldU1 [func::UpDn.lastIn]
+      4 226 ReturnVoid [null]
+  method func::UpDn.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=66
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [func::UpDn.rst]
+      2 144 JumpZero [12]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [func::UpDn.ovr]
+      5 2 LoadI0 [null]
+      6 221 Call [sys::Component.setBool]
+      7 29 LoadParam0 [null]
+      8 27 LoadSlot [func::UpDn.out]
+      9 12 LoadF0 [null]
+      10 221 Call [sys::Component.setFloat]
+      11 226 ReturnVoid [null]
+      12 29 LoadParam0 [null]
+      13 181 Load32BitFieldU1 [func::UpDn.out]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [func::UpDn.in]
+      17 144 JumpZero [57]
+      18 29 LoadParam0 [null]
+      19 163 Load8BitFieldU1 [func::UpDn.lastIn]
+      20 143 JumpNonZero [57]
+      21 29 LoadParam0 [null]
+      22 163 Load8BitFieldU1 [func::UpDn.cDwn]
+      23 144 JumpZero [29]
+      24 37 LoadLocal0 [null]
+      25 13 LoadF1 [null]
+      26 104 FloatSub [null]
+      27 47 StoreLocal0 [null]
+      28 142 Jump [33]
+      29 37 LoadLocal0 [null]
+      30 13 LoadF1 [null]
+      31 103 FloatAdd [null]
+      32 47 StoreLocal0 [null]
+      33 37 LoadLocal0 [null]
+      34 12 LoadF0 [null]
+      35 99 FloatLt [null]
+      36 144 JumpZero [39]
+      37 12 LoadF0 [null]
+      38 47 StoreLocal0 [null]
+      39 29 LoadParam0 [null]
+      40 163 Load8BitFieldU1 [func::UpDn.holdAtLimit]
+      41 144 JumpZero [50]
+      42 37 LoadLocal0 [null]
+      43 29 LoadParam0 [null]
+      44 181 Load32BitFieldU1 [func::UpDn.limit]
+      45 97 FloatGt [null]
+      46 144 JumpZero [50]
+      47 29 LoadParam0 [null]
+      48 181 Load32BitFieldU1 [func::UpDn.limit]
+      49 47 StoreLocal0 [null]
+      50 29 LoadParam0 [null]
+      51 27 LoadSlot [func::UpDn.ovr]
+      52 37 LoadLocal0 [null]
+      53 29 LoadParam0 [null]
+      54 181 Load32BitFieldU1 [func::UpDn.limit]
+      55 98 FloatGtEq [null]
+      56 221 Call [sys::Component.setBool]
+      57 29 LoadParam0 [null]
+      58 29 LoadParam0 [null]
+      59 163 Load8BitFieldU1 [func::UpDn.in]
+      60 167 Store8BitFieldU1 [func::UpDn.lastIn]
+      61 29 LoadParam0 [null]
+      62 27 LoadSlot [func::UpDn.out]
+      63 37 LoadLocal0 [null]
+      64 221 Call [sys::Component.setFloat]
+      65 226 ReturnVoid [null]
+  field func::UpDn.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::UpDn._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::UpDn]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [func::UpDn]
+      5 226 ReturnVoid [null]
+entry test/UpDnTest.ir
+type func::UpDnTest name=UpDnTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field func::UpDnTest.counter name=counter flags=4368 rtFlags=0 id=-1
+    type=func::UpDn arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method func::UpDnTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=121
+      0 3 LoadI1 [null]
+      1 8 LoadIntU1 [10]
+      2 221 Call [func::UpDnTest.pulseCounter]
+      3 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      4 181 Load32BitFieldU1 [func::UpDn.out]
+      5 8 LoadIntU1 [10]
+      6 117 IntToFloat [null]
+      7 95 FloatEq [null]
+      8 234 Assert [21]
+      9 2 LoadI0 [null]
+      10 8 LoadIntU1 [10]
+      11 221 Call [func::UpDnTest.pulseCounter]
+      12 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      13 181 Load32BitFieldU1 [func::UpDn.out]
+      14 12 LoadF0 [null]
+      15 95 FloatEq [null]
+      16 234 Assert [25]
+      17 3 LoadI1 [null]
+      18 8 LoadIntU1 [10]
+      19 221 Call [func::UpDnTest.pulseCounter]
+      20 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      21 181 Load32BitFieldU1 [func::UpDn.out]
+      22 8 LoadIntU1 [10]
+      23 117 IntToFloat [null]
+      24 95 FloatEq [null]
+      25 234 Assert [29]
+      26 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      27 27 LoadSlot [func::UpDn.rst]
+      28 3 LoadI1 [null]
+      29 221 Call [sys::Component.setBool]
+      30 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      31 222 CallVirtual [func::UpDn.execute]
+      32 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      33 27 LoadSlot [func::UpDn.rst]
+      34 2 LoadI0 [null]
+      35 221 Call [sys::Component.setBool]
+      36 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      37 181 Load32BitFieldU1 [func::UpDn.out]
+      38 12 LoadF0 [null]
+      39 95 FloatEq [null]
+      40 234 Assert [33]
+      41 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      42 27 LoadSlot [func::UpDn.limit]
+      43 8 LoadIntU1 [15]
+      44 117 IntToFloat [null]
+      45 221 Call [sys::Component.setFloat]
+      46 3 LoadI1 [null]
+      47 8 LoadIntU1 [14]
+      48 221 Call [func::UpDnTest.pulseCounter]
+      49 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      50 181 Load32BitFieldU1 [func::UpDn.out]
+      51 8 LoadIntU1 [14]
+      52 117 IntToFloat [null]
+      53 95 FloatEq [null]
+      54 234 Assert [38]
+      55 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      56 163 Load8BitFieldU1 [func::UpDn.ovr]
+      57 131 EqZero [null]
+      58 234 Assert [39]
+      59 3 LoadI1 [null]
+      60 3 LoadI1 [null]
+      61 221 Call [func::UpDnTest.pulseCounter]
+      62 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      63 181 Load32BitFieldU1 [func::UpDn.out]
+      64 8 LoadIntU1 [15]
+      65 117 IntToFloat [null]
+      66 95 FloatEq [null]
+      67 234 Assert [41]
+      68 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      69 163 Load8BitFieldU1 [func::UpDn.ovr]
+      70 3 LoadI1 [null]
+      71 57 IntEq [null]
+      72 234 Assert [42]
+      73 3 LoadI1 [null]
+      74 3 LoadI1 [null]
+      75 221 Call [func::UpDnTest.pulseCounter]
+      76 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      77 181 Load32BitFieldU1 [func::UpDn.out]
+      78 8 LoadIntU1 [16]
+      79 117 IntToFloat [null]
+      80 95 FloatEq [null]
+      81 234 Assert [44]
+      82 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      83 163 Load8BitFieldU1 [func::UpDn.ovr]
+      84 3 LoadI1 [null]
+      85 57 IntEq [null]
+      86 234 Assert [45]
+      87 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      88 27 LoadSlot [func::UpDn.rst]
+      89 3 LoadI1 [null]
+      90 221 Call [sys::Component.setBool]
+      91 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      92 222 CallVirtual [func::UpDn.execute]
+      93 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      94 27 LoadSlot [func::UpDn.rst]
+      95 2 LoadI0 [null]
+      96 221 Call [sys::Component.setBool]
+      97 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      98 181 Load32BitFieldU1 [func::UpDn.out]
+      99 12 LoadF0 [null]
+      100 95 FloatEq [null]
+      101 234 Assert [51]
+      102 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      103 27 LoadSlot [func::UpDn.holdAtLimit]
+      104 3 LoadI1 [null]
+      105 221 Call [sys::Component.setBool]
+      106 3 LoadI1 [null]
+      107 8 LoadIntU1 [17]
+      108 221 Call [func::UpDnTest.pulseCounter]
+      109 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      110 181 Load32BitFieldU1 [func::UpDn.out]
+      111 8 LoadIntU1 [15]
+      112 117 IntToFloat [null]
+      113 95 FloatEq [null]
+      114 234 Assert [54]
+      115 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      116 163 Load8BitFieldU1 [func::UpDn.ovr]
+      117 3 LoadI1 [null]
+      118 57 IntEq [null]
+      119 234 Assert [55]
+      120 226 ReturnVoid [null]
+  method func::UpDnTest.pulseCounter name=pulseCounter flags=4352 rtFlags=1 id=-1
+    ret=void params=(bool,int) nativeId=null maxLocals=1
+    code=27
+      0 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      1 27 LoadSlot [func::UpDn.cDwn]
+      2 29 LoadParam0 [null]
+      3 131 EqZero [null]
+      4 221 Call [sys::Component.setBool]
+      5 2 LoadI0 [null]
+      6 47 StoreLocal0 [null]
+      7 37 LoadLocal0 [null]
+      8 30 LoadParam1 [null]
+      9 153 JumpIntGtEq [26]
+      10 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      11 27 LoadSlot [func::UpDn.in]
+      12 3 LoadI1 [null]
+      13 221 Call [sys::Component.setBool]
+      14 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      15 222 CallVirtual [func::UpDn.execute]
+      16 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      17 27 LoadSlot [func::UpDn.in]
+      18 2 LoadI0 [null]
+      19 221 Call [sys::Component.setBool]
+      20 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      21 222 CallVirtual [func::UpDn.execute]
+      22 37 LoadLocal0 [null]
+      23 75 IntInc [null]
+      24 47 StoreLocal0 [null]
+      25 142 Jump [7]
+      26 226 ReturnVoid [null]
+  method func::UpDnTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [func::UpDnTest]
+      3 226 ReturnVoid [null]
+  method func::UpDnTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [func::UpDnTest.counter]
+      1 221 Call [func::UpDn._iInit]
+      2 226 ReturnVoid [null]

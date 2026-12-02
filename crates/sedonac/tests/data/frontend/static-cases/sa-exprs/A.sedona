@@ -1,0 +1,97 @@
+class E extends Component
+{
+  property int p
+  property bool pb
+  int x
+  bool flag
+  float fl
+  long lg
+  define int DEF = 3
+  inline Item item
+  static int sx
+  int[4] arr
+  E other
+  Str str
+  private int priv
+  protected int prot
+  static void sm()
+  {
+    this.x = 1
+    int y = x
+    super.start()
+  }
+  void exprs()
+  {
+    Type t = Item.type
+    Type t2 = E.type
+    int a = -flag
+    bool b = !x
+    int c = ~fl
+    long c2 = ~lg
+    flag++
+    bool d = x && flag
+    bool d2 = flag || 3
+    bool e = flag == 5
+    bool e2 = str == null
+    bool e3 = null == str
+    bool e4 = fl == null
+    bool f = x < 2.0f
+    bool f2 = str < str
+    int g = fl & 2
+    bool g2 = flag & true
+    int h = fl << 2
+    int h2 = x << lg
+    long h3 = lg >> 2
+    int i = x + 2.0f
+    int i2 = str + 1
+    int j = "s"
+    DEF = 3
+    item = null
+    x = flag
+    int k = x ?: 6
+    E k2 = other ?: 5
+    int l = x ? 1 : 2
+    int l2 = flag ? 1 : 2.0f
+    int m = arr[flag]
+    Str n = (Str)x
+    Obj o = (Obj)str
+    E q = (E)str
+    float r = (float)x
+    x += flag
+    x |= fl
+    x <<= fl
+    x := 5
+    other.x := 6
+    p = 7
+    p += 1
+    p := 8
+    p++
+    ++p
+    int s = other.priv
+    int s2 = E.sx
+    E.sm()
+    other.sm()
+    Sys.out.print("v=$x $fl $lg $flag $str")
+    Sys.out.print("o=$other")
+    Sys.malloc(4)
+    other?.x = 3
+    other?.other.x = 4
+  }
+  void d()
+  {
+    int[] a = new int[4]
+    delete a
+  }
+}
+class Item {}
+class Other
+{
+  void m(E e)
+  {
+    int a = e.priv
+    int b = e.prot
+    int c = E.x
+    e.exprs(3)
+    e.exprs()
+  }
+}

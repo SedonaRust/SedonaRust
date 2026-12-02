@@ -1,0 +1,154 @@
+entry UnixPlatformService.ir
+type platUnix::UnixPlatformService name=UnixPlatformService flags=16 id=-1 base=sys::PlatformService
+  slots=1 byName=1
+  method platUnix::UnixPlatformService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::PlatformService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platUnix::UnixPlatformService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [platUnix::UnixPlatformService]
+      5 226 ReturnVoid [null]
+entry UnixProvDbFileStore.ir
+type platUnix::UnixProvDbFileStore name=UnixProvDbFileStore flags=20 id=-1 base=sys::FileStore
+  slots=12 byName=12
+  method platUnix::UnixProvDbFileStore.size name=size flags=8576 rtFlags=1 id=-1
+    ret=int params=(sys::File) nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 199 LoadRefFieldU1 [sys::File.name]
+      3 221 Call [platUnix::UnixProvDbFileStore.substPath]
+      4 223 CallNative [sys::FileStore.doSize]
+      5 227 ReturnPop [null]
+  method platUnix::UnixProvDbFileStore.open name=open flags=8576 rtFlags=1 id=-1
+    ret=bool params=(sys::File,sys::Str) nativeId=null maxLocals=0
+    code=12
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 30 LoadParam1 [null]
+      3 199 LoadRefFieldU1 [sys::File.name]
+      4 221 Call [platUnix::UnixProvDbFileStore.substPath]
+      5 31 LoadParam2 [null]
+      6 223 CallNative [sys::FileStore.doOpen]
+      7 203 StoreRefFieldU1 [sys::File.fp]
+      8 30 LoadParam1 [null]
+      9 199 LoadRefFieldU1 [sys::File.fp]
+      10 132 NotEqZero [null]
+      11 227 ReturnPop [null]
+  method platUnix::UnixProvDbFileStore.accept name=accept flags=8576 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=0
+    code=5
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 199 LoadRefFieldU1 [platUnix::UnixProvDbFileStore.prefix]
+      3 221 Call [sys::Str.startsWith]
+      4 227 ReturnPop [null]
+  method platUnix::UnixProvDbFileStore.substPath name=substPath flags=32 rtFlags=1 id=-1
+    ret=sys::Str params=(sys::Str) nativeId=null maxLocals=2
+    code=51
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 199 LoadRefFieldU1 [platUnix::UnixProvDbFileStore.prefix]
+      3 221 Call [sys::Str.length]
+      4 221 Call [sys::Str.suffix]
+      5 47 StoreLocal0 [null]
+      6 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.pathBuf]
+      7 221 Call [sys::Buf.clear]
+      8 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      9 29 LoadParam0 [null]
+      10 199 LoadRefFieldU1 [platUnix::UnixProvDbFileStore.pathStr]
+      11 221 Call [sys::Str.toBytes]
+      12 2 LoadI0 [null]
+      13 29 LoadParam0 [null]
+      14 199 LoadRefFieldU1 [platUnix::UnixProvDbFileStore.pathStr]
+      15 221 Call [sys::Str.length]
+      16 222 CallVirtual [sys::BufOutStream.writeBytes]
+      17 133 Pop [null]
+      18 37 LoadLocal0 [null]
+      19 8 LoadIntU1 [45]
+      20 221 Call [sys::Str.index]
+      21 48 StoreLocal1 [null]
+      22 38 LoadLocal1 [null]
+      23 2 LoadI0 [null]
+      24 154 JumpIntLt [36]
+      25 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      26 37 LoadLocal0 [null]
+      27 221 Call [sys::Str.toBytes]
+      28 2 LoadI0 [null]
+      29 38 LoadLocal1 [null]
+      30 222 CallVirtual [sys::BufOutStream.writeBytes]
+      31 133 Pop [null]
+      32 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      33 8 LoadIntU1 [47]
+      34 222 CallVirtual [sys::BufOutStream.write]
+      35 133 Pop [null]
+      36 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      37 37 LoadLocal0 [null]
+      38 221 Call [sys::Str.toBytes]
+      39 2 LoadI0 [null]
+      40 37 LoadLocal0 [null]
+      41 221 Call [sys::Str.length]
+      42 222 CallVirtual [sys::BufOutStream.writeBytes]
+      43 133 Pop [null]
+      44 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      45 2 LoadI0 [null]
+      46 222 CallVirtual [sys::BufOutStream.write]
+      47 133 Pop [null]
+      48 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.pathBuf]
+      49 221 Call [sys::Buf.toStr]
+      50 227 ReturnPop [null]
+  method platUnix::UnixProvDbFileStore._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=(sys::Str,sys::Str) nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::FileStore._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platUnix::UnixProvDbFileStore]
+      3 29 LoadParam0 [null]
+      4 30 LoadParam1 [null]
+      5 203 StoreRefFieldU1 [platUnix::UnixProvDbFileStore.prefix]
+      6 29 LoadParam0 [null]
+      7 31 LoadParam2 [null]
+      8 203 StoreRefFieldU1 [platUnix::UnixProvDbFileStore.pathStr]
+      9 229 LoadParam0Call [sys::FileStore.insert]
+      10 133 Pop [null]
+      11 226 ReturnVoid [null]
+  field platUnix::UnixProvDbFileStore.prefix name=prefix flags=256 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platUnix::UnixProvDbFileStore.pathStr name=pathStr flags=256 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platUnix::UnixProvDbFileStore.maxPathLen name=maxPathLen flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=256 loc=platUnix-751711ab-1.2.29.kit|UnixProvDbFileStore.ir:115:40
+    ctorLengthArg=null
+  field platUnix::UnixProvDbFileStore.pathBuf name=pathBuf flags=4368 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Name platUnix::UnixProvDbFileStore.maxPathLen target=null loc=platUnix-751711ab-1.2.29.kit|UnixProvDbFileStore.ir:119:22
+  field platUnix::UnixProvDbFileStore.fullpath name=fullpath flags=4368 rtFlags=0 id=-1
+    type=sys::BufOutStream arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platUnix::UnixProvDbFileStore.mfStore name=mfStore flags=4368 rtFlags=0 id=-1
+    type=platUnix::UnixProvDbFileStore arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method platUnix::UnixProvDbFileStore._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=11
+      0 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.pathBuf]
+      1 28 LoadDefine [platUnix::UnixProvDbFileStore.maxPathLen]
+      2 221 Call [sys::Buf._iInit]
+      3 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.fullpath]
+      4 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.pathBuf]
+      5 221 Call [sys::BufOutStream._iInit]
+      6 218 LoadDataInlineFieldU1 [platUnix::UnixProvDbFileStore.mfStore]
+      7 24 LoadStr ["m:"]
+      8 24 LoadStr ["manifests/"]
+      9 221 Call [platUnix::UnixProvDbFileStore._iInit]
+      10 226 ReturnVoid [null]

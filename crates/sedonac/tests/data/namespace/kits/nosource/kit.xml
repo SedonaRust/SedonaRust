@@ -1,0 +1,3 @@
+<sedonaKit name="nosource" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+</sedonaKit>

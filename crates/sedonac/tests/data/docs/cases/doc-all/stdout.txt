@@ -1,0 +1,7 @@
+  TableOfContents [$HOME/doc -> $OUT]
+    Copy [$HOME/doc/style.css -> $OUT/style.css]
+    Copy [$HOME/doc/logo.png -> $OUT/logo.png]
+  CheckHtmlLinks [$HOME/doc]
+    Parse [$HOME/doc/index.html]
+*** Success! ***
+exit=0

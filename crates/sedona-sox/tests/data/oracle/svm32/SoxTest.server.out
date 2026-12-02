@@ -1,0 +1,21 @@
+[s] 
+[s] Sedona VM 1.2.29
+[s] buildDate: <date>
+[s] endian:    little
+[s] blockSize: 4
+[s] refSize:   4
+[s] 
+[s] -- MESSAGE [sys::App] starting
+[s] -- MESSAGE [sox::SoxService] started port=1876
+[s] -- MESSAGE [sox::SoxService] DASP Discovery enabled
+[s] -- MESSAGE [web::WebService] started port=8080
+[s] -- MESSAGE [sys::App] running
+[s] -- MESSAGE [sox::SoxService] opened 6700
+[s] -- MESSAGE [sox::SoxService] closed 6700 (e4)
+[s] -- MESSAGE [sox::SoxService] opened 5100
+[s] -- MESSAGE [sox::SoxService] closed 5100 (e4)
+[s] -- MESSAGE [sox::SoxService] opened 2900
+[s] #$%^
+[s] -- MESSAGE [sox::SoxService] closed 2900 (Recd cmd)
+[s] -- MESSAGE [sox::SoxService] opened f200
+[s] -- MESSAGE [sox::SoxService] closed f200 (Recd cmd)

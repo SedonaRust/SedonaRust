@@ -1,0 +1,15 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:5: Duplicate native id '9::0'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:5: Duplicate native id '9::0'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:6: Invalid kit for native method 'sys::Sys.ticks'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:7: Method is not native 'sa11::Nat.notNative'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:8: Native method 'sa11::Nat.a' assigned multiple ids
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:12: Native method 'sa11::Sub.ok' assigned multiple ids
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:9: Native method not found 'sa11::Nat.missing'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/kit.xml:10: Native method not found 'sa11::Missing.x'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:4:3: Native method not assigned id 'sa11::Nat.b'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:5:3: Native method not assigned id 'sa11::Nat.c'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:8:3: Native method not assigned id 'sa11::Nat.noId'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:4:3: Native method not assigned id 'sa11::Nat.b'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:5:3: Native method not assigned id 'sa11::Nat.c'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-natives/A.sedona:8:3: Native method not assigned id 'sa11::Nat.noId'

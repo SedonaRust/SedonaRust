@@ -1,0 +1,10 @@
+[package]
+name = "sedona"
+description = "Sedona Framework core library (Rust port of sedona.jar: util, xml, kit, manifest, platform, offline)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# deflate for zipped XML (XWriter.setZipped / XParser zip detection); pure Rust backend
+flate2 = "1"

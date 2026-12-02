@@ -1,0 +1,161 @@
+== abstract_body.ir
+thrown: abstract_body.ir:4:3: Abstract and native methods cannot have method bodies
+error: abstract_body.ir:4:3: Abstract and native methods cannot have method bodies
+== array_literal_non_array.ir
+thrown: array_literal_non_array.ir:3:18: Cannot use array literal with non-array field
+error: array_literal_non_array.ir:3:18: Cannot use array literal with non-array field
+== bad_array_len.ir
+thrown: bad_array_len.ir:3:7: Expected array length, not '"x"'
+error: bad_array_len.ir:3:7: Expected array length, not '"x"'
+== bad_char.ir
+thrown: bad_char.ir:3:7: Unexpected token '#'
+error: bad_char.ir:3:7: Unexpected token '#'
+== bad_facet.ir
+thrown: bad_facet.ir:1:6: Expected literal, not 'bar'
+error: bad_facet.ir:1:6: Expected literal, not 'bar'
+== bad_literal.ir
+thrown: bad_literal.ir:3:19: Expected int, long, float, double, or time literal, not 'true'
+error: bad_literal.ir:3:19: Expected int, long, float, double, or time literal, not 'true'
+== code_directive.ir
+type foo::Foo name=Foo flags=16 id=-1 base=sys::Obj
+  slots=1 byName=1
+  method foo::Foo.m name=m flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=1
+      0 226 ReturnVoid [null]
+error: code_directive.ir:6:5: Unknown code directive: foo
+== config_not_bool.ir
+exception: java.lang.ClassCastException: class sedona.Int cannot be cast to class sedona.Bool (sedona.Int and sedona.Bool are in unnamed module of loader 'app')
+== ctor_length_param_nan.ir
+exception: java.lang.NumberFormatException: For input string: "x"
+== eof_in_slots.ir
+thrown: eof_in_slots.ir:4:1: Expected type name
+error: eof_in_slots.ir:4:1: Expected type name
+== field_directive.ir
+thrown: field_directive.ir:5:14: Expected '}', not '3'
+error: field_directive.ir:5:14: Unknown field directive: bogus
+error: field_directive.ir:5:14: Expected '}', not '3'
+== good.ir
+type foo::Foo name=Foo flags=12 id=-1 base=sys::Component
+  @buf sedona.Buf yv4=
+  @min sedona.Int -3
+  @d sedona.Double 0.0
+  @t sedona.Long 5000000000
+  @max sedona.Float 4.5
+  @foo TRUE true
+  @x sedona.Long 12
+  @niceName sedona.Str "Foo Bar"
+  slots=21 byName=21
+  field foo::Foo.name name=name flags=1296 rtFlags=6 id=-1
+    @asStr TRUE true
+    @config TRUE true
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field foo::Foo.b name=b flags=1280 rtFlags=0 id=-1
+    @defaultOnClone TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field foo::Foo.f name=f flags=1280 rtFlags=0 id=-1
+    @summary sedona.Bool false
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field foo::Foo.arr name=arr flags=4360 rtFlags=0 id=-1
+    type=int[] arrayInit=false ctorLengthParam=-1
+    define=Literal id=13 type=int[] code={1,2,-3} loc=good.ir:17:22
+    ctorLengthArg=null
+  field foo::Foo.strs name=strs flags=4360 rtFlags=0 id=-1
+    type=Str[] arrayInit=false ctorLengthParam=-1
+    define=Literal id=13 type=Str[] code=!java.lang.IllegalStateException: Unexpected null value loc=good.ir:18:23
+    ctorLengthArg=null
+  field foo::Foo.nf name=nf flags=4360 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=Literal id=8 type=float code=null loc=good.ir:19:21
+    ctorLengthArg=null
+  field foo::Foo.nb name=nb flags=4360 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=Literal id=8 type=bool code=null loc=good.ir:20:20
+    ctorLengthArg=null
+  field foo::Foo.log name=log flags=4360 rtFlags=0 id=-1
+    type=sys::Log arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field foo::Foo.one name=one flags=4360 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=good.ir:22:20
+    ctorLengthArg=null
+  field foo::Foo.big name=big flags=4360 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=Literal id=4 type=long code=-9223372036854775807L loc=good.ir:23:21
+    ctorLengthArg=null
+  field foo::Foo.dd name=dd flags=4360 rtFlags=0 id=-1
+    type=double arrayInit=false ctorLengthParam=-1
+    define=Literal id=6 type=double code=1.5D loc=good.ir:24:22
+    ctorLengthArg=null
+  field foo::Foo.tm name=tm flags=4360 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=Literal id=7 type=long code=3000000ns loc=good.ir:25:20
+    ctorLengthArg=null
+  field foo::Foo.s name=s flags=4360 rtFlags=0 id=-1
+    type=Str arrayInit=false ctorLengthParam=-1
+    define=Literal id=9 type=sys::Str code="hi\tthere é" loc=good.ir:26:18
+    ctorLengthArg=null
+  field foo::Foo.foos name=foos flags=4368 rtFlags=0 id=-1
+    type=Foo[3] arrayInit=true ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field foo::Foo.buf name=buf flags=272 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=2
+    define=null
+    ctorLengthArg=Name foo::Foo.len target=null loc=good.ir:31:22
+  field foo::Foo.b2 name=b2 flags=272 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=7 loc=good.ir:35:22
+  field foo::Foo.lens name=lens flags=256 rtFlags=0 id=-1
+    type=int[foo::Foo.len] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method foo::Foo.m name=m flags=10240 rtFlags=1 id=-1
+    ret=void params=(int,sys::Str[],byte[4]) nativeId=null maxLocals=3
+    code=10
+      0 2 LoadI0 [null]
+      1 24 LoadStr ["a b\"c"]
+      2 20 LoadInt [-5]
+      3 21 LoadFloat [1.0F]
+      4 22 LoadLong [-7L]
+      5 23 LoadDouble [null]
+      6 215 LoadParam0InlineFieldU1 [sys::Str.buf]
+      7 235 Switch [289]
+      8 25 LoadBuf [0x[0102]]
+      9 226 ReturnVoid [null]
+  method foo::Foo.a name=a flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=4::5 maxLocals=0
+    code=0
+  method foo::Foo.n name=n flags=4416 rtFlags=1 id=-1
+    ret=int params=() nativeId=7::12 maxLocals=0
+    code=null
+  method foo::Foo.z name=z flags=8449 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=null
+== max_locals_nan.ir
+exception: java.lang.NumberFormatException: For input string: "abc"
+== multi_dim.ir
+thrown: multi_dim.ir:3:9: Multi-dimensional arrays not supported
+error: multi_dim.ir:3:9: Multi-dimensional arrays not supported
+== native_bad_id.ir
+exception: java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+== native_no_id.ir
+thrown: native_no_id.ir:4:1: Native method missing native id
+error: native_no_id.ir:4:1: Native method missing native id
+== no_body.ir
+thrown: no_body.ir:4:3: Expected method body
+error: no_body.ir:4:3: Expected method body
+== no_extends.ir
+thrown: no_extends.ir:2:1: Expected 'extends', not '{'
+error: no_extends.ir:2:1: Expected 'extends', not '{'
+== unknown_opcode.ir
+thrown: unknown_opcode.ir:5:16: Unknown opcode 'Bogus'
+error: unknown_opcode.ir:5:16: Unknown opcode 'Bogus'

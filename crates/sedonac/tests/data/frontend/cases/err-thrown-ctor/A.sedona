@@ -1,0 +1,6 @@
+// a ctor without a body on a plain type: InstanceInit adds nothing, so the
+// NullPointerException on m.code comes from Normalize.checkArrayLengthAssignment
+class Foo
+{
+  native Foo()
+}

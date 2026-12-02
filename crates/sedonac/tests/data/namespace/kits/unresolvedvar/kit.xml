@@ -1,0 +1,4 @@
+<sedonaKit name="unresolvedvar" vendor="Tridium" description="x" version="${nope}">
+  <depend on="sys 1.2" />
+  <source dir="src" />
+</sedonaKit>

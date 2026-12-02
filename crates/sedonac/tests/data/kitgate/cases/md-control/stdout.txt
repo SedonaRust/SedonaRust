@@ -1,0 +1,6 @@
+  Parse [94 files]
+  WriteKit [$OUT/kits/control/control-808b7db3-1.2.29.kit]
+  WriteManifest [$OUT/manifests/control/control-808b7db3.xml]
+  WriteMd [$OUT/api/control]
+*** Success! ***
+exit=0

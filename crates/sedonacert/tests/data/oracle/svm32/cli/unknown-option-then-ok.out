@@ -1,0 +1,7 @@
+WARNING: unknown option '-foo'
+Sedona Certification Test Harness 1.2.29
+Copyright (c) 2007-2013 Tridium, Inc.
+sedona.version = 1.2.29
+sedona.home    = <work>/home
+java.home      = /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+java.version   = 21.0.10

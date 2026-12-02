@@ -1,0 +1,1085 @@
+entry SerialInStream.ir
+type serial::SerialInStream name=SerialInStream flags=8 id=-1 base=sys::InStream
+  slots=4 byName=4
+  method serial::SerialInStream.read name=read flags=384 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [serial::SerialInStream.port]
+      2 29 LoadParam0 [null]
+      3 199 LoadRefFieldU1 [serial::SerialInStream.port]
+      4 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      5 222 CallVirtual [serial::SerialPortGeneric.doRead]
+      6 227 ReturnPop [null]
+  method serial::SerialInStream.readBytes name=readBytes flags=384 rtFlags=1 id=-1
+    ret=int params=(byte[],int,int) nativeId=null maxLocals=0
+    code=10
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [serial::SerialInStream.port]
+      2 29 LoadParam0 [null]
+      3 199 LoadRefFieldU1 [serial::SerialInStream.port]
+      4 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      5 30 LoadParam1 [null]
+      6 31 LoadParam2 [null]
+      7 32 LoadParam3 [null]
+      8 222 CallVirtual [serial::SerialPortGeneric.doReadBytes]
+      9 227 ReturnPop [null]
+  field serial::SerialInStream.port name=port flags=256 rtFlags=0 id=-1
+    type=serial::SerialPortGeneric arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method serial::SerialInStream._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::InStream._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialInStream]
+      3 226 ReturnVoid [null]
+entry SerialOutStream.ir
+type serial::SerialOutStream name=SerialOutStream flags=8 id=-1 base=sys::OutStream
+  slots=4 byName=4
+  method serial::SerialOutStream.write name=write flags=384 rtFlags=1 id=-1
+    ret=bool params=(int) nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [serial::SerialOutStream.port]
+      2 29 LoadParam0 [null]
+      3 199 LoadRefFieldU1 [serial::SerialOutStream.port]
+      4 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      5 30 LoadParam1 [null]
+      6 222 CallVirtual [serial::SerialPortGeneric.doWrite]
+      7 131 EqZero [null]
+      8 227 ReturnPop [null]
+  method serial::SerialOutStream.writeBytes name=writeBytes flags=384 rtFlags=1 id=-1
+    ret=bool params=(byte[],int,int) nativeId=null maxLocals=0
+    code=12
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [serial::SerialOutStream.port]
+      2 29 LoadParam0 [null]
+      3 199 LoadRefFieldU1 [serial::SerialOutStream.port]
+      4 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      5 30 LoadParam1 [null]
+      6 31 LoadParam2 [null]
+      7 32 LoadParam3 [null]
+      8 222 CallVirtual [serial::SerialPortGeneric.doWriteBytes]
+      9 32 LoadParam3 [null]
+      10 57 IntEq [null]
+      11 227 ReturnPop [null]
+  field serial::SerialOutStream.port name=port flags=256 rtFlags=0 id=-1
+    type=serial::SerialPortGeneric arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method serial::SerialOutStream._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::OutStream._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialOutStream]
+      3 226 ReturnVoid [null]
+entry SerialPortGeneric.ir
+type serial::SerialPortGeneric name=SerialPortGeneric flags=17 id=-1 base=sys::Virtual
+  slots=27 byName=27
+  field serial::SerialPortGeneric.portNum name=portNum flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_DISABLED name=PARITY_DISABLED flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=0 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:6:45
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_NONE name=PARITY_NONE flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=0 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:8:41
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_ODD name=PARITY_ODD flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:10:40
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_EVEN name=PARITY_EVEN flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:12:41
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_MARK name=PARITY_MARK flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=3 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:14:41
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.PARITY_SPACE name=PARITY_SPACE flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=4 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:16:42
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.RTS_LOW name=RTS_LOW flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=0 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:18:37
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.RTS_HIGH name=RTS_HIGH flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=serial-87314b6e-1.2.29.kit|SerialPortGeneric.ir:20:38
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.baudRate name=baudRate flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.dataBits name=dataBits flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.stopBits name=stopBits flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.parity name=parity flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.rtsLevel name=rtsLevel flags=256 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.rs485 name=rs485 flags=256 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.in name=in flags=272 rtFlags=0 id=-1
+    type=serial::SerialInStream arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortGeneric.out name=out flags=272 rtFlags=0 id=-1
+    type=serial::SerialOutStream arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method serial::SerialPortGeneric.doInit name=doInit flags=8449 rtFlags=1 id=-1
+    ret=int params=(int,int,int,int,int,int,bool) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.doClose name=doClose flags=8449 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.doRead name=doRead flags=8449 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.doWrite name=doWrite flags=8449 rtFlags=1 id=-1
+    ret=int params=(int,int) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.doReadBytes name=doReadBytes flags=8449 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.doWriteBytes name=doWriteBytes flags=8449 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=0
+    code=null
+  method serial::SerialPortGeneric.setParams name=setParams flags=256 rtFlags=1 id=-1
+    ret=int params=(int,int,int,int,int,int,bool) nativeId=null maxLocals=0
+    code=23
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      3 29 LoadParam0 [null]
+      4 31 LoadParam2 [null]
+      5 185 Store32BitFieldU1 [serial::SerialPortGeneric.baudRate]
+      6 29 LoadParam0 [null]
+      7 32 LoadParam3 [null]
+      8 185 Store32BitFieldU1 [serial::SerialPortGeneric.dataBits]
+      9 29 LoadParam0 [null]
+      10 33 LoadParam [4]
+      11 185 Store32BitFieldU1 [serial::SerialPortGeneric.stopBits]
+      12 29 LoadParam0 [null]
+      13 33 LoadParam [5]
+      14 185 Store32BitFieldU1 [serial::SerialPortGeneric.parity]
+      15 29 LoadParam0 [null]
+      16 33 LoadParam [6]
+      17 185 Store32BitFieldU1 [serial::SerialPortGeneric.rtsLevel]
+      18 29 LoadParam0 [null]
+      19 33 LoadParam [7]
+      20 167 Store8BitFieldU1 [serial::SerialPortGeneric.rs485]
+      21 2 LoadI0 [null]
+      22 227 ReturnPop [null]
+  method serial::SerialPortGeneric.open name=open flags=256 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=0
+    code=17
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      3 29 LoadParam0 [null]
+      4 181 Load32BitFieldU1 [serial::SerialPortGeneric.baudRate]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [serial::SerialPortGeneric.dataBits]
+      7 29 LoadParam0 [null]
+      8 181 Load32BitFieldU1 [serial::SerialPortGeneric.stopBits]
+      9 29 LoadParam0 [null]
+      10 181 Load32BitFieldU1 [serial::SerialPortGeneric.parity]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [serial::SerialPortGeneric.rtsLevel]
+      13 29 LoadParam0 [null]
+      14 163 Load8BitFieldU1 [serial::SerialPortGeneric.rs485]
+      15 222 CallVirtual [serial::SerialPortGeneric.doInit]
+      16 227 ReturnPop [null]
+  method serial::SerialPortGeneric.close name=close flags=256 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      3 222 CallVirtual [serial::SerialPortGeneric.doClose]
+      4 227 ReturnPop [null]
+  method serial::SerialPortGeneric._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=29
+      0 229 LoadParam0Call [sys::Virtual._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialPortGeneric]
+      3 29 LoadParam0 [null]
+      4 2 LoadI0 [null]
+      5 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      6 29 LoadParam0 [null]
+      7 9 LoadIntU2 [38400]
+      8 185 Store32BitFieldU1 [serial::SerialPortGeneric.baudRate]
+      9 29 LoadParam0 [null]
+      10 8 LoadIntU1 [8]
+      11 185 Store32BitFieldU1 [serial::SerialPortGeneric.dataBits]
+      12 29 LoadParam0 [null]
+      13 3 LoadI1 [null]
+      14 185 Store32BitFieldU1 [serial::SerialPortGeneric.stopBits]
+      15 29 LoadParam0 [null]
+      16 28 LoadDefine [serial::SerialPortGeneric.PARITY_NONE]
+      17 185 Store32BitFieldU1 [serial::SerialPortGeneric.parity]
+      18 29 LoadParam0 [null]
+      19 28 LoadDefine [serial::SerialPortGeneric.RTS_LOW]
+      20 185 Store32BitFieldU1 [serial::SerialPortGeneric.rtsLevel]
+      21 29 LoadParam0 [null]
+      22 2 LoadI0 [null]
+      23 167 Store8BitFieldU1 [serial::SerialPortGeneric.rs485]
+      24 215 LoadParam0InlineFieldU1 [serial::SerialPortGeneric.in]
+      25 221 Call [serial::SerialInStream._iInit]
+      26 215 LoadParam0InlineFieldU1 [serial::SerialPortGeneric.out]
+      27 221 Call [serial::SerialOutStream._iInit]
+      28 226 ReturnVoid [null]
+entry SerialPortNative.ir
+type serial::SerialPortNative name=SerialPortNative flags=16 id=-1 base=serial::SerialPortGeneric
+  slots=13 byName=13
+  method serial::SerialPortNative.doInit name=doInit flags=8576 rtFlags=1 id=-1
+    ret=int params=(int,int,int,int,int,int,bool) nativeId=null maxLocals=0
+    code=10
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 32 LoadParam3 [null]
+      4 33 LoadParam [4]
+      5 33 LoadParam [5]
+      6 33 LoadParam [6]
+      7 33 LoadParam [7]
+      8 223 CallNative [serial::SerialPortNative.doInitNative]
+      9 227 ReturnPop [null]
+  method serial::SerialPortNative.doClose name=doClose flags=8576 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 223 CallNative [serial::SerialPortNative.doCloseNative]
+      3 227 ReturnPop [null]
+  method serial::SerialPortNative.doRead name=doRead flags=8576 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=0
+    code=4
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 223 CallNative [serial::SerialPortNative.doReadNative]
+      3 227 ReturnPop [null]
+  method serial::SerialPortNative.doWrite name=doWrite flags=8576 rtFlags=1 id=-1
+    ret=int params=(int,int) nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 223 CallNative [serial::SerialPortNative.doWriteNative]
+      4 227 ReturnPop [null]
+  method serial::SerialPortNative.doReadBytes name=doReadBytes flags=8576 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 32 LoadParam3 [null]
+      4 33 LoadParam [4]
+      5 223 CallNative [serial::SerialPortNative.doReadBytesNative]
+      6 227 ReturnPop [null]
+  method serial::SerialPortNative.doWriteBytes name=doWriteBytes flags=8576 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=0
+    code=7
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 31 LoadParam2 [null]
+      3 32 LoadParam3 [null]
+      4 33 LoadParam [4]
+      5 223 CallNative [serial::SerialPortNative.doWriteBytesNative]
+      6 227 ReturnPop [null]
+  method serial::SerialPortNative.doInitNative name=doInitNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int,int,int,int,int,int,bool) nativeId=3::0 maxLocals=0
+    code=null
+  method serial::SerialPortNative.doCloseNative name=doCloseNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=3::1 maxLocals=0
+    code=null
+  method serial::SerialPortNative.doReadNative name=doReadNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=3::2 maxLocals=0
+    code=null
+  method serial::SerialPortNative.doWriteNative name=doWriteNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int,int) nativeId=3::3 maxLocals=0
+    code=null
+  method serial::SerialPortNative.doReadBytesNative name=doReadBytesNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=3::4 maxLocals=0
+    code=null
+  method serial::SerialPortNative.doWriteBytesNative name=doWriteBytesNative flags=96 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=3::5 maxLocals=0
+    code=null
+  method serial::SerialPortNative._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [serial::SerialPortGeneric._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialPortNative]
+      3 226 ReturnVoid [null]
+entry SerialPortEmu.ir
+type serial::SerialPortEmu name=SerialPortEmu flags=16 id=-1 base=serial::SerialPortNative
+  slots=14 byName=14
+  field serial::SerialPortEmu.bufferSize name=bufferSize flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=128 loc=serial-87314b6e-1.2.29.kit|SerialPortEmu.ir:4:40
+    ctorLengthArg=null
+  field serial::SerialPortEmu.outIndx name=outIndx flags=4352 rtFlags=0 id=-1
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortEmu.inIndx name=inIndx flags=4352 rtFlags=0 id=-1
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortEmu.indxMask name=indxMask flags=4352 rtFlags=0 id=-1
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialPortEmu.buf name=buf flags=4368 rtFlags=0 id=-1
+    type=int[serial::SerialPortEmu.bufferSize] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method serial::SerialPortEmu.isVirtualPort name=isVirtualPort flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=12
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      2 1 LoadIM1 [null]
+      3 150 JumpIntEq [8]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      6 20 LoadInt [-2]
+      7 151 JumpIntNotEq [10]
+      8 3 LoadI1 [null]
+      9 142 Jump [11]
+      10 2 LoadI0 [null]
+      11 227 ReturnPop [null]
+  method serial::SerialPortEmu.doInit name=doInit flags=384 rtFlags=1 id=-1
+    ret=int params=(int,int,int,int,int,int,bool) nativeId=null maxLocals=0
+    code=14
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 144 JumpZero [4]
+      2 2 LoadI0 [null]
+      3 227 ReturnPop [null]
+      4 29 LoadParam0 [null]
+      5 30 LoadParam1 [null]
+      6 31 LoadParam2 [null]
+      7 32 LoadParam3 [null]
+      8 33 LoadParam [4]
+      9 33 LoadParam [5]
+      10 33 LoadParam [6]
+      11 33 LoadParam [7]
+      12 221 Call [serial::SerialPortNative.doInit]
+      13 227 ReturnPop [null]
+  method serial::SerialPortEmu.doClose name=doClose flags=384 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=0
+    code=8
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 144 JumpZero [4]
+      2 2 LoadI0 [null]
+      3 227 ReturnPop [null]
+      4 29 LoadParam0 [null]
+      5 30 LoadParam1 [null]
+      6 221 Call [serial::SerialPortNative.doClose]
+      7 227 ReturnPop [null]
+  method serial::SerialPortEmu.doRead name=doRead flags=384 rtFlags=1 id=-1
+    ret=int params=(int) nativeId=null maxLocals=2
+    code=36
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 143 JumpNonZero [6]
+      2 29 LoadParam0 [null]
+      3 30 LoadParam1 [null]
+      4 221 Call [serial::SerialPortNative.doRead]
+      5 227 ReturnPop [null]
+      6 1 LoadIM1 [null]
+      7 47 StoreLocal0 [null]
+      8 162 LoadDataAddr [null]
+      9 163 Load8BitFieldU1 [serial::SerialPortEmu.indxMask]
+      10 162 LoadDataAddr [null]
+      11 163 Load8BitFieldU1 [serial::SerialPortEmu.inIndx]
+      12 162 LoadDataAddr [null]
+      13 163 Load8BitFieldU1 [serial::SerialPortEmu.outIndx]
+      14 67 IntSub [null]
+      15 70 IntAnd [null]
+      16 48 StoreLocal1 [null]
+      17 38 LoadLocal1 [null]
+      18 2 LoadI0 [null]
+      19 155 JumpIntLtEq [34]
+      20 218 LoadDataInlineFieldU1 [serial::SerialPortEmu.buf]
+      21 162 LoadDataAddr [null]
+      22 163 Load8BitFieldU1 [serial::SerialPortEmu.outIndx]
+      23 184 Load32BitArray [null]
+      24 47 StoreLocal0 [null]
+      25 162 LoadDataAddr [null]
+      26 162 LoadDataAddr [null]
+      27 163 Load8BitFieldU1 [serial::SerialPortEmu.outIndx]
+      28 3 LoadI1 [null]
+      29 66 IntAdd [null]
+      30 162 LoadDataAddr [null]
+      31 163 Load8BitFieldU1 [serial::SerialPortEmu.indxMask]
+      32 70 IntAnd [null]
+      33 167 Store8BitFieldU1 [serial::SerialPortEmu.outIndx]
+      34 37 LoadLocal0 [null]
+      35 227 ReturnPop [null]
+  method serial::SerialPortEmu.doWrite name=doWrite flags=384 rtFlags=1 id=-1
+    ret=int params=(int,int) nativeId=null maxLocals=0
+    code=23
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 143 JumpNonZero [7]
+      2 29 LoadParam0 [null]
+      3 30 LoadParam1 [null]
+      4 31 LoadParam2 [null]
+      5 221 Call [serial::SerialPortNative.doWrite]
+      6 227 ReturnPop [null]
+      7 218 LoadDataInlineFieldU1 [serial::SerialPortEmu.buf]
+      8 162 LoadDataAddr [null]
+      9 163 Load8BitFieldU1 [serial::SerialPortEmu.inIndx]
+      10 31 LoadParam2 [null]
+      11 188 Store32BitArray [null]
+      12 162 LoadDataAddr [null]
+      13 162 LoadDataAddr [null]
+      14 163 Load8BitFieldU1 [serial::SerialPortEmu.inIndx]
+      15 3 LoadI1 [null]
+      16 66 IntAdd [null]
+      17 162 LoadDataAddr [null]
+      18 163 Load8BitFieldU1 [serial::SerialPortEmu.indxMask]
+      19 70 IntAnd [null]
+      20 167 Store8BitFieldU1 [serial::SerialPortEmu.inIndx]
+      21 2 LoadI0 [null]
+      22 227 ReturnPop [null]
+  method serial::SerialPortEmu.doReadBytes name=doReadBytes flags=384 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=2
+    code=34
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 143 JumpNonZero [9]
+      2 29 LoadParam0 [null]
+      3 30 LoadParam1 [null]
+      4 31 LoadParam2 [null]
+      5 32 LoadParam3 [null]
+      6 33 LoadParam [4]
+      7 221 Call [serial::SerialPortNative.doReadBytes]
+      8 227 ReturnPop [null]
+      9 2 LoadI0 [null]
+      10 47 StoreLocal0 [null]
+      11 37 LoadLocal0 [null]
+      12 33 LoadParam [4]
+      13 153 JumpIntGtEq [32]
+      14 29 LoadParam0 [null]
+      15 30 LoadParam1 [null]
+      16 222 CallVirtual [serial::SerialPortEmu.doRead]
+      17 48 StoreLocal1 [null]
+      18 38 LoadLocal1 [null]
+      19 2 LoadI0 [null]
+      20 153 JumpIntGtEq [22]
+      21 142 Jump [32]
+      22 31 LoadParam2 [null]
+      23 32 LoadParam3 [null]
+      24 37 LoadLocal0 [null]
+      25 66 IntAdd [null]
+      26 38 LoadLocal1 [null]
+      27 170 Store8BitArray [null]
+      28 37 LoadLocal0 [null]
+      29 75 IntInc [null]
+      30 47 StoreLocal0 [null]
+      31 142 Jump [11]
+      32 37 LoadLocal0 [null]
+      33 227 ReturnPop [null]
+  method serial::SerialPortEmu.doWriteBytes name=doWriteBytes flags=384 rtFlags=1 id=-1
+    ret=int params=(int,byte[],int,int) nativeId=null maxLocals=1
+    code=29
+      0 229 LoadParam0Call [serial::SerialPortEmu.isVirtualPort]
+      1 143 JumpNonZero [9]
+      2 29 LoadParam0 [null]
+      3 30 LoadParam1 [null]
+      4 31 LoadParam2 [null]
+      5 32 LoadParam3 [null]
+      6 33 LoadParam [4]
+      7 221 Call [serial::SerialPortNative.doWriteBytes]
+      8 227 ReturnPop [null]
+      9 2 LoadI0 [null]
+      10 47 StoreLocal0 [null]
+      11 37 LoadLocal0 [null]
+      12 33 LoadParam [4]
+      13 153 JumpIntGtEq [27]
+      14 29 LoadParam0 [null]
+      15 30 LoadParam1 [null]
+      16 31 LoadParam2 [null]
+      17 32 LoadParam3 [null]
+      18 37 LoadLocal0 [null]
+      19 66 IntAdd [null]
+      20 166 Load8BitArray [null]
+      21 222 CallVirtual [serial::SerialPortEmu.doWrite]
+      22 133 Pop [null]
+      23 37 LoadLocal0 [null]
+      24 75 IntInc [null]
+      25 47 StoreLocal0 [null]
+      26 142 Jump [11]
+      27 2 LoadI0 [null]
+      28 227 ReturnPop [null]
+  method serial::SerialPortEmu._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [serial::SerialPortNative._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialPortEmu]
+      3 226 ReturnVoid [null]
+  method serial::SerialPortEmu._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 162 LoadDataAddr [null]
+      1 28 LoadDefine [serial::SerialPortEmu.bufferSize]
+      2 3 LoadI1 [null]
+      3 67 IntSub [null]
+      4 167 Store8BitFieldU1 [serial::SerialPortEmu.indxMask]
+      5 226 ReturnVoid [null]
+entry SerialPort.ir
+type serial::SerialPort name=SerialPort flags=20 id=-1 base=serial::SerialPortEmu
+  slots=1 byName=1
+  method serial::SerialPort._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=10
+      0 229 LoadParam0Call [serial::SerialPortEmu._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialPort]
+      3 215 LoadParam0InlineFieldU1 [serial::SerialPortGeneric.out]
+      4 29 LoadParam0 [null]
+      5 203 StoreRefFieldU1 [serial::SerialOutStream.port]
+      6 215 LoadParam0InlineFieldU1 [serial::SerialPortGeneric.in]
+      7 29 LoadParam0 [null]
+      8 203 StoreRefFieldU1 [serial::SerialInStream.port]
+      9 226 ReturnVoid [null]
+entry test/SerialTest.ir
+type serial::SerialTest name=SerialTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=20 byName=20
+  field serial::SerialTest.thePort name=thePort flags=4368 rtFlags=0 id=-1
+    type=serial::SerialPort arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.testStr1 name=testStr1 flags=4368 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=8 loc=serial-87314b6e-1.2.29.kit|test/SerialTest.ir:9:22
+  field serial::SerialTest.testStr2 name=testStr2 flags=4368 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=8 loc=serial-87314b6e-1.2.29.kit|test/SerialTest.ir:14:22
+  field serial::SerialTest.testArray1 name=testArray1 flags=4368 rtFlags=0 id=-1
+    type=byte[8] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.testArray2 name=testArray2 flags=4368 rtFlags=0 id=-1
+    type=byte[8] arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.timeToWait name=timeToWait flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.respTime name=respTime flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.byteTime name=byteTime flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.rxTimeout name=rxTimeout flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.rxNow name=rxNow flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field serial::SerialTest.VIRTUAL_PORT name=VIRTUAL_PORT flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=-1 loc=serial-87314b6e-1.2.29.kit|test/SerialTest.ir:31:42
+    ctorLengthArg=null
+  field serial::SerialTest.SWAPPED_PORT name=SWAPPED_PORT flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=-2 loc=serial-87314b6e-1.2.29.kit|test/SerialTest.ir:33:42
+    ctorLengthArg=null
+  method serial::SerialTest.testOpenClose name=testOpenClose flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=32
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testOpenClose()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 28 LoadDefine [serial::SerialTest.VIRTUAL_PORT]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 47 StoreLocal0 [null]
+      10 37 LoadLocal0 [null]
+      11 131 EqZero [null]
+      12 234 Assert [39]
+      13 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      14 221 Call [serial::SerialPortGeneric.open]
+      15 47 StoreLocal0 [null]
+      16 37 LoadLocal0 [null]
+      17 131 EqZero [null]
+      18 234 Assert [42]
+      19 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      20 221 Call [serial::SerialPortGeneric.close]
+      21 133 Pop [null]
+      22 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      23 221 Call [serial::SerialPortGeneric.open]
+      24 47 StoreLocal0 [null]
+      25 37 LoadLocal0 [null]
+      26 131 EqZero [null]
+      27 234 Assert [47]
+      28 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      29 221 Call [serial::SerialPortGeneric.close]
+      30 133 Pop [null]
+      31 226 ReturnVoid [null]
+  method serial::SerialTest.testPutGetChar name=testPutGetChar flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=30
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testPutGetChar()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 28 LoadDefine [serial::SerialTest.VIRTUAL_PORT]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 133 Pop [null]
+      10 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      11 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      12 8 LoadIntU1 [97]
+      13 222 CallVirtual [serial::SerialOutStream.write]
+      14 133 Pop [null]
+      15 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      16 28 LoadDefine [serial::SerialTest.SWAPPED_PORT]
+      17 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      18 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      19 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      20 222 CallVirtual [serial::SerialInStream.read]
+      21 47 StoreLocal0 [null]
+      22 37 LoadLocal0 [null]
+      23 8 LoadIntU1 [97]
+      24 57 IntEq [null]
+      25 234 Assert [65]
+      26 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      27 221 Call [serial::SerialPortGeneric.close]
+      28 133 Pop [null]
+      29 226 ReturnVoid [null]
+  method serial::SerialTest.testPutGetStr name=testPutGetStr flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=45
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testPutGetStr()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 28 LoadDefine [serial::SerialTest.VIRTUAL_PORT]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 133 Pop [null]
+      10 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      11 24 LoadStr ["1234567"]
+      12 8 LoadIntU1 [8]
+      13 221 Call [sys::Str.copyFromStr]
+      14 133 Pop [null]
+      15 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      16 24 LoadStr ["1234567"]
+      17 221 Call [sys::Str.equals]
+      18 234 Assert [79]
+      19 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      20 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      21 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      22 221 Call [sys::OutStream.writeStr]
+      23 133 Pop [null]
+      24 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      25 28 LoadDefine [serial::SerialTest.SWAPPED_PORT]
+      26 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      27 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      28 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      29 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      30 8 LoadIntU1 [8]
+      31 221 Call [sys::InStream.readStr]
+      32 47 StoreLocal0 [null]
+      33 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      34 24 LoadStr ["1234567"]
+      35 221 Call [sys::Str.equals]
+      36 234 Assert [87]
+      37 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      38 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      39 221 Call [sys::Str.equals]
+      40 234 Assert [88]
+      41 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      42 221 Call [serial::SerialPortGeneric.close]
+      43 133 Pop [null]
+      44 226 ReturnVoid [null]
+  method serial::SerialTest.testPutGetBytes name=testPutGetBytes flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=69
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testPutGetBytes()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 28 LoadDefine [serial::SerialTest.VIRTUAL_PORT]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 133 Pop [null]
+      10 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      11 24 LoadStr ["1234567"]
+      12 8 LoadIntU1 [8]
+      13 221 Call [sys::Str.copyFromStr]
+      14 133 Pop [null]
+      15 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      16 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      17 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      18 221 Call [sys::Str.toBytes]
+      19 3 LoadI1 [null]
+      20 7 LoadI5 [null]
+      21 222 CallVirtual [serial::SerialOutStream.writeBytes]
+      22 133 Pop [null]
+      23 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      24 28 LoadDefine [serial::SerialTest.SWAPPED_PORT]
+      25 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      26 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      27 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      28 218 LoadDataInlineFieldU1 [serial::SerialTest.testArray2]
+      29 2 LoadI0 [null]
+      30 8 LoadIntU1 [8]
+      31 222 CallVirtual [serial::SerialInStream.readBytes]
+      32 47 StoreLocal0 [null]
+      33 37 LoadLocal0 [null]
+      34 7 LoadI5 [null]
+      35 57 IntEq [null]
+      36 234 Assert [109]
+      37 2 LoadI0 [null]
+      38 48 StoreLocal1 [null]
+      39 38 LoadLocal1 [null]
+      40 37 LoadLocal0 [null]
+      41 153 JumpIntGtEq [52]
+      42 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      43 38 LoadLocal1 [null]
+      44 218 LoadDataInlineFieldU1 [serial::SerialTest.testArray2]
+      45 38 LoadLocal1 [null]
+      46 166 Load8BitArray [null]
+      47 170 Store8BitArray [null]
+      48 38 LoadLocal1 [null]
+      49 75 IntInc [null]
+      50 48 StoreLocal1 [null]
+      51 142 Jump [39]
+      52 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      53 37 LoadLocal0 [null]
+      54 2 LoadI0 [null]
+      55 170 Store8BitArray [null]
+      56 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      57 24 LoadStr ["23456"]
+      58 221 Call [sys::Str.equals]
+      59 234 Assert [115]
+      60 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      61 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      62 221 Call [sys::Str.equals]
+      63 131 EqZero [null]
+      64 234 Assert [116]
+      65 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      66 221 Call [serial::SerialPortGeneric.close]
+      67 133 Pop [null]
+      68 226 ReturnVoid [null]
+  method serial::SerialTest.testOneWayStream name=testOneWayStream flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=54
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testOneWayStream()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 3 LoadI1 [null]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 133 Pop [null]
+      10 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      11 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      12 8 LoadIntU1 [116]
+      13 222 CallVirtual [serial::SerialOutStream.write]
+      14 133 Pop [null]
+      15 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      16 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      17 8 LoadIntU1 [101]
+      18 222 CallVirtual [serial::SerialOutStream.write]
+      19 133 Pop [null]
+      20 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      21 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      22 8 LoadIntU1 [115]
+      23 222 CallVirtual [serial::SerialOutStream.write]
+      24 133 Pop [null]
+      25 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      26 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      27 8 LoadIntU1 [116]
+      28 222 CallVirtual [serial::SerialOutStream.write]
+      29 133 Pop [null]
+      30 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      31 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      32 8 LoadIntU1 [10]
+      33 222 CallVirtual [serial::SerialOutStream.write]
+      34 133 Pop [null]
+      35 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      36 24 LoadStr ["Hello!\n"]
+      37 8 LoadIntU1 [8]
+      38 221 Call [sys::Str.copyFromStr]
+      39 133 Pop [null]
+      40 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      41 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      42 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      43 221 Call [sys::OutStream.writeStr]
+      44 133 Pop [null]
+      45 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      46 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      47 24 LoadStr ["Hello, world\n"]
+      48 221 Call [sys::OutStream.writeStr]
+      49 133 Pop [null]
+      50 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      51 221 Call [serial::SerialPortGeneric.close]
+      52 133 Pop [null]
+      53 226 ReturnVoid [null]
+  method serial::SerialTest.testTwoWayStream name=testTwoWayStream flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=198
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["SerialTest.testTwoWayComm()\n"]
+      2 221 Call [sys::OutStream.print]
+      3 133 Pop [null]
+      4 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      5 3 LoadI1 [null]
+      6 185 Store32BitFieldU1 [serial::SerialPortGeneric.portNum]
+      7 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      8 221 Call [serial::SerialPortGeneric.open]
+      9 133 Pop [null]
+      10 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      11 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      12 24 LoadStr ["Enter your name:  "]
+      13 221 Call [sys::OutStream.writeStr]
+      14 133 Pop [null]
+      15 162 LoadDataAddr [null]
+      16 22 LoadLong [30000000000L]
+      17 194 Store64BitFieldU1 [serial::SerialTest.respTime]
+      18 162 LoadDataAddr [null]
+      19 22 LoadLong [3000000000L]
+      20 194 Store64BitFieldU1 [serial::SerialTest.byteTime]
+      21 8 LoadIntU1 [7]
+      22 47 StoreLocal0 [null]
+      23 162 LoadDataAddr [null]
+      24 162 LoadDataAddr [null]
+      25 190 Load64BitFieldU1 [serial::SerialTest.respTime]
+      26 194 Store64BitFieldU1 [serial::SerialTest.timeToWait]
+      27 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      28 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      29 222 CallVirtual [serial::SerialInStream.read]
+      30 48 StoreLocal1 [null]
+      31 38 LoadLocal1 [null]
+      32 2 LoadI0 [null]
+      33 153 JumpIntGtEq [62]
+      34 162 LoadDataAddr [null]
+      35 224 CallNativeWide [sys::Sys.ticks]
+      36 194 Store64BitFieldU1 [serial::SerialTest.rxTimeout]
+      37 162 LoadDataAddr [null]
+      38 162 LoadDataAddr [null]
+      39 190 Load64BitFieldU1 [serial::SerialTest.rxTimeout]
+      40 162 LoadDataAddr [null]
+      41 190 Load64BitFieldU1 [serial::SerialTest.timeToWait]
+      42 86 LongAdd [null]
+      43 194 Store64BitFieldU1 [serial::SerialTest.rxTimeout]
+      44 38 LoadLocal1 [null]
+      45 2 LoadI0 [null]
+      46 153 JumpIntGtEq [62]
+      47 162 LoadDataAddr [null]
+      48 224 CallNativeWide [sys::Sys.ticks]
+      49 194 Store64BitFieldU1 [serial::SerialTest.rxNow]
+      50 162 LoadDataAddr [null]
+      51 190 Load64BitFieldU1 [serial::SerialTest.rxNow]
+      52 162 LoadDataAddr [null]
+      53 190 Load64BitFieldU1 [serial::SerialTest.rxTimeout]
+      54 79 LongGt [null]
+      55 144 JumpZero [57]
+      56 142 Jump [62]
+      57 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      58 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      59 222 CallVirtual [serial::SerialInStream.read]
+      60 48 StoreLocal1 [null]
+      61 142 Jump [44]
+      62 38 LoadLocal1 [null]
+      63 2 LoadI0 [null]
+      64 154 JumpIntLt [68]
+      65 38 LoadLocal1 [null]
+      66 8 LoadIntU1 [13]
+      67 151 JumpIntNotEq [79]
+      68 38 LoadLocal1 [null]
+      69 2 LoadI0 [null]
+      70 153 JumpIntGtEq [75]
+      71 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      72 24 LoadStr ["Timed out waiting for any response.\n"]
+      73 221 Call [sys::OutStream.print]
+      74 133 Pop [null]
+      75 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      76 221 Call [serial::SerialPortGeneric.close]
+      77 133 Pop [null]
+      78 226 ReturnVoid [null]
+      79 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      80 2 LoadI0 [null]
+      81 38 LoadLocal1 [null]
+      82 8 LoadIntU1 [255]
+      83 70 IntAnd [null]
+      84 170 Store8BitArray [null]
+      85 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      86 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      87 38 LoadLocal1 [null]
+      88 222 CallVirtual [serial::SerialOutStream.write]
+      89 133 Pop [null]
+      90 162 LoadDataAddr [null]
+      91 162 LoadDataAddr [null]
+      92 190 Load64BitFieldU1 [serial::SerialTest.byteTime]
+      93 194 Store64BitFieldU1 [serial::SerialTest.timeToWait]
+      94 3 LoadI1 [null]
+      95 49 StoreLocal2 [null]
+      96 39 LoadLocal2 [null]
+      97 37 LoadLocal0 [null]
+      98 153 JumpIntGtEq [171]
+      99 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      100 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      101 222 CallVirtual [serial::SerialInStream.read]
+      102 48 StoreLocal1 [null]
+      103 38 LoadLocal1 [null]
+      104 2 LoadI0 [null]
+      105 153 JumpIntGtEq [134]
+      106 162 LoadDataAddr [null]
+      107 224 CallNativeWide [sys::Sys.ticks]
+      108 194 Store64BitFieldU1 [serial::SerialTest.rxTimeout]
+      109 162 LoadDataAddr [null]
+      110 162 LoadDataAddr [null]
+      111 190 Load64BitFieldU1 [serial::SerialTest.rxTimeout]
+      112 162 LoadDataAddr [null]
+      113 190 Load64BitFieldU1 [serial::SerialTest.timeToWait]
+      114 86 LongAdd [null]
+      115 194 Store64BitFieldU1 [serial::SerialTest.rxTimeout]
+      116 38 LoadLocal1 [null]
+      117 2 LoadI0 [null]
+      118 153 JumpIntGtEq [134]
+      119 162 LoadDataAddr [null]
+      120 224 CallNativeWide [sys::Sys.ticks]
+      121 194 Store64BitFieldU1 [serial::SerialTest.rxNow]
+      122 162 LoadDataAddr [null]
+      123 190 Load64BitFieldU1 [serial::SerialTest.rxNow]
+      124 162 LoadDataAddr [null]
+      125 190 Load64BitFieldU1 [serial::SerialTest.rxTimeout]
+      126 79 LongGt [null]
+      127 144 JumpZero [129]
+      128 142 Jump [134]
+      129 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      130 212 LoadInlineFieldU1 [serial::SerialPortGeneric.in]
+      131 222 CallVirtual [serial::SerialInStream.read]
+      132 48 StoreLocal1 [null]
+      133 142 Jump [116]
+      134 38 LoadLocal1 [null]
+      135 2 LoadI0 [null]
+      136 154 JumpIntLt [140]
+      137 38 LoadLocal1 [null]
+      138 8 LoadIntU1 [13]
+      139 151 JumpIntNotEq [156]
+      140 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      141 39 LoadLocal2 [null]
+      142 2 LoadI0 [null]
+      143 170 Store8BitArray [null]
+      144 38 LoadLocal1 [null]
+      145 2 LoadI0 [null]
+      146 153 JumpIntGtEq [155]
+      147 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      148 24 LoadStr ["Timed out waiting for char# "]
+      149 221 Call [sys::OutStream.print]
+      150 39 LoadLocal2 [null]
+      151 221 Call [sys::OutStream.printInt]
+      152 24 LoadStr ["\n"]
+      153 221 Call [sys::OutStream.print]
+      154 133 Pop [null]
+      155 142 Jump [171]
+      156 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      157 39 LoadLocal2 [null]
+      158 38 LoadLocal1 [null]
+      159 8 LoadIntU1 [255]
+      160 70 IntAnd [null]
+      161 170 Store8BitArray [null]
+      162 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      163 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      164 38 LoadLocal1 [null]
+      165 222 CallVirtual [serial::SerialOutStream.write]
+      166 133 Pop [null]
+      167 39 LoadLocal2 [null]
+      168 75 IntInc [null]
+      169 49 StoreLocal2 [null]
+      170 142 Jump [96]
+      171 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      172 37 LoadLocal0 [null]
+      173 2 LoadI0 [null]
+      174 170 Store8BitArray [null]
+      175 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      176 212 LoadInlineFieldU1 [serial::SerialPortGeneric.out]
+      177 24 LoadStr ["\nGot: ["]
+      178 221 Call [sys::OutStream.print]
+      179 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      180 221 Call [sys::OutStream.print]
+      181 24 LoadStr ["]\n"]
+      182 221 Call [sys::OutStream.print]
+      183 24 LoadStr ["\nBye!\n"]
+      184 221 Call [sys::OutStream.print]
+      185 133 Pop [null]
+      186 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      187 24 LoadStr ["port read: ["]
+      188 221 Call [sys::OutStream.print]
+      189 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      190 221 Call [sys::OutStream.print]
+      191 24 LoadStr ["]\n"]
+      192 221 Call [sys::OutStream.print]
+      193 133 Pop [null]
+      194 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      195 221 Call [serial::SerialPortGeneric.close]
+      196 133 Pop [null]
+      197 226 ReturnVoid [null]
+  method serial::SerialTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [serial::SerialTest]
+      3 226 ReturnVoid [null]
+  method serial::SerialTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 218 LoadDataInlineFieldU1 [serial::SerialTest.thePort]
+      1 221 Call [serial::SerialPort._iInit]
+      2 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr1]
+      3 8 LoadIntU1 [8]
+      4 221 Call [sys::Str._iInit]
+      5 218 LoadDataInlineFieldU1 [serial::SerialTest.testStr2]
+      6 8 LoadIntU1 [8]
+      7 221 Call [sys::Str._iInit]
+      8 226 ReturnVoid [null]

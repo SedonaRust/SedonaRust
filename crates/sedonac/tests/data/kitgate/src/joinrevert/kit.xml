@@ -1,0 +1,10 @@
+<sedonaKit
+   name = "joinrevert"
+   vendor = "Tridium"
+   description = "OptimizeIr: join revert path"
+   includeSource = "false"
+   doc = "false"
+>
+  <depend on="sys 1.2" />
+  <source dir="." />
+</sedonaKit>

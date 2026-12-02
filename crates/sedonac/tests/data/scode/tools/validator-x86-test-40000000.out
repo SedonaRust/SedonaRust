@@ -1,0 +1,16 @@
+Decoding method in file $DATA/x86-test.scode at bix 40000000
+
+Parsing header fields....
+
+Parsing method at bix = 0x40000000
+0     0x07   : Num params               7
+1     0xba   : Num locals               186
+2     0xd0   : LoadConstFieldU1         0x5e
+4     0x01   : LoadIM1                  
+5     0x05   : LoadI3                   
+6     0x04   : LoadI2                   
+7     0x04   : LoadI2                   
+8     0x88   : Dup                      
+9     0x2e   : LoadLocalWide            0x2
+b     0x00   : Nop                      
+c     0xa8   : Store8BitFieldU2         

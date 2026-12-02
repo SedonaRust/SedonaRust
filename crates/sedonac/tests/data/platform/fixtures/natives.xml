@@ -1,0 +1,8 @@
+<!-- GenNativeTable failures: run with a datetimeStd kit from tests/data/platform/kits -->
+<sedonaPlatform vendor="Acme" id="acme-natives">
+  <compile endian="little" blockSize="4" refSize="4">
+    <nativeKit depend="sys 1.0+" />
+    <nativeKit depend="datetimeStd 1.0+" />
+    <nativeSource path="/src/native/vm" />
+  </compile>
+</sedonaPlatform>

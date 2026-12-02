@@ -1,0 +1,4 @@
+$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:3: Missing kit dependency 'nosuchkit 1.0'
+$ROOT/crates/sedonac/tests/data/namespace/kits/missingdep/kit.xml:4: Missing kit dependency 'inet 9.0'
+*** FAILED with 2 error(s) and 0 warning(s) ***
+exit=1

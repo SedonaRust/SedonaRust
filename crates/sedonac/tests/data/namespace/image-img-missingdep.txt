@@ -1,0 +1,4 @@
+FAILED $ROOT/crates/sedonac/tests/data/namespace/scode/img-missingdep.xml:3: Missing kit dependency 'nosuchkit 1.0'
+error $ROOT/crates/sedonac/tests/data/namespace/scode/img-missingdep.xml:3: Missing kit dependency 'nosuchkit 1.0'
+error $ROOT/crates/sedonac/tests/data/namespace/scode/img-missingdep.xml:4: Missing kit dependency 'inet 9.0'
+image endian=76 blockSize=4 refSize=4 main=sys::Sys.main resume=null debug=true test=true armDouble=false

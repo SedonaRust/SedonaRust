@@ -1,0 +1,7 @@
+
+lang:  h
+data:  $DATA/tools/scode.txt
+in:    $DATA/tools/h.tmpl
+out:   $OUT/gen.h
+done!
+

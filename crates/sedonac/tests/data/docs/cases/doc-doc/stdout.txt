@@ -1,0 +1,4 @@
+  TableOfContents [$HOME/doc -> $OUT]
+  CheckHtmlLinks [$HOME/doc]
+*** Success! ***
+exit=0

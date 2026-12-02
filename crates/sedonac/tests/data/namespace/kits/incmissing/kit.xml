@@ -1,0 +1,6 @@
+<sedonaKit name="incmissing" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <include from="control 1.2"><type name="Add2"/><type name="Nope"/><type name="Sub2"/></include>
+  <include from="logic 1.2"><type name="And2"/></include>
+  <source dir="src" />
+</sedonaKit>

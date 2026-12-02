@@ -1,0 +1,4 @@
+  Parse [1 files]
+Internal compiler error
+java.lang.ClassCastException: class sedonac.ast.FieldDef cannot be cast to class sedonac.namespace.Method (sedonac.ast.FieldDef and sedonac.namespace.Method are in unnamed module of loader 'app')
+exit=1

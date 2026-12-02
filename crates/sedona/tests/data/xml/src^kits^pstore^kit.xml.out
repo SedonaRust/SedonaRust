@@ -1,0 +1,5 @@
+<sedonaKit name="pstore" vendor="Tridium" description="Persistent random access, block storage for app data" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+</sedonaKit>

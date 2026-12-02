@@ -1,0 +1,9 @@
+  ReadKits [16 kits]
+  WriteImage [$OUT/platWin32.scode] (55092 bytes)
+  +----------------------------------
+  |  Data:      0.8kb (788 bytes)
+  |  Code:     53.8kb (55092 bytes)
+  |  Total:    54.6kb (55880 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

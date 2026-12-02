@@ -1,0 +1,16 @@
+[21:24:30 01-Dec-26 EST] [info] [cert] Connecting to localhost:-5 as admin:...
+[21:24:30 01-Dec-26 EST] [error] [cert] Cannot connect via sox
+java.lang.IllegalArgumentException: Port out of range:-5
+	at java.base/java.net.DatagramPacket.setPort(DatagramPacket.java:329)
+	at sedona.dasp.DaspSocketInterface.send(DaspSocketInterface.java:122)
+	at sedona.dasp.DaspSocket.send(DaspSocket.java:519)
+	at sedona.dasp.DaspSession.send(DaspSession.java:644)
+	at sedona.dasp.DaspSession.hello(DaspSession.java:353)
+	at sedona.dasp.DaspSession.connect(DaspSession.java:299)
+	at sedona.dasp.DaspSocket.connect(DaspSocket.java:274)
+	at sedona.sox.SoxExchange.connect(SoxExchange.java:146)
+	at sedona.sox.SoxClient.connect(SoxClient.java:69)
+	at sedonacert.Runner.connect(Runner.java:153)
+	at sedonacert.Runner.run(Runner.java:95)
+	at sedonacert.Main.doMain(Main.java:101)
+	at sedonacert.Main.main(Main.java:115)

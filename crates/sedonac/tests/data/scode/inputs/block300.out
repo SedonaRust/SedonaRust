@@ -1,0 +1,4 @@
+  ReadKits [1 kits]
+Internal compiler error
+java.lang.RuntimeException: i8 not aligned (104700)
+exit=1

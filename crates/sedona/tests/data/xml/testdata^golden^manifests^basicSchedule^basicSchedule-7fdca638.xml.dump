@@ -1,0 +1,201 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	4
+S	<kitManifest name='basicSchedule' checksum='7fdca638' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='basic schedule functions' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.793-05:00'>
+A	name	~null~	~null~	basicSchedule
+A	checksum	~null~	~null~	7fdca638
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	basic schedule functions
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.793-05:00
+E	1	depends	depends	~null~	~null~	15	0	2
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	2	depend	depend	~null~	~null~	17	1	0
+S	<depend on='datetime 1.2+'>
+A	on	~null~	~null~	datetime 1.2+
+E	1	type	type	~null~	~null~	21	5	4
+S	<type id='0' name='DailySchedule' sizeof='48' flags='a' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	DailySchedule
+A	sizeof	~null~	~null~	48
+A	flags	~null~	~null~	a
+A	base	~null~	~null~	sys::Component
+E	2	slot	slot	~null~	~null~	22	4	1
+S	<slot id='0' name='start1' type='short' flags='c'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	start1
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	23	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	24	2	0
+S	<str name='unit' val='minute'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	minute
+E	4	bool	bool	~null~	~null~	25	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	28	4	1
+S	<slot id='1' name='dur1' type='short' flags='c'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	dur1
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	29	0	4
+S	<facets>
+E	4	str	str	~null~	~null~	30	2	0
+S	<str name='unit' val='minute'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	minute
+E	4	int	int	~null~	~null~	31	2	0
+S	<int name='min' val='0'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	0
+E	4	int	int	~null~	~null~	32	2	0
+S	<int name='max' val='1440'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	1440
+E	4	bool	bool	~null~	~null~	33	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	36	4	1
+S	<slot id='2' name='start2' type='short' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	start2
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	37	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	38	2	0
+S	<str name='unit' val='minute'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	minute
+E	4	bool	bool	~null~	~null~	39	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	42	4	1
+S	<slot id='3' name='dur2' type='short' flags='c'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	dur2
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	43	0	4
+S	<facets>
+E	4	str	str	~null~	~null~	44	2	0
+S	<str name='unit' val='minute'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	minute
+E	4	int	int	~null~	~null~	45	2	0
+S	<int name='min' val='0'>
+A	name	~null~	~null~	min
+A	val	~null~	~null~	0
+E	4	int	int	~null~	~null~	46	2	0
+S	<int name='max' val='1440'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	1440
+E	4	bool	bool	~null~	~null~	47	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	53	4	4
+S	<type id='1' name='DailyScheduleBool' sizeof='52' base='basicSchedule::DailySchedule'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	DailyScheduleBool
+A	sizeof	~null~	~null~	52
+A	base	~null~	~null~	basicSchedule::DailySchedule
+E	2	slot	slot	~null~	~null~	54	4	1
+S	<slot id='0' name='val1' type='bool' flags='c'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	val1
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	55	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	56	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	59	4	1
+S	<slot id='1' name='val2' type='bool' flags='c'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	val2
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	60	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	61	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	64	4	1
+S	<slot id='2' name='defVal' type='bool' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	defVal
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	65	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	66	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	69	3	0
+S	<slot id='3' name='out' type='bool'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	out
+A	type	~null~	~null~	bool
+E	1	type	type	~null~	~null~	73	4	4
+S	<type id='2' name='DailyScheduleFloat' sizeof='64' base='basicSchedule::DailySchedule'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	DailyScheduleFloat
+A	sizeof	~null~	~null~	64
+A	base	~null~	~null~	basicSchedule::DailySchedule
+E	2	slot	slot	~null~	~null~	74	4	1
+S	<slot id='0' name='val1' type='float' flags='c'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	val1
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	75	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	76	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	79	4	1
+S	<slot id='1' name='val2' type='float' flags='c'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	val2
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	80	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	81	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	84	4	1
+S	<slot id='2' name='defVal' type='float' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	defVal
+A	type	~null~	~null~	float
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	85	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	86	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	89	3	0
+S	<slot id='3' name='out' type='float'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	out
+A	type	~null~	~null~	float

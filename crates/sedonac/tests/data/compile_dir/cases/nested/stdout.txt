@@ -1,0 +1,9 @@
+Compile [../test.sax]
+  ConvertAppFile [$HOME/cd/test.sax -> $OUT/test.sab]
+  +----------------------------------
+  |  RAM:     16.5kb (16868 bytes)
+  |  FLASH:    0.6kb (609 bytes)
+  +----------------------------------
+
+*** Success! ***
+exit=0

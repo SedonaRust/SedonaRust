@@ -1,0 +1,7 @@
+  InitStagePlatform [missingsrc.xml]
+[WARNING] Source path not found '$HOME/src/nope'
+  ReadKits [1 kits]
+  StageVM [$OUT]
+fixtures/missingsrc.xml:1: Must have at least one <nativeSource> element
+*** FAILED with 1 error(s) and 1 warning(s) ***
+exit=1

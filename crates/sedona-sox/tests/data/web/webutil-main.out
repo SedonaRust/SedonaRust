@@ -1,0 +1,56 @@
+hdrCodesByName:
+Server --> 39
+Content-Location --> 15
+Proxy-Authenticate --> 34
+User-Agent --> 47
+Accept-Encoding --> 3
+Upgrade --> 46
+Trailer --> 44
+Content-Encoding --> 12
+Set-Cookie --> 40
+Cookie --> 18
+Accept --> 1
+Awake-Time --> 9
+Transaction-Id --> 43
+Pragma --> 33
+Range --> 36
+Content-MD5 --> 16
+If-None-Match --> 27
+If-Match --> 25
+Cache-Control --> 10
+ETag --> 20
+If-Modified-Since --> 26
+Accept-Language --> 4
+Expires --> 22
+Content-Language --> 13
+Warning --> 50
+Last-Modified --> 30
+Authorization --> 8
+Retry-After --> 38
+Sleep-Time --> 41
+Content-Length --> 14
+Age --> 6
+Content-Type --> 17
+Accept-Charset --> 2
+Transfer-Encoding --> 45
+If-Range --> 28
+Max-Forwards --> 32
+WWW-Authenticate --> 51
+Connection --> 11
+Referer --> 37
+Host --> 24
+From --> 23
+Proxy-Authorization --> 35
+Date --> 19
+Allow --> 7
+Via --> 49
+Accept-Ranges --> 5
+TE --> 42
+Expect --> 21
+Vary --> 48
+If-Unmodified-Since --> 29
+Location --> 31
+chn=1
+c=40961
+total verifies: 28
+exit 0

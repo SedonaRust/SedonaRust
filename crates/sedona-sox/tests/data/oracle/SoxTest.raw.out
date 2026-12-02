@@ -1,0 +1,423 @@
+-- sedonac.test.SoxTest.test-- Compile <home>/test/kits.xml  ReadKits [4 kits]
+  WriteImage [<home>/test/kits.scode] (83528 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5548 bytes)
+  |  Code:     81.6kb (83528 bytes)
+  |  Total:      87kb (89076 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+[>] Connect with bad username...
+[s] 
+[s] Sedona VM 1.2.29
+[s] buildDate: Dec  1 2026 14:06:42
+[s] endian:    little
+[s] blockSize: 4
+[s] refSize:   4
+[s] 
+[s] -- MESSAGE [sys::App] starting
+[s] -- MESSAGE [sox::SoxService] started port=1876
+[s] -- MESSAGE [sox::SoxService] DASP Discovery enabled
+[s] -- MESSAGE [web::WebService] started port=8080
+[s] -- MESSAGE [sys::App] running
+[s] -- MESSAGE [sox::SoxService] opened 6700
+[s] -- MESSAGE [sox::SoxService] closed 6700 (e4)
+[>] Connect with bad password...
+[s] -- MESSAGE [sox::SoxService] opened 5100
+[s] -- MESSAGE [sox::SoxService] closed 5100 (e4)
+[>] Connect with good username and password...
+[s] -- MESSAGE [sox::SoxService] opened 2900
+[>] verifyServer(verifyTrue)
+[>] {
+[>] }
+[s] #$%^
+[>] verifyServer(verifySub)
+[>] {
+[>] }
+[>] verifyServer(verifySub)
+[>] {
+[>] }
+[>] verifyServer(verifySub)
+[>] {
+[>] }
+[>] verifyServer(verifySub)
+[>] {
+[>] }
+[>] verifyServer(verifyAdd)
+[>] {
+[>] }
+[>] verifyServer(verifyRename)
+[>] {
+[>] }
+[>] verifyServer(verifyReorderCallback)
+[>] {
+[>] }
+[>] verifyServer(verifyReorderCallback)
+[>] {
+[>] }
+[>] verifyServer(verifyDelete)
+[>] {
+[>] }
+[>] verifyServer(verifyDelete)
+[>] {
+[>] }
+[>] verifyServer(verifyDelete)
+[>] {
+[>] }
+  sedona.sox.SoxException: Request failed: not found
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET null 0
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT null
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET null 1
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT null
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET null 3
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT null
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 8
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 9
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 10
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 11
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 12
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 18
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 19
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 20
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 21
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 22
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 28
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 29
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 30
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 31
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=10} 32
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=10}
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=3, test.drop=0} 11
+  DROPPING 42947 z 0
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=3, test.drop=0}
+  DROPPING msgType=5 
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=3, test.drop=1} 11
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=3, test.drop=1}
+  DROPPING 42955 f 0
+  DROPPING msgType=5 
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=3, test.drop=2} 11
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=3, test.drop=2}
+  DROPPING 42963 k 0 0 3
+  DROPPING msgType=5 
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=3, test.drop=3} 11
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=3, test.drop=3}
+  DROPPING 42971 k 0 1 3
+  DROPPING msgType=5 
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=3, test.drop=0,1,3} 11
+  DROPPING 42975 z 0
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=3, test.drop=0,1,3}
+  DROPPING 42976 f 0
+  DROPPING 42978 k 0 1 3
+  DROPPING msgType=5 
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET null 2082
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT null
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE GET {chunkSize=99, test.drop=0,4,17,19} 2082
+  DROPPING msgType=5 
+  DROPPING 42990 z 0
+	getfile(transfer.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST FILE PUT {chunkSize=99, test.drop=0,4,17,19}
+  DROPPING 42994 k 0 2 99
+  DROPPING 43007 k 0 15 99
+  DROPPING 43009 k 0 17 99
+	putfile(put.txt) succeeded after 0 failures.
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=10, chunkSize=1, fileSize=0}
+  DROPPING 43017 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify:  == 
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=10, chunkSize=1, fileSize=1}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify:  == 
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=9, chunkSize=1, fileSize=1}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: 9 == 9
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=9, chunkSize=1, fileSize=0}
+  DROPPING 43023 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: 9 == 9
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=1}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: 0 == 0
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=0}
+  DROPPING 43027 k 0 0 1
+  DROPPING 43028 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43029 f 0
+  DROPPING 43030 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aa23456789 == aa23456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=2}
+  DROPPING 43032 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aa == aa
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aa23456789 == aa23456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=10}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aa23456789 == aa23456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=2}
+  DROPPING 43038 k 0 0 1
+  DROPPING 43039 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43041 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabb456789 == aabb456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=2, chunkSize=1, fileSize=2}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: bb == bb
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=1, chunkSize=1, fileSize=0}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: abb456789 == abb456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=1, chunkSize=1, fileSize=10}
+  DROPPING 43047 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: abb456789 == abb456789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=4}
+  DROPPING 43049 k 0 0 1
+  DROPPING 43050 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43051 f 0
+  DROPPING 43052 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabbcc6789 == aabbcc6789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=4, chunkSize=1, fileSize=2}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: cc == cc
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=2, chunkSize=1, fileSize=0}
+  DROPPING 43056 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: bbcc6789 == bbcc6789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=2, chunkSize=1, fileSize=10}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: bbcc6789 == bbcc6789
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=6}
+  DROPPING 43060 k 0 0 1
+  DROPPING 43061 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43062 f 0
+  DROPPING 43063 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabbccdd89 == aabbccdd89
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=6, chunkSize=1, fileSize=2}
+  DROPPING 43065 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: dd == dd
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=3, chunkSize=1, fileSize=0}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: bccdd89 == bccdd89
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=3, chunkSize=1, fileSize=10}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: bccdd89 == bccdd89
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=8}
+  DROPPING 43071 k 0 0 1
+  DROPPING 43072 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43074 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabbccddee == aabbccddee
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=8, chunkSize=1, fileSize=2}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ee == ee
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=4, chunkSize=1, fileSize=0}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ccddee == ccddee
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=4, chunkSize=1, fileSize=10}
+  DROPPING 43080 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ccddee == ccddee
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=10}
+  DROPPING 43082 k 0 0 1
+  DROPPING 43083 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43084 f 0
+  DROPPING 43085 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabbccddeeff == aabbccddeeff
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=10, chunkSize=1, fileSize=2}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ff == ff
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=5, chunkSize=1, fileSize=0}
+  DROPPING 43089 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: cddeeff == cddeeff
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=5, chunkSize=1, fileSize=12}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: cddeeff == cddeeff
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY PUT {mode=m, chunkSize=1, offset=12}
+  DROPPING 43093 k 0 0 1
+  DROPPING 43094 k 0 1 1
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=0, chunkSize=1, fileSize=0}
+  DROPPING 43095 f 0
+  DROPPING 43096 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: aabbccddeeffgg == aabbccddeeffgg
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=12, chunkSize=1, fileSize=2}
+  DROPPING 43098 z 0
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: gg == gg
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=6, chunkSize=1, fileSize=0}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ddeeffgg == ddeeffgg
+
+]]]]]]]]]]]]]]]]]>>> TEST BINARY GET {offset=6, chunkSize=1, fileSize=14}
+	getfile(blob.txt) succeeded after 0 failures.
+Verify: ddeeffgg == ddeeffgg
+[>] Close...
+[s] -- MESSAGE [sox::SoxService] closed 2900 (Recd cmd)
+[s] -- MESSAGE [sox::SoxService] opened f200
+[>] verifyServer(verifyClose)
+[>] {
+[>] }
+ [799 verifies]
+
+ALL TESTS PASSED 799 total verifies [96624ms]

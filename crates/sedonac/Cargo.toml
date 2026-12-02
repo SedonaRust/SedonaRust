@@ -1,0 +1,10 @@
+[package]
+name = "sedonac"
+description = "Sedona compiler (Rust port of sedonac.jar)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sedona = { path = "../sedona" }
+sedona-sox = { path = "../sedona-sox" }

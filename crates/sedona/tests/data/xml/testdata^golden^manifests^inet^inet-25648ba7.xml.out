@@ -1,0 +1,5 @@
+<kitManifest name="inet" checksum="25648ba7" hasNatives="true" doc="true" version="1.2.29" vendor="Tridium" description="IP and UDP/TCP Socket APIs" buildHost="Umuts-MacBook-Pro.local" buildTime="2026-12-01T08:43:09.405-05:00">
+ <depends>
+  <depend on="sys 1.2+"/>
+ </depends>
+</kitManifest>

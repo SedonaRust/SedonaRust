@@ -1,0 +1,26 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	5
+S	<sedonaKit name='platWin32' vendor='Tridium' description='Platform support for Windows based devices' includeSource='true' doc='true'>
+A	name	~null~	~null~	platWin32
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Platform support for Windows based devices
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.0+'>
+A	on	~null~	~null~	sys 1.0+
+E	1	source	source	~null~	~null~	19	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	native	native	~null~	~null~	22	2	0
+S	<native qname='platWin32::Win32YieldPlatformService.doYield' id='1::0'>
+A	qname	~null~	~null~	platWin32::Win32YieldPlatformService.doYield
+A	id	~null~	~null~	1::0
+E	1	native	native	~null~	~null~	23	2	0
+S	<native qname='platWin32::PlatformManifestServer.getPmSize' id='1::1'>
+A	qname	~null~	~null~	platWin32::PlatformManifestServer.getPmSize
+A	id	~null~	~null~	1::1
+E	1	native	native	~null~	~null~	24	2	0
+S	<native qname='platWin32::PlatformManifestServer.getPmBytes' id='1::2'>
+A	qname	~null~	~null~	platWin32::PlatformManifestServer.getPmBytes
+A	id	~null~	~null~	1::2

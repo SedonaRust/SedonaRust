@@ -1,0 +1,6 @@
+  Parse [49 files]
+  WriteKit [$OUT/kits/sys/sys-d3984c51-1.2.29.kit]
+  WriteManifest [$OUT/manifests/sys/sys-d3984c51.xml]
+  WriteMd [$OUT/api/sys]
+*** Success! ***
+exit=0

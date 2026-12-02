@@ -1,0 +1,7 @@
+  InitStagePlatform [noid.xml]
+  ReadKits [1 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+  StagePlatform
+*** Success! ***
+exit=0

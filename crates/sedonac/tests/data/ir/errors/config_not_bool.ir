@@ -1,0 +1,5 @@
+class Foo extends sys::Component
+{
+  @config=3
+  property int x
+}

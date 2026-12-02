@@ -1,0 +1,7 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/kitgate/src/asmerr/AsmErr.sedona:11:5: Switch cases too sparse: only 2 cases from 0 to 100; use if/else
+$ROOT/crates/sedonac/tests/data/kitgate/src/asmerr/AsmErr.sedona:22:7: Logging must be called on a define field
+$ROOT/crates/sedonac/tests/data/kitgate/src/asmerr/AsmErr.sedona:30:7: Switch cases too sparse: only 2 cases from 1 to 200; use if/else
+$ROOT/crates/sedonac/tests/data/kitgate/src/asmerr/AsmErr.sedona:35:19: continue outside of loop
+*** FAILED with 4 error(s) and 0 warning(s) ***
+exit=1

@@ -1,0 +1,16 @@
+abstract final class A1 {}
+final class F1 {}
+class B1 extends F1 {}
+abstract class Abs
+{
+  abstract void m()
+  abstract int n()
+}
+class Conc extends Abs {}
+class C2 { abstract void x() }
+class Out extends FileOutStream {}
+class Ok extends Abs
+{
+  override void m() {}
+  override int n() { return 1 }
+}

@@ -1,0 +1,9 @@
+  InitStagePlatform [normpath.xml]
+    MakeDir [$OUT/.par/svm]
+    Copy '$HOME/src/native/vm' [5 files]
+[WARNING] Source path not found '$HOME/src/nope'
+  ReadKits [1 kits]
+  StageVM [$OUT]
+fixtures/normpath.xml:2: Must have at least one <nativeSource> element
+*** FAILED with 1 error(s) and 1 warning(s) ***
+exit=1

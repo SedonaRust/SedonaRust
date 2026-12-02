@@ -1,0 +1,5 @@
+<sedonaKit name="pricomp" vendor="Tridium" description="Priority array component" includeSource="true" doc="true">
+ <depend on="sys  1.2.2+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+</sedonaKit>

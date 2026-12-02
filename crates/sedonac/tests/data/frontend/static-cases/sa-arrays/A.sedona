@@ -1,0 +1,19 @@
+class Arr
+{
+  inline byte[] a1
+  inline byte[] a2
+}
+final class Arr2
+{
+  Arr2(int n) { a.length = n }
+  inline byte[] a
+}
+class User
+{
+  int n = 3
+  inline Arr2(4) u1
+  inline Arr2(n) u2
+  Arr2(5) u3
+  define int LEN = 6
+  inline Arr2(LEN) u4
+}

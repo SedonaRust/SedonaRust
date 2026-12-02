@@ -1,0 +1,2811 @@
+entry ADemux2.ir
+type logic::ADemux2 name=ADemux2 flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/split.png"
+  slots=6 byName=6
+  field logic::ADemux2.out1 name=out1 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ADemux2.out2 name=out2 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ADemux2.in name=in flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ADemux2.s1 name=s1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::ADemux2.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=15
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [logic::ADemux2.s1]
+      2 144 JumpZero [9]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [logic::ADemux2.out2]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [logic::ADemux2.in]
+      7 221 Call [sys::Component.setFloat]
+      8 142 Jump [14]
+      9 29 LoadParam0 [null]
+      10 27 LoadSlot [logic::ADemux2.out1]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [logic::ADemux2.in]
+      13 221 Call [sys::Component.setFloat]
+      14 226 ReturnVoid [null]
+  method logic::ADemux2._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::ADemux2]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::ADemux2]
+      5 226 ReturnVoid [null]
+entry test/ADemux2Test.ir
+type logic::ADemux2Test name=ADemux2Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field logic::ADemux2Test.demux name=demux flags=4368 rtFlags=0 id=-1
+    type=logic::ADemux2 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::ADemux2Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=61
+      0 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      1 27 LoadSlot [logic::ADemux2.in]
+      2 8 LoadIntU1 [23]
+      3 117 IntToFloat [null]
+      4 221 Call [sys::Component.setFloat]
+      5 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      6 181 Load32BitFieldU1 [logic::ADemux2.out1]
+      7 12 LoadF0 [null]
+      8 95 FloatEq [null]
+      9 234 Assert [22]
+      10 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      11 181 Load32BitFieldU1 [logic::ADemux2.out2]
+      12 12 LoadF0 [null]
+      13 95 FloatEq [null]
+      14 234 Assert [23]
+      15 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      16 222 CallVirtual [logic::ADemux2.execute]
+      17 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      18 181 Load32BitFieldU1 [logic::ADemux2.out1]
+      19 8 LoadIntU1 [23]
+      20 117 IntToFloat [null]
+      21 95 FloatEq [null]
+      22 234 Assert [26]
+      23 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      24 181 Load32BitFieldU1 [logic::ADemux2.out2]
+      25 12 LoadF0 [null]
+      26 95 FloatEq [null]
+      27 234 Assert [27]
+      28 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      29 27 LoadSlot [logic::ADemux2.in]
+      30 21 LoadFloat [-1.43F]
+      31 221 Call [sys::Component.setFloat]
+      32 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      33 27 LoadSlot [logic::ADemux2.s1]
+      34 3 LoadI1 [null]
+      35 221 Call [sys::Component.setBool]
+      36 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      37 181 Load32BitFieldU1 [logic::ADemux2.out1]
+      38 8 LoadIntU1 [23]
+      39 117 IntToFloat [null]
+      40 95 FloatEq [null]
+      41 234 Assert [31]
+      42 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      43 181 Load32BitFieldU1 [logic::ADemux2.out2]
+      44 12 LoadF0 [null]
+      45 95 FloatEq [null]
+      46 234 Assert [32]
+      47 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      48 222 CallVirtual [logic::ADemux2.execute]
+      49 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      50 181 Load32BitFieldU1 [logic::ADemux2.out1]
+      51 8 LoadIntU1 [23]
+      52 117 IntToFloat [null]
+      53 95 FloatEq [null]
+      54 234 Assert [35]
+      55 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      56 181 Load32BitFieldU1 [logic::ADemux2.out2]
+      57 21 LoadFloat [-1.43F]
+      58 95 FloatEq [null]
+      59 234 Assert [36]
+      60 226 ReturnVoid [null]
+  method logic::ADemux2Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::ADemux2Test]
+      3 226 ReturnVoid [null]
+  method logic::ADemux2Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::ADemux2Test.demux]
+      1 221 Call [logic::ADemux2._iInit]
+      2 226 ReturnVoid [null]
+entry ASW.ir
+type logic::ASW name=ASW flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=6 byName=6
+  field logic::ASW.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW.s1 name=s1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::ASW.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [logic::ASW.out]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [logic::ASW.s1]
+      4 144 JumpZero [8]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [logic::ASW.in2]
+      7 142 Jump [10]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [logic::ASW.in1]
+      10 221 Call [sys::Component.setFloat]
+      11 226 ReturnVoid [null]
+  method logic::ASW._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::ASW]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::ASW]
+      5 226 ReturnVoid [null]
+entry ASW4.ir
+type logic::ASW4 name=ASW4 flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/select.png"
+  slots=9 byName=9
+  field logic::ASW4.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.startsAt name=startsAt flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ASW4.sel name=sel flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::ASW4.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=43
+      0 29 LoadParam0 [null]
+      1 181 Load32BitFieldU1 [logic::ASW4.sel]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [logic::ASW4.startsAt]
+      4 152 JumpIntGt [11]
+      5 29 LoadParam0 [null]
+      6 27 LoadSlot [logic::ASW4.out]
+      7 29 LoadParam0 [null]
+      8 181 Load32BitFieldU1 [logic::ASW4.in1]
+      9 221 Call [sys::Component.setFloat]
+      10 142 Jump [42]
+      11 29 LoadParam0 [null]
+      12 181 Load32BitFieldU1 [logic::ASW4.sel]
+      13 29 LoadParam0 [null]
+      14 181 Load32BitFieldU1 [logic::ASW4.startsAt]
+      15 3 LoadI1 [null]
+      16 66 IntAdd [null]
+      17 151 JumpIntNotEq [24]
+      18 29 LoadParam0 [null]
+      19 27 LoadSlot [logic::ASW4.out]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [logic::ASW4.in2]
+      22 221 Call [sys::Component.setFloat]
+      23 142 Jump [42]
+      24 29 LoadParam0 [null]
+      25 181 Load32BitFieldU1 [logic::ASW4.sel]
+      26 29 LoadParam0 [null]
+      27 181 Load32BitFieldU1 [logic::ASW4.startsAt]
+      28 4 LoadI2 [null]
+      29 66 IntAdd [null]
+      30 151 JumpIntNotEq [37]
+      31 29 LoadParam0 [null]
+      32 27 LoadSlot [logic::ASW4.out]
+      33 29 LoadParam0 [null]
+      34 181 Load32BitFieldU1 [logic::ASW4.in3]
+      35 221 Call [sys::Component.setFloat]
+      36 142 Jump [42]
+      37 29 LoadParam0 [null]
+      38 27 LoadSlot [logic::ASW4.out]
+      39 29 LoadParam0 [null]
+      40 181 Load32BitFieldU1 [logic::ASW4.in4]
+      41 221 Call [sys::Component.setFloat]
+      42 226 ReturnVoid [null]
+  method logic::ASW4._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::ASW4]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::ASW4]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 185 Store32BitFieldU1 [logic::ASW4.startsAt]
+      8 226 ReturnVoid [null]
+entry And2.ir
+type logic::And2 name=And2 flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/logic/and.png"
+  slots=5 byName=5
+  field logic::And2.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::And2.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::And2.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::And2.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=35
+      0 3 LoadI1 [null]
+      1 47 StoreLocal0 [null]
+      2 3 LoadI1 [null]
+      3 48 StoreLocal1 [null]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [logic::And2.in1]
+      6 17 LoadNullBool [null]
+      7 150 JumpIntEq [15]
+      8 38 LoadLocal1 [null]
+      9 29 LoadParam0 [null]
+      10 163 Load8BitFieldU1 [logic::And2.in1]
+      11 70 IntAnd [null]
+      12 48 StoreLocal1 [null]
+      13 2 LoadI0 [null]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [logic::And2.in2]
+      17 17 LoadNullBool [null]
+      18 150 JumpIntEq [26]
+      19 38 LoadLocal1 [null]
+      20 29 LoadParam0 [null]
+      21 163 Load8BitFieldU1 [logic::And2.in2]
+      22 70 IntAnd [null]
+      23 48 StoreLocal1 [null]
+      24 2 LoadI0 [null]
+      25 47 StoreLocal0 [null]
+      26 37 LoadLocal0 [null]
+      27 144 JumpZero [30]
+      28 17 LoadNullBool [null]
+      29 48 StoreLocal1 [null]
+      30 29 LoadParam0 [null]
+      31 27 LoadSlot [logic::And2.out]
+      32 38 LoadLocal1 [null]
+      33 221 Call [sys::Component.setBool]
+      34 226 ReturnVoid [null]
+  method logic::And2._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::And2]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::And2]
+      5 226 ReturnVoid [null]
+entry test/And2Test.ir
+type logic::And2Test name=And2Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field logic::And2Test.and2 name=and2 flags=4368 rtFlags=0 id=-1
+    type=logic::And2 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::And2Test.initAndExec name=initAndExec flags=4352 rtFlags=1 id=-1
+    ret=bool params=(bool,bool) nativeId=null maxLocals=0
+    code=12
+      0 218 LoadDataInlineFieldU1 [logic::And2Test.and2]
+      1 27 LoadSlot [logic::And2.in1]
+      2 229 LoadParam0Call [sys::Component.setBool]
+      3 218 LoadDataInlineFieldU1 [logic::And2Test.and2]
+      4 27 LoadSlot [logic::And2.in2]
+      5 30 LoadParam1 [null]
+      6 221 Call [sys::Component.setBool]
+      7 218 LoadDataInlineFieldU1 [logic::And2Test.and2]
+      8 222 CallVirtual [logic::And2.execute]
+      9 218 LoadDataInlineFieldU1 [logic::And2Test.and2]
+      10 163 Load8BitFieldU1 [logic::And2.out]
+      11 227 ReturnPop [null]
+  method logic::And2Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=50
+      0 17 LoadNullBool [null]
+      1 17 LoadNullBool [null]
+      2 221 Call [logic::And2Test.initAndExec]
+      3 17 LoadNullBool [null]
+      4 57 IntEq [null]
+      5 234 Assert [27]
+      6 17 LoadNullBool [null]
+      7 2 LoadI0 [null]
+      8 221 Call [logic::And2Test.initAndExec]
+      9 131 EqZero [null]
+      10 234 Assert [30]
+      11 17 LoadNullBool [null]
+      12 3 LoadI1 [null]
+      13 221 Call [logic::And2Test.initAndExec]
+      14 3 LoadI1 [null]
+      15 57 IntEq [null]
+      16 234 Assert [31]
+      17 2 LoadI0 [null]
+      18 17 LoadNullBool [null]
+      19 221 Call [logic::And2Test.initAndExec]
+      20 131 EqZero [null]
+      21 234 Assert [34]
+      22 3 LoadI1 [null]
+      23 17 LoadNullBool [null]
+      24 221 Call [logic::And2Test.initAndExec]
+      25 3 LoadI1 [null]
+      26 57 IntEq [null]
+      27 234 Assert [35]
+      28 2 LoadI0 [null]
+      29 2 LoadI0 [null]
+      30 221 Call [logic::And2Test.initAndExec]
+      31 131 EqZero [null]
+      32 234 Assert [38]
+      33 2 LoadI0 [null]
+      34 3 LoadI1 [null]
+      35 221 Call [logic::And2Test.initAndExec]
+      36 131 EqZero [null]
+      37 234 Assert [39]
+      38 3 LoadI1 [null]
+      39 2 LoadI0 [null]
+      40 221 Call [logic::And2Test.initAndExec]
+      41 131 EqZero [null]
+      42 234 Assert [40]
+      43 3 LoadI1 [null]
+      44 3 LoadI1 [null]
+      45 221 Call [logic::And2Test.initAndExec]
+      46 3 LoadI1 [null]
+      47 57 IntEq [null]
+      48 234 Assert [41]
+      49 226 ReturnVoid [null]
+  method logic::And2Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::And2Test]
+      3 226 ReturnVoid [null]
+  method logic::And2Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::And2Test.and2]
+      1 221 Call [logic::And2._iInit]
+      2 226 ReturnVoid [null]
+entry And4.ir
+type logic::And4 name=And4 flags=16 id=-1 base=logic::And2
+  slots=4 byName=4
+  field logic::And4.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::And4.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::And4.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=57
+      0 3 LoadI1 [null]
+      1 47 StoreLocal0 [null]
+      2 3 LoadI1 [null]
+      3 48 StoreLocal1 [null]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [logic::And2.in1]
+      6 17 LoadNullBool [null]
+      7 150 JumpIntEq [15]
+      8 38 LoadLocal1 [null]
+      9 29 LoadParam0 [null]
+      10 163 Load8BitFieldU1 [logic::And2.in1]
+      11 70 IntAnd [null]
+      12 48 StoreLocal1 [null]
+      13 2 LoadI0 [null]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [logic::And2.in2]
+      17 17 LoadNullBool [null]
+      18 150 JumpIntEq [26]
+      19 38 LoadLocal1 [null]
+      20 29 LoadParam0 [null]
+      21 163 Load8BitFieldU1 [logic::And2.in2]
+      22 70 IntAnd [null]
+      23 48 StoreLocal1 [null]
+      24 2 LoadI0 [null]
+      25 47 StoreLocal0 [null]
+      26 29 LoadParam0 [null]
+      27 163 Load8BitFieldU1 [logic::And4.in3]
+      28 17 LoadNullBool [null]
+      29 150 JumpIntEq [37]
+      30 38 LoadLocal1 [null]
+      31 29 LoadParam0 [null]
+      32 163 Load8BitFieldU1 [logic::And4.in3]
+      33 70 IntAnd [null]
+      34 48 StoreLocal1 [null]
+      35 2 LoadI0 [null]
+      36 47 StoreLocal0 [null]
+      37 29 LoadParam0 [null]
+      38 163 Load8BitFieldU1 [logic::And4.in4]
+      39 17 LoadNullBool [null]
+      40 150 JumpIntEq [48]
+      41 38 LoadLocal1 [null]
+      42 29 LoadParam0 [null]
+      43 163 Load8BitFieldU1 [logic::And4.in4]
+      44 70 IntAnd [null]
+      45 48 StoreLocal1 [null]
+      46 2 LoadI0 [null]
+      47 47 StoreLocal0 [null]
+      48 37 LoadLocal0 [null]
+      49 144 JumpZero [52]
+      50 17 LoadNullBool [null]
+      51 48 StoreLocal1 [null]
+      52 29 LoadParam0 [null]
+      53 27 LoadSlot [logic::And2.out]
+      54 38 LoadLocal1 [null]
+      55 221 Call [sys::Component.setBool]
+      56 226 ReturnVoid [null]
+  method logic::And4._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [logic::And2._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::And4]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::And4]
+      5 226 ReturnVoid [null]
+entry test/And4Test.ir
+type logic::And4Test name=And4Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field logic::And4Test.and4 name=and4 flags=4368 rtFlags=0 id=-1
+    type=logic::And4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::And4Test.bitTest name=bitTest flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,int) nativeId=null maxLocals=3
+    code=147
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 30 LoadParam1 [null]
+      5 3 LoadI1 [null]
+      6 70 IntAnd [null]
+      7 144 JumpZero [16]
+      8 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      9 27 LoadSlot [logic::And2.in1]
+      10 17 LoadNullBool [null]
+      11 221 Call [sys::Component.setBool]
+      12 38 LoadLocal1 [null]
+      13 75 IntInc [null]
+      14 48 StoreLocal1 [null]
+      15 142 Jump [32]
+      16 29 LoadParam0 [null]
+      17 3 LoadI1 [null]
+      18 70 IntAnd [null]
+      19 144 JumpZero [28]
+      20 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      21 27 LoadSlot [logic::And2.in1]
+      22 3 LoadI1 [null]
+      23 221 Call [sys::Component.setBool]
+      24 37 LoadLocal0 [null]
+      25 75 IntInc [null]
+      26 47 StoreLocal0 [null]
+      27 142 Jump [32]
+      28 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      29 27 LoadSlot [logic::And2.in1]
+      30 2 LoadI0 [null]
+      31 221 Call [sys::Component.setBool]
+      32 30 LoadParam1 [null]
+      33 4 LoadI2 [null]
+      34 70 IntAnd [null]
+      35 144 JumpZero [44]
+      36 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      37 27 LoadSlot [logic::And2.in2]
+      38 17 LoadNullBool [null]
+      39 221 Call [sys::Component.setBool]
+      40 38 LoadLocal1 [null]
+      41 75 IntInc [null]
+      42 48 StoreLocal1 [null]
+      43 142 Jump [60]
+      44 29 LoadParam0 [null]
+      45 4 LoadI2 [null]
+      46 70 IntAnd [null]
+      47 144 JumpZero [56]
+      48 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      49 27 LoadSlot [logic::And2.in2]
+      50 3 LoadI1 [null]
+      51 221 Call [sys::Component.setBool]
+      52 37 LoadLocal0 [null]
+      53 75 IntInc [null]
+      54 47 StoreLocal0 [null]
+      55 142 Jump [60]
+      56 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      57 27 LoadSlot [logic::And2.in2]
+      58 2 LoadI0 [null]
+      59 221 Call [sys::Component.setBool]
+      60 30 LoadParam1 [null]
+      61 6 LoadI4 [null]
+      62 70 IntAnd [null]
+      63 144 JumpZero [72]
+      64 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      65 27 LoadSlot [logic::And4.in3]
+      66 17 LoadNullBool [null]
+      67 221 Call [sys::Component.setBool]
+      68 38 LoadLocal1 [null]
+      69 75 IntInc [null]
+      70 48 StoreLocal1 [null]
+      71 142 Jump [88]
+      72 29 LoadParam0 [null]
+      73 6 LoadI4 [null]
+      74 70 IntAnd [null]
+      75 144 JumpZero [84]
+      76 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      77 27 LoadSlot [logic::And4.in3]
+      78 3 LoadI1 [null]
+      79 221 Call [sys::Component.setBool]
+      80 37 LoadLocal0 [null]
+      81 75 IntInc [null]
+      82 47 StoreLocal0 [null]
+      83 142 Jump [88]
+      84 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      85 27 LoadSlot [logic::And4.in3]
+      86 2 LoadI0 [null]
+      87 221 Call [sys::Component.setBool]
+      88 30 LoadParam1 [null]
+      89 8 LoadIntU1 [8]
+      90 70 IntAnd [null]
+      91 144 JumpZero [100]
+      92 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      93 27 LoadSlot [logic::And4.in4]
+      94 17 LoadNullBool [null]
+      95 221 Call [sys::Component.setBool]
+      96 38 LoadLocal1 [null]
+      97 75 IntInc [null]
+      98 48 StoreLocal1 [null]
+      99 142 Jump [116]
+      100 29 LoadParam0 [null]
+      101 8 LoadIntU1 [8]
+      102 70 IntAnd [null]
+      103 144 JumpZero [112]
+      104 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      105 27 LoadSlot [logic::And4.in4]
+      106 3 LoadI1 [null]
+      107 221 Call [sys::Component.setBool]
+      108 37 LoadLocal0 [null]
+      109 75 IntInc [null]
+      110 47 StoreLocal0 [null]
+      111 142 Jump [116]
+      112 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      113 27 LoadSlot [logic::And4.in4]
+      114 2 LoadI0 [null]
+      115 221 Call [sys::Component.setBool]
+      116 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      117 222 CallVirtual [logic::And4.execute]
+      118 38 LoadLocal1 [null]
+      119 6 LoadI4 [null]
+      120 151 JumpIntNotEq [127]
+      121 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      122 163 Load8BitFieldU1 [logic::And2.out]
+      123 17 LoadNullBool [null]
+      124 57 IntEq [null]
+      125 234 Assert [82]
+      126 142 Jump [146]
+      127 6 LoadI4 [null]
+      128 38 LoadLocal1 [null]
+      129 67 IntSub [null]
+      130 49 StoreLocal2 [null]
+      131 37 LoadLocal0 [null]
+      132 6 LoadI4 [null]
+      133 38 LoadLocal1 [null]
+      134 67 IntSub [null]
+      135 151 JumpIntNotEq [142]
+      136 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      137 163 Load8BitFieldU1 [logic::And2.out]
+      138 3 LoadI1 [null]
+      139 57 IntEq [null]
+      140 234 Assert [88]
+      141 142 Jump [146]
+      142 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      143 163 Load8BitFieldU1 [logic::And2.out]
+      144 131 EqZero [null]
+      145 234 Assert [90]
+      146 226 ReturnVoid [null]
+  method logic::And4Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=25
+      0 2 LoadI0 [null]
+      1 8 LoadIntU1 [15]
+      2 221 Call [logic::And4Test.bitTest]
+      3 2 LoadI0 [null]
+      4 47 StoreLocal0 [null]
+      5 37 LoadLocal0 [null]
+      6 8 LoadIntU1 [15]
+      7 152 JumpIntGt [24]
+      8 2 LoadI0 [null]
+      9 48 StoreLocal1 [null]
+      10 38 LoadLocal1 [null]
+      11 8 LoadIntU1 [15]
+      12 152 JumpIntGt [20]
+      13 37 LoadLocal0 [null]
+      14 38 LoadLocal1 [null]
+      15 221 Call [logic::And4Test.bitTest]
+      16 38 LoadLocal1 [null]
+      17 75 IntInc [null]
+      18 48 StoreLocal1 [null]
+      19 142 Jump [10]
+      20 37 LoadLocal0 [null]
+      21 75 IntInc [null]
+      22 47 StoreLocal0 [null]
+      23 142 Jump [5]
+      24 226 ReturnVoid [null]
+  method logic::And4Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::And4Test]
+      3 226 ReturnVoid [null]
+  method logic::And4Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::And4Test.and4]
+      1 221 Call [logic::And4._iInit]
+      2 226 ReturnVoid [null]
+entry B2P.ir
+type logic::B2P name=B2P flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=6 byName=6
+  field logic::B2P.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::B2P.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::B2P.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [logic::B2P.in]
+      3 167 Store8BitFieldU1 [logic::B2P.lastIn]
+      4 226 ReturnVoid [null]
+  method logic::B2P.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=17
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [logic::B2P.out]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [logic::B2P.in]
+      4 144 JumpZero [10]
+      5 29 LoadParam0 [null]
+      6 163 Load8BitFieldU1 [logic::B2P.lastIn]
+      7 143 JumpNonZero [10]
+      8 3 LoadI1 [null]
+      9 142 Jump [11]
+      10 2 LoadI0 [null]
+      11 221 Call [sys::Component.setBool]
+      12 29 LoadParam0 [null]
+      13 29 LoadParam0 [null]
+      14 163 Load8BitFieldU1 [logic::B2P.in]
+      15 167 Store8BitFieldU1 [logic::B2P.lastIn]
+      16 226 ReturnVoid [null]
+  field logic::B2P.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::B2P._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::B2P]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::B2P]
+      5 226 ReturnVoid [null]
+entry test/B2PTest.ir
+type logic::B2PTest name=B2PTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field logic::B2PTest.b2p name=b2p flags=4368 rtFlags=0 id=-1
+    type=logic::B2P arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::B2PTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=55
+      0 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      1 27 LoadSlot [logic::B2P.in]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      5 222 CallVirtual [logic::B2P.execute]
+      6 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      7 163 Load8BitFieldU1 [logic::B2P.out]
+      8 3 LoadI1 [null]
+      9 57 IntEq [null]
+      10 234 Assert [21]
+      11 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      12 222 CallVirtual [logic::B2P.execute]
+      13 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      14 163 Load8BitFieldU1 [logic::B2P.out]
+      15 131 EqZero [null]
+      16 234 Assert [23]
+      17 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      18 27 LoadSlot [logic::B2P.in]
+      19 2 LoadI0 [null]
+      20 221 Call [sys::Component.setBool]
+      21 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      22 222 CallVirtual [logic::B2P.execute]
+      23 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      24 163 Load8BitFieldU1 [logic::B2P.out]
+      25 131 EqZero [null]
+      26 234 Assert [26]
+      27 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      28 27 LoadSlot [logic::B2P.in]
+      29 3 LoadI1 [null]
+      30 221 Call [sys::Component.setBool]
+      31 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      32 222 CallVirtual [logic::B2P.execute]
+      33 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      34 163 Load8BitFieldU1 [logic::B2P.out]
+      35 3 LoadI1 [null]
+      36 57 IntEq [null]
+      37 234 Assert [29]
+      38 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      39 222 CallVirtual [logic::B2P.execute]
+      40 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      41 163 Load8BitFieldU1 [logic::B2P.out]
+      42 131 EqZero [null]
+      43 234 Assert [31]
+      44 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      45 27 LoadSlot [logic::B2P.in]
+      46 2 LoadI0 [null]
+      47 221 Call [sys::Component.setBool]
+      48 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      49 222 CallVirtual [logic::B2P.execute]
+      50 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      51 163 Load8BitFieldU1 [logic::B2P.out]
+      52 131 EqZero [null]
+      53 234 Assert [34]
+      54 226 ReturnVoid [null]
+  method logic::B2PTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::B2PTest]
+      3 226 ReturnVoid [null]
+  method logic::B2PTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::B2PTest.b2p]
+      1 221 Call [logic::B2P._iInit]
+      2 226 ReturnVoid [null]
+entry BSW.ir
+type logic::BSW name=BSW flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=6 byName=6
+  field logic::BSW.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::BSW.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::BSW.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::BSW.s1 name=s1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::BSW.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=21
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [logic::BSW.s1]
+      2 17 LoadNullBool [null]
+      3 151 JumpIntNotEq [9]
+      4 29 LoadParam0 [null]
+      5 27 LoadSlot [logic::BSW.out]
+      6 17 LoadNullBool [null]
+      7 221 Call [sys::Component.setBool]
+      8 142 Jump [20]
+      9 29 LoadParam0 [null]
+      10 27 LoadSlot [logic::BSW.out]
+      11 29 LoadParam0 [null]
+      12 163 Load8BitFieldU1 [logic::BSW.s1]
+      13 144 JumpZero [17]
+      14 29 LoadParam0 [null]
+      15 163 Load8BitFieldU1 [logic::BSW.in2]
+      16 142 Jump [19]
+      17 29 LoadParam0 [null]
+      18 163 Load8BitFieldU1 [logic::BSW.in1]
+      19 221 Call [sys::Component.setBool]
+      20 226 ReturnVoid [null]
+  method logic::BSW._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::BSW]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::BSW]
+      5 226 ReturnVoid [null]
+entry test/BSWTest.ir
+type logic::BSWTest name=BSWTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field logic::BSWTest.bsw name=bsw flags=4368 rtFlags=0 id=-1
+    type=logic::BSW arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::BSWTest.bswExec name=bswExec flags=4352 rtFlags=1 id=-1
+    ret=bool params=(bool,bool,bool) nativeId=null maxLocals=0
+    code=16
+      0 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      1 27 LoadSlot [logic::BSW.in1]
+      2 229 LoadParam0Call [sys::Component.setBool]
+      3 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      4 27 LoadSlot [logic::BSW.in2]
+      5 30 LoadParam1 [null]
+      6 221 Call [sys::Component.setBool]
+      7 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      8 27 LoadSlot [logic::BSW.s1]
+      9 31 LoadParam2 [null]
+      10 221 Call [sys::Component.setBool]
+      11 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      12 222 CallVirtual [logic::BSW.execute]
+      13 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      14 163 Load8BitFieldU1 [logic::BSW.out]
+      15 227 ReturnPop [null]
+  method logic::BSWTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=156
+      0 17 LoadNullBool [null]
+      1 17 LoadNullBool [null]
+      2 17 LoadNullBool [null]
+      3 221 Call [logic::BSWTest.bswExec]
+      4 17 LoadNullBool [null]
+      5 57 IntEq [null]
+      6 234 Assert [28]
+      7 3 LoadI1 [null]
+      8 3 LoadI1 [null]
+      9 17 LoadNullBool [null]
+      10 221 Call [logic::BSWTest.bswExec]
+      11 17 LoadNullBool [null]
+      12 57 IntEq [null]
+      13 234 Assert [29]
+      14 3 LoadI1 [null]
+      15 2 LoadI0 [null]
+      16 17 LoadNullBool [null]
+      17 221 Call [logic::BSWTest.bswExec]
+      18 17 LoadNullBool [null]
+      19 57 IntEq [null]
+      20 234 Assert [30]
+      21 2 LoadI0 [null]
+      22 3 LoadI1 [null]
+      23 17 LoadNullBool [null]
+      24 221 Call [logic::BSWTest.bswExec]
+      25 17 LoadNullBool [null]
+      26 57 IntEq [null]
+      27 234 Assert [31]
+      28 2 LoadI0 [null]
+      29 2 LoadI0 [null]
+      30 17 LoadNullBool [null]
+      31 221 Call [logic::BSWTest.bswExec]
+      32 17 LoadNullBool [null]
+      33 57 IntEq [null]
+      34 234 Assert [32]
+      35 17 LoadNullBool [null]
+      36 2 LoadI0 [null]
+      37 3 LoadI1 [null]
+      38 221 Call [logic::BSWTest.bswExec]
+      39 131 EqZero [null]
+      40 234 Assert [35]
+      41 3 LoadI1 [null]
+      42 2 LoadI0 [null]
+      43 3 LoadI1 [null]
+      44 221 Call [logic::BSWTest.bswExec]
+      45 131 EqZero [null]
+      46 234 Assert [36]
+      47 2 LoadI0 [null]
+      48 2 LoadI0 [null]
+      49 3 LoadI1 [null]
+      50 221 Call [logic::BSWTest.bswExec]
+      51 131 EqZero [null]
+      52 234 Assert [37]
+      53 17 LoadNullBool [null]
+      54 3 LoadI1 [null]
+      55 3 LoadI1 [null]
+      56 221 Call [logic::BSWTest.bswExec]
+      57 3 LoadI1 [null]
+      58 57 IntEq [null]
+      59 234 Assert [38]
+      60 3 LoadI1 [null]
+      61 3 LoadI1 [null]
+      62 3 LoadI1 [null]
+      63 221 Call [logic::BSWTest.bswExec]
+      64 3 LoadI1 [null]
+      65 57 IntEq [null]
+      66 234 Assert [39]
+      67 2 LoadI0 [null]
+      68 3 LoadI1 [null]
+      69 3 LoadI1 [null]
+      70 221 Call [logic::BSWTest.bswExec]
+      71 3 LoadI1 [null]
+      72 57 IntEq [null]
+      73 234 Assert [40]
+      74 17 LoadNullBool [null]
+      75 17 LoadNullBool [null]
+      76 3 LoadI1 [null]
+      77 221 Call [logic::BSWTest.bswExec]
+      78 17 LoadNullBool [null]
+      79 57 IntEq [null]
+      80 234 Assert [41]
+      81 3 LoadI1 [null]
+      82 17 LoadNullBool [null]
+      83 3 LoadI1 [null]
+      84 221 Call [logic::BSWTest.bswExec]
+      85 17 LoadNullBool [null]
+      86 57 IntEq [null]
+      87 234 Assert [42]
+      88 2 LoadI0 [null]
+      89 17 LoadNullBool [null]
+      90 3 LoadI1 [null]
+      91 221 Call [logic::BSWTest.bswExec]
+      92 17 LoadNullBool [null]
+      93 57 IntEq [null]
+      94 234 Assert [43]
+      95 17 LoadNullBool [null]
+      96 2 LoadI0 [null]
+      97 2 LoadI0 [null]
+      98 221 Call [logic::BSWTest.bswExec]
+      99 17 LoadNullBool [null]
+      100 57 IntEq [null]
+      101 234 Assert [47]
+      102 3 LoadI1 [null]
+      103 2 LoadI0 [null]
+      104 2 LoadI0 [null]
+      105 221 Call [logic::BSWTest.bswExec]
+      106 3 LoadI1 [null]
+      107 57 IntEq [null]
+      108 234 Assert [48]
+      109 2 LoadI0 [null]
+      110 2 LoadI0 [null]
+      111 2 LoadI0 [null]
+      112 221 Call [logic::BSWTest.bswExec]
+      113 131 EqZero [null]
+      114 234 Assert [49]
+      115 17 LoadNullBool [null]
+      116 3 LoadI1 [null]
+      117 2 LoadI0 [null]
+      118 221 Call [logic::BSWTest.bswExec]
+      119 17 LoadNullBool [null]
+      120 57 IntEq [null]
+      121 234 Assert [50]
+      122 3 LoadI1 [null]
+      123 3 LoadI1 [null]
+      124 2 LoadI0 [null]
+      125 221 Call [logic::BSWTest.bswExec]
+      126 3 LoadI1 [null]
+      127 57 IntEq [null]
+      128 234 Assert [51]
+      129 2 LoadI0 [null]
+      130 3 LoadI1 [null]
+      131 2 LoadI0 [null]
+      132 221 Call [logic::BSWTest.bswExec]
+      133 131 EqZero [null]
+      134 234 Assert [52]
+      135 17 LoadNullBool [null]
+      136 17 LoadNullBool [null]
+      137 2 LoadI0 [null]
+      138 221 Call [logic::BSWTest.bswExec]
+      139 17 LoadNullBool [null]
+      140 57 IntEq [null]
+      141 234 Assert [53]
+      142 3 LoadI1 [null]
+      143 17 LoadNullBool [null]
+      144 2 LoadI0 [null]
+      145 221 Call [logic::BSWTest.bswExec]
+      146 3 LoadI1 [null]
+      147 57 IntEq [null]
+      148 234 Assert [54]
+      149 2 LoadI0 [null]
+      150 17 LoadNullBool [null]
+      151 2 LoadI0 [null]
+      152 221 Call [logic::BSWTest.bswExec]
+      153 131 EqZero [null]
+      154 234 Assert [55]
+      155 226 ReturnVoid [null]
+  method logic::BSWTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::BSWTest]
+      3 226 ReturnVoid [null]
+  method logic::BSWTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::BSWTest.bsw]
+      1 221 Call [logic::BSW._iInit]
+      2 226 ReturnVoid [null]
+entry DemuxI2B4.ir
+type logic::DemuxI2B4 name=DemuxI2B4 flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=8 byName=8
+  field logic::DemuxI2B4.in name=in flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::DemuxI2B4.out1 name=out1 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::DemuxI2B4.out2 name=out2 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::DemuxI2B4.out3 name=out3 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::DemuxI2B4.out4 name=out4 flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::DemuxI2B4.startsAt name=startsAt flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::DemuxI2B4.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=51
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [logic::DemuxI2B4.out1]
+      2 29 LoadParam0 [null]
+      3 181 Load32BitFieldU1 [logic::DemuxI2B4.in]
+      4 29 LoadParam0 [null]
+      5 181 Load32BitFieldU1 [logic::DemuxI2B4.startsAt]
+      6 151 JumpIntNotEq [9]
+      7 3 LoadI1 [null]
+      8 142 Jump [10]
+      9 2 LoadI0 [null]
+      10 221 Call [sys::Component.setBool]
+      11 29 LoadParam0 [null]
+      12 27 LoadSlot [logic::DemuxI2B4.out2]
+      13 29 LoadParam0 [null]
+      14 181 Load32BitFieldU1 [logic::DemuxI2B4.in]
+      15 29 LoadParam0 [null]
+      16 181 Load32BitFieldU1 [logic::DemuxI2B4.startsAt]
+      17 3 LoadI1 [null]
+      18 66 IntAdd [null]
+      19 151 JumpIntNotEq [22]
+      20 3 LoadI1 [null]
+      21 142 Jump [23]
+      22 2 LoadI0 [null]
+      23 221 Call [sys::Component.setBool]
+      24 29 LoadParam0 [null]
+      25 27 LoadSlot [logic::DemuxI2B4.out3]
+      26 29 LoadParam0 [null]
+      27 181 Load32BitFieldU1 [logic::DemuxI2B4.in]
+      28 29 LoadParam0 [null]
+      29 181 Load32BitFieldU1 [logic::DemuxI2B4.startsAt]
+      30 4 LoadI2 [null]
+      31 66 IntAdd [null]
+      32 151 JumpIntNotEq [35]
+      33 3 LoadI1 [null]
+      34 142 Jump [36]
+      35 2 LoadI0 [null]
+      36 221 Call [sys::Component.setBool]
+      37 29 LoadParam0 [null]
+      38 27 LoadSlot [logic::DemuxI2B4.out4]
+      39 29 LoadParam0 [null]
+      40 181 Load32BitFieldU1 [logic::DemuxI2B4.in]
+      41 29 LoadParam0 [null]
+      42 181 Load32BitFieldU1 [logic::DemuxI2B4.startsAt]
+      43 5 LoadI3 [null]
+      44 66 IntAdd [null]
+      45 151 JumpIntNotEq [48]
+      46 3 LoadI1 [null]
+      47 142 Jump [49]
+      48 2 LoadI0 [null]
+      49 221 Call [sys::Component.setBool]
+      50 226 ReturnVoid [null]
+  method logic::DemuxI2B4._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::DemuxI2B4]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::DemuxI2B4]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 185 Store32BitFieldU1 [logic::DemuxI2B4.startsAt]
+      8 226 ReturnVoid [null]
+entry test/DemuxI2B4Test.ir
+type logic::DemuxI2B4Test name=DemuxI2B4Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field logic::DemuxI2B4Test.demux name=demux flags=4368 rtFlags=0 id=-1
+    type=logic::DemuxI2B4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::DemuxI2B4Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=90
+      0 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      1 27 LoadSlot [logic::DemuxI2B4.in]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setInt]
+      4 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      5 163 Load8BitFieldU1 [logic::DemuxI2B4.out1]
+      6 131 EqZero [null]
+      7 234 Assert [21]
+      8 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      9 163 Load8BitFieldU1 [logic::DemuxI2B4.out2]
+      10 131 EqZero [null]
+      11 234 Assert [22]
+      12 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      13 163 Load8BitFieldU1 [logic::DemuxI2B4.out3]
+      14 131 EqZero [null]
+      15 234 Assert [23]
+      16 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      17 163 Load8BitFieldU1 [logic::DemuxI2B4.out4]
+      18 131 EqZero [null]
+      19 234 Assert [24]
+      20 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      21 222 CallVirtual [logic::DemuxI2B4.execute]
+      22 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      23 163 Load8BitFieldU1 [logic::DemuxI2B4.out1]
+      24 131 EqZero [null]
+      25 234 Assert [27]
+      26 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      27 163 Load8BitFieldU1 [logic::DemuxI2B4.out2]
+      28 3 LoadI1 [null]
+      29 57 IntEq [null]
+      30 234 Assert [28]
+      31 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      32 163 Load8BitFieldU1 [logic::DemuxI2B4.out3]
+      33 131 EqZero [null]
+      34 234 Assert [29]
+      35 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      36 163 Load8BitFieldU1 [logic::DemuxI2B4.out4]
+      37 131 EqZero [null]
+      38 234 Assert [30]
+      39 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      40 27 LoadSlot [logic::DemuxI2B4.startsAt]
+      41 3 LoadI1 [null]
+      42 221 Call [sys::Component.setInt]
+      43 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      44 222 CallVirtual [logic::DemuxI2B4.execute]
+      45 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      46 163 Load8BitFieldU1 [logic::DemuxI2B4.out1]
+      47 3 LoadI1 [null]
+      48 57 IntEq [null]
+      49 234 Assert [34]
+      50 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      51 163 Load8BitFieldU1 [logic::DemuxI2B4.out2]
+      52 131 EqZero [null]
+      53 234 Assert [35]
+      54 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      55 163 Load8BitFieldU1 [logic::DemuxI2B4.out3]
+      56 131 EqZero [null]
+      57 234 Assert [36]
+      58 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      59 163 Load8BitFieldU1 [logic::DemuxI2B4.out4]
+      60 131 EqZero [null]
+      61 234 Assert [37]
+      62 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      63 27 LoadSlot [logic::DemuxI2B4.in]
+      64 8 LoadIntU1 [17]
+      65 221 Call [sys::Component.setInt]
+      66 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      67 27 LoadSlot [logic::DemuxI2B4.startsAt]
+      68 8 LoadIntU1 [14]
+      69 221 Call [sys::Component.setInt]
+      70 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      71 222 CallVirtual [logic::DemuxI2B4.execute]
+      72 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      73 163 Load8BitFieldU1 [logic::DemuxI2B4.out1]
+      74 131 EqZero [null]
+      75 234 Assert [42]
+      76 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      77 163 Load8BitFieldU1 [logic::DemuxI2B4.out2]
+      78 131 EqZero [null]
+      79 234 Assert [43]
+      80 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      81 163 Load8BitFieldU1 [logic::DemuxI2B4.out3]
+      82 131 EqZero [null]
+      83 234 Assert [44]
+      84 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      85 163 Load8BitFieldU1 [logic::DemuxI2B4.out4]
+      86 3 LoadI1 [null]
+      87 57 IntEq [null]
+      88 234 Assert [45]
+      89 226 ReturnVoid [null]
+  method logic::DemuxI2B4Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::DemuxI2B4Test]
+      3 226 ReturnVoid [null]
+  method logic::DemuxI2B4Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::DemuxI2B4Test.demux]
+      1 221 Call [logic::DemuxI2B4._iInit]
+      2 226 ReturnVoid [null]
+entry ISW.ir
+type logic::ISW name=ISW flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/util/switch.png"
+  slots=6 byName=6
+  field logic::ISW.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ISW.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ISW.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::ISW.s1 name=s1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::ISW.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [logic::ISW.out]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [logic::ISW.s1]
+      4 144 JumpZero [8]
+      5 29 LoadParam0 [null]
+      6 181 Load32BitFieldU1 [logic::ISW.in2]
+      7 142 Jump [10]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [logic::ISW.in1]
+      10 221 Call [sys::Component.setInt]
+      11 226 ReturnVoid [null]
+  method logic::ISW._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::ISW]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::ISW]
+      5 226 ReturnVoid [null]
+entry test/LogicTest.ir
+type logic::LogicTest name=LogicTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=9 byName=9
+  field logic::LogicTest.or2 name=or2 flags=4368 rtFlags=0 id=-1
+    type=logic::Or2 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::LogicTest.or4 name=or4 flags=4368 rtFlags=0 id=-1
+    type=logic::Or4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::LogicTest.and2 name=and2 flags=4368 rtFlags=0 id=-1
+    type=logic::And2 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::LogicTest.and4 name=and4 flags=4368 rtFlags=0 id=-1
+    type=logic::And4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::LogicTest.not name=not flags=4368 rtFlags=0 id=-1
+    type=logic::Not arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::LogicTest.xor1 name=xor1 flags=4368 rtFlags=0 id=-1
+    type=logic::Xor arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::LogicTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=491
+      0 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      1 27 LoadSlot [logic::Or2.in1]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      5 27 LoadSlot [logic::Or2.in2]
+      6 2 LoadI0 [null]
+      7 221 Call [sys::Component.setBool]
+      8 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      9 222 CallVirtual [logic::Or2.execute]
+      10 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      11 163 Load8BitFieldU1 [logic::Or2.out]
+      12 131 EqZero [null]
+      13 234 Assert [27]
+      14 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      15 27 LoadSlot [logic::Or2.in1]
+      16 3 LoadI1 [null]
+      17 221 Call [sys::Component.setBool]
+      18 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      19 27 LoadSlot [logic::Or2.in2]
+      20 2 LoadI0 [null]
+      21 221 Call [sys::Component.setBool]
+      22 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      23 222 CallVirtual [logic::Or2.execute]
+      24 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      25 163 Load8BitFieldU1 [logic::Or2.out]
+      26 3 LoadI1 [null]
+      27 57 IntEq [null]
+      28 234 Assert [31]
+      29 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      30 27 LoadSlot [logic::Or2.in1]
+      31 2 LoadI0 [null]
+      32 221 Call [sys::Component.setBool]
+      33 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      34 27 LoadSlot [logic::Or2.in2]
+      35 3 LoadI1 [null]
+      36 221 Call [sys::Component.setBool]
+      37 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      38 222 CallVirtual [logic::Or2.execute]
+      39 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      40 163 Load8BitFieldU1 [logic::Or2.out]
+      41 3 LoadI1 [null]
+      42 57 IntEq [null]
+      43 234 Assert [35]
+      44 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      45 27 LoadSlot [logic::Or2.in1]
+      46 3 LoadI1 [null]
+      47 221 Call [sys::Component.setBool]
+      48 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      49 27 LoadSlot [logic::Or2.in2]
+      50 3 LoadI1 [null]
+      51 221 Call [sys::Component.setBool]
+      52 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      53 222 CallVirtual [logic::Or2.execute]
+      54 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      55 163 Load8BitFieldU1 [logic::Or2.out]
+      56 3 LoadI1 [null]
+      57 57 IntEq [null]
+      58 234 Assert [39]
+      59 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      60 27 LoadSlot [logic::Or2.in1]
+      61 2 LoadI0 [null]
+      62 221 Call [sys::Component.setBool]
+      63 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      64 27 LoadSlot [logic::Or2.in2]
+      65 2 LoadI0 [null]
+      66 221 Call [sys::Component.setBool]
+      67 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      68 27 LoadSlot [logic::Or4.in3]
+      69 2 LoadI0 [null]
+      70 221 Call [sys::Component.setBool]
+      71 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      72 27 LoadSlot [logic::Or4.in4]
+      73 2 LoadI0 [null]
+      74 221 Call [sys::Component.setBool]
+      75 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      76 222 CallVirtual [logic::Or4.execute]
+      77 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      78 163 Load8BitFieldU1 [logic::Or2.out]
+      79 131 EqZero [null]
+      80 234 Assert [46]
+      81 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      82 27 LoadSlot [logic::Or2.in1]
+      83 3 LoadI1 [null]
+      84 221 Call [sys::Component.setBool]
+      85 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      86 27 LoadSlot [logic::Or2.in2]
+      87 2 LoadI0 [null]
+      88 221 Call [sys::Component.setBool]
+      89 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      90 27 LoadSlot [logic::Or4.in3]
+      91 2 LoadI0 [null]
+      92 221 Call [sys::Component.setBool]
+      93 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      94 27 LoadSlot [logic::Or4.in4]
+      95 2 LoadI0 [null]
+      96 221 Call [sys::Component.setBool]
+      97 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      98 222 CallVirtual [logic::Or4.execute]
+      99 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      100 163 Load8BitFieldU1 [logic::Or2.out]
+      101 3 LoadI1 [null]
+      102 57 IntEq [null]
+      103 234 Assert [52]
+      104 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      105 27 LoadSlot [logic::Or2.in1]
+      106 2 LoadI0 [null]
+      107 221 Call [sys::Component.setBool]
+      108 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      109 27 LoadSlot [logic::Or2.in2]
+      110 3 LoadI1 [null]
+      111 221 Call [sys::Component.setBool]
+      112 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      113 27 LoadSlot [logic::Or4.in3]
+      114 2 LoadI0 [null]
+      115 221 Call [sys::Component.setBool]
+      116 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      117 27 LoadSlot [logic::Or4.in4]
+      118 2 LoadI0 [null]
+      119 221 Call [sys::Component.setBool]
+      120 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      121 222 CallVirtual [logic::Or4.execute]
+      122 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      123 163 Load8BitFieldU1 [logic::Or2.out]
+      124 3 LoadI1 [null]
+      125 57 IntEq [null]
+      126 234 Assert [58]
+      127 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      128 27 LoadSlot [logic::Or2.in1]
+      129 2 LoadI0 [null]
+      130 221 Call [sys::Component.setBool]
+      131 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      132 27 LoadSlot [logic::Or2.in2]
+      133 2 LoadI0 [null]
+      134 221 Call [sys::Component.setBool]
+      135 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      136 27 LoadSlot [logic::Or4.in3]
+      137 3 LoadI1 [null]
+      138 221 Call [sys::Component.setBool]
+      139 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      140 27 LoadSlot [logic::Or4.in4]
+      141 2 LoadI0 [null]
+      142 221 Call [sys::Component.setBool]
+      143 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      144 222 CallVirtual [logic::Or4.execute]
+      145 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      146 163 Load8BitFieldU1 [logic::Or2.out]
+      147 3 LoadI1 [null]
+      148 57 IntEq [null]
+      149 234 Assert [64]
+      150 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      151 27 LoadSlot [logic::Or2.in1]
+      152 2 LoadI0 [null]
+      153 221 Call [sys::Component.setBool]
+      154 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      155 27 LoadSlot [logic::Or2.in2]
+      156 2 LoadI0 [null]
+      157 221 Call [sys::Component.setBool]
+      158 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      159 27 LoadSlot [logic::Or4.in3]
+      160 2 LoadI0 [null]
+      161 221 Call [sys::Component.setBool]
+      162 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      163 27 LoadSlot [logic::Or4.in4]
+      164 3 LoadI1 [null]
+      165 221 Call [sys::Component.setBool]
+      166 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      167 222 CallVirtual [logic::Or4.execute]
+      168 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      169 163 Load8BitFieldU1 [logic::Or2.out]
+      170 3 LoadI1 [null]
+      171 57 IntEq [null]
+      172 234 Assert [70]
+      173 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      174 27 LoadSlot [logic::And2.in1]
+      175 2 LoadI0 [null]
+      176 221 Call [sys::Component.setBool]
+      177 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      178 27 LoadSlot [logic::And2.in2]
+      179 2 LoadI0 [null]
+      180 221 Call [sys::Component.setBool]
+      181 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      182 222 CallVirtual [logic::And2.execute]
+      183 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      184 163 Load8BitFieldU1 [logic::And2.out]
+      185 131 EqZero [null]
+      186 234 Assert [75]
+      187 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      188 27 LoadSlot [logic::And2.in1]
+      189 3 LoadI1 [null]
+      190 221 Call [sys::Component.setBool]
+      191 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      192 27 LoadSlot [logic::And2.in2]
+      193 2 LoadI0 [null]
+      194 221 Call [sys::Component.setBool]
+      195 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      196 222 CallVirtual [logic::And2.execute]
+      197 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      198 163 Load8BitFieldU1 [logic::And2.out]
+      199 131 EqZero [null]
+      200 234 Assert [79]
+      201 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      202 27 LoadSlot [logic::And2.in1]
+      203 2 LoadI0 [null]
+      204 221 Call [sys::Component.setBool]
+      205 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      206 27 LoadSlot [logic::And2.in2]
+      207 3 LoadI1 [null]
+      208 221 Call [sys::Component.setBool]
+      209 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      210 222 CallVirtual [logic::And2.execute]
+      211 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      212 163 Load8BitFieldU1 [logic::And2.out]
+      213 131 EqZero [null]
+      214 234 Assert [83]
+      215 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      216 27 LoadSlot [logic::And2.in1]
+      217 3 LoadI1 [null]
+      218 221 Call [sys::Component.setBool]
+      219 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      220 27 LoadSlot [logic::And2.in2]
+      221 3 LoadI1 [null]
+      222 221 Call [sys::Component.setBool]
+      223 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      224 222 CallVirtual [logic::And2.execute]
+      225 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      226 163 Load8BitFieldU1 [logic::And2.out]
+      227 3 LoadI1 [null]
+      228 57 IntEq [null]
+      229 234 Assert [87]
+      230 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      231 27 LoadSlot [logic::And2.in1]
+      232 2 LoadI0 [null]
+      233 221 Call [sys::Component.setBool]
+      234 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      235 27 LoadSlot [logic::And2.in2]
+      236 2 LoadI0 [null]
+      237 221 Call [sys::Component.setBool]
+      238 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      239 27 LoadSlot [logic::And4.in3]
+      240 2 LoadI0 [null]
+      241 221 Call [sys::Component.setBool]
+      242 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      243 27 LoadSlot [logic::And4.in4]
+      244 2 LoadI0 [null]
+      245 221 Call [sys::Component.setBool]
+      246 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      247 222 CallVirtual [logic::And4.execute]
+      248 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      249 163 Load8BitFieldU1 [logic::And2.out]
+      250 131 EqZero [null]
+      251 234 Assert [94]
+      252 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      253 27 LoadSlot [logic::And2.in1]
+      254 3 LoadI1 [null]
+      255 221 Call [sys::Component.setBool]
+      256 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      257 27 LoadSlot [logic::And2.in2]
+      258 2 LoadI0 [null]
+      259 221 Call [sys::Component.setBool]
+      260 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      261 27 LoadSlot [logic::And4.in3]
+      262 2 LoadI0 [null]
+      263 221 Call [sys::Component.setBool]
+      264 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      265 27 LoadSlot [logic::And4.in4]
+      266 2 LoadI0 [null]
+      267 221 Call [sys::Component.setBool]
+      268 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      269 222 CallVirtual [logic::And4.execute]
+      270 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      271 163 Load8BitFieldU1 [logic::And2.out]
+      272 131 EqZero [null]
+      273 234 Assert [100]
+      274 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      275 27 LoadSlot [logic::And2.in1]
+      276 2 LoadI0 [null]
+      277 221 Call [sys::Component.setBool]
+      278 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      279 27 LoadSlot [logic::And2.in2]
+      280 3 LoadI1 [null]
+      281 221 Call [sys::Component.setBool]
+      282 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      283 27 LoadSlot [logic::And4.in3]
+      284 2 LoadI0 [null]
+      285 221 Call [sys::Component.setBool]
+      286 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      287 27 LoadSlot [logic::And4.in4]
+      288 2 LoadI0 [null]
+      289 221 Call [sys::Component.setBool]
+      290 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      291 222 CallVirtual [logic::And4.execute]
+      292 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      293 163 Load8BitFieldU1 [logic::And2.out]
+      294 131 EqZero [null]
+      295 234 Assert [106]
+      296 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      297 27 LoadSlot [logic::And2.in1]
+      298 2 LoadI0 [null]
+      299 221 Call [sys::Component.setBool]
+      300 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      301 27 LoadSlot [logic::And2.in2]
+      302 2 LoadI0 [null]
+      303 221 Call [sys::Component.setBool]
+      304 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      305 27 LoadSlot [logic::And4.in3]
+      306 3 LoadI1 [null]
+      307 221 Call [sys::Component.setBool]
+      308 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      309 27 LoadSlot [logic::And4.in4]
+      310 2 LoadI0 [null]
+      311 221 Call [sys::Component.setBool]
+      312 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      313 222 CallVirtual [logic::And4.execute]
+      314 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      315 163 Load8BitFieldU1 [logic::And2.out]
+      316 131 EqZero [null]
+      317 234 Assert [112]
+      318 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      319 27 LoadSlot [logic::And2.in1]
+      320 2 LoadI0 [null]
+      321 221 Call [sys::Component.setBool]
+      322 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      323 27 LoadSlot [logic::And2.in2]
+      324 2 LoadI0 [null]
+      325 221 Call [sys::Component.setBool]
+      326 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      327 27 LoadSlot [logic::And4.in3]
+      328 2 LoadI0 [null]
+      329 221 Call [sys::Component.setBool]
+      330 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      331 27 LoadSlot [logic::And4.in4]
+      332 3 LoadI1 [null]
+      333 221 Call [sys::Component.setBool]
+      334 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      335 222 CallVirtual [logic::And4.execute]
+      336 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      337 163 Load8BitFieldU1 [logic::And2.out]
+      338 131 EqZero [null]
+      339 234 Assert [118]
+      340 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      341 27 LoadSlot [logic::And2.in1]
+      342 3 LoadI1 [null]
+      343 221 Call [sys::Component.setBool]
+      344 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      345 27 LoadSlot [logic::And2.in2]
+      346 3 LoadI1 [null]
+      347 221 Call [sys::Component.setBool]
+      348 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      349 27 LoadSlot [logic::And4.in3]
+      350 3 LoadI1 [null]
+      351 221 Call [sys::Component.setBool]
+      352 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      353 27 LoadSlot [logic::And4.in4]
+      354 3 LoadI1 [null]
+      355 221 Call [sys::Component.setBool]
+      356 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      357 222 CallVirtual [logic::And4.execute]
+      358 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      359 163 Load8BitFieldU1 [logic::And2.out]
+      360 3 LoadI1 [null]
+      361 57 IntEq [null]
+      362 234 Assert [124]
+      363 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      364 27 LoadSlot [logic::Not.in]
+      365 3 LoadI1 [null]
+      366 221 Call [sys::Component.setBool]
+      367 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      368 222 CallVirtual [logic::Not.execute]
+      369 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      370 163 Load8BitFieldU1 [logic::Not.out]
+      371 131 EqZero [null]
+      372 234 Assert [128]
+      373 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      374 27 LoadSlot [logic::Not.in]
+      375 2 LoadI0 [null]
+      376 221 Call [sys::Component.setBool]
+      377 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      378 222 CallVirtual [logic::Not.execute]
+      379 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      380 163 Load8BitFieldU1 [logic::Not.out]
+      381 3 LoadI1 [null]
+      382 57 IntEq [null]
+      383 234 Assert [131]
+      384 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      385 27 LoadSlot [logic::Xor.in1]
+      386 2 LoadI0 [null]
+      387 221 Call [sys::Component.setBool]
+      388 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      389 27 LoadSlot [logic::Xor.in2]
+      390 2 LoadI0 [null]
+      391 221 Call [sys::Component.setBool]
+      392 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      393 222 CallVirtual [logic::Xor.execute]
+      394 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      395 163 Load8BitFieldU1 [logic::Xor.out]
+      396 131 EqZero [null]
+      397 234 Assert [136]
+      398 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      399 27 LoadSlot [logic::Xor.in1]
+      400 3 LoadI1 [null]
+      401 221 Call [sys::Component.setBool]
+      402 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      403 222 CallVirtual [logic::Xor.execute]
+      404 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      405 163 Load8BitFieldU1 [logic::Xor.out]
+      406 3 LoadI1 [null]
+      407 57 IntEq [null]
+      408 234 Assert [139]
+      409 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      410 27 LoadSlot [logic::Xor.in2]
+      411 3 LoadI1 [null]
+      412 221 Call [sys::Component.setBool]
+      413 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      414 222 CallVirtual [logic::Xor.execute]
+      415 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      416 163 Load8BitFieldU1 [logic::Xor.out]
+      417 131 EqZero [null]
+      418 234 Assert [142]
+      419 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      420 27 LoadSlot [logic::Xor.in1]
+      421 2 LoadI0 [null]
+      422 221 Call [sys::Component.setBool]
+      423 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      424 222 CallVirtual [logic::Xor.execute]
+      425 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      426 163 Load8BitFieldU1 [logic::Xor.out]
+      427 3 LoadI1 [null]
+      428 57 IntEq [null]
+      429 234 Assert [145]
+      430 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      431 27 LoadSlot [logic::Xor.in1]
+      432 17 LoadNullBool [null]
+      433 221 Call [sys::Component.setBool]
+      434 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      435 27 LoadSlot [logic::Xor.in2]
+      436 3 LoadI1 [null]
+      437 221 Call [sys::Component.setBool]
+      438 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      439 222 CallVirtual [logic::Xor.execute]
+      440 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      441 163 Load8BitFieldU1 [logic::Xor.out]
+      442 17 LoadNullBool [null]
+      443 57 IntEq [null]
+      444 234 Assert [150]
+      445 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      446 27 LoadSlot [logic::Xor.in1]
+      447 17 LoadNullBool [null]
+      448 221 Call [sys::Component.setBool]
+      449 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      450 27 LoadSlot [logic::Xor.in2]
+      451 2 LoadI0 [null]
+      452 221 Call [sys::Component.setBool]
+      453 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      454 222 CallVirtual [logic::Xor.execute]
+      455 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      456 163 Load8BitFieldU1 [logic::Xor.out]
+      457 17 LoadNullBool [null]
+      458 57 IntEq [null]
+      459 234 Assert [154]
+      460 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      461 27 LoadSlot [logic::Xor.in1]
+      462 3 LoadI1 [null]
+      463 221 Call [sys::Component.setBool]
+      464 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      465 27 LoadSlot [logic::Xor.in2]
+      466 17 LoadNullBool [null]
+      467 221 Call [sys::Component.setBool]
+      468 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      469 222 CallVirtual [logic::Xor.execute]
+      470 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      471 163 Load8BitFieldU1 [logic::Xor.out]
+      472 17 LoadNullBool [null]
+      473 57 IntEq [null]
+      474 234 Assert [158]
+      475 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      476 27 LoadSlot [logic::Xor.in1]
+      477 2 LoadI0 [null]
+      478 221 Call [sys::Component.setBool]
+      479 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      480 27 LoadSlot [logic::Xor.in2]
+      481 17 LoadNullBool [null]
+      482 221 Call [sys::Component.setBool]
+      483 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      484 222 CallVirtual [logic::Xor.execute]
+      485 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      486 163 Load8BitFieldU1 [logic::Xor.out]
+      487 17 LoadNullBool [null]
+      488 57 IntEq [null]
+      489 234 Assert [162]
+      490 226 ReturnVoid [null]
+  method logic::LogicTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::LogicTest]
+      3 226 ReturnVoid [null]
+  method logic::LogicTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=13
+      0 218 LoadDataInlineFieldU1 [logic::LogicTest.or2]
+      1 221 Call [logic::Or2._iInit]
+      2 218 LoadDataInlineFieldU1 [logic::LogicTest.or4]
+      3 221 Call [logic::Or4._iInit]
+      4 218 LoadDataInlineFieldU1 [logic::LogicTest.and2]
+      5 221 Call [logic::And2._iInit]
+      6 218 LoadDataInlineFieldU1 [logic::LogicTest.and4]
+      7 221 Call [logic::And4._iInit]
+      8 218 LoadDataInlineFieldU1 [logic::LogicTest.not]
+      9 221 Call [logic::Not._iInit]
+      10 218 LoadDataInlineFieldU1 [logic::LogicTest.xor1]
+      11 221 Call [logic::Xor._iInit]
+      12 226 ReturnVoid [null]
+entry Not.ir
+type logic::Not name=Not flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/logic/not.png"
+  slots=4 byName=4
+  field logic::Not.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Not.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Not.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [logic::Not.in]
+      2 17 LoadNullBool [null]
+      3 151 JumpIntNotEq [9]
+      4 29 LoadParam0 [null]
+      5 27 LoadSlot [logic::Not.out]
+      6 17 LoadNullBool [null]
+      7 221 Call [sys::Component.setBool]
+      8 142 Jump [15]
+      9 29 LoadParam0 [null]
+      10 27 LoadSlot [logic::Not.out]
+      11 29 LoadParam0 [null]
+      12 163 Load8BitFieldU1 [logic::Not.in]
+      13 131 EqZero [null]
+      14 221 Call [sys::Component.setBool]
+      15 226 ReturnVoid [null]
+  method logic::Not._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Not]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::Not]
+      5 226 ReturnVoid [null]
+entry test/NotTest.ir
+type logic::NotTest name=NotTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=4 byName=4
+  field logic::NotTest.n name=n flags=4368 rtFlags=0 id=-1
+    type=logic::Not arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::NotTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=33
+      0 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      1 27 LoadSlot [logic::Not.in]
+      2 17 LoadNullBool [null]
+      3 221 Call [sys::Component.setBool]
+      4 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      5 222 CallVirtual [logic::Not.execute]
+      6 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      7 163 Load8BitFieldU1 [logic::Not.out]
+      8 17 LoadNullBool [null]
+      9 57 IntEq [null]
+      10 234 Assert [22]
+      11 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      12 27 LoadSlot [logic::Not.in]
+      13 2 LoadI0 [null]
+      14 221 Call [sys::Component.setBool]
+      15 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      16 222 CallVirtual [logic::Not.execute]
+      17 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      18 163 Load8BitFieldU1 [logic::Not.out]
+      19 3 LoadI1 [null]
+      20 57 IntEq [null]
+      21 234 Assert [26]
+      22 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      23 27 LoadSlot [logic::Not.in]
+      24 3 LoadI1 [null]
+      25 221 Call [sys::Component.setBool]
+      26 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      27 222 CallVirtual [logic::Not.execute]
+      28 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      29 163 Load8BitFieldU1 [logic::Not.out]
+      30 131 EqZero [null]
+      31 234 Assert [30]
+      32 226 ReturnVoid [null]
+  method logic::NotTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::NotTest]
+      3 226 ReturnVoid [null]
+  method logic::NotTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::NotTest.n]
+      1 221 Call [logic::Not._iInit]
+      2 226 ReturnVoid [null]
+entry Or2.ir
+type logic::Or2 name=Or2 flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/logic/or.png"
+  slots=5 byName=5
+  field logic::Or2.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Or2.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Or2.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Or2.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=35
+      0 3 LoadI1 [null]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [logic::Or2.in1]
+      6 17 LoadNullBool [null]
+      7 150 JumpIntEq [15]
+      8 38 LoadLocal1 [null]
+      9 29 LoadParam0 [null]
+      10 163 Load8BitFieldU1 [logic::Or2.in1]
+      11 68 IntOr [null]
+      12 48 StoreLocal1 [null]
+      13 2 LoadI0 [null]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [logic::Or2.in2]
+      17 17 LoadNullBool [null]
+      18 150 JumpIntEq [26]
+      19 38 LoadLocal1 [null]
+      20 29 LoadParam0 [null]
+      21 163 Load8BitFieldU1 [logic::Or2.in2]
+      22 68 IntOr [null]
+      23 48 StoreLocal1 [null]
+      24 2 LoadI0 [null]
+      25 47 StoreLocal0 [null]
+      26 37 LoadLocal0 [null]
+      27 144 JumpZero [30]
+      28 17 LoadNullBool [null]
+      29 48 StoreLocal1 [null]
+      30 29 LoadParam0 [null]
+      31 27 LoadSlot [logic::Or2.out]
+      32 38 LoadLocal1 [null]
+      33 221 Call [sys::Component.setBool]
+      34 226 ReturnVoid [null]
+  method logic::Or2._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Or2]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::Or2]
+      5 226 ReturnVoid [null]
+entry test/Or2Test.ir
+type logic::Or2Test name=Or2Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field logic::Or2Test.or2 name=or2 flags=4368 rtFlags=0 id=-1
+    type=logic::Or2 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Or2Test.initAndExec name=initAndExec flags=4352 rtFlags=1 id=-1
+    ret=bool params=(bool,bool) nativeId=null maxLocals=0
+    code=12
+      0 218 LoadDataInlineFieldU1 [logic::Or2Test.or2]
+      1 27 LoadSlot [logic::Or2.in1]
+      2 229 LoadParam0Call [sys::Component.setBool]
+      3 218 LoadDataInlineFieldU1 [logic::Or2Test.or2]
+      4 27 LoadSlot [logic::Or2.in2]
+      5 30 LoadParam1 [null]
+      6 221 Call [sys::Component.setBool]
+      7 218 LoadDataInlineFieldU1 [logic::Or2Test.or2]
+      8 222 CallVirtual [logic::Or2.execute]
+      9 218 LoadDataInlineFieldU1 [logic::Or2Test.or2]
+      10 163 Load8BitFieldU1 [logic::Or2.out]
+      11 227 ReturnPop [null]
+  method logic::Or2Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=52
+      0 17 LoadNullBool [null]
+      1 17 LoadNullBool [null]
+      2 221 Call [logic::Or2Test.initAndExec]
+      3 17 LoadNullBool [null]
+      4 57 IntEq [null]
+      5 234 Assert [27]
+      6 17 LoadNullBool [null]
+      7 2 LoadI0 [null]
+      8 221 Call [logic::Or2Test.initAndExec]
+      9 131 EqZero [null]
+      10 234 Assert [30]
+      11 17 LoadNullBool [null]
+      12 3 LoadI1 [null]
+      13 221 Call [logic::Or2Test.initAndExec]
+      14 3 LoadI1 [null]
+      15 57 IntEq [null]
+      16 234 Assert [31]
+      17 2 LoadI0 [null]
+      18 17 LoadNullBool [null]
+      19 221 Call [logic::Or2Test.initAndExec]
+      20 131 EqZero [null]
+      21 234 Assert [34]
+      22 3 LoadI1 [null]
+      23 17 LoadNullBool [null]
+      24 221 Call [logic::Or2Test.initAndExec]
+      25 3 LoadI1 [null]
+      26 57 IntEq [null]
+      27 234 Assert [35]
+      28 2 LoadI0 [null]
+      29 2 LoadI0 [null]
+      30 221 Call [logic::Or2Test.initAndExec]
+      31 131 EqZero [null]
+      32 234 Assert [38]
+      33 2 LoadI0 [null]
+      34 3 LoadI1 [null]
+      35 221 Call [logic::Or2Test.initAndExec]
+      36 3 LoadI1 [null]
+      37 57 IntEq [null]
+      38 234 Assert [39]
+      39 3 LoadI1 [null]
+      40 2 LoadI0 [null]
+      41 221 Call [logic::Or2Test.initAndExec]
+      42 3 LoadI1 [null]
+      43 57 IntEq [null]
+      44 234 Assert [40]
+      45 3 LoadI1 [null]
+      46 3 LoadI1 [null]
+      47 221 Call [logic::Or2Test.initAndExec]
+      48 3 LoadI1 [null]
+      49 57 IntEq [null]
+      50 234 Assert [41]
+      51 226 ReturnVoid [null]
+  method logic::Or2Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Or2Test]
+      3 226 ReturnVoid [null]
+  method logic::Or2Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::Or2Test.or2]
+      1 221 Call [logic::Or2._iInit]
+      2 226 ReturnVoid [null]
+entry Or4.ir
+type logic::Or4 name=Or4 flags=16 id=-1 base=logic::Or2
+  slots=4 byName=4
+  field logic::Or4.in3 name=in3 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Or4.in4 name=in4 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Or4.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=57
+      0 3 LoadI1 [null]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [logic::Or2.in1]
+      6 17 LoadNullBool [null]
+      7 150 JumpIntEq [15]
+      8 38 LoadLocal1 [null]
+      9 29 LoadParam0 [null]
+      10 163 Load8BitFieldU1 [logic::Or2.in1]
+      11 68 IntOr [null]
+      12 48 StoreLocal1 [null]
+      13 2 LoadI0 [null]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [logic::Or2.in2]
+      17 17 LoadNullBool [null]
+      18 150 JumpIntEq [26]
+      19 38 LoadLocal1 [null]
+      20 29 LoadParam0 [null]
+      21 163 Load8BitFieldU1 [logic::Or2.in2]
+      22 68 IntOr [null]
+      23 48 StoreLocal1 [null]
+      24 2 LoadI0 [null]
+      25 47 StoreLocal0 [null]
+      26 29 LoadParam0 [null]
+      27 163 Load8BitFieldU1 [logic::Or4.in3]
+      28 17 LoadNullBool [null]
+      29 150 JumpIntEq [37]
+      30 38 LoadLocal1 [null]
+      31 29 LoadParam0 [null]
+      32 163 Load8BitFieldU1 [logic::Or4.in3]
+      33 68 IntOr [null]
+      34 48 StoreLocal1 [null]
+      35 2 LoadI0 [null]
+      36 47 StoreLocal0 [null]
+      37 29 LoadParam0 [null]
+      38 163 Load8BitFieldU1 [logic::Or4.in4]
+      39 17 LoadNullBool [null]
+      40 150 JumpIntEq [48]
+      41 38 LoadLocal1 [null]
+      42 29 LoadParam0 [null]
+      43 163 Load8BitFieldU1 [logic::Or4.in4]
+      44 68 IntOr [null]
+      45 48 StoreLocal1 [null]
+      46 2 LoadI0 [null]
+      47 47 StoreLocal0 [null]
+      48 37 LoadLocal0 [null]
+      49 144 JumpZero [52]
+      50 17 LoadNullBool [null]
+      51 48 StoreLocal1 [null]
+      52 29 LoadParam0 [null]
+      53 27 LoadSlot [logic::Or2.out]
+      54 38 LoadLocal1 [null]
+      55 221 Call [sys::Component.setBool]
+      56 226 ReturnVoid [null]
+  method logic::Or4._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [logic::Or2._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Or4]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::Or4]
+      5 226 ReturnVoid [null]
+entry test/Or4Test.ir
+type logic::Or4Test name=Or4Test flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field logic::Or4Test.or4 name=or4 flags=4368 rtFlags=0 id=-1
+    type=logic::Or4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Or4Test.bitTest name=bitTest flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,int) nativeId=null maxLocals=2
+    code=140
+      0 2 LoadI0 [null]
+      1 47 StoreLocal0 [null]
+      2 2 LoadI0 [null]
+      3 48 StoreLocal1 [null]
+      4 30 LoadParam1 [null]
+      5 3 LoadI1 [null]
+      6 70 IntAnd [null]
+      7 144 JumpZero [16]
+      8 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      9 27 LoadSlot [logic::Or2.in1]
+      10 17 LoadNullBool [null]
+      11 221 Call [sys::Component.setBool]
+      12 38 LoadLocal1 [null]
+      13 75 IntInc [null]
+      14 48 StoreLocal1 [null]
+      15 142 Jump [32]
+      16 29 LoadParam0 [null]
+      17 3 LoadI1 [null]
+      18 70 IntAnd [null]
+      19 144 JumpZero [28]
+      20 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      21 27 LoadSlot [logic::Or2.in1]
+      22 3 LoadI1 [null]
+      23 221 Call [sys::Component.setBool]
+      24 37 LoadLocal0 [null]
+      25 75 IntInc [null]
+      26 47 StoreLocal0 [null]
+      27 142 Jump [32]
+      28 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      29 27 LoadSlot [logic::Or2.in1]
+      30 2 LoadI0 [null]
+      31 221 Call [sys::Component.setBool]
+      32 30 LoadParam1 [null]
+      33 4 LoadI2 [null]
+      34 70 IntAnd [null]
+      35 144 JumpZero [44]
+      36 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      37 27 LoadSlot [logic::Or2.in2]
+      38 17 LoadNullBool [null]
+      39 221 Call [sys::Component.setBool]
+      40 38 LoadLocal1 [null]
+      41 75 IntInc [null]
+      42 48 StoreLocal1 [null]
+      43 142 Jump [60]
+      44 29 LoadParam0 [null]
+      45 4 LoadI2 [null]
+      46 70 IntAnd [null]
+      47 144 JumpZero [56]
+      48 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      49 27 LoadSlot [logic::Or2.in2]
+      50 3 LoadI1 [null]
+      51 221 Call [sys::Component.setBool]
+      52 37 LoadLocal0 [null]
+      53 75 IntInc [null]
+      54 47 StoreLocal0 [null]
+      55 142 Jump [60]
+      56 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      57 27 LoadSlot [logic::Or2.in2]
+      58 2 LoadI0 [null]
+      59 221 Call [sys::Component.setBool]
+      60 30 LoadParam1 [null]
+      61 6 LoadI4 [null]
+      62 70 IntAnd [null]
+      63 144 JumpZero [72]
+      64 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      65 27 LoadSlot [logic::Or4.in3]
+      66 17 LoadNullBool [null]
+      67 221 Call [sys::Component.setBool]
+      68 38 LoadLocal1 [null]
+      69 75 IntInc [null]
+      70 48 StoreLocal1 [null]
+      71 142 Jump [88]
+      72 29 LoadParam0 [null]
+      73 6 LoadI4 [null]
+      74 70 IntAnd [null]
+      75 144 JumpZero [84]
+      76 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      77 27 LoadSlot [logic::Or4.in3]
+      78 3 LoadI1 [null]
+      79 221 Call [sys::Component.setBool]
+      80 37 LoadLocal0 [null]
+      81 75 IntInc [null]
+      82 47 StoreLocal0 [null]
+      83 142 Jump [88]
+      84 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      85 27 LoadSlot [logic::Or4.in3]
+      86 2 LoadI0 [null]
+      87 221 Call [sys::Component.setBool]
+      88 30 LoadParam1 [null]
+      89 8 LoadIntU1 [8]
+      90 70 IntAnd [null]
+      91 144 JumpZero [100]
+      92 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      93 27 LoadSlot [logic::Or4.in4]
+      94 17 LoadNullBool [null]
+      95 221 Call [sys::Component.setBool]
+      96 38 LoadLocal1 [null]
+      97 75 IntInc [null]
+      98 48 StoreLocal1 [null]
+      99 142 Jump [116]
+      100 29 LoadParam0 [null]
+      101 8 LoadIntU1 [8]
+      102 70 IntAnd [null]
+      103 144 JumpZero [112]
+      104 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      105 27 LoadSlot [logic::Or4.in4]
+      106 3 LoadI1 [null]
+      107 221 Call [sys::Component.setBool]
+      108 37 LoadLocal0 [null]
+      109 75 IntInc [null]
+      110 47 StoreLocal0 [null]
+      111 142 Jump [116]
+      112 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      113 27 LoadSlot [logic::Or4.in4]
+      114 2 LoadI0 [null]
+      115 221 Call [sys::Component.setBool]
+      116 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      117 222 CallVirtual [logic::Or4.execute]
+      118 38 LoadLocal1 [null]
+      119 6 LoadI4 [null]
+      120 151 JumpIntNotEq [127]
+      121 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      122 163 Load8BitFieldU1 [logic::Or2.out]
+      123 17 LoadNullBool [null]
+      124 57 IntEq [null]
+      125 234 Assert [80]
+      126 142 Jump [139]
+      127 37 LoadLocal0 [null]
+      128 144 JumpZero [135]
+      129 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      130 163 Load8BitFieldU1 [logic::Or2.out]
+      131 3 LoadI1 [null]
+      132 57 IntEq [null]
+      133 234 Assert [84]
+      134 142 Jump [139]
+      135 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      136 163 Load8BitFieldU1 [logic::Or2.out]
+      137 131 EqZero [null]
+      138 234 Assert [86]
+      139 226 ReturnVoid [null]
+  method logic::Or4Test.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=25
+      0 2 LoadI0 [null]
+      1 8 LoadIntU1 [15]
+      2 221 Call [logic::Or4Test.bitTest]
+      3 2 LoadI0 [null]
+      4 47 StoreLocal0 [null]
+      5 37 LoadLocal0 [null]
+      6 8 LoadIntU1 [15]
+      7 152 JumpIntGt [24]
+      8 2 LoadI0 [null]
+      9 48 StoreLocal1 [null]
+      10 38 LoadLocal1 [null]
+      11 8 LoadIntU1 [15]
+      12 152 JumpIntGt [20]
+      13 37 LoadLocal0 [null]
+      14 38 LoadLocal1 [null]
+      15 221 Call [logic::Or4Test.bitTest]
+      16 38 LoadLocal1 [null]
+      17 75 IntInc [null]
+      18 48 StoreLocal1 [null]
+      19 142 Jump [10]
+      20 37 LoadLocal0 [null]
+      21 75 IntInc [null]
+      22 47 StoreLocal0 [null]
+      23 142 Jump [5]
+      24 226 ReturnVoid [null]
+  method logic::Or4Test._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Or4Test]
+      3 226 ReturnVoid [null]
+  method logic::Or4Test._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 218 LoadDataInlineFieldU1 [logic::Or4Test.or4]
+      1 221 Call [logic::Or4._iInit]
+      2 226 ReturnVoid [null]
+entry test/SwTest.ir
+type logic::SwTest name=SwTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=7 byName=7
+  field logic::SwTest.asw name=asw flags=4368 rtFlags=0 id=-1
+    type=logic::ASW arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::SwTest.bsw name=bsw flags=4368 rtFlags=0 id=-1
+    type=logic::BSW arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::SwTest.isw name=isw flags=4368 rtFlags=0 id=-1
+    type=logic::ISW arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::SwTest.asw4 name=asw4 flags=4368 rtFlags=0 id=-1
+    type=logic::ASW4 arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::SwTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=5
+    code=301
+      0 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      1 27 LoadSlot [logic::ASW.in1]
+      2 13 LoadF1 [null]
+      3 221 Call [sys::Component.setFloat]
+      4 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      5 27 LoadSlot [logic::ASW.in2]
+      6 4 LoadI2 [null]
+      7 117 IntToFloat [null]
+      8 221 Call [sys::Component.setFloat]
+      9 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      10 27 LoadSlot [logic::ASW.s1]
+      11 3 LoadI1 [null]
+      12 221 Call [sys::Component.setBool]
+      13 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      14 222 CallVirtual [logic::ASW.execute]
+      15 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      16 181 Load32BitFieldU1 [logic::ASW.out]
+      17 4 LoadI2 [null]
+      18 117 IntToFloat [null]
+      19 95 FloatEq [null]
+      20 234 Assert [28]
+      21 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      22 27 LoadSlot [logic::ASW.s1]
+      23 2 LoadI0 [null]
+      24 221 Call [sys::Component.setBool]
+      25 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      26 222 CallVirtual [logic::ASW.execute]
+      27 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      28 181 Load32BitFieldU1 [logic::ASW.out]
+      29 13 LoadF1 [null]
+      30 95 FloatEq [null]
+      31 234 Assert [31]
+      32 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      33 27 LoadSlot [logic::ASW.in1]
+      34 8 LoadIntU1 [50]
+      35 117 IntToFloat [null]
+      36 221 Call [sys::Component.setFloat]
+      37 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      38 222 CallVirtual [logic::ASW.execute]
+      39 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      40 181 Load32BitFieldU1 [logic::ASW.out]
+      41 8 LoadIntU1 [50]
+      42 117 IntToFloat [null]
+      43 95 FloatEq [null]
+      44 234 Assert [34]
+      45 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      46 27 LoadSlot [logic::ASW.in2]
+      47 8 LoadIntU1 [100]
+      48 117 IntToFloat [null]
+      49 221 Call [sys::Component.setFloat]
+      50 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      51 27 LoadSlot [logic::ASW.s1]
+      52 3 LoadI1 [null]
+      53 221 Call [sys::Component.setBool]
+      54 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      55 222 CallVirtual [logic::ASW.execute]
+      56 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      57 181 Load32BitFieldU1 [logic::ASW.out]
+      58 8 LoadIntU1 [100]
+      59 117 IntToFloat [null]
+      60 95 FloatEq [null]
+      61 234 Assert [38]
+      62 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      63 27 LoadSlot [logic::BSW.in1]
+      64 2 LoadI0 [null]
+      65 221 Call [sys::Component.setBool]
+      66 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      67 27 LoadSlot [logic::BSW.in2]
+      68 3 LoadI1 [null]
+      69 221 Call [sys::Component.setBool]
+      70 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      71 27 LoadSlot [logic::BSW.s1]
+      72 3 LoadI1 [null]
+      73 221 Call [sys::Component.setBool]
+      74 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      75 222 CallVirtual [logic::BSW.execute]
+      76 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      77 163 Load8BitFieldU1 [logic::BSW.out]
+      78 3 LoadI1 [null]
+      79 57 IntEq [null]
+      80 234 Assert [45]
+      81 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      82 27 LoadSlot [logic::BSW.s1]
+      83 2 LoadI0 [null]
+      84 221 Call [sys::Component.setBool]
+      85 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      86 222 CallVirtual [logic::BSW.execute]
+      87 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      88 163 Load8BitFieldU1 [logic::BSW.out]
+      89 131 EqZero [null]
+      90 234 Assert [48]
+      91 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      92 27 LoadSlot [logic::BSW.in1]
+      93 3 LoadI1 [null]
+      94 221 Call [sys::Component.setBool]
+      95 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      96 222 CallVirtual [logic::BSW.execute]
+      97 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      98 163 Load8BitFieldU1 [logic::BSW.out]
+      99 3 LoadI1 [null]
+      100 57 IntEq [null]
+      101 234 Assert [51]
+      102 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      103 27 LoadSlot [logic::BSW.in2]
+      104 2 LoadI0 [null]
+      105 221 Call [sys::Component.setBool]
+      106 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      107 27 LoadSlot [logic::BSW.s1]
+      108 3 LoadI1 [null]
+      109 221 Call [sys::Component.setBool]
+      110 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      111 222 CallVirtual [logic::BSW.execute]
+      112 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      113 163 Load8BitFieldU1 [logic::BSW.out]
+      114 131 EqZero [null]
+      115 234 Assert [55]
+      116 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      117 27 LoadSlot [logic::ISW.in1]
+      118 3 LoadI1 [null]
+      119 221 Call [sys::Component.setInt]
+      120 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      121 27 LoadSlot [logic::ISW.in2]
+      122 4 LoadI2 [null]
+      123 221 Call [sys::Component.setInt]
+      124 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      125 27 LoadSlot [logic::ISW.s1]
+      126 3 LoadI1 [null]
+      127 221 Call [sys::Component.setBool]
+      128 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      129 222 CallVirtual [logic::ISW.execute]
+      130 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      131 181 Load32BitFieldU1 [logic::ISW.out]
+      132 4 LoadI2 [null]
+      133 57 IntEq [null]
+      134 234 Assert [62]
+      135 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      136 27 LoadSlot [logic::ISW.s1]
+      137 2 LoadI0 [null]
+      138 221 Call [sys::Component.setBool]
+      139 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      140 222 CallVirtual [logic::ISW.execute]
+      141 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      142 181 Load32BitFieldU1 [logic::ISW.out]
+      143 3 LoadI1 [null]
+      144 57 IntEq [null]
+      145 234 Assert [65]
+      146 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      147 27 LoadSlot [logic::ISW.in1]
+      148 8 LoadIntU1 [50]
+      149 221 Call [sys::Component.setInt]
+      150 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      151 222 CallVirtual [logic::ISW.execute]
+      152 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      153 181 Load32BitFieldU1 [logic::ISW.out]
+      154 8 LoadIntU1 [50]
+      155 57 IntEq [null]
+      156 234 Assert [68]
+      157 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      158 27 LoadSlot [logic::ISW.in2]
+      159 8 LoadIntU1 [100]
+      160 221 Call [sys::Component.setInt]
+      161 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      162 27 LoadSlot [logic::ISW.s1]
+      163 3 LoadI1 [null]
+      164 221 Call [sys::Component.setBool]
+      165 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      166 222 CallVirtual [logic::ISW.execute]
+      167 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      168 181 Load32BitFieldU1 [logic::ISW.out]
+      169 8 LoadIntU1 [100]
+      170 57 IntEq [null]
+      171 234 Assert [72]
+      172 20 LoadInt [-4]
+      173 47 StoreLocal0 [null]
+      174 37 LoadLocal0 [null]
+      175 7 LoadI5 [null]
+      176 153 JumpIntGtEq [300]
+      177 37 LoadLocal0 [null]
+      178 117 IntToFloat [float]
+      179 5 LoadI3 [null]
+      180 117 IntToFloat [null]
+      181 101 FloatMul [null]
+      182 48 StoreLocal1 [null]
+      183 37 LoadLocal0 [null]
+      184 117 IntToFloat [float]
+      185 9 LoadIntU2 [2000]
+      186 117 IntToFloat [null]
+      187 103 FloatAdd [null]
+      188 49 StoreLocal2 [null]
+      189 37 LoadLocal0 [null]
+      190 117 IntToFloat [float]
+      191 21 LoadFloat [-3.0F]
+      192 101 FloatMul [null]
+      193 50 StoreLocal3 [null]
+      194 37 LoadLocal0 [null]
+      195 117 IntToFloat [float]
+      196 9 LoadIntU2 [4000]
+      197 117 IntToFloat [null]
+      198 104 FloatSub [null]
+      199 51 StoreLocal4 [null]
+      200 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      201 27 LoadSlot [logic::ASW4.in1]
+      202 38 LoadLocal1 [null]
+      203 221 Call [sys::Component.setFloat]
+      204 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      205 27 LoadSlot [logic::ASW4.in2]
+      206 39 LoadLocal2 [null]
+      207 221 Call [sys::Component.setFloat]
+      208 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      209 27 LoadSlot [logic::ASW4.in3]
+      210 40 LoadLocal3 [null]
+      211 221 Call [sys::Component.setFloat]
+      212 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      213 27 LoadSlot [logic::ASW4.in4]
+      214 41 LoadLocal4 [null]
+      215 221 Call [sys::Component.setFloat]
+      216 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      217 27 LoadSlot [logic::ASW4.startsAt]
+      218 37 LoadLocal0 [null]
+      219 221 Call [sys::Component.setInt]
+      220 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      221 27 LoadSlot [logic::ASW4.sel]
+      222 37 LoadLocal0 [null]
+      223 3 LoadI1 [null]
+      224 67 IntSub [null]
+      225 221 Call [sys::Component.setInt]
+      226 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      227 222 CallVirtual [logic::ASW4.execute]
+      228 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      229 181 Load32BitFieldU1 [logic::ASW4.out]
+      230 38 LoadLocal1 [null]
+      231 95 FloatEq [null]
+      232 234 Assert [91]
+      233 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      234 27 LoadSlot [logic::ASW4.sel]
+      235 37 LoadLocal0 [null]
+      236 221 Call [sys::Component.setInt]
+      237 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      238 222 CallVirtual [logic::ASW4.execute]
+      239 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      240 181 Load32BitFieldU1 [logic::ASW4.out]
+      241 38 LoadLocal1 [null]
+      242 95 FloatEq [null]
+      243 234 Assert [96]
+      244 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      245 27 LoadSlot [logic::ASW4.sel]
+      246 37 LoadLocal0 [null]
+      247 3 LoadI1 [null]
+      248 66 IntAdd [null]
+      249 221 Call [sys::Component.setInt]
+      250 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      251 222 CallVirtual [logic::ASW4.execute]
+      252 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      253 181 Load32BitFieldU1 [logic::ASW4.out]
+      254 39 LoadLocal2 [null]
+      255 95 FloatEq [null]
+      256 234 Assert [101]
+      257 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      258 27 LoadSlot [logic::ASW4.sel]
+      259 37 LoadLocal0 [null]
+      260 4 LoadI2 [null]
+      261 66 IntAdd [null]
+      262 221 Call [sys::Component.setInt]
+      263 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      264 222 CallVirtual [logic::ASW4.execute]
+      265 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      266 181 Load32BitFieldU1 [logic::ASW4.out]
+      267 40 LoadLocal3 [null]
+      268 95 FloatEq [null]
+      269 234 Assert [106]
+      270 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      271 27 LoadSlot [logic::ASW4.sel]
+      272 37 LoadLocal0 [null]
+      273 5 LoadI3 [null]
+      274 66 IntAdd [null]
+      275 221 Call [sys::Component.setInt]
+      276 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      277 222 CallVirtual [logic::ASW4.execute]
+      278 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      279 181 Load32BitFieldU1 [logic::ASW4.out]
+      280 41 LoadLocal4 [null]
+      281 95 FloatEq [null]
+      282 234 Assert [111]
+      283 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      284 27 LoadSlot [logic::ASW4.sel]
+      285 37 LoadLocal0 [null]
+      286 6 LoadI4 [null]
+      287 66 IntAdd [null]
+      288 221 Call [sys::Component.setInt]
+      289 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      290 222 CallVirtual [logic::ASW4.execute]
+      291 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      292 181 Load32BitFieldU1 [logic::ASW4.out]
+      293 41 LoadLocal4 [null]
+      294 95 FloatEq [null]
+      295 234 Assert [116]
+      296 37 LoadLocal0 [null]
+      297 75 IntInc [null]
+      298 47 StoreLocal0 [null]
+      299 142 Jump [174]
+      300 226 ReturnVoid [null]
+  method logic::SwTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::SwTest]
+      3 226 ReturnVoid [null]
+  method logic::SwTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 218 LoadDataInlineFieldU1 [logic::SwTest.asw]
+      1 221 Call [logic::ASW._iInit]
+      2 218 LoadDataInlineFieldU1 [logic::SwTest.bsw]
+      3 221 Call [logic::BSW._iInit]
+      4 218 LoadDataInlineFieldU1 [logic::SwTest.isw]
+      5 221 Call [logic::ISW._iInit]
+      6 218 LoadDataInlineFieldU1 [logic::SwTest.asw4]
+      7 221 Call [logic::ASW4._iInit]
+      8 226 ReturnVoid [null]
+entry Xor.ir
+type logic::Xor name=Xor flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/logic/xor.png"
+  slots=5 byName=5
+  field logic::Xor.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Xor.in1 name=in1 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field logic::Xor.in2 name=in2 flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method logic::Xor.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=22
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [logic::Xor.in1]
+      2 17 LoadNullBool [null]
+      3 150 JumpIntEq [8]
+      4 29 LoadParam0 [null]
+      5 163 Load8BitFieldU1 [logic::Xor.in2]
+      6 17 LoadNullBool [null]
+      7 151 JumpIntNotEq [13]
+      8 29 LoadParam0 [null]
+      9 27 LoadSlot [logic::Xor.out]
+      10 17 LoadNullBool [null]
+      11 221 Call [sys::Component.setBool]
+      12 142 Jump [21]
+      13 29 LoadParam0 [null]
+      14 27 LoadSlot [logic::Xor.out]
+      15 29 LoadParam0 [null]
+      16 163 Load8BitFieldU1 [logic::Xor.in1]
+      17 29 LoadParam0 [null]
+      18 163 Load8BitFieldU1 [logic::Xor.in2]
+      19 69 IntXor [null]
+      20 221 Call [sys::Component.setBool]
+      21 226 ReturnVoid [null]
+  method logic::Xor._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [logic::Xor]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [logic::Xor]
+      5 226 ReturnVoid [null]

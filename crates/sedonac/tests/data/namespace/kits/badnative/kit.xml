@@ -1,0 +1,5 @@
+<sedonaKit name="badnative" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <native qname="badnative::Foo.bar" id="x" />
+  <source dir="src" />
+</sedonaKit>

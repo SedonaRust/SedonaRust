@@ -1,0 +1,69 @@
+P	UTF-8	false
+E	0	sedonaDir	sedonaDir	~null~	~null~	7	0	22
+S	<sedonaDir>
+E	1	target	target	~null~	~null~	10	1	0
+S	<target name='sys'>
+A	name	~null~	~null~	sys
+E	1	target	target	~null~	~null~	11	1	0
+S	<target name='inet'>
+A	name	~null~	~null~	inet
+E	1	target	target	~null~	~null~	12	1	0
+S	<target name='sox'>
+A	name	~null~	~null~	sox
+E	1	target	target	~null~	~null~	13	1	0
+S	<target name='soxcert'>
+A	name	~null~	~null~	soxcert
+E	1	target	target	~null~	~null~	14	1	0
+S	<target name='serial'>
+A	name	~null~	~null~	serial
+E	1	target	target	~null~	~null~	15	1	0
+S	<target name='web'>
+A	name	~null~	~null~	web
+E	1	target	target	~null~	~null~	16	1	0
+S	<target name='control'>
+A	name	~null~	~null~	control
+E	1	target	target	~null~	~null~	17	1	0
+S	<target name='driver'>
+A	name	~null~	~null~	driver
+E	1	target	target	~null~	~null~	18	1	0
+S	<target name='datetime'>
+A	name	~null~	~null~	datetime
+E	1	target	target	~null~	~null~	19	1	0
+S	<target name='datetimeStd'>
+A	name	~null~	~null~	datetimeStd
+E	1	target	target	~null~	~null~	20	1	0
+S	<target name='basicSchedule'>
+A	name	~null~	~null~	basicSchedule
+E	1	target	target	~null~	~null~	21	1	0
+S	<target name='pstore'>
+A	name	~null~	~null~	pstore
+E	1	target	target	~null~	~null~	22	1	0
+S	<target name='logManager'>
+A	name	~null~	~null~	logManager
+E	1	target	target	~null~	~null~	23	1	0
+S	<target name='../../platforms/src/generic/win32'>
+A	name	~null~	~null~	../../platforms/src/generic/win32
+E	1	target	target	~null~	~null~	24	1	0
+S	<target name='../../platforms/src/generic/unix'>
+A	name	~null~	~null~	../../platforms/src/generic/unix
+E	1	target	target	~null~	~null~	27	1	0
+S	<target name='types'>
+A	name	~null~	~null~	types
+E	1	target	target	~null~	~null~	28	1	0
+S	<target name='func'>
+A	name	~null~	~null~	func
+E	1	target	target	~null~	~null~	29	1	0
+S	<target name='hvac'>
+A	name	~null~	~null~	hvac
+E	1	target	target	~null~	~null~	30	1	0
+S	<target name='logic'>
+A	name	~null~	~null~	logic
+E	1	target	target	~null~	~null~	31	1	0
+S	<target name='math'>
+A	name	~null~	~null~	math
+E	1	target	target	~null~	~null~	32	1	0
+S	<target name='timing'>
+A	name	~null~	~null~	timing
+E	1	target	target	~null~	~null~	33	1	0
+S	<target name='pricomp'>
+A	name	~null~	~null~	pricomp

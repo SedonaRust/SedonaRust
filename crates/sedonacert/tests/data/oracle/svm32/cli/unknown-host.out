@@ -1,0 +1,15 @@
+[21:24:42 01-Dec-26 EST] [info] [cert] Connecting to no.such.host.invalid:1876 as admin:...
+[21:24:42 01-Dec-26 EST] [error] [cert] Cannot connect via sox
+java.net.UnknownHostException: no.such.host.invalid: nodename nor servname provided, or not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:52)
+	at java.base/java.net.InetAddress$PlatformResolver.lookupByName(InetAddress.java:1211)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1828)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:1139)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at java.base/java.net.InetAddress.getByName(InetAddress.java:1568)
+	at sedonacert.Runner.connect(Runner.java:152)
+	at sedonacert.Runner.run(Runner.java:95)
+	at sedonacert.Main.doMain(Main.java:101)
+	at sedonacert.Main.main(Main.java:115)

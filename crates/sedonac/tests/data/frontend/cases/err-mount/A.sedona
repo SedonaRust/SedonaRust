@@ -1,0 +1,12 @@
+class Foo
+{
+}
+
+class Bar
+{
+}
+
+class Foo
+{
+  int x
+}

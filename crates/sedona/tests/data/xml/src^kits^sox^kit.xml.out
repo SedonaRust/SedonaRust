@@ -1,0 +1,6 @@
+<sedonaKit name="sox" vendor="Tridium" description="Sox service for remote management" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <depend on="inet 1.2.6+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+</sedonaKit>

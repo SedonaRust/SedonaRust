@@ -1,0 +1,155 @@
+-- sedonac.test.TokenizerTest.test [281 verifies]
+-- sedonac.test.ParserTest.testExpr [219 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testIfAndTernary [15 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testUnary [7 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testOpEq [12 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testBool [8 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testFor [6 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testSwitch [5 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testWhile [4 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testDoWhile [5 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testReturn [3 verifies]
+-- sedonac.test.DefiniteAssignmentTest.testMisc [5 verifies]
+-- sedonac.test.DeadCodeTest.testIf [26 verifies]
+-- sedonac.test.DeadCodeTest.testFor [11 verifies]
+-- sedonac.test.DeadCodeTest.testSwitch [6 verifies]
+-- sedonac.test.DeadCodeTest.testWhile [11 verifies]
+-- sedonac.test.DeadCodeTest.testDoWhile [11 verifies]
+-- sedonac.test.DeadCodeTest.testBasic [6 verifies]
+-- sedonac.test.DeadCodeTest.testGoto [10 verifies]
+-- sedonac.test.ManifestTest.test [20 verifies]
+-- sedonac.test.KitDbTest.testKitDb [102 verifies]
+-- sedonac.test.KitDbTest.testDependParse [127 verifies]
+-- sedonac.test.KitDbTest.testDependMatch [69 verifies]
+-- sedonac.test.AppTest.testIO [11 verifies]
+-- sedonac.test.AppTest.testErrChecking [6 verifies]
+-- sedonac.test.DocParserTest.testParser [38 verifies]
+-- sedonac.test.DaspTest.test
+  SendWindow Success: 152 verifies [15ms]
+  ReceiveWindow Success: 5600001 verifies [63ms]
+
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING 51335 m 115
+  DROPPING 51338 m 115
+  DROPPING 51341 m 115
+  DROPPING 51344 m 115
+  DROPPING 51347 m 115
+  DROPPING 51350 m 115
+  DROPPING 51353 m 115
+  DROPPING 51356 m 115
+[>] Close...
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING 62838 m 115
+  DROPPING 62841 m 115
+  DROPPING 62844 m 115
+  DROPPING 62847 m 115
+  DROPPING 62850 m 115
+  DROPPING 62853 m 115
+  DROPPING 62856 m 115
+  DROPPING 62859 m 115
+[>] Close...
+ [289 verifies]
+-- sedonac.test.SoxTest.test-- Compile /Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.xml  ReadKits [4 kits]
+  WriteImage [/Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.scode] (83528 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5548 bytes)
+  |  Code:     81.6kb (83528 bytes)
+  |  Total:      87kb (89076 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+
+FAILED
+java.io.IOException: Cannot run program "svm" (in directory "/Users/rootx/Documents/SedonaRust/reference/sedona/test"): Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at java.base/java.lang.Runtime.exec(Runtime.java:681)
+	at java.base/java.lang.Runtime.exec(Runtime.java:491)
+	at sedonac.test.AbstractSoxTest.spawnApp(AbstractSoxTest.java:137)
+	at sedonac.test.AbstractSoxTest.startServer(AbstractSoxTest.java:80)
+	at sedonac.test.AbstractSoxTest.test(AbstractSoxTest.java:39)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at sedonac.test.Test.run(Test.java:101)
+	at sedonac.test.Test.run(Test.java:89)
+	at sedonac.test.Test.run(Test.java:56)
+	at sedonac.Main.doMain(Main.java:152)
+	at sedonac.Main.main(Main.java:223)
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:295)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:225)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 13 more
+-- sedonac.test.SecurityTest.test-- Compile /Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.xml  ReadKits [4 kits]
+  WriteImage [/Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.scode] (83528 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5548 bytes)
+  |  Code:     81.6kb (83528 bytes)
+  |  Total:      87kb (89076 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+
+FAILED
+java.io.IOException: Cannot run program "svm" (in directory "/Users/rootx/Documents/SedonaRust/reference/sedona/test"): Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at java.base/java.lang.Runtime.exec(Runtime.java:681)
+	at java.base/java.lang.Runtime.exec(Runtime.java:491)
+	at sedonac.test.AbstractSoxTest.spawnApp(AbstractSoxTest.java:137)
+	at sedonac.test.AbstractSoxTest.startServer(AbstractSoxTest.java:80)
+	at sedonac.test.AbstractSoxTest.test(AbstractSoxTest.java:39)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at sedonac.test.Test.run(Test.java:101)
+	at sedonac.test.Test.run(Test.java:89)
+	at sedonac.test.Test.run(Test.java:56)
+	at sedonac.Main.doMain(Main.java:152)
+	at sedonac.Main.main(Main.java:223)
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:295)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:225)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 13 more
+-- sedonac.test.PrimitiveDecodeTest.testByte [6 verifies]
+-- sedonac.test.PrimitiveDecodeTest.testShort [6 verifies]
+-- sedonac.test.PrimitiveDecodeTest.testInt [6 verifies]
+-- sedonac.test.PrimitiveDecodeTest.testLong [6 verifies]
+-- sedonac.test.PstoreTest.test-- Compile /Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.xml  ReadKits [4 kits]
+  WriteImage [/Users/rootx/Documents/SedonaRust/reference/sedona/test/kits.scode] (69692 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5540 bytes)
+  |  Code:     68.1kb (69692 bytes)
+  |  Total:    73.5kb (75232 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+
+FAILED
+java.io.IOException: Cannot run program "svm" (in directory "/Users/rootx/Documents/SedonaRust/reference/sedona/test"): Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at java.base/java.lang.Runtime.exec(Runtime.java:681)
+	at java.base/java.lang.Runtime.exec(Runtime.java:491)
+	at sedonac.test.AbstractSoxTest.spawnApp(AbstractSoxTest.java:137)
+	at sedonac.test.AbstractSoxTest.startServer(AbstractSoxTest.java:80)
+	at sedonac.test.AbstractSoxTest.test(AbstractSoxTest.java:39)
+	at sedonac.test.PstoreTest.test(PstoreTest.java:39)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at sedonac.test.Test.run(Test.java:101)
+	at sedonac.test.Test.run(Test.java:89)
+	at sedonac.test.Test.run(Test.java:56)
+	at sedonac.Main.doMain(Main.java:152)
+	at sedonac.Main.main(Main.java:223)
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:295)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:225)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 14 more
+
+SOME TESTS FAILED 3 total failures [3334ms]

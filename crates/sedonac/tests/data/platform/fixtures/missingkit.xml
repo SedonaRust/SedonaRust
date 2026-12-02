@@ -1,0 +1,8 @@
+<sedonaPlatform vendor="Acme" id="acme-x">
+  <compile endian="little" blockSize="4" refSize="4">
+    <nativeKit depend="sys 1.0+" />
+    <nativeKit depend="nokit 1.0+" />
+    <nativeKit depend="sys 9.0+" />
+    <nativeSource path="/src/native/vm" />
+  </compile>
+</sedonaPlatform>

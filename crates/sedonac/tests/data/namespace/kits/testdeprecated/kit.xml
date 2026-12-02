@@ -1,0 +1,4 @@
+<sedonaKit name="testdeprecated" vendor="Tridium" description="x">
+  <depend on="sys 1.2" />
+  <source dir="src" test="true" />
+</sedonaKit>

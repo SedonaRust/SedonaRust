@@ -1,0 +1,2 @@
+FAILED $ROOT/crates/sedonac/tests/data/namespace/scode/img-badendian.xml:1: Endian attribute must be 'big' or 'little'
+error $ROOT/crates/sedonac/tests/data/namespace/scode/img-badendian.xml:1: Endian attribute must be 'big' or 'little'

@@ -1,0 +1,28 @@
+class Rev
+{
+  static int a(bool c, int x, int y, int z)
+  {
+    if (c ? x == 3 : y == z) return 1
+    return 0
+  }
+
+  static bool b(bool c, int x, int y, int z)
+  {
+    return c ? x < 3 : y == z
+  }
+
+  static int w(bool c, int x, int y)
+  {
+    while (c ? true : x != y)
+    {
+      switch (x)
+      {
+        case 0: return 1
+        case 1: return 2
+        case 2: x++
+      }
+      if (c ? x == 1 : y == 2) return 3
+    }
+    return 0
+  }
+}

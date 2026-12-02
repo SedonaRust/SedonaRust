@@ -1,0 +1,3 @@
+  TableOfContents [$HOME/doc -> $OUT]
+*** Success! ***
+exit=0

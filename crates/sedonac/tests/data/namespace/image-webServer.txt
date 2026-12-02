@@ -1,0 +1,3 @@
+FAILED $ROOT/scode/webServer.xml:19: Missing kit dependency 'communityWebServer 1.2'
+error $ROOT/scode/webServer.xml:19: Missing kit dependency 'communityWebServer 1.2'
+image endian=76 blockSize=4 refSize=4 main=sys::Sys.main resume=null debug=true test=true armDouble=false

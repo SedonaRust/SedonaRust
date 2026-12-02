@@ -1,0 +1,4 @@
+<sedonaKit name="testboth" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <source dir="src" testonly="true" test="false" />
+</sedonaKit>

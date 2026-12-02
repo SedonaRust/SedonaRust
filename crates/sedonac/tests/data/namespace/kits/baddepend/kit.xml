@@ -1,0 +1,4 @@
+<sedonaKit name="baddepend" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys !!" />
+  <source dir="src" />
+</sedonaKit>

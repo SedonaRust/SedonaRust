@@ -1,0 +1,11 @@
+  Parse [1 files]
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:9:14: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:10:14: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:11:13: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:12:11: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:13:12: Should use ':=' assignment operator for properties
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:9:14: Cannot use postfix ++ operator on property assignment with chaining
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:9:14: Cannot use postfix ++ operator on property assignment with chaining
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:10:14: Cannot use postfix -- operator on property assignment with chaining
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:12:11: Cannot use += operator to assign to property 'p' against chained base expr
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr/A.sedona:13:11: Cannot use ++ operator to assign to property 'p' against chained base expr

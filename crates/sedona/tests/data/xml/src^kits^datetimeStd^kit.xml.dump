@@ -1,0 +1,29 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	7	5	6
+S	<sedonaKit name='datetimeStd' vendor='Tridium' description='date time OS service using stdlib' includeSource='true' doc='true'>
+A	name	~null~	~null~	datetimeStd
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	date time OS service using stdlib
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	source	source	~null~	~null~	15	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	depend	depend	~null~	~null~	18	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	depend	depend	~null~	~null~	19	1	0
+S	<depend on='datetime 1.2+'>
+A	on	~null~	~null~	datetime 1.2+
+E	1	native	native	~null~	~null~	22	2	0
+S	<native qname='datetimeStd::DateTimeServiceStd.doNow' id='9::0'>
+A	qname	~null~	~null~	datetimeStd::DateTimeServiceStd.doNow
+A	id	~null~	~null~	9::0
+E	1	native	native	~null~	~null~	23	2	0
+S	<native qname='datetimeStd::DateTimeServiceStd.doSetClock' id='9::1'>
+A	qname	~null~	~null~	datetimeStd::DateTimeServiceStd.doSetClock
+A	id	~null~	~null~	9::1
+E	1	native	native	~null~	~null~	24	2	0
+S	<native qname='datetimeStd::DateTimeServiceStd.doGetUtcOffset' id='9::2'>
+A	qname	~null~	~null~	datetimeStd::DateTimeServiceStd.doGetUtcOffset
+A	id	~null~	~null~	9::2

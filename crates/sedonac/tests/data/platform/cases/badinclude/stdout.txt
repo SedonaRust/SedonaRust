@@ -1,0 +1,5 @@
+  InitStagePlatform [badinclude.xml]
+Could not include 'nothere.xml'
+java.io.FileNotFoundException: $HOME/fixtures/nothere.xml (No such file or directory)
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

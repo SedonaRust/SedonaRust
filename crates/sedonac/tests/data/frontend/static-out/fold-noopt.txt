@@ -1,0 +1,3 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/fold-noopt/A.sedona:46:16: Cannot use str interpolation here
+error $ROOT/crates/sedonac/tests/data/frontend/cases/fold-noopt/A.sedona:46:16: Cannot use str interpolation here

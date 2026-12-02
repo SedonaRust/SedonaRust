@@ -1,0 +1,5 @@
+  InitStagePlatform [missingkit.xml]
+fixtures/missingkit.xml:1: Missing kit dependency 'nokit 1.0+'
+fixtures/missingkit.xml:1: Missing kit dependency 'sys 9.0+'
+*** FAILED with 2 error(s) and 0 warning(s) ***
+exit=1

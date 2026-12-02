@@ -1,0 +1,8 @@
+class Foo extends sys::Obj
+{
+  public void m()
+  {
+    .maxLocals = abc
+    0:   ReturnVoid
+  }
+}

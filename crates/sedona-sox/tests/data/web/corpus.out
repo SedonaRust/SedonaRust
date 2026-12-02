@@ -1,0 +1,1181 @@
+> readStr|h:414200
+= AB rest 0
+> readStr|h:00
+=  rest 0
+> readStr|h:
+EXC java.io.IOException: invalid char:\uffff
+> readStr|h:41
+EXC java.io.IOException: invalid char:\uffff
+> readStr|h:80
+EXC java.io.IOException: invalid char:\u0080
+> readStr|h:7f00
+= \u007f rest 0
+> readStr|h:4142
+EXC java.io.IOException: invalid char:\uffff
+> readStr|h:68656c6c6f0072657374
+= hello rest 4
+> readStr|h:ff00
+EXC java.io.IOException: invalid char:\u00ff
+> readStr|h:010200
+= \u0001\u0002 rest 0
+> readU2|h:
+= -1 rest 0
+> readU2|h:01
+= -1 rest 0
+> readU2|h:0102
+= 258 rest 0
+> readU2|h:ffff
+= 65535 rest 0
+> readU2|h:123456
+= 4660 rest 1
+> readU2|h:8000
+= 32768 rest 0
+> writeStr|s:
+= 00
+> writeStr|s:abc
+= 61626300
+> writeStr|s:\u00e9
+= c3a900
+> writeStr|s:\u20ac
+= e282ac00
+> writeStr|s:\ud83d\ude00
+= f09f988000
+> writeStr|s:a\u0000b
+= 61006200
+> writeU2|i:0
+= 0000
+> writeU2|i:1
+= 0001
+> writeU2|i:255
+= 00ff
+> writeU2|i:256
+= 0100
+> writeU2|i:65535
+= ffff
+> writeU2|i:65536
+= 0000
+> writeU2|i:-1
+= ffff
+> writeU2|i:-32768
+= 8000
+> writeU2|i:2147483647
+= ffff
+> writeU2|i:-2147483648
+= 0000
+> writeU2|i:4660
+= 1234
+> readHeader|i:1|h:a001
+= application/octet-stream rest 0
+> readHeader|i:1|h:b002
+= text/html rest 0
+> readHeader|i:1|h:1234
+=  rest 0
+> readHeader|i:129|h:746578742f706c61696e00
+= text/plain rest 0
+> readHeader|i:14|h:0010
+= 16 rest 0
+> readHeader|i:142|h:31323300
+= 123 rest 0
+> readHeader|i:10|h:003c
+= max-age=60 rest 0
+> readHeader|i:138|h:6e6f2d636163686500
+= no-cache rest 0
+> readHeader|i:19|h:4d6f6e00
+= Mon rest 0
+> readHeader|i:147|h:4d6f6e00
+= Mon rest 0
+> readHeader|i:127|h:7800
+= x rest 0
+> readHeader|i:255|h:6e616d650076616c00
+= name rest 4
+> readHeader|i:14|h:
+= -1 rest 0
+> readHeader|i:14|h:01
+= -1 rest 0
+> readHeader|i:142|h:
+EXC java.io.IOException: invalid char:\uffff
+> readHeader|i:17|h:b004
+= text/csv rest 0
+> readHeader|i:17|h:c000
+=  rest 0
+> readHeader|i:0|h:7a7a00
+= zz rest 0
+> readHeader|i:51|h:61626300
+= abc rest 0
+> readHeader|i:52|h:7800
+= x rest 0
+> readHeader|i:142|h:9000
+EXC java.io.IOException: invalid char:\u0090
+> writeHeader|s:Accept|s:text/plain
+= 01b001
+> writeHeader|s:Accept|s:application/octet-stream,text/plain,text/html
+= 01a001
+> writeHeader|s:Accept|s:image/png
+= 81696d6167652f706e6700
+> writeHeader|s:accept|s:text/plain
+= 
+> writeHeader|s:Content-Length|s:123
+= 0e007b
+> writeHeader|s:Content-Length|s:0x10
+= 0e0010
+> writeHeader|s:Content-Length|s:#ff
+= 0e00ff
+> writeHeader|s:Content-Length|s:010
+= 0e0008
+> writeHeader|s:Content-Length|s:-5
+= 8e2d3500
+> writeHeader|s:Content-Length|s:70000
+= 8e373030303000
+> writeHeader|s:Content-Length|s:abc
+= 
+stdout Cannot compress header: Content-Length: abc >>>java.io.IOException: For input string: "abc"\u000a
+> writeHeader|s:Content-Length|s:
+= 
+stdout Cannot compress header: Content-Length:  >>>java.io.IOException: Zero length string\u000a
+> writeHeader|s:Content-Length|s:0x
+= 
+stdout Cannot compress header: Content-Length: 0x >>>java.io.IOException: For input string: "" under radix 16\u000a
+> writeHeader|s:Content-Length|s:+-1
+= 
+stdout Cannot compress header: Content-Length: +-1 >>>java.io.IOException: Sign character in wrong position\u000a
+> writeHeader|s:Content-Length|s:99999999999
+= 
+stdout Cannot compress header: Content-Length: 99999999999 >>>java.io.IOException: For input string: "99999999999"\u000a
+> writeHeader|s:Content-Length|s: 5
+= 
+stdout Cannot compress header: Content-Length:  5 >>>java.io.IOException: For input string: " 5"\u000a
+> writeHeader|s:Content-Length|s:\u0663
+= 0e0003
+> writeHeader|s:Cache-Control|s:max-age=60
+= 0a003c
+> writeHeader|s:Cache-Control|s:no-cache
+= 8a6e6f2d636163686500
+> writeHeader|s:Cache-Control|s:public, max-age=3600
+= 0a0e10
+> writeHeader|s:Cache-Control|s:max-age=abc
+= 
+stdout Cannot compress header: Cache-Control: max-age=abc >>>java.io.IOException: For input string: "abc"\u000a
+> writeHeader|s:Cache-Control|s:max-age=70000
+= 0a1170
+> writeHeader|s:Cache-Control|s:max-age=-1
+= 8a6d61782d6167653d2d3100
+> writeHeader|s:Cache-Control|s:max-age=
+= 
+stdout Cannot compress header: Cache-Control: max-age= >>>java.io.IOException: For input string: ""\u000a
+> writeHeader|s:Content-Type|s:text/html
+= 11b002
+> writeHeader|s:Content-Type|s:text/html; charset=utf-8
+= 91746578742f68746d6c3b20636861727365743d7574662d3800
+> writeHeader|s:Date|s:Mon
+= 
+> writeHeader|s:Host|s:localhost
+= 
+> writeHeader|s:X-Foo|s:bar
+= 
+> writeHeader|s:ETag|s:42
+= 14002a
+> writeHeader|s:Warning|s:199
+= 3200c7
+> writeHeader|s:Transaction-Id|s:0xFFFF
+= 2bffff
+> writeHeader|s:Sleep-Time|s:65536
+= a9363535333600
+> compressHeaderName|s:Accept
+= 1
+> compressHeaderName|s:accept
+= -1
+> compressHeaderName|s:ETag
+= 20
+> compressHeaderName|s:WWW-Authenticate
+= 51
+> compressHeaderName|s:Foo
+= -1
+> compressHeaderName|s:
+= -1
+> compressHeaderName|s:Content-Type
+= 17
+> compressHeaderName|s:TE
+= 42
+> decompressHeaderName|i:0
+= null
+> decompressHeaderName|i:1
+= Accept
+> decompressHeaderName|i:17
+= Content-Type
+> decompressHeaderName|i:51
+= WWW-Authenticate
+> decompressHeaderName|i:52
+= null
+> decompressHeaderName|i:129
+= Accept
+> decompressHeaderName|i:145
+= Content-Type
+> decompressHeaderName|i:179
+= WWW-Authenticate
+> decompressHeaderName|i:255
+= null
+> decompressHeaderName|i:-1
+= null
+> decompressHeaderName|i:256
+= null
+> decompressHeaderName|i:257
+= null
+> compressMethod|s:GET
+= 71
+> compressMethod|s:get
+= -1
+> compressMethod|s:POST
+= 80
+> compressMethod|s:DELETE
+= 68
+> compressMethod|s:HEAD
+= 72
+> compressMethod|s:OPTIONS
+= 79
+> compressMethod|s:PUT
+= 85
+> compressMethod|s:TRACE
+= 84
+> compressMethod|s:PATCH
+= -1
+> compressMethod|s:
+= -1
+> decompressMethod|i:68
+= DELETE
+> decompressMethod|i:71
+= GET
+> decompressMethod|i:72
+= HEAD
+> decompressMethod|i:79
+= OPTIONS
+> decompressMethod|i:80
+= POST
+> decompressMethod|i:85
+= PUT
+> decompressMethod|i:84
+= TRACE
+> decompressMethod|i:0
+= null
+> decompressMethod|i:-1
+= null
+> decompressMethod|i:327
+= null
+> compressStatusCode|i:200
+= 64
+> httpCodeToReason|i:200
+= OK
+> compressStatusCode|i:202
+= 66
+> httpCodeToReason|i:202
+= Accepted
+> compressStatusCode|i:204
+= 68
+> httpCodeToReason|i:204
+= No Content
+> compressStatusCode|i:301
+= 97
+> httpCodeToReason|i:301
+= Moved Permanently
+> compressStatusCode|i:304
+= 100
+> httpCodeToReason|i:304
+= Not Modified
+> compressStatusCode|i:307
+= 103
+> httpCodeToReason|i:307
+= Temporary Redirect
+> compressStatusCode|i:400
+= 128
+> httpCodeToReason|i:400
+= Bad Request
+> compressStatusCode|i:401
+= 129
+> httpCodeToReason|i:401
+= Unauthorized
+> compressStatusCode|i:404
+= 132
+> httpCodeToReason|i:404
+= Not Found
+> compressStatusCode|i:408
+= 136
+> httpCodeToReason|i:408
+= Request Timeout
+> compressStatusCode|i:500
+= 160
+> httpCodeToReason|i:500
+= Internal Server Error
+> compressStatusCode|i:501
+= 161
+> httpCodeToReason|i:501
+= Not Implemented
+> compressStatusCode|i:502
+= 162
+> httpCodeToReason|i:502
+= Bad Gateway
+> compressStatusCode|i:504
+= 164
+> httpCodeToReason|i:504
+= Gateway Timeout
+> compressStatusCode|i:100
+= 32
+> httpCodeToReason|i:100
+= -
+> compressStatusCode|i:0
+= 0
+> httpCodeToReason|i:0
+= -
+> compressStatusCode|i:-200
+= -64
+> httpCodeToReason|i:-200
+= -
+> compressStatusCode|i:999
+= 291
+> httpCodeToReason|i:999
+= -
+> compressStatusCode|i:1234
+= 386
+> httpCodeToReason|i:1234
+= -
+> compressStatusCode|i:2147483647
+= 687194767
+> httpCodeToReason|i:2147483647
+= -
+> compressStatusCode|i:-2147483648
+= -687194736
+> httpCodeToReason|i:-2147483648
+= -
+> compressStatusCode|i:131
+= 63
+> httpCodeToReason|i:131
+= -
+> decompressStatusCode|i:64
+= 200
+> decompressStatusCode|i:128
+= 400
+> decompressStatusCode|i:132
+= 404
+> decompressStatusCode|i:66
+= 202
+> decompressStatusCode|i:32
+= 100
+> decompressStatusCode|i:160
+= 500
+> decompressStatusCode|i:0
+= 0
+> decompressStatusCode|i:255
+= 731
+> decompressStatusCode|i:-1
+= 731
+> decompressStatusCode|i:320
+= 200
+> decompressStatusCode|i:31
+= 31
+> compressMaxAge|s:max-age=60
+= 60000
+> compressMaxAge|s:no-cache
+= -1000
+> compressMaxAge|s:max-age=abc
+EXC java.io.IOException: For input string: "abc"
+> compressMaxAge|s:x max-age=1
+= 1000
+> compressMaxAge|s:max-age=2147483647
+= 2147483647000
+> compressMaxAge|s:max-age=2147483648
+EXC java.io.IOException: For input string: "2147483648"
+> compressMaxAge|s:max-age=-5
+= -5000
+> compressMaxAge|s:
+= -1000
+> compressMaxAge|s:max-age=0
+= 0
+> compressMaxAge|s:max-age= 5
+EXC java.io.IOException: For input string: " 5"
+> compressMaxAge|s:max-age=5,private
+EXC java.io.IOException: For input string: "5,private"
+> compressInt|s:0
+= 0
+> compressInt|s:65535
+= 65535
+> compressInt|s:65536
+= -1
+> compressInt|s:-1
+= -1
+> compressInt|s:0x1F
+= 31
+> compressInt|s:0XFFFF
+= 65535
+> compressInt|s:#10
+= 16
+> compressInt|s:017
+= 15
+> compressInt|s:08
+EXC java.io.IOException: For input string: "8" under radix 8
+> compressInt|s:
+EXC java.io.IOException: Zero length string
+> compressInt|s:x
+EXC java.io.IOException: For input string: "x"
+> compressInt|s:-0x10
+= -1
+> compressInt|s:+7
+= 7
+> compressInt|s:--1
+EXC java.io.IOException: Sign character in wrong position
+> compressInt|s:2147483648
+EXC java.io.IOException: For input string: "2147483648"
+> compressInt|s:-2147483648
+= -1
+> compressInt|s:0x80000000
+EXC java.io.IOException: For input string: "80000000" under radix 16
+> compressInt|s:00
+= 0
+> compressInt|s:0
+= 0
+> compressInt|s: 1
+EXC java.io.IOException: For input string: " 1"
+> compressInt|s:\uff11\uff12
+= 12
+> compByName|s:Accept
+= MimeTypeCompressor
+> compByName|s:Content-Length
+= IntCompressor
+> compByName|s:Cache-Control
+= MaxAgeCompressor
+> compByName|s:Content-Type
+= MimeTypeCompressor
+> compByName|s:Date
+= null
+> compByName|s:Connection
+= null
+> compByName|s:accept
+= null
+> compByName|s:ETag
+= IntCompressor
+> compByName|s:x
+= null
+> compByCode|i:0
+= null
+> compByCode|i:1
+= MimeTypeCompressor
+> compByCode|i:6
+= IntCompressor
+> compByCode|i:10
+= MaxAgeCompressor
+> compByCode|i:14
+= IntCompressor
+> compByCode|i:17
+= MimeTypeCompressor
+> compByCode|i:19
+= null
+> compByCode|i:50
+= IntCompressor
+> compByCode|i:51
+= null
+> compByCode|i:129
+= null
+> compress|Base|s:123
+= -1
+> compress|Base|s:text/plain
+= -1
+> compress|Base|s:max-age=7
+= -1
+> compress|Base|s:abc
+= -1
+> compress|Base|s:
+= -1
+> decompressInt|Base|i:0
+= 0
+> decompressInt|Base|i:7
+= 7
+> decompressInt|Base|i:-1
+= -1
+> decompressInt|Base|i:45057
+= 45057
+> decompressInt|Base|i:40961
+= 40961
+> decompressInt|Base|i:74565
+= 74565
+> decompressStr|Base|s:abc
+= abc
+> decompressStr|Base|s:
+= 
+> compress|Avoid|s:123
+= -1
+stdout Warning: use max-age directive instead!\u000a
+> compress|Avoid|s:text/plain
+= -1
+stdout Warning: use max-age directive instead!\u000a
+> compress|Avoid|s:max-age=7
+= -1
+stdout Warning: use max-age directive instead!\u000a
+> compress|Avoid|s:abc
+= -1
+stdout Warning: use max-age directive instead!\u000a
+> compress|Avoid|s:
+= -1
+stdout Warning: use max-age directive instead!\u000a
+> decompressInt|Avoid|i:0
+= 0
+> decompressInt|Avoid|i:7
+= 7
+> decompressInt|Avoid|i:-1
+= -1
+> decompressInt|Avoid|i:45057
+= 45057
+> decompressInt|Avoid|i:40961
+= 40961
+> decompressInt|Avoid|i:74565
+= 74565
+> decompressStr|Avoid|s:abc
+= abc
+> decompressStr|Avoid|s:
+= 
+> compress|Int|s:123
+= 123
+> compress|Int|s:text/plain
+EXC java.io.IOException: For input string: "text/plain"
+> compress|Int|s:max-age=7
+EXC java.io.IOException: For input string: "max-age=7"
+> compress|Int|s:abc
+EXC java.io.IOException: For input string: "abc"
+> compress|Int|s:
+EXC java.io.IOException: Zero length string
+> decompressInt|Int|i:0
+= 0
+> decompressInt|Int|i:7
+= 7
+> decompressInt|Int|i:-1
+= -1
+> decompressInt|Int|i:45057
+= 45057
+> decompressInt|Int|i:40961
+= 40961
+> decompressInt|Int|i:74565
+= 74565
+> decompressStr|Int|s:abc
+= abc
+> decompressStr|Int|s:
+= 
+> compress|MaxAge|s:123
+= -1
+> compress|MaxAge|s:text/plain
+= -1
+> compress|MaxAge|s:max-age=7
+= 7
+> compress|MaxAge|s:abc
+= -1
+> compress|MaxAge|s:
+= -1
+> decompressInt|MaxAge|i:0
+= max-age=0
+> decompressInt|MaxAge|i:7
+= max-age=7
+> decompressInt|MaxAge|i:-1
+= max-age=-1
+> decompressInt|MaxAge|i:45057
+= max-age=45057
+> decompressInt|MaxAge|i:40961
+= max-age=40961
+> decompressInt|MaxAge|i:74565
+= max-age=74565
+> decompressStr|MaxAge|s:abc
+= abc
+> decompressStr|MaxAge|s:
+= 
+> compress|MimeType|s:123
+= -1
+> compress|MimeType|s:text/plain
+= 45057
+> compress|MimeType|s:max-age=7
+= -1
+> compress|MimeType|s:abc
+= -1
+> compress|MimeType|s:
+= -1
+> decompressInt|MimeType|i:0
+= 
+> decompressInt|MimeType|i:7
+= 
+> decompressInt|MimeType|i:-1
+= 
+> decompressInt|MimeType|i:45057
+= text/plain
+> decompressInt|MimeType|i:40961
+= application/octet-stream
+> decompressInt|MimeType|i:74565
+= 
+> decompressStr|MimeType|s:abc
+= abc
+> decompressStr|MimeType|s:
+= 
+> compress|Unsupported|s:123
+EXC java.io.IOException: Unsupported Header
+> compress|Unsupported|s:text/plain
+EXC java.io.IOException: Unsupported Header
+> compress|Unsupported|s:max-age=7
+EXC java.io.IOException: Unsupported Header
+> compress|Unsupported|s:abc
+EXC java.io.IOException: Unsupported Header
+> compress|Unsupported|s:
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:0
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:7
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:-1
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:45057
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:40961
+EXC java.io.IOException: Unsupported Header
+> decompressInt|Unsupported|i:74565
+EXC java.io.IOException: Unsupported Header
+> decompressStr|Unsupported|s:abc
+EXC java.io.IOException: Unsupported Header
+> decompressStr|Unsupported|s:
+EXC java.io.IOException: Unsupported Header
+> readLine|h:6162630d0a
+= abc rest 0
+> readLine|h:0d0a
+=  rest 0
+> readLine|h:616263
+EXC java.io.EOFException
+> readLine|h:
+EXC java.io.EOFException
+> readLine|h:610d620d0a
+= a\u000db rest 0
+> readLine|h:610a620d0a63
+= a\u000ab rest 1
+> readLine|h:0d0d0a
+= \u000d rest 0
+> readLine|h:e9ff0d0a
+= \u00e9\u00ff rest 0
+> readLine|h:780a0d0a
+= x\u000a rest 0
+> readLine|h:0d
+EXC java.io.EOFException
+> writeLine|s:abc
+= 6162630d0a
+> writeLine|s:
+= 0d0a
+> writeLine|s:\u00e9
+= e90d0a
+> writeLine|s:\u20ac
+= ac0d0a
+> writeLine|s:\ud83d\ude00
+= 3d000d0a
+> msgSet|s:Content-Type|s:text/plain|s:content-type|s:text/html|s:Accept|s:text/xml
+hdr Accept=text/xml
+hdr Content-Type=text/html
+get content-type=text/html def dflt
+get content-type=text/html def dflt
+get accept=text/xml def dflt
+text 4163636570743a20746578742f786d6c0d0a436f6e74656e742d547970653a20746578742f68746d6c0d0a0d0a
+binary 01b00311b00200
+> msgSet|s:b|s:1|s:A|s:2|s:a|s:3|s:_x|s:4|s:Z|s:5|s:z|s:6
+hdr _x=4
+hdr A=3
+hdr b=1
+hdr Z=6
+get b=1 def dflt
+get a=3 def dflt
+get a=3 def dflt
+get _x=4 def dflt
+get z=6 def dflt
+get z=6 def dflt
+text 5f783a20340d0a413a20330d0a623a20310d0a5a3a20360d0a0d0a
+binary 00
+> msgSet|s:Content-Length|s:12|s:Cache-Control|s:max-age=9|s:Host|s:h|s:Age|s:bad|s:ETag|s:70000
+hdr Age=bad
+hdr Cache-Control=max-age=9
+hdr Content-Length=12
+hdr ETag=70000
+hdr Host=h
+get content-length=12 def dflt
+get cache-control=max-age=9 def dflt
+get host=h def dflt
+get age=bad def dflt
+get etag=70000 def dflt
+text 4167653a206261640d0a43616368652d436f6e74726f6c3a206d61782d6167653d390d0a436f6e74656e742d4c656e6774683a2031320d0a455461673a2037303030300d0a486f73743a20680d0a0d0a
+binary 0a00090e000c9437303030300000
+stdout Cannot compress header: Age: bad >>>java.io.IOException: For input string: "bad"\u000a
+> msgSet|s:\u00c9|s:e|s:\u00e9|s:f|s:E|s:g
+hdr E=g
+hdr \u00c9=e
+hdr \u00e9=f
+get \u00e9=f def dflt
+get \u00e9=f def dflt
+get e=g def dflt
+text 453a20670d0ac93a20650d0ae93a20660d0a0d0a
+binary 00
+> msgSet
+text 0d0a
+binary 00
+> msgText|h:486f73743a20780d0a4163636570743a20746578742f706c61696e0d0a0d0a424f4459
+hdr Accept=text/plain
+hdr Host=x
+rest 4
+text 4163636570743a20746578742f706c61696e0d0a486f73743a20780d0a0d0a
+binary 01b00100
+> msgText|h:486f73743a20780d0a0d0a
+hdr Host=x
+rest 0
+text 486f73743a20780d0a0d0a
+binary 00
+> msgText|h:0d0a
+rest 0
+text 0d0a
+binary 00
+> msgText|h:2020486f7374203a20207370616365642076616c756520200d0a09582d5461623a0931090d0a0d0a
+hdr Host=spaced value
+hdr X-Tab=1
+rest 0
+text 486f73743a207370616365642076616c75650d0a582d5461623a20310d0a0d0a
+binary 00
+> msgText|h:4e6f436f6c6f6e0d0a0d0a
+read EXC java.lang.StringIndexOutOfBoundsException: Range [0, -1) out of bounds for length 7
+rest 2
+text 0d0a
+binary 00
+> msgText|h:486f73743a20780d0a
+read EXC java.io.EOFException
+hdr Host=x
+rest 0
+text 486f73743a20780d0a0d0a
+binary 00
+> msgText|h:613a623a630d0a413a207365636f6e640d0a0d0a
+hdr a=second
+rest 0
+text 613a207365636f6e640d0a0d0a
+binary 00
+> msgText|h:3a20656d707479206e616d650d0a0d0a
+hdr =empty name
+rest 0
+text 3a20656d707479206e616d650d0a0d0a
+binary 00
+> msgText|h:436f6e74656e742d4c656e6774683a2031320d0a436f6e74656e742d547970653a20746578742f68746d6c2c20780d0a43616368652d436f6e74726f6c3a206d61782d6167653d33300d0a4167653a206162630d0a0d0a
+hdr Age=abc
+hdr Cache-Control=max-age=30
+hdr Content-Length=12
+hdr Content-Type=text/html, x
+rest 0
+text 4167653a206162630d0a43616368652d436f6e74726f6c3a206d61782d6167653d33300d0a436f6e74656e742d4c656e6774683a2031320d0a436f6e74656e742d547970653a20746578742f68746d6c2c20780d0a0d0a
+binary 0a001e0e000c11b00200
+stdout Cannot compress header: Age: abc >>>java.io.IOException: For input string: "abc"\u000a
+> msgText|h:583a20e9ff0d0a0d0a
+hdr X=\u00e9\u00ff
+rest 0
+text 583a20e9ff0d0a0d0a
+binary 00
+> msgText|h:2020200d0a
+rest 0
+text 0d0a
+binary 00
+> msgBinary|h:01b00100
+hdr Accept=text/plain
+rest 0
+text 4163636570743a20746578742f706c61696e0d0a0d0a
+binary 01b00100
+> msgBinary|h:81746578742f706c61696e0000
+hdr Accept=text/plain
+rest 0
+text 4163636570743a20746578742f706c61696e0d0a0d0a
+binary 01b00100
+> msgBinary|h:0e00108a6d61782d6167653d35000072657374
+hdr Cache-Control=max-age=5
+hdr Content-Length=16
+rest 4
+text 43616368652d436f6e74726f6c3a206d61782d6167653d350d0a436f6e74656e742d4c656e6774683a2031360d0a0d0a
+binary 0a00050e001000
+> msgBinary|h:
+rest 0
+text 0d0a
+binary 00
+> msgBinary|h:0e
+hdr Content-Length=-1
+rest 0
+text 436f6e74656e742d4c656e6774683a202d310d0a0d0a
+binary 8e2d310000
+> msgBinary|h:7f6e616d6500
+read EXC java.lang.NullPointerException: Cannot invoke "Object.toString()" because "<parameter1>" is null
+rest 0
+text 0d0a
+binary 00
+> msgBinary|h:ff6e00760000
+read EXC java.lang.NullPointerException: Cannot invoke "Object.toString()" because "<parameter1>" is null
+rest 3
+text 0d0a
+binary 00
+> msgBinary|h:1300
+hdr Date=
+rest 0
+text 446174653a200d0a0d0a
+binary 00
+> msgBinary|h:934d6f6e0000
+hdr Date=Mon
+rest 0
+text 446174653a204d6f6e0d0a0d0a
+binary 00
+> msgBinary|h:01c00000
+hdr Accept=
+rest 0
+text 4163636570743a200d0a0d0a
+binary 810000
+> msgBinary|h:0e00010e000200
+hdr Content-Length=2
+rest 0
+text 436f6e74656e742d4c656e6774683a20320d0a0d0a
+binary 0e000200
+> msgBinary|h:91746578742f68746d6c0000
+hdr Content-Type=text/html
+rest 0
+text 436f6e74656e742d547970653a20746578742f68746d6c0d0a0d0a
+binary 11b00200
+> reqText|h:474554202f20485454502f312e300d0a0d0a
+method GET uri / version 1.0
+body null
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqText|h:474554202f696e6465782e68746d6c3f613d3126623d3220485454502f312e310d0a486f73743a206c6f63616c686f73740d0a557365722d4167656e743a20746573740d0a0d0a
+method GET uri /index.html?a=1&b=2 version 1.1
+hdr Host=localhost
+hdr User-Agent=test
+body null
+rest 0
+text 474554202f696e6465782e68746d6c3f613d3126623d3220485454502f312e310d0a486f73743a206c6f63616c686f73740d0a557365722d4167656e743a20746573740d0a0d0a
+binary 6836472f696e6465782e68746d6c3f613d3126623d320000
+> reqText|h:504f5354202f7820485454502f312e310d0a436f6e74656e742d4c656e6774683a20350d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a68656c6c6f
+method POST uri /x version 1.1
+hdr Content-Length=5
+hdr Content-Type=text/plain
+body 68656c6c6f
+rest 0
+text 504f5354202f7820485454502f312e310d0a436f6e74656e742d4c656e6774683a20350d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a
+binary 6836502f78000e000511b0010068656c6c6f
+stdout 68656c6c6f\u000a
+> reqText|h:474554202f0d0a0d0a
+read EXC java.io.IOException: Invalid HTTP Request:GET /
+method GET uri / version 1.0
+body null
+rest 2
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqText|h:474554202f20485454500d0a0d0a
+read EXC java.lang.StringIndexOutOfBoundsException: Range [5, 4) out of bounds for length 4
+method GET uri / version 1.0
+body null
+rest 2
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqText|h:474554202f20485454502f0d0a0d0a
+method GET uri / version 
+body null
+rest 0
+text 474554202f20485454502f0d0a0d0a
+binary 6836472f0000
+> reqText|h:6765742020202f61202020485454502f312e3120202065787472610d0a0d0a
+method get uri /a version 1.1
+body null
+rest 0
+text 676574202f6120485454502f312e310d0a0d0a
+binary 6836ff2f610000
+> reqText|h:0d0a
+read EXC java.io.IOException: Invalid HTTP Request:
+method GET uri / version 1.0
+body null
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqText|h:
+read EXC java.io.EOFException
+method GET uri / version 1.0
+body null
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqText|h:474554202f20485454502f312e310d0a626164206865616465720d0a0d0a
+read EXC java.lang.StringIndexOutOfBoundsException: Range [0, -1) out of bounds for length 10
+method GET uri / version 1.1
+body null
+rest 2
+text 474554202f20485454502f312e310d0a0d0a
+binary 6836472f0000
+> reqText|h:48454144202fe920485454502f312e310d0a0d0a
+method HEAD uri /\u00e9 version 1.1
+body null
+rest 0
+text 48454144202fe920485454502f312e310d0a0d0a
+binary 6836482fc3a90000
+> reqText|h:474554092f20485454502f312e310d0a0d0a
+read EXC java.io.IOException: Invalid HTTP Request:GET\u0009/ HTTP/1.1
+method GET\u0009/ uri HTTP/1.1 version 1.0
+body null
+rest 2
+text 474554092f20485454502f312e3120485454502f312e300d0a0d0a
+binary 6836ff485454502f312e310000
+> reqText|h:505554202f7020485454502f312e310d0a43616368652d436f6e74726f6c3a206d61782d6167653d31300d0a436f6e6e656374696f6e3a20636c6f73650d0a4163636570743a20746578742f68746d6c2c746578742f706c61696e0d0a0d0a000102
+method PUT uri /p version 1.1
+hdr Accept=text/html,text/plain
+hdr Cache-Control=max-age=10
+hdr Connection=close
+body 000102
+rest 0
+text 505554202f7020485454502f312e310d0a4163636570743a20746578742f68746d6c2c746578742f706c61696e0d0a43616368652d436f6e74726f6c3a206d61782d6167653d31300d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a
+binary 6836552f700001b0020a000a00000102
+stdout 000102\u000a
+> reqBinary|h:6836472f0000
+method GET uri / version 1.0
+body 
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+stdout \u000a
+> reqBinary|h:6836502f706f7374000e00050068656c6c6f
+method POST uri /post version 1.0
+hdr Content-Length=5
+body 68656c6c6f
+rest 0
+text 504f5354202f706f737420485454502f312e300d0a436f6e74656e742d4c656e6774683a20350d0a0d0a
+binary 6836502f706f7374000e00050068656c6c6f
+stdout 68656c6c6f\u000a
+> reqBinary|h:6837472f0000
+read EXC java.io.IOException: Bad magic:0x6837
+method GET uri / version 1.0
+body null
+rest 4
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqBinary|h:
+read EXC java.io.IOException: Bad magic:0xffffffff
+method GET uri / version 1.0
+body null
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqBinary|h:6836992f0000
+method null uri / version 1.0
+body 
+rest 0
+text 6e756c6c202f20485454502f312e300d0a0d0a
+binary 6836ff2f0000
+stdout \u000a
+> reqBinary|h:683647
+read EXC java.io.IOException: invalid char:\uffff
+method GET uri / version 1.0
+body null
+rest 0
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqBinary|h:6836472f61800000
+read EXC java.io.IOException: invalid char:\u0080
+method GET uri / version 1.0
+body null
+rest 2
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqBinary|h:6836482f680081746578742f786d6c0018000100
+method HEAD uri /h version 1.0
+hdr Accept=
+hdr Host=
+body 
+rest 0
+text 48454144202f6820485454502f312e300d0a4163636570743a200d0a486f73743a200d0a0d0a
+binary 6836482f6800810000
+stdout \u000a
+> resText|h:485454502f312e3020323030204f4b0d0a0d0a
+read EXC java.io.IOException: Invalid HTTP response: HTTP/1.0 200 OK
+code 200 reason - version 1.0
+body null
+rest 2
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:485454502f312e3120343034204e6f7420466f756e640d0a0d0a
+read EXC java.io.IOException: Invalid HTTP response: HTTP/1.1 404 Not Found
+code 200 reason - version 1.0
+body null
+rest 2
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:585454502f312e3120343034204e6f7420466f756e640d0a486f73743a20610d0a0d0a626f6479
+code 404 reason Not Found version 1.1
+hdr Host=a
+body 626f6479
+rest 0
+text 485454502f312e3120343034204e6f7420466f756e640d0a486f73743a20610d0a0d0a
+binary 48368400626f6479
+stdout 626f6479\u000a
+> resText|h:485454502f312e32203530302020496e7465726e616c204572726f72200d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a78797a
+code 500 reason Internal Error version 1.2
+hdr Content-Type=text/plain
+body 78797a
+rest 0
+text 485454502f312e322035303020496e7465726e616c204572726f720d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a
+binary 4836a011b0010078797a
+stdout 78797a\u000a
+> resText|h:485454502f312e30203230300d0a0d0a
+read EXC java.io.IOException: Invalid HTTP response: HTTP/1.0 200
+code 200 reason - version 1.0
+body null
+rest 2
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:61620d0a0d0a
+read EXC java.lang.StringIndexOutOfBoundsException: Range [5, 8) out of bounds for length 2
+code 200 reason - version 1.0
+body null
+rest 2
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:485454502f312e3220616263206465660d0a0d0a
+read EXC java.lang.NumberFormatException: For input string: "abc"
+code 200 reason - version 1.2
+body null
+rest 2
+text 485454502f312e3220323030202d0d0a0d0a
+binary 48364000
+> resText|h:485454502f312e3078323030204f4b0d0a0d0a
+read EXC java.lang.NumberFormatException: For input string: "x200"
+code 200 reason - version 1.0
+body null
+rest 2
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:
+read EXC java.io.EOFException
+code 200 reason - version 1.0
+body null
+rest 0
+text 485454502f312e3020323030202d0d0a0d0a
+binary 48364000
+> resText|h:485454502f322e3020333031204d6f7665640d0a4c6f636174696f6e3a202f780d0a0d0a
+code 301 reason Moved version 2.0
+hdr Location=/x
+body null
+rest 0
+text 485454502f322e3020333031204d6f7665640d0a4c6f636174696f6e3a202f780d0a0d0a
+binary 48366100
+> resBinary|h:48364000
+code 200 reason OK version 1.0
+body 
+rest 0
+text 485454502f312e3020323030204f4b0d0a0d0a
+binary 48364000
+stdout \u000a
+> resBinary|h:48368411b00100626f6479
+code 404 reason Not Found version 1.0
+hdr Content-Type=text/plain
+body 626f6479
+rest 0
+text 485454502f312e3020343034204e6f7420466f756e640d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a
+binary 48368411b00100626f6479
+stdout 626f6479\u000a
+> resBinary|h:
+code 731 reason - version 1.0
+body 
+rest 0
+text 485454502f312e3020373331202d0d0a0d0a
+binary 4836ff00
+stdout \u000a
+> resBinary|h:4836
+code 731 reason - version 1.0
+body 
+rest 0
+text 485454502f312e3020373331202d0d0a0d0a
+binary 4836ff00
+stdout \u000a
+> resBinary|h:0000a00e000300616263
+code 500 reason Internal Server Error version 1.0
+hdr Content-Length=3
+body 616263
+rest 0
+text 485454502f312e302035303020496e7465726e616c20536572766572204572726f720d0a436f6e74656e742d4c656e6774683a20330d0a0d0a
+binary 4836a00e000300616263
+stdout 616263\u000a
+> resBinary|h:4836408a6d61782d6167653d310000
+code 200 reason OK version 1.0
+hdr Cache-Control=max-age=1
+body 
+rest 0
+text 485454502f312e3020323030204f4b0d0a43616368652d436f6e74726f6c3a206d61782d6167653d310d0a0d0a
+binary 4836400a000100
+stdout \u000a
+> resNew|i:200|s:OK|s:1.1|null|s:Content-Type|s:text/plain|s:Content-Length|s:3
+text 485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a20330d0a436f6e74656e742d547970653a20746578742f706c61696e0d0a0d0a
+binary 4836400e000311b00100
+> resNew|i:404|s:Not Found|s:1.0|h:616263|s:X-Thing|s:y
+text 485454502f312e3020343034204e6f7420466f756e640d0a582d5468696e673a20790d0a0d0a
+binary 48368400616263
+stdout 616263\u000a
+> resNew|i:-1|s:|s:|h:|s:Age|s:x
+text 485454502f202d31200d0a4167653a20780d0a0d0a
+binary 48361f00
+stdout \u000aCannot compress header: Age: x >>>java.io.IOException: For input string: "x"\u000a
+> resNew|i:731|s:\u00e9|s:1.1|h:00ff
+text 485454502f312e312037333120e90d0a0d0a
+binary 4836ff0000ff
+stdout 00ff\u000a
+> reqNew|s:GET|s:/|s:1.0|null
+text 474554202f20485454502f312e300d0a0d0a
+binary 6836472f0000
+> reqNew|s:PATCH|s:/x y|s:1.1|h:0102|s:Accept|s:text/csv|s:Range|s:bytes=0-1
+text 5041544348202f78207920485454502f312e310d0a4163636570743a20746578742f6373760d0a52616e67653a2062797465733d302d310d0a0d0a
+binary 6836ff2f7820790001b004000102
+stdout 0102\u000a
+> reqNew|s:POST|s:/\u20ac|s:1.1|h:41|s:Content-Length|s:1
+text 504f5354202fac20485454502f312e310d0a436f6e74656e742d4c656e6774683a20310d0a0d0a
+binary 6836502fe282ac000e00010041
+stdout 41\u000a
+> hexDump|h:|i:0|i:0
+= 
+> hexDump|h:68656c6c6f20776f726c64|i:0|i:11
+=   0: 68656c6c 6f20776f 726c64             hello world\u000a
+> hexDump|h:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627|i:0|i:40
+=   0: 00010203 04050607 08090a0b 0c0d0e0f  ................\u000a 10: 10111213 14151617 18191a1b 1c1d1e1f  ................\u000a 20: 20212223 24252627                     !"#$%&'\u000a
+> hexDump|h:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff|i:0|i:256
+=   0: 00010203 04050607 08090a0b 0c0d0e0f  ................\u000a 10: 10111213 14151617 18191a1b 1c1d1e1f  ................\u000a 20: 20212223 24252627 28292a2b 2c2d2e2f   !"#$%&'()*+,-./\u000a 30: 30313233 34353637 38393a3b 3c3d3e3f  0123456789:;<=>?\u000a 40: 40414243 44454647 48494a4b 4c4d4e4f  @ABCDEFGHIJKLMNO\u000a 50: 50515253 54555657 58595a5b 5c5d5e5f  PQRSTUVWXYZ[\u005c]^_\u000a 60: 60616263 64656667 68696a6b 6c6d6e6f  `abcdefghijklmno\u000a 70: 70717273 74757677 78797a7b 7c7d7e7f  pqrstuvwxyz{|}~.\u000a 80: 80818283 84858687 88898a8b 8c8d8e8f  ................\u000a 90: 90919293 94959697 98999a9b 9c9d9e9f  ................\u000a a0: a0a1a2a3 a4a5a6a7 a8a9aaab acadaeaf  ................\u000a b0: b0b1b2b3 b4b5b6b7 b8b9babb bcbdbebf  ................\u000a c0: c0c1c2c3 c4c5c6c7 c8c9cacb cccdcecf  ................\u000a d0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a e0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a f0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a
+> hexDump|h:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627|i:3|i:20
+=   3: 03040506 0708090a 0b0c0d0e 0f101112  ................\u000a 13: 13141516                             ....\u000a
+> hexDump|h:616263|i:1|i:2
+=   1: 6263                                 bc\u000a
+> hexDump|h:616263|i:0|i:5
+EXC java.lang.ArrayIndexOutOfBoundsException: arraycopy: last source index 5 out of bounds for byte[3]
+> hexDump|h:616263|i:2|i:0
+= 
+> hexDump|h:c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffc8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff|i:0|i:1680
+=   0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a 10: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a 20: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a 30: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a 40: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a 50: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a 60: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a 70: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a 80: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a 90: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a a0: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a b0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a c0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a d0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a e0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a f0: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a100: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a110: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a120: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a130: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a140: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a150: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a160: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a170: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a180: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a190: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a1a0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a1b0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a1c0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a1d0: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a1e0: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a1f0: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a200: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a210: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a220: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a230: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a240: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a250: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a260: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a270: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a280: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a290: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a2a0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a2b0: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a2c0: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a2d0: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a2e0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a2f0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a300: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a310: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a320: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a330: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a340: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a350: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a360: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a370: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a380: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a390: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a3a0: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a3b0: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a3c0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a3d0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a3e0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a3f0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a400: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a410: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a420: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a430: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a440: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a450: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a460: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a470: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a480: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a490: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a4a0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a4b0: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a4c0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a4d0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a4e0: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a4f0: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a500: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a510: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a520: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a530: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a540: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a550: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a560: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a570: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a580: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a590: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a5a0: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a5b0: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a5c0: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a5d0: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a5e0: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a5f0: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a600: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a610: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a620: c8c9cacb cccdcecf d0d1d2d3 d4d5d6d7  ................\u000a630: d8d9dadb dcdddedf e0e1e2e3 e4e5e6e7  ................\u000a640: e8e9eaeb ecedeeef f0f1f2f3 f4f5f6f7  ................\u000a650: f8f9fafb fcfdfeff c8c9cacb cccdcecf  ................\u000a660: d0d1d2d3 d4d5d6d7 d8d9dadb dcdddedf  ................\u000a670: e0e1e2e3 e4e5e6e7 e8e9eaeb ecedeeef  ................\u000a680: f0f1f2f3 f4f5f6f7 f8f9fafb fcfdfeff  ................\u000a
+> hexDumpOut|h:000102414243
+stdout   0: 00010241 4243                        ...ABC\u000a
+> hexDumpOut|h:000102414243|i:2|i:3
+stdout   2: 024142                               .AB\u000a
+> hexDumpOut|h:000102|i:2|i:3
+EXC java.lang.ArrayIndexOutOfBoundsException: arraycopy: last source index 5 out of bounds for byte[3]
+> cacheItem|h:68656c6c6f|i:5|i:0
+= hello [5] stale false
+stale false 0
+get true true
+removed true
+> cacheItem|h:|i:0|i:7
+=  [0] stale false
+stale true 7
+get true true
+removed true
+> cacheItem|h:e9ff|i:-1|i:-1
+= \ufffd\ufffd [-1] stale false
+stale false -1
+get true true
+removed true
+> cacheItem|h:e282ac|i:123456789012|i:1
+= \u20ac [123456789012] stale false
+stale true 1
+get true true
+removed true
+> cacheItem|h:eda080|i:1|i:0
+= \ufffd [1] stale false
+stale false 0
+get true true
+removed true
+> cacheItem|h:61f09f98|i:2|i:3
+= a\ufffd [2] stale false
+stale true 3
+get true true
+removed true

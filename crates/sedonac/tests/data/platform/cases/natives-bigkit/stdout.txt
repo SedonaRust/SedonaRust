@@ -1,0 +1,8 @@
+  InitStagePlatform [natives.xml]
+  ReadKits [2 kits]
+  StageVM [$OUT]
+  GenNativeTable [$OUT/nativetable.c]
+Cannot write stub file
+java.lang.NegativeArraySizeException: -2147483648
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

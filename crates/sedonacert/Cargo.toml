@@ -1,0 +1,12 @@
+[package]
+name = "sedonacert"
+description = "Sedona certification test suite (Rust port of sedonacert.jar)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sedona = { path = "../sedona" }
+sedona-sox = { path = "../sedona-sox" }
+# ProvTest compiles apps and images with the compiler (sedonac.Compiler)
+sedonac = { path = "../sedonac" }

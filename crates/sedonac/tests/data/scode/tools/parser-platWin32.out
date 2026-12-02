@@ -1,0 +1,27 @@
+  majorVer:   1
+  minorVer :  5
+  endian:     little
+  blockSize:  4
+  refSize:    4
+  imageSize:  55092
+  dataSize:   788
+  scodeFlags: 0x0
+    debug:    false
+    test:     false
+  kits:
+    sys-d3984c51 1.2.29
+    basicSchedule-7fdca638 1.2.29
+    datetime-3a280dce 1.2.29
+    datetimeStd-fc5628d7 1.2.29
+    func-821b7396 1.2.29
+    hvac-7264c67c 1.2.29
+    inet-25648ba7 1.2.29
+    logic-9fe95ce1 1.2.29
+    math-c22b255c 1.2.29
+    platWin32-3746c8c1 1.2.29
+    pricomp-b5cd6698 1.2.29
+    pstore-7ea2cb06 1.2.29
+    sox-397a84dd 1.2.29
+    timing-aeaac82a 1.2.29
+    types-10936551 1.2.29
+    web-671fe803 1.2.29

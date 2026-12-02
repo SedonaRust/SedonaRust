@@ -1,0 +1,1114 @@
+entry DlyOff.ir
+type timing::DlyOff name=DlyOff flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=9 byName=9
+  field timing::DlyOff.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOff.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOff.delayTime name=delayTime flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @unit sedona.Str "second"
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOff.hold name=hold flags=1280 rtFlags=0 id=-1
+    @unit sedona.Str "millisecond"
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::DlyOff.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [timing::DlyOff.in]
+      3 167 Store8BitFieldU1 [timing::DlyOff.lastIn]
+      4 226 ReturnVoid [null]
+  method timing::DlyOff.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=67
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [timing::DlyOff.in]
+      4 143 JumpNonZero [18]
+      5 29 LoadParam0 [null]
+      6 163 Load8BitFieldU1 [timing::DlyOff.lastIn]
+      7 144 JumpZero [18]
+      8 29 LoadParam0 [null]
+      9 46 LoadLocalWide [0]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [timing::DlyOff.delayTime]
+      12 125 FloatToDouble [double]
+      13 23 LoadDouble [1.0E9D]
+      14 112 DoubleMul [null]
+      15 127 DoubleToLong [long]
+      16 86 LongAdd [null]
+      17 194 Store64BitFieldU1 [timing::DlyOff.delayEnd]
+      18 29 LoadParam0 [null]
+      19 163 Load8BitFieldU1 [timing::DlyOff.in]
+      20 144 JumpZero [29]
+      21 29 LoadParam0 [null]
+      22 10 LoadL0 [null]
+      23 194 Store64BitFieldU1 [timing::DlyOff.delayEnd]
+      24 29 LoadParam0 [null]
+      25 27 LoadSlot [timing::DlyOff.out]
+      26 3 LoadI1 [null]
+      27 221 Call [sys::Component.setBool]
+      28 142 Jump [42]
+      29 29 LoadParam0 [null]
+      30 27 LoadSlot [timing::DlyOff.out]
+      31 29 LoadParam0 [null]
+      32 190 Load64BitFieldU1 [timing::DlyOff.delayEnd]
+      33 46 LoadLocalWide [0]
+      34 79 LongGt [null]
+      35 221 Call [sys::Component.setBool]
+      36 29 LoadParam0 [null]
+      37 163 Load8BitFieldU1 [timing::DlyOff.out]
+      38 143 JumpNonZero [42]
+      39 29 LoadParam0 [null]
+      40 10 LoadL0 [null]
+      41 194 Store64BitFieldU1 [timing::DlyOff.delayEnd]
+      42 29 LoadParam0 [null]
+      43 190 Load64BitFieldU1 [timing::DlyOff.delayEnd]
+      44 10 LoadL0 [null]
+      45 77 LongEq [null]
+      46 144 JumpZero [52]
+      47 29 LoadParam0 [null]
+      48 27 LoadSlot [timing::DlyOff.hold]
+      49 2 LoadI0 [null]
+      50 221 Call [sys::Component.setInt]
+      51 142 Jump [62]
+      52 29 LoadParam0 [null]
+      53 27 LoadSlot [timing::DlyOff.hold]
+      54 29 LoadParam0 [null]
+      55 190 Load64BitFieldU1 [timing::DlyOff.delayEnd]
+      56 46 LoadLocalWide [0]
+      57 87 LongSub [null]
+      58 22 LoadLong [1000000L]
+      59 84 LongDiv [null]
+      60 120 LongToInt [int]
+      61 221 Call [sys::Component.setInt]
+      62 29 LoadParam0 [null]
+      63 29 LoadParam0 [null]
+      64 163 Load8BitFieldU1 [timing::DlyOff.in]
+      65 167 Store8BitFieldU1 [timing::DlyOff.lastIn]
+      66 226 ReturnVoid [null]
+  field timing::DlyOff.delayEnd name=delayEnd flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOff.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::DlyOff._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::DlyOff]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [timing::DlyOff]
+      5 29 LoadParam0 [null]
+      6 10 LoadL0 [null]
+      7 194 Store64BitFieldU1 [timing::DlyOff.delayEnd]
+      8 226 ReturnVoid [null]
+entry DlyOn.ir
+type timing::DlyOn name=DlyOn flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=9 byName=9
+  field timing::DlyOn.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOn.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOn.delayTime name=delayTime flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @unit sedona.Str "second"
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOn.hold name=hold flags=1280 rtFlags=0 id=-1
+    @unit sedona.Str "millisecond"
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::DlyOn.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [timing::DlyOn.in]
+      3 167 Store8BitFieldU1 [timing::DlyOn.lastIn]
+      4 226 ReturnVoid [null]
+  method timing::DlyOn.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=67
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 29 LoadParam0 [null]
+      3 163 Load8BitFieldU1 [timing::DlyOn.in]
+      4 144 JumpZero [18]
+      5 29 LoadParam0 [null]
+      6 163 Load8BitFieldU1 [timing::DlyOn.lastIn]
+      7 143 JumpNonZero [18]
+      8 29 LoadParam0 [null]
+      9 46 LoadLocalWide [0]
+      10 29 LoadParam0 [null]
+      11 181 Load32BitFieldU1 [timing::DlyOn.delayTime]
+      12 125 FloatToDouble [double]
+      13 23 LoadDouble [1.0E9D]
+      14 112 DoubleMul [null]
+      15 127 DoubleToLong [long]
+      16 86 LongAdd [null]
+      17 194 Store64BitFieldU1 [timing::DlyOn.delayEnd]
+      18 29 LoadParam0 [null]
+      19 163 Load8BitFieldU1 [timing::DlyOn.in]
+      20 143 JumpNonZero [29]
+      21 29 LoadParam0 [null]
+      22 10 LoadL0 [null]
+      23 194 Store64BitFieldU1 [timing::DlyOn.delayEnd]
+      24 29 LoadParam0 [null]
+      25 27 LoadSlot [timing::DlyOn.out]
+      26 2 LoadI0 [null]
+      27 221 Call [sys::Component.setBool]
+      28 142 Jump [42]
+      29 29 LoadParam0 [null]
+      30 27 LoadSlot [timing::DlyOn.out]
+      31 29 LoadParam0 [null]
+      32 190 Load64BitFieldU1 [timing::DlyOn.delayEnd]
+      33 46 LoadLocalWide [0]
+      34 81 LongLt [null]
+      35 221 Call [sys::Component.setBool]
+      36 29 LoadParam0 [null]
+      37 163 Load8BitFieldU1 [timing::DlyOn.out]
+      38 144 JumpZero [42]
+      39 29 LoadParam0 [null]
+      40 10 LoadL0 [null]
+      41 194 Store64BitFieldU1 [timing::DlyOn.delayEnd]
+      42 29 LoadParam0 [null]
+      43 190 Load64BitFieldU1 [timing::DlyOn.delayEnd]
+      44 10 LoadL0 [null]
+      45 77 LongEq [null]
+      46 144 JumpZero [52]
+      47 29 LoadParam0 [null]
+      48 27 LoadSlot [timing::DlyOn.hold]
+      49 2 LoadI0 [null]
+      50 221 Call [sys::Component.setInt]
+      51 142 Jump [62]
+      52 29 LoadParam0 [null]
+      53 27 LoadSlot [timing::DlyOn.hold]
+      54 29 LoadParam0 [null]
+      55 190 Load64BitFieldU1 [timing::DlyOn.delayEnd]
+      56 46 LoadLocalWide [0]
+      57 87 LongSub [null]
+      58 22 LoadLong [1000000L]
+      59 84 LongDiv [null]
+      60 120 LongToInt [int]
+      61 221 Call [sys::Component.setInt]
+      62 29 LoadParam0 [null]
+      63 29 LoadParam0 [null]
+      64 163 Load8BitFieldU1 [timing::DlyOn.in]
+      65 167 Store8BitFieldU1 [timing::DlyOn.lastIn]
+      66 226 ReturnVoid [null]
+  field timing::DlyOn.delayEnd name=delayEnd flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOn.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::DlyOn._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::DlyOn]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [timing::DlyOn]
+      5 29 LoadParam0 [null]
+      6 10 LoadL0 [null]
+      7 194 Store64BitFieldU1 [timing::DlyOn.delayEnd]
+      8 226 ReturnVoid [null]
+entry test/DlyOnOffTest.ir
+type timing::DlyOnOffTest name=DlyOnOffTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=5 byName=5
+  field timing::DlyOnOffTest.dlyOn name=dlyOn flags=4368 rtFlags=0 id=-1
+    type=timing::DlyOn arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::DlyOnOffTest.dlyOff name=dlyOff flags=4368 rtFlags=0 id=-1
+    type=timing::DlyOff arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::DlyOnOffTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=77
+      0 10 LoadL0 [null]
+      1 56 StoreLocalWide [0]
+      2 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      3 222 CallVirtual [timing::DlyOn.start]
+      4 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      5 27 LoadSlot [timing::DlyOn.delayTime]
+      6 13 LoadF1 [null]
+      7 221 Call [sys::Component.setFloat]
+      8 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      9 27 LoadSlot [timing::DlyOn.in]
+      10 2 LoadI0 [null]
+      11 221 Call [sys::Component.setBool]
+      12 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      13 222 CallVirtual [timing::DlyOn.execute]
+      14 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      15 163 Load8BitFieldU1 [timing::DlyOn.out]
+      16 131 EqZero [null]
+      17 234 Assert [34]
+      18 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      19 27 LoadSlot [timing::DlyOn.in]
+      20 3 LoadI1 [null]
+      21 221 Call [sys::Component.setBool]
+      22 224 CallNativeWide [sys::Sys.ticks]
+      23 56 StoreLocalWide [0]
+      24 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      25 222 CallVirtual [timing::DlyOn.execute]
+      26 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      27 163 Load8BitFieldU1 [timing::DlyOn.out]
+      28 143 JumpNonZero [32]
+      29 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      30 222 CallVirtual [timing::DlyOn.execute]
+      31 142 Jump [26]
+      32 224 CallNativeWide [sys::Sys.ticks]
+      33 46 LoadLocalWide [0]
+      34 87 LongSub [null]
+      35 22 LoadLong [1000000000L]
+      36 80 LongGtEq [null]
+      37 234 Assert [46]
+      38 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      39 222 CallVirtual [timing::DlyOff.start]
+      40 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      41 27 LoadSlot [timing::DlyOff.delayTime]
+      42 13 LoadF1 [null]
+      43 221 Call [sys::Component.setFloat]
+      44 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      45 27 LoadSlot [timing::DlyOff.in]
+      46 3 LoadI1 [null]
+      47 221 Call [sys::Component.setBool]
+      48 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      49 222 CallVirtual [timing::DlyOff.execute]
+      50 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      51 163 Load8BitFieldU1 [timing::DlyOff.out]
+      52 3 LoadI1 [null]
+      53 57 IntEq [null]
+      54 234 Assert [58]
+      55 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      56 27 LoadSlot [timing::DlyOff.in]
+      57 2 LoadI0 [null]
+      58 221 Call [sys::Component.setBool]
+      59 224 CallNativeWide [sys::Sys.ticks]
+      60 56 StoreLocalWide [0]
+      61 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      62 222 CallVirtual [timing::DlyOff.execute]
+      63 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      64 163 Load8BitFieldU1 [timing::DlyOff.out]
+      65 3 LoadI1 [null]
+      66 151 JumpIntNotEq [70]
+      67 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      68 222 CallVirtual [timing::DlyOff.execute]
+      69 142 Jump [63]
+      70 224 CallNativeWide [sys::Sys.ticks]
+      71 46 LoadLocalWide [0]
+      72 87 LongSub [null]
+      73 22 LoadLong [1000000000L]
+      74 80 LongGtEq [null]
+      75 234 Assert [70]
+      76 226 ReturnVoid [null]
+  method timing::DlyOnOffTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::DlyOnOffTest]
+      3 226 ReturnVoid [null]
+  method timing::DlyOnOffTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOn]
+      1 221 Call [timing::DlyOn._iInit]
+      2 218 LoadDataInlineFieldU1 [timing::DlyOnOffTest.dlyOff]
+      3 221 Call [timing::DlyOff._iInit]
+      4 226 ReturnVoid [null]
+entry OneShot.ir
+type timing::OneShot name=OneShot flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/control/control.png"
+  slots=11 byName=11
+  field timing::OneShot.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShot.in name=in flags=1280 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShot.pulseWidth name=pulseWidth flags=1280 rtFlags=2 id=-1
+    @unit sedona.Str "second"
+    @min sedona.Int 0
+    @config TRUE true
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShot.canRetrig name=canRetrig flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::OneShot.clear name=clear flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 10 LoadL0 [null]
+      2 194 Store64BitFieldU1 [timing::OneShot.pulseEnd]
+      3 29 LoadParam0 [null]
+      4 27 LoadSlot [timing::OneShot.out]
+      5 2 LoadI0 [null]
+      6 221 Call [sys::Component.setBool]
+      7 226 ReturnVoid [null]
+  method timing::OneShot.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 163 Load8BitFieldU1 [timing::OneShot.in]
+      3 167 Store8BitFieldU1 [timing::OneShot.lastIn]
+      4 226 ReturnVoid [null]
+  method timing::OneShot.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=39
+      0 29 LoadParam0 [null]
+      1 224 CallNativeWide [sys::Sys.ticks]
+      2 194 Store64BitFieldU1 [timing::OneShot.now]
+      3 29 LoadParam0 [null]
+      4 163 Load8BitFieldU1 [timing::OneShot.in]
+      5 144 JumpZero [26]
+      6 29 LoadParam0 [null]
+      7 163 Load8BitFieldU1 [timing::OneShot.lastIn]
+      8 143 JumpNonZero [26]
+      9 29 LoadParam0 [null]
+      10 163 Load8BitFieldU1 [timing::OneShot.out]
+      11 144 JumpZero [15]
+      12 29 LoadParam0 [null]
+      13 163 Load8BitFieldU1 [timing::OneShot.canRetrig]
+      14 144 JumpZero [26]
+      15 29 LoadParam0 [null]
+      16 29 LoadParam0 [null]
+      17 190 Load64BitFieldU1 [timing::OneShot.now]
+      18 29 LoadParam0 [null]
+      19 181 Load32BitFieldU1 [timing::OneShot.pulseWidth]
+      20 125 FloatToDouble [double]
+      21 23 LoadDouble [1.0E9D]
+      22 112 DoubleMul [null]
+      23 127 DoubleToLong [long]
+      24 86 LongAdd [null]
+      25 194 Store64BitFieldU1 [timing::OneShot.pulseEnd]
+      26 29 LoadParam0 [null]
+      27 27 LoadSlot [timing::OneShot.out]
+      28 29 LoadParam0 [null]
+      29 190 Load64BitFieldU1 [timing::OneShot.pulseEnd]
+      30 29 LoadParam0 [null]
+      31 190 Load64BitFieldU1 [timing::OneShot.now]
+      32 79 LongGt [null]
+      33 221 Call [sys::Component.setBool]
+      34 29 LoadParam0 [null]
+      35 29 LoadParam0 [null]
+      36 163 Load8BitFieldU1 [timing::OneShot.in]
+      37 167 Store8BitFieldU1 [timing::OneShot.lastIn]
+      38 226 ReturnVoid [null]
+  field timing::OneShot.now name=now flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShot.pulseEnd name=pulseEnd flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShot.lastIn name=lastIn flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::OneShot._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::OneShot]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [timing::OneShot]
+      5 29 LoadParam0 [null]
+      6 10 LoadL0 [null]
+      7 194 Store64BitFieldU1 [timing::OneShot.now]
+      8 29 LoadParam0 [null]
+      9 10 LoadL0 [null]
+      10 194 Store64BitFieldU1 [timing::OneShot.pulseEnd]
+      11 226 ReturnVoid [null]
+entry test/OneShotTest.ir
+type timing::OneShotTest name=OneShotTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=7 byName=7
+  field timing::OneShotTest.sh name=sh flags=4368 rtFlags=0 id=-1
+    type=timing::OneShot arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::OneShotTest.appPeriod name=appPeriod flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::OneShotTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=138
+      0 162 LoadDataAddr [null]
+      1 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      2 181 Load32BitFieldU1 [sys::App.scanPeriod]
+      3 118 IntToLong [long]
+      4 22 LoadLong [1000000L]
+      5 83 LongMul [null]
+      6 194 Store64BitFieldU1 [timing::OneShotTest.appPeriod]
+      7 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      8 27 LoadSlot [timing::OneShot.pulseWidth]
+      9 13 LoadF1 [null]
+      10 221 Call [sys::Component.setFloat]
+      11 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      12 24 LoadStr ["\tTesting non-retriggerable pulse\n"]
+      13 221 Call [sys::OutStream.print]
+      14 133 Pop [null]
+      15 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      16 27 LoadSlot [timing::OneShot.canRetrig]
+      17 2 LoadI0 [null]
+      18 221 Call [sys::Component.setBool]
+      19 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      20 27 LoadSlot [timing::OneShot.in]
+      21 2 LoadI0 [null]
+      22 221 Call [sys::Component.setBool]
+      23 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      24 222 CallVirtual [timing::OneShot.execute]
+      25 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      26 27 LoadSlot [timing::OneShot.in]
+      27 3 LoadI1 [null]
+      28 221 Call [sys::Component.setBool]
+      29 22 LoadLong [500000000L]
+      30 221 Call [timing::OneShotTest.process]
+      31 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      32 163 Load8BitFieldU1 [timing::OneShot.out]
+      33 3 LoadI1 [null]
+      34 57 IntEq [null]
+      35 234 Assert [39]
+      36 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      37 27 LoadSlot [timing::OneShot.in]
+      38 2 LoadI0 [null]
+      39 221 Call [sys::Component.setBool]
+      40 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      41 222 CallVirtual [timing::OneShot.execute]
+      42 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      43 27 LoadSlot [timing::OneShot.in]
+      44 3 LoadI1 [null]
+      45 221 Call [sys::Component.setBool]
+      46 22 LoadLong [600000000L]
+      47 221 Call [timing::OneShotTest.process]
+      48 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      49 163 Load8BitFieldU1 [timing::OneShot.out]
+      50 131 EqZero [null]
+      51 234 Assert [47]
+      52 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      53 24 LoadStr ["\tTesting retriggerable pulse\n"]
+      54 221 Call [sys::OutStream.print]
+      55 133 Pop [null]
+      56 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      57 27 LoadSlot [timing::OneShot.canRetrig]
+      58 3 LoadI1 [null]
+      59 221 Call [sys::Component.setBool]
+      60 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      61 27 LoadSlot [timing::OneShot.in]
+      62 2 LoadI0 [null]
+      63 221 Call [sys::Component.setBool]
+      64 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      65 222 CallVirtual [timing::OneShot.execute]
+      66 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      67 27 LoadSlot [timing::OneShot.in]
+      68 3 LoadI1 [null]
+      69 221 Call [sys::Component.setBool]
+      70 22 LoadLong [500000000L]
+      71 221 Call [timing::OneShotTest.process]
+      72 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      73 163 Load8BitFieldU1 [timing::OneShot.out]
+      74 3 LoadI1 [null]
+      75 57 IntEq [null]
+      76 234 Assert [62]
+      77 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      78 27 LoadSlot [timing::OneShot.in]
+      79 2 LoadI0 [null]
+      80 221 Call [sys::Component.setBool]
+      81 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      82 222 CallVirtual [timing::OneShot.execute]
+      83 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      84 27 LoadSlot [timing::OneShot.in]
+      85 3 LoadI1 [null]
+      86 221 Call [sys::Component.setBool]
+      87 22 LoadLong [500000000L]
+      88 221 Call [timing::OneShotTest.process]
+      89 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      90 163 Load8BitFieldU1 [timing::OneShot.out]
+      91 3 LoadI1 [null]
+      92 57 IntEq [null]
+      93 234 Assert [70]
+      94 22 LoadLong [600000000L]
+      95 221 Call [timing::OneShotTest.process]
+      96 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      97 163 Load8BitFieldU1 [timing::OneShot.out]
+      98 131 EqZero [null]
+      99 234 Assert [74]
+      100 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      101 24 LoadStr ["\tTesting clear() action\n"]
+      102 221 Call [sys::OutStream.print]
+      103 133 Pop [null]
+      104 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      105 27 LoadSlot [timing::OneShot.canRetrig]
+      106 3 LoadI1 [null]
+      107 221 Call [sys::Component.setBool]
+      108 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      109 27 LoadSlot [timing::OneShot.in]
+      110 2 LoadI0 [null]
+      111 221 Call [sys::Component.setBool]
+      112 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      113 222 CallVirtual [timing::OneShot.execute]
+      114 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      115 27 LoadSlot [timing::OneShot.in]
+      116 3 LoadI1 [null]
+      117 221 Call [sys::Component.setBool]
+      118 22 LoadLong [500000000L]
+      119 221 Call [timing::OneShotTest.process]
+      120 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      121 163 Load8BitFieldU1 [timing::OneShot.out]
+      122 3 LoadI1 [null]
+      123 57 IntEq [null]
+      124 234 Assert [89]
+      125 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      126 222 CallVirtual [timing::OneShot.clear]
+      127 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      128 163 Load8BitFieldU1 [timing::OneShot.out]
+      129 131 EqZero [null]
+      130 234 Assert [93]
+      131 22 LoadLong [100000000L]
+      132 221 Call [timing::OneShotTest.process]
+      133 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      134 163 Load8BitFieldU1 [timing::OneShot.out]
+      135 131 EqZero [null]
+      136 234 Assert [97]
+      137 226 ReturnVoid [null]
+  method timing::OneShotTest.process name=process flags=4352 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=null maxLocals=4
+    code=15
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 46 LoadLocalWide [0]
+      3 34 LoadParamWide [0]
+      4 86 LongAdd [null]
+      5 56 StoreLocalWide [2]
+      6 46 LoadLocalWide [0]
+      7 46 LoadLocalWide [2]
+      8 81 LongLt [null]
+      9 144 JumpZero [14]
+      10 221 Call [timing::OneShotTest.doCycle]
+      11 224 CallNativeWide [sys::Sys.ticks]
+      12 56 StoreLocalWide [0]
+      13 142 Jump [6]
+      14 226 ReturnVoid [null]
+  method timing::OneShotTest.doCycle name=doCycle flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=4
+    code=14
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      3 222 CallVirtual [timing::OneShot.execute]
+      4 46 LoadLocalWide [0]
+      5 162 LoadDataAddr [null]
+      6 190 Load64BitFieldU1 [timing::OneShotTest.appPeriod]
+      7 86 LongAdd [null]
+      8 224 CallNativeWide [sys::Sys.ticks]
+      9 87 LongSub [null]
+      10 56 StoreLocalWide [2]
+      11 46 LoadLocalWide [2]
+      12 225 CallNativeVoid [sys::Sys.sleep]
+      13 226 ReturnVoid [null]
+  method timing::OneShotTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::OneShotTest]
+      3 226 ReturnVoid [null]
+  method timing::OneShotTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 218 LoadDataInlineFieldU1 [timing::OneShotTest.sh]
+      1 221 Call [timing::OneShot._iInit]
+      2 162 LoadDataAddr [null]
+      3 10 LoadL0 [null]
+      4 194 Store64BitFieldU1 [timing::OneShotTest.appPeriod]
+      5 226 ReturnVoid [null]
+entry Timer.ir
+type timing::Timer name=Timer flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/clock.png"
+  slots=13 byName=13
+  field timing::Timer.out name=out flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::Timer.run name=run flags=1280 rtFlags=0 id=-1
+    @falseText sedona.Str "stop"
+    @trueText sedona.Str "run"
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::Timer.time name=time flags=1280 rtFlags=2 id=-1
+    @summary TRUE true
+    @unit sedona.Str "second"
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::Timer.left name=left flags=1280 rtFlags=0 id=-1
+    @summary TRUE true
+    @unit sedona.Str "second"
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::Timer.resetTimer name=resetTimer flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [timing::Timer.out]
+      2 2 LoadI0 [null]
+      3 221 Call [sys::Component.setBool]
+      4 29 LoadParam0 [null]
+      5 2 LoadI0 [null]
+      6 167 Store8BitFieldU1 [timing::Timer.lastRun]
+      7 29 LoadParam0 [null]
+      8 27 LoadSlot [timing::Timer.run]
+      9 2 LoadI0 [null]
+      10 221 Call [sys::Component.setBool]
+      11 29 LoadParam0 [null]
+      12 27 LoadSlot [timing::Timer.left]
+      13 2 LoadI0 [null]
+      14 221 Call [sys::Component.setInt]
+      15 226 ReturnVoid [null]
+  method timing::Timer.startTimer name=startTimer flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [timing::Timer.run]
+      2 3 LoadI1 [null]
+      3 221 Call [sys::Component.setBool]
+      4 29 LoadParam0 [null]
+      5 2 LoadI0 [null]
+      6 167 Store8BitFieldU1 [timing::Timer.lastRun]
+      7 226 ReturnVoid [null]
+  method timing::Timer.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 29 LoadParam0 [null]
+      1 29 LoadParam0 [null]
+      2 181 Load32BitFieldU1 [timing::Timer.time]
+      3 118 IntToLong [long]
+      4 22 LoadLong [1000000000L]
+      5 83 LongMul [null]
+      6 194 Store64BitFieldU1 [timing::Timer.timems]
+      7 226 ReturnVoid [null]
+  method timing::Timer.changed name=changed flags=8576 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=15
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 30 LoadParam1 [null]
+      4 163 Load8BitFieldU1 [sys::Slot.id]
+      5 239 LoadSlotId [timing::Timer.time]
+      6 151 JumpIntNotEq [14]
+      7 29 LoadParam0 [null]
+      8 29 LoadParam0 [null]
+      9 181 Load32BitFieldU1 [timing::Timer.time]
+      10 118 IntToLong [long]
+      11 22 LoadLong [1000000000L]
+      12 83 LongMul [null]
+      13 194 Store64BitFieldU1 [timing::Timer.timems]
+      14 226 ReturnVoid [null]
+  method timing::Timer.execute name=execute flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=2
+    code=69
+      0 29 LoadParam0 [null]
+      1 163 Load8BitFieldU1 [timing::Timer.run]
+      2 144 JumpZero [57]
+      3 224 CallNativeWide [sys::Sys.ticks]
+      4 56 StoreLocalWide [0]
+      5 29 LoadParam0 [null]
+      6 163 Load8BitFieldU1 [timing::Timer.lastRun]
+      7 143 JumpNonZero [28]
+      8 29 LoadParam0 [null]
+      9 46 LoadLocalWide [0]
+      10 29 LoadParam0 [null]
+      11 190 Load64BitFieldU1 [timing::Timer.timems]
+      12 86 LongAdd [null]
+      13 194 Store64BitFieldU1 [timing::Timer.deadline]
+      14 29 LoadParam0 [null]
+      15 27 LoadSlot [timing::Timer.out]
+      16 3 LoadI1 [null]
+      17 221 Call [sys::Component.setBool]
+      18 29 LoadParam0 [null]
+      19 29 LoadParam0 [null]
+      20 163 Load8BitFieldU1 [timing::Timer.run]
+      21 167 Store8BitFieldU1 [timing::Timer.lastRun]
+      22 29 LoadParam0 [null]
+      23 27 LoadSlot [timing::Timer.left]
+      24 29 LoadParam0 [null]
+      25 181 Load32BitFieldU1 [timing::Timer.time]
+      26 221 Call [sys::Component.setInt]
+      27 142 Jump [56]
+      28 29 LoadParam0 [null]
+      29 27 LoadSlot [timing::Timer.left]
+      30 29 LoadParam0 [null]
+      31 190 Load64BitFieldU1 [timing::Timer.deadline]
+      32 46 LoadLocalWide [0]
+      33 87 LongSub [null]
+      34 10 LoadL0 [null]
+      35 79 LongGt [null]
+      36 144 JumpZero [45]
+      37 29 LoadParam0 [null]
+      38 190 Load64BitFieldU1 [timing::Timer.deadline]
+      39 46 LoadLocalWide [0]
+      40 87 LongSub [null]
+      41 22 LoadLong [1000000000L]
+      42 84 LongDiv [null]
+      43 120 LongToInt [int]
+      44 142 Jump [46]
+      45 2 LoadI0 [null]
+      46 221 Call [sys::Component.setInt]
+      47 46 LoadLocalWide [0]
+      48 29 LoadParam0 [null]
+      49 190 Load64BitFieldU1 [timing::Timer.deadline]
+      50 79 LongGt [null]
+      51 144 JumpZero [56]
+      52 29 LoadParam0 [null]
+      53 27 LoadSlot [timing::Timer.out]
+      54 2 LoadI0 [null]
+      55 221 Call [sys::Component.setBool]
+      56 142 Jump [68]
+      57 29 LoadParam0 [null]
+      58 27 LoadSlot [timing::Timer.out]
+      59 2 LoadI0 [null]
+      60 221 Call [sys::Component.setBool]
+      61 29 LoadParam0 [null]
+      62 2 LoadI0 [null]
+      63 167 Store8BitFieldU1 [timing::Timer.lastRun]
+      64 29 LoadParam0 [null]
+      65 27 LoadSlot [timing::Timer.left]
+      66 2 LoadI0 [null]
+      67 221 Call [sys::Component.setInt]
+      68 226 ReturnVoid [null]
+  field timing::Timer.lastRun name=lastRun flags=512 rtFlags=0 id=-1
+    type=bool arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::Timer.deadline name=deadline flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::Timer.timems name=timems flags=512 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method timing::Timer._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::Timer]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [timing::Timer]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 167 Store8BitFieldU1 [timing::Timer.lastRun]
+      8 29 LoadParam0 [null]
+      9 10 LoadL0 [null]
+      10 194 Store64BitFieldU1 [timing::Timer.deadline]
+      11 226 ReturnVoid [null]
+entry test/TimerTest.ir
+type timing::TimerTest name=TimerTest flags=16 id=-1 base=sys::Test
+  @testonly TRUE true
+  slots=14 byName=14
+  field timing::TimerTest.t name=t flags=4368 rtFlags=0 id=-1
+    type=timing::Timer arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::TimerTest.appPeriod name=appPeriod flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::TimerTest.fleft name=fleft flags=4352 rtFlags=0 id=-1
+    type=float arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::TimerTest.stoptime name=stoptime flags=4352 rtFlags=0 id=-1
+    type=long arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field timing::TimerTest.NONE name=NONE flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=0 loc=timing-aeaac82a-1.2.29.kit|test/TimerTest.ir:13:34
+    ctorLengthArg=null
+  field timing::TimerTest.TRIG_ON name=TRIG_ON flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=timing-aeaac82a-1.2.29.kit|test/TimerTest.ir:15:37
+    ctorLengthArg=null
+  field timing::TimerTest.TRIG_OFF name=TRIG_OFF flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=timing-aeaac82a-1.2.29.kit|test/TimerTest.ir:17:38
+    ctorLengthArg=null
+  field timing::TimerTest.ENB_ON name=ENB_ON flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=3 loc=timing-aeaac82a-1.2.29.kit|test/TimerTest.ir:19:36
+    ctorLengthArg=null
+  field timing::TimerTest.ENB_OFF name=ENB_OFF flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=4 loc=timing-aeaac82a-1.2.29.kit|test/TimerTest.ir:21:37
+    ctorLengthArg=null
+  method timing::TimerTest.test name=test flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=31
+      0 162 LoadDataAddr [null]
+      1 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      2 181 Load32BitFieldU1 [sys::App.scanPeriod]
+      3 118 IntToLong [long]
+      4 22 LoadLong [1000000L]
+      5 83 LongMul [null]
+      6 194 Store64BitFieldU1 [timing::TimerTest.appPeriod]
+      7 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      8 27 LoadSlot [timing::Timer.time]
+      9 5 LoadI3 [null]
+      10 221 Call [sys::Component.setInt]
+      11 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      12 27 LoadSlot [timing::Timer.run]
+      13 2 LoadI0 [null]
+      14 221 Call [sys::Component.setBool]
+      15 28 LoadDefine [timing::TimerTest.NONE]
+      16 10 LoadL0 [null]
+      17 221 Call [timing::TimerTest.checkPulse]
+      18 28 LoadDefine [timing::TimerTest.TRIG_ON]
+      19 22 LoadLong [3000000000L]
+      20 221 Call [timing::TimerTest.checkPulse]
+      21 28 LoadDefine [timing::TimerTest.TRIG_OFF]
+      22 22 LoadLong [3000000000L]
+      23 221 Call [timing::TimerTest.checkPulse]
+      24 28 LoadDefine [timing::TimerTest.ENB_ON]
+      25 22 LoadLong [3000000000L]
+      26 221 Call [timing::TimerTest.checkPulse]
+      27 28 LoadDefine [timing::TimerTest.ENB_OFF]
+      28 22 LoadLong [3000000000L]
+      29 221 Call [timing::TimerTest.checkPulse]
+      30 226 ReturnVoid [null]
+  method timing::TimerTest.checkPulse name=checkPulse flags=4352 rtFlags=1 id=-1
+    ret=void params=(int,long) nativeId=null maxLocals=0
+    code=125
+      0 218 LoadDataInlineFieldU1 [sys::Sys.out]
+      1 24 LoadStr ["  Test #"]
+      2 221 Call [sys::OutStream.print]
+      3 229 LoadParam0Call [sys::OutStream.printInt]
+      4 24 LoadStr ["\n"]
+      5 221 Call [sys::OutStream.print]
+      6 133 Pop [null]
+      7 29 LoadParam0 [null]
+      8 235 Switch [11,12,15,23,34]
+      9 142 Jump [50]
+      10 142 Jump [50]
+      11 142 Jump [50]
+      12 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      13 222 CallVirtual [timing::Timer.startTimer]
+      14 142 Jump [50]
+      15 34 LoadParamWide [1]
+      16 4 LoadI2 [null]
+      17 118 IntToLong [null]
+      18 84 LongDiv [null]
+      19 36 StoreParamWide [1]
+      20 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      21 222 CallVirtual [timing::Timer.startTimer]
+      22 142 Jump [50]
+      23 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      24 27 LoadSlot [timing::Timer.run]
+      25 2 LoadI0 [null]
+      26 221 Call [sys::Component.setBool]
+      27 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      28 222 CallVirtual [timing::Timer.execute]
+      29 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      30 27 LoadSlot [timing::Timer.run]
+      31 3 LoadI1 [null]
+      32 221 Call [sys::Component.setBool]
+      33 142 Jump [50]
+      34 34 LoadParamWide [1]
+      35 4 LoadI2 [null]
+      36 118 IntToLong [null]
+      37 84 LongDiv [null]
+      38 36 StoreParamWide [1]
+      39 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      40 27 LoadSlot [timing::Timer.run]
+      41 2 LoadI0 [null]
+      42 221 Call [sys::Component.setBool]
+      43 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      44 222 CallVirtual [timing::Timer.execute]
+      45 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      46 27 LoadSlot [timing::Timer.run]
+      47 3 LoadI1 [null]
+      48 221 Call [sys::Component.setBool]
+      49 142 Jump [50]
+      50 162 LoadDataAddr [null]
+      51 224 CallNativeWide [sys::Sys.ticks]
+      52 34 LoadParamWide [1]
+      53 86 LongAdd [null]
+      54 194 Store64BitFieldU1 [timing::TimerTest.stoptime]
+      55 162 LoadDataAddr [null]
+      56 34 LoadParamWide [1]
+      57 122 LongToDouble [double]
+      58 23 LoadDouble [1.0E9D]
+      59 113 DoubleDiv [null]
+      60 128 DoubleToFloat [float]
+      61 185 Store32BitFieldU1 [timing::TimerTest.fleft]
+      62 24 LoadStr ["start"]
+      63 29 LoadParam0 [null]
+      64 28 LoadDefine [timing::TimerTest.NONE]
+      65 58 IntNotEq [null]
+      66 221 Call [timing::TimerTest.doCycle]
+      67 162 LoadDataAddr [null]
+      68 181 Load32BitFieldU1 [timing::TimerTest.fleft]
+      69 12 LoadF0 [null]
+      70 98 FloatGtEq [null]
+      71 144 JumpZero [76]
+      72 24 LoadStr [""]
+      73 3 LoadI1 [null]
+      74 221 Call [timing::TimerTest.doCycle]
+      75 142 Jump [67]
+      76 29 LoadParam0 [null]
+      77 28 LoadDefine [timing::TimerTest.TRIG_OFF]
+      78 150 JumpIntEq [82]
+      79 29 LoadParam0 [null]
+      80 28 LoadDefine [timing::TimerTest.ENB_OFF]
+      81 151 JumpIntNotEq [118]
+      82 29 LoadParam0 [null]
+      83 28 LoadDefine [timing::TimerTest.TRIG_OFF]
+      84 151 JumpIntNotEq [87]
+      85 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      86 222 CallVirtual [timing::Timer.resetTimer]
+      87 29 LoadParam0 [null]
+      88 28 LoadDefine [timing::TimerTest.ENB_OFF]
+      89 151 JumpIntNotEq [94]
+      90 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      91 27 LoadSlot [timing::Timer.run]
+      92 2 LoadI0 [null]
+      93 221 Call [sys::Component.setBool]
+      94 162 LoadDataAddr [null]
+      95 224 CallNativeWide [sys::Sys.ticks]
+      96 34 LoadParamWide [1]
+      97 86 LongAdd [null]
+      98 194 Store64BitFieldU1 [timing::TimerTest.stoptime]
+      99 162 LoadDataAddr [null]
+      100 34 LoadParamWide [1]
+      101 122 LongToDouble [double]
+      102 23 LoadDouble [1.0E9D]
+      103 113 DoubleDiv [null]
+      104 128 DoubleToFloat [float]
+      105 185 Store32BitFieldU1 [timing::TimerTest.fleft]
+      106 24 LoadStr ["start"]
+      107 2 LoadI0 [null]
+      108 221 Call [timing::TimerTest.doCycle]
+      109 162 LoadDataAddr [null]
+      110 181 Load32BitFieldU1 [timing::TimerTest.fleft]
+      111 12 LoadF0 [null]
+      112 98 FloatGtEq [null]
+      113 144 JumpZero [118]
+      114 24 LoadStr [""]
+      115 2 LoadI0 [null]
+      116 221 Call [timing::TimerTest.doCycle]
+      117 142 Jump [109]
+      118 24 LoadStr ["(+1)"]
+      119 2 LoadI0 [null]
+      120 221 Call [timing::TimerTest.doCycle]
+      121 24 LoadStr ["(+2)"]
+      122 2 LoadI0 [null]
+      123 221 Call [timing::TimerTest.doCycle]
+      124 226 ReturnVoid [null]
+  method timing::TimerTest.doCycle name=doCycle flags=4352 rtFlags=1 id=-1
+    ret=void params=(sys::Str,bool) nativeId=null maxLocals=4
+    code=28
+      0 224 CallNativeWide [sys::Sys.ticks]
+      1 56 StoreLocalWide [0]
+      2 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      3 222 CallVirtual [timing::Timer.execute]
+      4 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      5 163 Load8BitFieldU1 [timing::Timer.out]
+      6 30 LoadParam1 [null]
+      7 57 IntEq [null]
+      8 234 Assert [118]
+      9 46 LoadLocalWide [0]
+      10 162 LoadDataAddr [null]
+      11 190 Load64BitFieldU1 [timing::TimerTest.appPeriod]
+      12 86 LongAdd [null]
+      13 224 CallNativeWide [sys::Sys.ticks]
+      14 87 LongSub [null]
+      15 56 StoreLocalWide [2]
+      16 46 LoadLocalWide [2]
+      17 225 CallNativeVoid [sys::Sys.sleep]
+      18 162 LoadDataAddr [null]
+      19 162 LoadDataAddr [null]
+      20 190 Load64BitFieldU1 [timing::TimerTest.stoptime]
+      21 224 CallNativeWide [sys::Sys.ticks]
+      22 87 LongSub [null]
+      23 121 LongToFloat [float]
+      24 21 LoadFloat [1.0E9F]
+      25 102 FloatDiv [null]
+      26 185 Store32BitFieldU1 [timing::TimerTest.fleft]
+      27 226 ReturnVoid [null]
+  method timing::TimerTest._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 229 LoadParam0Call [sys::Test._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [timing::TimerTest]
+      3 226 ReturnVoid [null]
+  method timing::TimerTest._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=12
+      0 218 LoadDataInlineFieldU1 [timing::TimerTest.t]
+      1 221 Call [timing::Timer._iInit]
+      2 162 LoadDataAddr [null]
+      3 10 LoadL0 [null]
+      4 194 Store64BitFieldU1 [timing::TimerTest.appPeriod]
+      5 162 LoadDataAddr [null]
+      6 12 LoadF0 [null]
+      7 185 Store32BitFieldU1 [timing::TimerTest.fleft]
+      8 162 LoadDataAddr [null]
+      9 10 LoadL0 [null]
+      10 194 Store64BitFieldU1 [timing::TimerTest.stoptime]
+      11 226 ReturnVoid [null]

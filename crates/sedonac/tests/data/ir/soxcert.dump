@@ -1,0 +1,21 @@
+entry CertComp.ir
+type soxcert::CertComp name=CertComp flags=20 id=-1 base=sys::Component
+  @palette sedona.Bool false
+  slots=2 byName=2
+  field soxcert::CertComp.certInt name=certInt flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method soxcert::CertComp._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [soxcert::CertComp]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [soxcert::CertComp]
+      5 29 LoadParam0 [null]
+      6 2 LoadI0 [null]
+      7 185 Store32BitFieldU1 [soxcert::CertComp.certInt]
+      8 226 ReturnVoid [null]

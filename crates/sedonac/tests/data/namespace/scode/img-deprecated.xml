@@ -1,0 +1,3 @@
+<sedonaCode endian="little" blockSize="4" refSize="4" main="sys::Sys.main" debug="true" test="false" name="old" unhibernate="sys::Sys.resume">
+  <depend on="sys 1.2" />
+</sedonaCode>

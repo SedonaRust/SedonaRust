@@ -1,0 +1,5 @@
+<sedonaCode endian="little" blockSize="4" refSize="4" main="sys::Sys.main" debug="true" test="true">
+  <depend on="sys 1.2" />
+  <depend on="nosuchkit 1.0" />
+  <depend on="inet 9.0" />
+</sedonaCode>

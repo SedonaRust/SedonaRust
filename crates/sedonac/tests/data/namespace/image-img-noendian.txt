@@ -1,0 +1,2 @@
+FAILED $ROOT/crates/sedonac/tests/data/namespace/scode/img-noendian.xml:1: Missing attr 'endian'
+error $ROOT/crates/sedonac/tests/data/namespace/scode/img-noendian.xml:1: Missing attr 'endian'

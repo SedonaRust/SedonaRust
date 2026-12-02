@@ -1,0 +1,129 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	2
+S	<kitManifest name='datetime' checksum='3a280dce' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='date time functions' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.728-05:00'>
+A	name	~null~	~null~	datetime
+A	checksum	~null~	~null~	3a280dce
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	date time functions
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.728-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	13
+S	<type id='0' name='DateTimeService' sizeof='128' base='sys::Service'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	DateTimeService
+A	sizeof	~null~	~null~	128
+A	base	~null~	~null~	sys::Service
+E	2	slot	slot	~null~	~null~	21	3	1
+S	<slot id='0' name='nanos' type='long'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	nanos
+A	type	~null~	~null~	long
+E	3	facets	facets	~null~	~null~	22	0	1
+S	<facets>
+E	4	str	str	~null~	~null~	23	2	0
+S	<str name='unit' val='nanosecond'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	nanosecond
+E	2	slot	slot	~null~	~null~	26	3	0
+S	<slot id='1' name='hour' type='byte'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	hour
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	27	3	0
+S	<slot id='2' name='minute' type='byte'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	minute
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	28	3	0
+S	<slot id='3' name='second' type='byte'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	second
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	29	3	0
+S	<slot id='4' name='year' type='int'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	year
+A	type	~null~	~null~	int
+E	2	slot	slot	~null~	~null~	30	3	0
+S	<slot id='5' name='month' type='byte'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	month
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	31	3	0
+S	<slot id='6' name='day' type='byte'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	day
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	32	3	0
+S	<slot id='7' name='dayOfWeek' type='byte'>
+A	id	~null~	~null~	7
+A	name	~null~	~null~	dayOfWeek
+A	type	~null~	~null~	byte
+E	2	slot	slot	~null~	~null~	33	4	1
+S	<slot id='8' name='utcOffset' type='int' flags='c'>
+A	id	~null~	~null~	8
+A	name	~null~	~null~	utcOffset
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	34	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	35	2	0
+S	<str name='unit' val='second'>
+A	name	~null~	~null~	unit
+A	val	~null~	~null~	second
+E	4	bool	bool	~null~	~null~	36	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	39	4	1
+S	<slot id='9' name='osUtcOffset' type='bool' flags='c'>
+A	id	~null~	~null~	9
+A	name	~null~	~null~	osUtcOffset
+A	type	~null~	~null~	bool
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	40	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	41	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	44	4	1
+S	<slot id='10' name='tz' type='sys::Buf' flags='cs'>
+A	id	~null~	~null~	10
+A	name	~null~	~null~	tz
+A	type	~null~	~null~	sys::Buf
+A	flags	~null~	~null~	cs
+E	3	facets	facets	~null~	~null~	45	0	3
+S	<facets>
+E	4	bool	bool	~null~	~null~	46	2	0
+S	<bool name='asStr' val='true'>
+A	name	~null~	~null~	asStr
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	47	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	4	int	int	~null~	~null~	48	2	0
+S	<int name='max' val='32'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	32
+E	2	slot	slot	~null~	~null~	51	4	0
+S	<slot id='11' name='refresh' type='void' flags='a'>
+A	id	~null~	~null~	11
+A	name	~null~	~null~	refresh
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	52	4	0
+S	<slot id='12' name='setSysClock' type='long' flags='a'>
+A	id	~null~	~null~	12
+A	name	~null~	~null~	setSysClock
+A	type	~null~	~null~	long
+A	flags	~null~	~null~	a

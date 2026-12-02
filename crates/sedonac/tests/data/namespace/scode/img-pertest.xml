@@ -1,0 +1,6 @@
+<sedonaCode endian="little" blockSize="4" refSize="4" main="sys::Sys.main" debug="true" test="true" resume="sys::Sys.resume">
+  <depend on="sys 1.2" test="false" />
+  <depend on="control 1.2" />
+  <depend on="types 1.2" test="true" />
+  <depend on="logic 1.2" test="bogus" />
+</sedonaCode>

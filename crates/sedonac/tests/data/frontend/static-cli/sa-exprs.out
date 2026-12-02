@@ -1,0 +1,63 @@
+  Parse [1 files]
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:65:5: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:66:5: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:68:6: Should use ':=' assignment operator for properties
+[WARNING] $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:69:5: Should use ':=' assignment operator for properties
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:19:5: Cannot access 'this' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:20:13: Cannot access 'this' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:21:5: Cannot access 'super' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:25:14: Cannot use type literal for non-reflective type 'sa6::Item'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:27:9: 'bool' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:27:13: Cannot apply '-' operator to 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:29:9: 'float' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:29:13: Cannot apply '~' operator to 'float'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:31:9: Cannot apply '++' operator to 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:32:14: Cannot apply '&&' operator to 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:33:15: Cannot apply '||' operator to 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:34:14: Type mismatch: bool == int
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:38:14: Type mismatch: int < float
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:39:15: Cannot apply '<' operator to 'sys::Str'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:39:15: Cannot apply '<' operator to 'sys::Str'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:40:9: 'float' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:40:13: Type mismatch: float & int
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:40:13: Cannot apply '&' operator to 'float'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:42:9: 'float' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:42:13: Cannot apply '<<' operator to 'float' and 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:43:14: Cannot apply '<<' operator to 'int' and 'long'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:45:13: Type mismatch: int + float
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:46:9: 'sys::Str' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:46:14: Type mismatch: sys::Str + int
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:46:14: Cannot apply '+' operator to 'sys::Str'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:47:9: 'sys::Str' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:48:5: Define field 'sa6::E.DEF' is not assignable
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:49:5: Inline field 'sa6::E.item' is not assignable
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:50:5: 'bool' is not assignable to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:51:13: Cannot apply '?:' operator to 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:52:21: 'int' is not assignable to 'sa6::E'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:53:13: Ternary cond must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:54:14: Cannot apply ternary operator to 'int' and 'float'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:55:16: Index must be int, not 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:56:13: Expr type int cannot be cast as sys::Str
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:57:13: Expr type sys::Str cannot be cast as sys::Obj
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:58:11: Expr type sys::Str cannot be cast as sa6::E
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:60:5: Type mismatch: int += bool
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:60:5: Cannot apply '+=' operator to 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:61:5: Type mismatch: int |= float
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:61:5: Cannot apply '|=' operator to 'float'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:62:5: Cannot apply '<<=' operator to 'int' and 'float'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:63:5: Cannot apply ':=' operator to non-property
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:64:11: Cannot apply ':=' operator to non-property
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:73:11: Cannot call static method 'sa6::E.sm' on instance
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:75:23: Cannot use str interpolation with 'sa6::E'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:76:9: Must use new operator instead of Sys.malloc
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:76:9: Internal method 'sys::Sys.malloc' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:77:12: Cannot use ?. on left hand side of assignment
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:78:12: Cannot use ?. on left hand side of assignment
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:82:15: Heap operators only allowed in sys kit
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:83:5: Heap operators only allowed in sys kit
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:91:15: Private field 'sa6::E.priv' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:92:15: Protected field 'sa6::E.prot' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:93:15: Cannot access instance field 'sa6::E.x' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs/A.sedona:94:7: Invalid args for exprs(), not (int)
+*** FAILED with 56 error(s) and 4 warning(s) ***
+exit=1

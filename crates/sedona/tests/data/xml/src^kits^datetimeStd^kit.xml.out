@@ -1,0 +1,8 @@
+<sedonaKit name="datetimeStd" vendor="Tridium" description="date time OS service using stdlib" includeSource="true" doc="true">
+ <source dir="."/>
+ <depend on="sys 1.2+"/>
+ <depend on="datetime 1.2+"/>
+ <native qname="datetimeStd::DateTimeServiceStd.doNow" id="9::0"/>
+ <native qname="datetimeStd::DateTimeServiceStd.doSetClock" id="9::1"/>
+ <native qname="datetimeStd::DateTimeServiceStd.doGetUtcOffset" id="9::2"/>
+</sedonaKit>

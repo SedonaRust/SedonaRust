@@ -1,0 +1,1089 @@
+  ReadKits [18 kits]
+==== FieldLayout =====
+  --- basicSchedule::DailySchedule [sizeof 48] ---
+    36:  basicSchedule::DailySchedule.start1
+    38:  basicSchedule::DailySchedule.dur1
+    40:  basicSchedule::DailySchedule.start2
+    42:  basicSchedule::DailySchedule.dur2
+    44:  basicSchedule::DailySchedule.dtSrvc
+  --- basicSchedule::DailyScheduleBool [sizeof 52] ---
+    48:  basicSchedule::DailyScheduleBool.val1
+    49:  basicSchedule::DailyScheduleBool.val2
+    50:  basicSchedule::DailyScheduleBool.defVal
+    51:  basicSchedule::DailyScheduleBool.out
+  --- basicSchedule::DailyScheduleFloat [sizeof 64] ---
+    48:  basicSchedule::DailyScheduleFloat.val1
+    52:  basicSchedule::DailyScheduleFloat.val2
+    56:  basicSchedule::DailyScheduleFloat.defVal
+    60:  basicSchedule::DailyScheduleFloat.out
+  --- datetime::DateTime [sizeof 20] ---
+    2:   datetime::DateTime.month
+    3:   datetime::DateTime.day
+    4:   datetime::DateTime.dayOfWeek
+    5:   datetime::DateTime.hour
+    6:   datetime::DateTime.minute
+    7:   datetime::DateTime.second
+    8:   datetime::DateTime.year
+    12:  datetime::DateTime.nanosecond
+    16:  datetime::DateTime.utcOffset
+  --- datetime::DateTimeService [sizeof 128] ---
+    40:  datetime::DateTimeService.hour
+    41:  datetime::DateTimeService.minute
+    42:  datetime::DateTimeService.second
+    43:  datetime::DateTimeService.month
+    44:  datetime::DateTimeService.day
+    45:  datetime::DateTimeService.dayOfWeek
+    46:  datetime::DateTimeService.osUtcOffset
+    48:  datetime::DateTimeService.nanos
+    56:  datetime::DateTimeService.year
+    60:  datetime::DateTimeService.utcOffset
+    64:  datetime::DateTimeService.lastRefreshTicks
+    72:  datetime::DateTimeService.tz
+    108: datetime::DateTimeService.dt
+  --- driver::AiPoint [sizeof 52] ---
+    48:  driver::AiPoint.out
+  --- driver::AoPoint [sizeof 72] ---
+    52:  driver::AoPoint.isFirstTime
+    56:  driver::AoPoint.inMax
+    60:  driver::AoPoint.inMin
+    64:  driver::AoPoint.in
+    68:  driver::AoPoint.lastValue
+  --- driver::Device [sizeof 76] ---
+    36:  driver::Device.fault
+    37:  driver::Device.enable
+    40:  driver::Device.status
+    44:  driver::Device.net
+    48:  driver::Device.app
+    52:  driver::Device.lastUpTime
+    60:  driver::Device.nextPingTime
+    68:  driver::Device.pingTime
+  --- driver::DeviceNetwork [sizeof 48] ---
+    40:  driver::DeviceNetwork.pingTimeSec
+    44:  driver::DeviceNetwork.app
+  --- driver::DiPoint [sizeof 52] ---
+    48:  driver::DiPoint.out
+  --- driver::DoPoint [sizeof 52] ---
+    48:  driver::DoPoint.in
+    49:  driver::DoPoint.lastValue
+    50:  driver::DoPoint.isFirstTime
+    51:  driver::DoPoint.isInChanged
+  --- driver::Point [sizeof 48] ---
+    36:  driver::Point.fault
+    40:  driver::Point.status
+    44:  driver::Point.address
+  --- func::Cmpr [sizeof 48] ---
+    36:  func::Cmpr.xgy
+    37:  func::Cmpr.xey
+    38:  func::Cmpr.xly
+    40:  func::Cmpr.x
+    44:  func::Cmpr.y
+  --- func::Count [sizeof 52] ---
+    36:  func::Count.in
+    37:  func::Count.dir
+    38:  func::Count.enable
+    39:  func::Count.r
+    40:  func::Count.lastIn
+    44:  func::Count.out
+    48:  func::Count.preset
+  --- func::Freq [sizeof 56] ---
+    36:  func::Freq.in
+    37:  func::Freq.completeCycle
+    38:  func::Freq.lastIn
+    40:  func::Freq.pps
+    44:  func::Freq.ppm
+    48:  func::Freq.lastEdge
+  --- func::Hysteresis [sizeof 52] ---
+    36:  func::Hysteresis.out
+    40:  func::Hysteresis.in
+    44:  func::Hysteresis.risingEdge
+    48:  func::Hysteresis.fallingEdge
+  --- func::IRamp [sizeof 72] ---
+    36:  func::IRamp.firstHalf
+    40:  func::IRamp.out
+    44:  func::IRamp.min
+    48:  func::IRamp.max
+    52:  func::IRamp.delta
+    56:  func::IRamp.secs
+    64:  func::IRamp.lastUpdate
+  --- func::LP [sizeof 128] ---
+    36:  func::LP.enable
+    37:  func::LP.direct
+    40:  func::LP.sp
+    44:  func::LP.cv
+    48:  func::LP.out
+    52:  func::LP.kp
+    56:  func::LP.ki
+    60:  func::LP.kd
+    64:  func::LP.max
+    68:  func::LP.min
+    72:  func::LP.bias
+    76:  func::LP.maxDelta
+    80:  func::LP.exTime
+    84:  func::LP.executeTime
+    92:  func::LP.kPkIconst
+    96:  func::LP.kpOld
+    100: func::LP.kiOld
+    104: func::LP.scaledMax
+    108: func::LP.scaledMin
+    112: func::LP.lastExecTime
+    120: func::LP.errorSum
+    124: func::LP.lastError
+  --- func::Limiter [sizeof 52] ---
+    36:  func::Limiter.out
+    40:  func::Limiter.in
+    44:  func::Limiter.lowLmt
+    48:  func::Limiter.highLmt
+  --- func::Linearize [sizeof 128] ---
+    36:  func::Linearize.out
+    40:  func::Linearize.in
+    44:  func::Linearize.x0
+    48:  func::Linearize.y0
+    52:  func::Linearize.x1
+    56:  func::Linearize.y1
+    60:  func::Linearize.x2
+    64:  func::Linearize.y2
+    68:  func::Linearize.x3
+    72:  func::Linearize.y3
+    76:  func::Linearize.x4
+    80:  func::Linearize.y4
+    84:  func::Linearize.x5
+    88:  func::Linearize.y5
+    92:  func::Linearize.x6
+    96:  func::Linearize.y6
+    100: func::Linearize.x7
+    104: func::Linearize.y7
+    108: func::Linearize.x8
+    112: func::Linearize.y8
+    116: func::Linearize.x9
+    120: func::Linearize.y9
+    124: func::Linearize.tmp
+  --- func::Ramp [sizeof 68] ---
+    36:  func::Ramp.rampType
+    40:  func::Ramp.out
+    44:  func::Ramp.min
+    48:  func::Ramp.max
+    52:  func::Ramp.period
+    56:  func::Ramp.range
+    60:  func::Ramp.periodInNanos
+  --- func::SRLatch [sizeof 44] ---
+    36:  func::SRLatch.out
+    37:  func::SRLatch.s
+    38:  func::SRLatch.r
+    39:  func::SRLatch.lastSet
+    40:  func::SRLatch.lastReset
+  --- func::TickTock [sizeof 52] ---
+    36:  func::TickTock.out
+    40:  func::TickTock.ticksPerSec
+    44:  func::TickTock.halfPeriod
+  --- func::UpDn [sizeof 52] ---
+    36:  func::UpDn.ovr
+    37:  func::UpDn.in
+    38:  func::UpDn.rst
+    39:  func::UpDn.cDwn
+    40:  func::UpDn.holdAtLimit
+    41:  func::UpDn.lastIn
+    44:  func::UpDn.out
+    48:  func::UpDn.limit
+  --- hvac::LSeq [sizeof 84] ---
+    36:  hvac::LSeq.dOn
+    37:  hvac::LSeq.out1
+    38:  hvac::LSeq.out2
+    39:  hvac::LSeq.out3
+    40:  hvac::LSeq.out4
+    41:  hvac::LSeq.out5
+    42:  hvac::LSeq.out6
+    43:  hvac::LSeq.out7
+    44:  hvac::LSeq.out8
+    45:  hvac::LSeq.out9
+    46:  hvac::LSeq.out10
+    47:  hvac::LSeq.out11
+    48:  hvac::LSeq.out12
+    49:  hvac::LSeq.out13
+    50:  hvac::LSeq.out14
+    51:  hvac::LSeq.out15
+    52:  hvac::LSeq.out16
+    53:  hvac::LSeq.ovfl
+    54:  hvac::LSeq.invalidConfig
+    56:  hvac::LSeq.in
+    60:  hvac::LSeq.inMin
+    64:  hvac::LSeq.inMax
+    68:  hvac::LSeq.numOuts
+    72:  hvac::LSeq.delta
+    76:  hvac::LSeq.min
+    80:  hvac::LSeq.max
+  --- hvac::ReheatSeq [sizeof 68] ---
+    36:  hvac::ReheatSeq.out1
+    37:  hvac::ReheatSeq.out2
+    38:  hvac::ReheatSeq.out3
+    39:  hvac::ReheatSeq.out4
+    40:  hvac::ReheatSeq.enable
+    41:  hvac::ReheatSeq.dOn
+    44:  hvac::ReheatSeq.in
+    48:  hvac::ReheatSeq.hysteresis
+    52:  hvac::ReheatSeq.threshold1
+    56:  hvac::ReheatSeq.threshold2
+    60:  hvac::ReheatSeq.threshold3
+    64:  hvac::ReheatSeq.threshold4
+  --- hvac::Reset [sizeof 64] ---
+    36:  hvac::Reset.out
+    40:  hvac::Reset.in
+    44:  hvac::Reset.inMin
+    48:  hvac::Reset.inMax
+    52:  hvac::Reset.outMin
+    56:  hvac::Reset.outMax
+    60:  hvac::Reset.outInRatio
+  --- hvac::Tstat [sizeof 52] ---
+    36:  hvac::Tstat.isHeating
+    37:  hvac::Tstat.out
+    38:  hvac::Tstat.raise
+    39:  hvac::Tstat.lower
+    40:  hvac::Tstat.diff
+    44:  hvac::Tstat.sp
+    48:  hvac::Tstat.cv
+  --- inet::IpAddr [sizeof 16] ---
+    0:   inet::IpAddr.addr
+  --- inet::SocketAddr [sizeof 20] ---
+    0:   inet::SocketAddr.port
+    4:   inet::SocketAddr.addr
+  --- inet::TcpServerSocket [sizeof 8] ---
+    0:   inet::TcpServerSocket.closed
+    4:   inet::TcpServerSocket.socket
+  --- inet::TcpSocket [sizeof 8] ---
+    0:   inet::TcpSocket.closed
+    4:   inet::TcpSocket.socket
+  --- inet::UdpDatagram [sizeof 28] ---
+    0:   inet::UdpDatagram.addr
+    4:   inet::UdpDatagram.port
+    8:   inet::UdpDatagram.buf
+    12:  inet::UdpDatagram.off
+    16:  inet::UdpDatagram.len
+    20:  inet::UdpDatagram.scopeId
+    24:  inet::UdpDatagram.flowinfo
+  --- inet::UdpSocket [sizeof 24] ---
+    0:   inet::UdpSocket.closed
+    4:   inet::UdpSocket.socket
+    8:   inet::UdpSocket.receiveAddr
+  --- logManager::LogCfg [sizeof 108] ---
+    36:  logManager::LogCfg.logLevel
+    40:  logManager::LogCfg.logName
+  --- logManager::LogMgr [sizeof 48] ---
+    36:  logManager::LogMgr.nameId
+    40:  logManager::LogMgr.nextName
+  --- logic::ADemux2 [sizeof 52] ---
+    36:  logic::ADemux2.s1
+    40:  logic::ADemux2.out1
+    44:  logic::ADemux2.out2
+    48:  logic::ADemux2.in
+  --- logic::ASW [sizeof 52] ---
+    36:  logic::ASW.s1
+    40:  logic::ASW.out
+    44:  logic::ASW.in1
+    48:  logic::ASW.in2
+  --- logic::ASW4 [sizeof 64] ---
+    36:  logic::ASW4.out
+    40:  logic::ASW4.in1
+    44:  logic::ASW4.in2
+    48:  logic::ASW4.in3
+    52:  logic::ASW4.in4
+    56:  logic::ASW4.startsAt
+    60:  logic::ASW4.sel
+  --- logic::And2 [sizeof 40] ---
+    36:  logic::And2.out
+    37:  logic::And2.in1
+    38:  logic::And2.in2
+  --- logic::And4 [sizeof 44] ---
+    40:  logic::And4.in3
+    41:  logic::And4.in4
+  --- logic::B2P [sizeof 40] ---
+    36:  logic::B2P.out
+    37:  logic::B2P.in
+    38:  logic::B2P.lastIn
+  --- logic::BSW [sizeof 40] ---
+    36:  logic::BSW.out
+    37:  logic::BSW.in1
+    38:  logic::BSW.in2
+    39:  logic::BSW.s1
+  --- logic::DemuxI2B4 [sizeof 48] ---
+    36:  logic::DemuxI2B4.out1
+    37:  logic::DemuxI2B4.out2
+    38:  logic::DemuxI2B4.out3
+    39:  logic::DemuxI2B4.out4
+    40:  logic::DemuxI2B4.in
+    44:  logic::DemuxI2B4.startsAt
+  --- logic::ISW [sizeof 52] ---
+    36:  logic::ISW.s1
+    40:  logic::ISW.out
+    44:  logic::ISW.in1
+    48:  logic::ISW.in2
+  --- logic::Not [sizeof 40] ---
+    36:  logic::Not.out
+    37:  logic::Not.in
+  --- logic::Or2 [sizeof 40] ---
+    36:  logic::Or2.out
+    37:  logic::Or2.in1
+    38:  logic::Or2.in2
+  --- logic::Or4 [sizeof 44] ---
+    40:  logic::Or4.in3
+    41:  logic::Or4.in4
+  --- logic::Xor [sizeof 40] ---
+    36:  logic::Xor.out
+    37:  logic::Xor.in1
+    38:  logic::Xor.in2
+  --- math::Add2 [sizeof 48] ---
+    36:  math::Add2.out
+    40:  math::Add2.in1
+    44:  math::Add2.in2
+  --- math::Add4 [sizeof 56] ---
+    48:  math::Add4.in3
+    52:  math::Add4.in4
+  --- math::Avg10 [sizeof 120] ---
+    36:  math::Avg10.firstTen
+    40:  math::Avg10.out
+    44:  math::Avg10.in
+    48:  math::Avg10.maxTime
+    52:  math::Avg10.total
+    56:  math::Avg10.lastValue
+    60:  math::Avg10.index
+    64:  math::Avg10.lastSampleTime
+    72:  math::Avg10.maxSampleTime
+    80:  math::Avg10.samples
+  --- math::AvgN [sizeof 60] ---
+    36:  math::AvgN.reset
+    37:  math::AvgN.first
+    40:  math::AvgN.out
+    44:  math::AvgN.in
+    48:  math::AvgN.numSamplesToAvg
+    52:  math::AvgN.total
+    56:  math::AvgN.avg
+  --- math::Div2 [sizeof 52] ---
+    36:  math::Div2.div0
+    40:  math::Div2.out
+    44:  math::Div2.in1
+    48:  math::Div2.in2
+  --- math::FloatOffset [sizeof 48] ---
+    36:  math::FloatOffset.out
+    40:  math::FloatOffset.in
+    44:  math::FloatOffset.offset
+  --- math::Max [sizeof 48] ---
+    36:  math::Max.out
+    40:  math::Max.in1
+    44:  math::Max.in2
+  --- math::Min [sizeof 48] ---
+    36:  math::Min.out
+    40:  math::Min.in1
+    44:  math::Min.in2
+  --- math::MinMax [sizeof 52] ---
+    36:  math::MinMax.r
+    37:  math::MinMax.first
+    40:  math::MinMax.minOut
+    44:  math::MinMax.maxOut
+    48:  math::MinMax.in
+  --- math::Mul2 [sizeof 48] ---
+    36:  math::Mul2.out
+    40:  math::Mul2.in1
+    44:  math::Mul2.in2
+  --- math::Mul4 [sizeof 56] ---
+    48:  math::Mul4.in3
+    52:  math::Mul4.in4
+  --- math::Neg [sizeof 44] ---
+    36:  math::Neg.out
+    40:  math::Neg.in
+  --- math::Round [sizeof 56] ---
+    36:  math::Round.out
+    40:  math::Round.in
+    44:  math::Round.decimalPlaces
+    48:  math::Round.factor
+  --- math::Sub2 [sizeof 48] ---
+    36:  math::Sub2.out
+    40:  math::Sub2.in1
+    44:  math::Sub2.in2
+  --- math::Sub4 [sizeof 56] ---
+    48:  math::Sub4.in3
+    52:  math::Sub4.in4
+  --- math::TimeAvg [sizeof 68] ---
+    36:  math::TimeAvg.first
+    40:  math::TimeAvg.out
+    44:  math::TimeAvg.in
+    48:  math::TimeAvg.time
+    52:  math::TimeAvg.sum
+    56:  math::TimeAvg.execCount
+    60:  math::TimeAvg.avgEndTime
+  --- pricomp::Prioritized [sizeof 48] ---
+    36:  pricomp::Prioritized.sourceLevel
+    40:  pricomp::Prioritized.overrideExpTime
+  --- pricomp::PrioritizedBool [sizeof 92] ---
+    48:  pricomp::PrioritizedBool.in1
+    49:  pricomp::PrioritizedBool.in2
+    50:  pricomp::PrioritizedBool.in3
+    51:  pricomp::PrioritizedBool.in4
+    52:  pricomp::PrioritizedBool.in5
+    53:  pricomp::PrioritizedBool.in6
+    54:  pricomp::PrioritizedBool.in7
+    55:  pricomp::PrioritizedBool.in8
+    56:  pricomp::PrioritizedBool.in9
+    57:  pricomp::PrioritizedBool.in10
+    58:  pricomp::PrioritizedBool.in11
+    59:  pricomp::PrioritizedBool.in12
+    60:  pricomp::PrioritizedBool.in13
+    61:  pricomp::PrioritizedBool.in14
+    62:  pricomp::PrioritizedBool.in15
+    63:  pricomp::PrioritizedBool.in16
+    64:  pricomp::PrioritizedBool.fallback
+    65:  pricomp::PrioritizedBool.out
+    66:  pricomp::PrioritizedBool.prevOut
+    68:  pricomp::PrioritizedBool.minActiveTime
+    72:  pricomp::PrioritizedBool.minInactiveTime
+    76:  pricomp::PrioritizedBool.minActiveEndTime
+    84:  pricomp::PrioritizedBool.minInactiveEndTime
+  --- pricomp::PrioritizedFloat [sizeof 120] ---
+    48:  pricomp::PrioritizedFloat.in1
+    52:  pricomp::PrioritizedFloat.in2
+    56:  pricomp::PrioritizedFloat.in3
+    60:  pricomp::PrioritizedFloat.in4
+    64:  pricomp::PrioritizedFloat.in5
+    68:  pricomp::PrioritizedFloat.in6
+    72:  pricomp::PrioritizedFloat.in7
+    76:  pricomp::PrioritizedFloat.in8
+    80:  pricomp::PrioritizedFloat.in9
+    84:  pricomp::PrioritizedFloat.in10
+    88:  pricomp::PrioritizedFloat.in11
+    92:  pricomp::PrioritizedFloat.in12
+    96:  pricomp::PrioritizedFloat.in13
+    100: pricomp::PrioritizedFloat.in14
+    104: pricomp::PrioritizedFloat.in15
+    108: pricomp::PrioritizedFloat.in16
+    112: pricomp::PrioritizedFloat.fallback
+    116: pricomp::PrioritizedFloat.out
+  --- pricomp::PrioritizedInt [sizeof 120] ---
+    48:  pricomp::PrioritizedInt.in1
+    52:  pricomp::PrioritizedInt.in2
+    56:  pricomp::PrioritizedInt.in3
+    60:  pricomp::PrioritizedInt.in4
+    64:  pricomp::PrioritizedInt.in5
+    68:  pricomp::PrioritizedInt.in6
+    72:  pricomp::PrioritizedInt.in7
+    76:  pricomp::PrioritizedInt.in8
+    80:  pricomp::PrioritizedInt.in9
+    84:  pricomp::PrioritizedInt.in10
+    88:  pricomp::PrioritizedInt.in11
+    92:  pricomp::PrioritizedInt.in12
+    96:  pricomp::PrioritizedInt.in13
+    100: pricomp::PrioritizedInt.in14
+    104: pricomp::PrioritizedInt.in15
+    108: pricomp::PrioritizedInt.in16
+    112: pricomp::PrioritizedInt.fallback
+    116: pricomp::PrioritizedInt.out
+  --- pstore::PstoreFile [sizeof 56] ---
+    36:  pstore::PstoreFile.status
+    40:  pstore::PstoreFile.resvOffset
+    44:  pstore::PstoreFile.resvSize
+    48:  pstore::PstoreFile.service
+    52:  pstore::PstoreFile.pos
+  --- pstore::PstoreService [sizeof 152] ---
+    40:  pstore::PstoreService.fileSize
+    44:  pstore::PstoreService.size
+    48:  pstore::PstoreService.owner
+    52:  pstore::PstoreService.filename
+    88:  pstore::PstoreService.file
+  --- pstore::TestPstoreFile [sizeof 60] ---
+    56:  pstore::TestPstoreFile.result
+  --- sox::FileTransfer [sizeof 80] ---
+    0:   sox::FileTransfer.mode
+    2:   sox::FileTransfer.numChunks
+    4:   sox::FileTransfer.chunkSize
+    6:   sox::FileTransfer.nextChunk
+    8:   sox::FileTransfer.fileSize
+    12:  sox::FileTransfer.offset
+    16:  sox::FileTransfer.file
+  --- sox::ReceiveWindow [sizeof 12] ---
+    0:   sox::ReceiveWindow.acked
+    4:   sox::ReceiveWindow.seqNum
+    8:   sox::ReceiveWindow.seqMore
+  --- sox::SendPacket [sizeof 16] ---
+    0:   sox::SendPacket.age
+    1:   sox::SendPacket.cmd
+    2:   sox::SendPacket.replyNum
+    4:   sox::SendPacket.seqNum
+    6:   sox::SendPacket.u2Data1
+    8:   sox::SendPacket.u2Data2
+    12:  sox::SendPacket.refData
+  --- sox::SendWindow [sizeof 164] ---
+    0:   sox::SendWindow.numUnacked
+    2:   sox::SendWindow.seqNum
+    4:   sox::SendWindow.packets
+  --- sox::SoxCert [sizeof 72] ---
+    36:  sox::SoxCert.z
+    37:  sox::SoxCert.b
+    38:  sox::SoxCert.s
+    40:  sox::SoxCert.i
+    44:  sox::SoxCert.l
+    52:  sox::SoxCert.f
+    56:  sox::SoxCert.d
+    64:  sox::SoxCert.buf
+  --- sox::SoxService [sizeof 3524] ---
+    40:  sox::SoxService.receiveMax
+    41:  sox::SoxService.isPortOpen
+    42:  sox::SoxService.port
+    44:  sox::SoxService.eventsPerSec
+    46:  sox::SoxService.lastCompId
+    48:  sox::SoxService.numEventsThisPeriod
+    52:  sox::SoxService.lastHouseKeeping
+    60:  sox::SoxService.userService
+    64:  sox::SoxService.periodEnd
+    72:  sox::SoxService.sessions
+    1400: sox::SoxService.socket
+    1424: sox::SoxService.datagram
+    1452: sox::SoxService.packet
+    3504: sox::SoxService.in
+    3516: sox::SoxService.out
+  --- sox::SoxSession [sizeof 328] ---
+    8:   sox::SoxSession.allTreeEvents
+    10:  sox::SoxSession.remoteId
+    12:  sox::SoxSession.idealMax
+    14:  sox::SoxSession.receiveTimeout
+    16:  sox::SoxSession.lastReceiveTicks
+    24:  sox::SoxSession.lastSendTicks
+    32:  sox::SoxSession.nonce
+    40:  sox::SoxSession.user
+    44:  sox::SoxSession.addr
+    64:  sox::SoxSession.receiveWindow
+    76:  sox::SoxSession.sendWindow
+    240: sox::SoxSession.transfer
+    320: sox::SoxSession.errStr
+  --- sox::SoxTest [sizeof 48] ---
+    36:  sox::SoxTest.verifies
+    40:  sox::SoxTest.failures
+    44:  sox::SoxTest.service
+  --- soxcert::CertComp [sizeof 40] ---
+    36:  soxcert::CertComp.certInt
+  --- sys::AbstractBase [sizeof 96] ---
+    36:  sys::AbstractBase.z1
+    40:  sys::AbstractBase.i1
+    44:  sys::AbstractBase.f1
+    48:  sys::AbstractBase.l1
+    56:  sys::AbstractBase.d1
+    64:  sys::AbstractBase.absBuf
+    84:  sys::AbstractBase.buf
+  --- sys::AbstractTestComp [sizeof 44] ---
+    36:  sys::AbstractTestComp.az
+    40:  sys::AbstractTestComp.ai
+  --- sys::App [sizeof 240] ---
+    36:  sys::App.hibernationResetsSteadyState
+    37:  sys::App.running
+    38:  sys::App.runStatus
+    39:  sys::App.atSteadyState
+    40:  sys::App.scanPeriod
+    44:  sys::App.guardTime
+    48:  sys::App.timeToSteadyState
+    52:  sys::App.comps
+    56:  sys::App.compsLen
+    60:  sys::App.services
+    64:  sys::App.platform
+    68:  sys::App.cycleCount
+    76:  sys::App.steadyAt
+    84:  sys::App.newStartExec
+    92:  sys::App.lastStartExec
+    100: sys::App.lastStartWork
+    108: sys::App.lastEndWork
+    116: sys::App.kitIdMap
+    120: sys::App.deviceName
+    140: sys::App.appName
+    160: sys::App.watches
+    176: sys::App.file
+  --- sys::AppDbg [sizeof 168] ---
+    36:  sys::AppDbg.enable
+    37:  sys::AppDbg.print
+    38:  sys::AppDbg.first
+    40:  sys::AppDbg.scanCyclesPerUpdate
+    44:  sys::AppDbg.execAvg
+    48:  sys::AppDbg.execMin
+    52:  sys::AppDbg.execMax
+    56:  sys::AppDbg.execMinMin
+    60:  sys::AppDbg.execMaxMax
+    64:  sys::AppDbg.workAvg
+    68:  sys::AppDbg.workMin
+    72:  sys::AppDbg.workMax
+    76:  sys::AppDbg.workMinMin
+    80:  sys::AppDbg.workMaxMax
+    84:  sys::AppDbg.scanAvg
+    88:  sys::AppDbg.scanMin
+    92:  sys::AppDbg.scanMax
+    96:  sys::AppDbg.scanMinMin
+    100: sys::AppDbg.scanMaxMax
+    104: sys::AppDbg.overruns
+    108: sys::AppDbg.execTime
+    112: sys::AppDbg.workTime
+    116: sys::AppDbg.scanTime
+    120: sys::AppDbg.tmpExecTime
+    124: sys::AppDbg.tmpWorkTime
+    128: sys::AppDbg.tmpScanTime
+    132: sys::AppDbg.tmpExecTimeMax
+    136: sys::AppDbg.tmpWorkTimeMax
+    140: sys::AppDbg.tmpScanTimeMax
+    144: sys::AppDbg.tmpExecTimeMin
+    148: sys::AppDbg.tmpWorkTimeMin
+    152: sys::AppDbg.tmpScanTimeMin
+    156: sys::AppDbg.execTimeRunningTotal
+    160: sys::AppDbg.workTimeRunningTotal
+    164: sys::AppDbg.scanTimeRunningTotal
+  --- sys::BarAction [sizeof 112] ---
+    100: sys::BarAction.barBuf
+  --- sys::BazAction [sizeof 116] ---
+    112: sys::BazAction.bazFloat
+  --- sys::Buf [sizeof 4] ---
+    0:   sys::Buf.bytesLen
+    2:   sys::Buf.size
+    4:   sys::Buf.bytes
+  --- sys::BufInStream [sizeof 12] ---
+    4:   sys::BufInStream.pos
+    8:   sys::BufInStream.buf
+  --- sys::BufOutStream [sizeof 8] ---
+    4:   sys::BufOutStream.buf
+  --- sys::Component [sizeof 36] ---
+    2:   sys::Component.type
+    4:   sys::Component.id
+    6:   sys::Component.parent
+    8:   sys::Component.children
+    10:  sys::Component.nextSibling
+    12:  sys::Component.linksTo
+    16:  sys::Component.linksFrom
+    20:  sys::Component.meta
+    24:  sys::Component.name
+    32:  sys::Component.watchFlags
+  --- sys::File [sizeof 64] ---
+    0:   sys::File.name
+    4:   sys::File.store
+    8:   sys::File.fp
+    12:  sys::File.out
+    56:  sys::File.in
+  --- sys::FileInStream [sizeof 8] ---
+    4:   sys::FileInStream.file
+  --- sys::FileOutStream [sizeof 44] ---
+    4:   sys::FileOutStream.file
+    8:   sys::FileOutStream.fbuf
+  --- sys::FileStore [sizeof 8] ---
+    4:   sys::FileStore.next
+  --- sys::FooAction [sizeof 100] ---
+    96:  sys::FooAction.fooInt1
+  --- sys::Kit [sizeof 12] ---
+    0:   sys::Kit.id
+    1:   sys::Kit.typesLen
+    2:   sys::Kit.name
+    4:   sys::Kit.version
+    8:   sys::Kit.checksum
+    12:  sys::Kit.types
+  --- sys::Link [sizeof 16] ---
+    0:   sys::Link.fromSlot
+    1:   sys::Link.toSlot
+    2:   sys::Link.fromComp
+    4:   sys::Link.toComp
+    8:   sys::Link.nextTo
+    12:  sys::Link.nextFrom
+  --- sys::Log [sizeof 4] ---
+    0:   sys::Log.id
+    2:   sys::Log.qname
+  --- sys::MemoryFile [sizeof 20] ---
+    0:   sys::MemoryFile.mode
+    4:   sys::MemoryFile.file
+    8:   sys::MemoryFile.pos
+    12:  sys::MemoryFile.size
+    16:  sys::MemoryFile.mem
+  --- sys::PlatformService [sizeof 204] ---
+    40:  sys::PlatformService.memAvailable
+    48:  sys::PlatformService.platformId
+    180: sys::PlatformService.platformVer
+  --- sys::RateFolder [sizeof 44] ---
+    36:  sys::RateFolder.appCyclesToSkip
+    40:  sys::RateFolder.execCount
+  --- sys::Service [sizeof 40] ---
+    36:  sys::Service.nextService
+  --- sys::Slot [sizeof 8] ---
+    0:   sys::Slot.id
+    1:   sys::Slot.flags
+    2:   sys::Slot.name
+    4:   sys::Slot.type
+    6:   sys::Slot.handle
+  --- sys::Str [sizeof 0] ---
+    0:   sys::Str.buf
+  --- sys::SubTestComp [sizeof 160] ---
+    140: sys::SubTestComp.sb
+    144: sys::SubTestComp.si
+    148: sys::SubTestComp.sf
+    152: sys::SubTestComp.sd
+  --- sys::TestBar [sizeof 16] ---
+    0:   sys::TestBar.b1
+    1:   sys::TestBar.n
+    4:   sys::TestBar.i1
+    8:   sys::TestBar.j1
+  --- sys::TestComp [sizeof 140] ---
+    44:  sys::TestComp.z1
+    45:  sys::TestComp.z2
+    46:  sys::TestComp.b1
+    47:  sys::TestComp.b2
+    48:  sys::TestComp.parentAdded
+    49:  sys::TestComp.parentRemoved
+    50:  sys::TestComp.childAdded
+    51:  sys::TestComp.childRemoved
+    52:  sys::TestComp.childReordered
+    53:  sys::TestComp.linkAdded
+    54:  sys::TestComp.linkRemoved
+    55:  sys::TestComp.wasLoaded
+    56:  sys::TestComp.wasStarted
+    58:  sys::TestComp.s1
+    60:  sys::TestComp.s2
+    64:  sys::TestComp.i1
+    68:  sys::TestComp.i2
+    72:  sys::TestComp.j1
+    80:  sys::TestComp.j2
+    88:  sys::TestComp.f1
+    92:  sys::TestComp.f2
+    96:  sys::TestComp.d1
+    104: sys::TestComp.d2
+    112: sys::TestComp.bufA
+    120: sys::TestComp.bufB
+    128: sys::TestComp.str
+  --- sys::TestFoo [sizeof 92] ---
+    0:   sys::TestFoo.z1
+    1:   sys::TestFoo.b1
+    2:   sys::TestFoo.n
+    4:   sys::TestFoo.s1
+    8:   sys::TestFoo.i1
+    12:  sys::TestFoo.i2
+    16:  sys::TestFoo.j1
+    24:  sys::TestFoo.f1
+    28:  sys::TestFoo.d1
+    36:  sys::TestFoo.a
+    52:  sys::TestFoo.array
+  --- sys::TestSubFoo [sizeof 100] ---
+    92:  sys::TestSubFoo.subz
+    94:  sys::TestSubFoo.subs
+    96:  sys::TestSubFoo.subi
+  --- sys::Type [sizeof 12] ---
+    0:   sys::Type.id
+    1:   sys::Type.slotsLen
+    2:   sys::Type.name
+    4:   sys::Type.kit
+    6:   sys::Type.base
+    8:   sys::Type.sizeof
+    10:  sys::Type.instanceInitMethod
+    12:  sys::Type.slots
+  --- sys::User [sizeof 68] ---
+    36:  sys::User.prov
+    40:  sys::User.perm
+    44:  sys::User.cred
+  --- sys::Virtual [sizeof 4] ---
+    0:   sys::Virtual.vtable
+  --- sys::Watch [sizeof 8] ---
+    2:   sys::Watch.rand
+    3:   sys::Watch.index
+    4:   sys::Watch.closed
+  --- timing::DlyOff [sizeof 56] ---
+    36:  timing::DlyOff.out
+    37:  timing::DlyOff.in
+    38:  timing::DlyOff.lastIn
+    40:  timing::DlyOff.delayTime
+    44:  timing::DlyOff.hold
+    48:  timing::DlyOff.delayEnd
+  --- timing::DlyOn [sizeof 56] ---
+    36:  timing::DlyOn.out
+    37:  timing::DlyOn.in
+    38:  timing::DlyOn.lastIn
+    40:  timing::DlyOn.delayTime
+    44:  timing::DlyOn.hold
+    48:  timing::DlyOn.delayEnd
+  --- timing::OneShot [sizeof 60] ---
+    36:  timing::OneShot.out
+    37:  timing::OneShot.in
+    38:  timing::OneShot.canRetrig
+    39:  timing::OneShot.lastIn
+    40:  timing::OneShot.pulseWidth
+    44:  timing::OneShot.now
+    52:  timing::OneShot.pulseEnd
+  --- timing::Timer [sizeof 64] ---
+    36:  timing::Timer.out
+    37:  timing::Timer.run
+    38:  timing::Timer.lastRun
+    40:  timing::Timer.time
+    44:  timing::Timer.left
+    48:  timing::Timer.deadline
+    56:  timing::Timer.timems
+  --- types::B2F [sizeof 60] ---
+    36:  types::B2F.in1
+    37:  types::B2F.in2
+    38:  types::B2F.in3
+    39:  types::B2F.in4
+    40:  types::B2F.in5
+    41:  types::B2F.in6
+    42:  types::B2F.in7
+    43:  types::B2F.in8
+    44:  types::B2F.in9
+    45:  types::B2F.in10
+    46:  types::B2F.in11
+    47:  types::B2F.in12
+    48:  types::B2F.in13
+    49:  types::B2F.in14
+    50:  types::B2F.in15
+    51:  types::B2F.in16
+    52:  types::B2F.out
+    56:  types::B2F.count
+  --- types::ConstBool [sizeof 40] ---
+    36:  types::ConstBool.out
+  --- types::ConstFloat [sizeof 40] ---
+    36:  types::ConstFloat.out
+  --- types::ConstInt [sizeof 40] ---
+    36:  types::ConstInt.out
+  --- types::F2B [sizeof 60] ---
+    36:  types::F2B.out1
+    37:  types::F2B.out2
+    38:  types::F2B.out3
+    39:  types::F2B.out4
+    40:  types::F2B.out5
+    41:  types::F2B.out6
+    42:  types::F2B.out7
+    43:  types::F2B.out8
+    44:  types::F2B.out9
+    45:  types::F2B.out10
+    46:  types::F2B.out11
+    47:  types::F2B.out12
+    48:  types::F2B.out13
+    49:  types::F2B.out14
+    50:  types::F2B.out15
+    51:  types::F2B.out16
+    52:  types::F2B.ovrf
+    56:  types::F2B.in
+  --- types::F2I [sizeof 44] ---
+    36:  types::F2I.in
+    40:  types::F2I.out
+  --- types::I2F [sizeof 44] ---
+    36:  types::I2F.in
+    40:  types::I2F.out
+  --- types::L2F [sizeof 48] ---
+    36:  types::L2F.in
+    44:  types::L2F.out
+  --- types::WriteBool [sizeof 40] ---
+    36:  types::WriteBool.in
+    37:  types::WriteBool.out
+  --- types::WriteFloat [sizeof 44] ---
+    36:  types::WriteFloat.in
+    40:  types::WriteFloat.out
+  --- types::WriteInt [sizeof 44] ---
+    36:  types::WriteInt.in
+    40:  types::WriteInt.out
+  --- web::Handler [sizeof 3004] ---
+    0:   web::Handler.pos
+    2:   web::Handler.cur
+    4:   web::Handler.service
+    8:   web::Handler.socket
+    16:  web::Handler.buf
+    2064: web::Handler.uriBuf
+    2320: web::Handler.req
+    2732: web::Handler.res
+  --- web::Path [sizeof 132] ---
+    0:   web::Path.size
+    4:   web::Path.names
+  --- web::WebParams [sizeof 260] ---
+    0:   web::WebParams.size
+    4:   web::WebParams.names
+    132: web::WebParams.values
+  --- web::WebReq [sizeof 412] ---
+    0:   web::WebReq.service
+    4:   web::WebReq.method
+    8:   web::WebReq.version
+    12:  web::WebReq.uri
+    16:  web::WebReq.query
+    20:  web::WebReq.path
+    152: web::WebReq.params
+  --- web::WebRes [sizeof 272] ---
+    4:   web::WebRes.pos
+    8:   web::WebRes.service
+    12:  web::WebRes.handler
+    16:  web::WebRes.buf
+  --- web::WebService [sizeof 12084] ---
+    40:  web::WebService.port
+    44:  web::WebService.handlers
+    12076: web::WebService.serverSocket
+  --- web::Weblet [sizeof 40] ---
+    36:  web::Weblet.nextWeblet
+  --- static fields [dataSize 11432] ---
+    0:   sys::FieldTest.z1
+    1:   sys::FieldTest.z2
+    2:   sys::FieldTest.b1
+    3:   sys::FieldTest.b2
+    4:   sys::FieldTest.b3
+    5:   sys::IntTest.byteVal
+    6:   sox::Dasp.IDEAL_MAX_VAL
+    8:   sys::FieldTest.s1
+    10:  sys::FieldTest.s2
+    12:  sys::IntTest.shortVal
+    16:  func::FreqTest.appPeriod
+    24:  inet::TcpSocketTest.addr
+    28:  sox::SoxCommands.tempStr1
+    32:  sox::SoxCommands.tempStr2
+    36:  sox::SoxCommands.tempKey
+    40:  sox::SoxCommands.tempVal
+    44:  sys::AppTest.appA
+    48:  sys::ArrayTest.z
+    52:  sys::BufTest.literalA
+    56:  sys::BufTest.literalB
+    60:  sys::CompTest.a
+    64:  sys::CompTest.b
+    68:  sys::FieldTest.i1
+    72:  sys::FieldTest.i2
+    76:  sys::FieldTest.j1
+    84:  sys::FieldTest.j2
+    92:  sys::FieldTest.f1
+    96:  sys::FieldTest.f2
+    100: sys::FieldTest.d1
+    108: sys::FieldTest.d2
+    116: sys::FieldTest.b
+    120: sys::StrTest.literalFolding
+    124: sys::Sys.bootTime
+    132: sys::UserTest.c
+    136: timing::OneShotTest.appPeriod
+    144: timing::TimerTest.appPeriod
+    152: timing::TimerTest.fleft
+    156: timing::TimerTest.stoptime
+    164: web::WebService.weblets
+    168: sys::Component.pathBuf
+    232: basicSchedule::DailyScheduleBoolTest.sched
+    284: basicSchedule::DailyScheduleBoolTest.dtSrvc
+    412: basicSchedule::DailyScheduleFloatTest.sched
+    476: basicSchedule::DailyScheduleFloatTest.dtSrvc
+    604: datetime::DateTimeTest.dt
+    624: func::CmprTest.cmpr
+    672: func::CountTest.c
+    724: func::FreqTest.f
+    780: func::HysterTest.h
+    832: func::LPTest.lp
+    960: func::LimiterTest.l
+    1012: func::LinearizeTest.l
+    1140: func::LinearizeTest.x
+    1180: func::LinearizeTest.y
+    1220: func::RampTest.r
+    1288: func::RampTest.ir
+    1360: func::RampTest.signal
+    1760: func::RampTest.tsig
+    2560: func::SRLatchTest.srl
+    2604: func::TickTockTest.tickTock
+    2656: func::TickTockTest.freq
+    2712: func::UpDnTest.counter
+    2764: hvac::LSeqTest.seq
+    2848: hvac::LSeqTest.b2f
+    2908: hvac::ReheatSeqTest.rs
+    2976: hvac::ResetTest.reset
+    3040: hvac::TstatTest.tstat
+    3092: inet::CryptoTest.hash
+    3116: inet::IpAddr.temp
+    3160: inet::IpAddrTest.a
+    3176: inet::IpAddrTest.b
+    3192: inet::IpAddrTest.buf
+    3212: inet::TcpSocketTest.server
+    3220: inet::TcpSocketTest.c
+    3228: inet::TcpSocketTest.s
+    3236: inet::TcpSocketTest.out
+    3364: inet::TcpSocketTest.in
+    3492: inet::UdpSocketTest.out
+    3520: inet::UdpSocketTest.in
+    3548: inet::UdpSocketTest.outBuf
+    4572: inet::UdpSocketTest.inBuf
+    5596: inet::UdpSocketTest.s
+    5620: inet::UdpSocketTest.addr
+    5636: inet::UdpSocketTest.loopback
+    5648: logic::ADemux2Test.demux
+    5700: logic::And2Test.and2
+    5740: logic::And4Test.and4
+    5784: logic::B2PTest.b2p
+    5824: logic::BSWTest.bsw
+    5864: logic::DemuxI2B4Test.demux
+    5912: logic::LogicTest.or2
+    5952: logic::LogicTest.or4
+    5996: logic::LogicTest.and2
+    6036: logic::LogicTest.and4
+    6080: logic::LogicTest.not
+    6120: logic::LogicTest.xor1
+    6160: logic::NotTest.n
+    6200: logic::Or2Test.or2
+    6240: logic::Or4Test.or4
+    6284: logic::SwTest.asw
+    6336: logic::SwTest.bsw
+    6376: logic::SwTest.isw
+    6428: logic::SwTest.asw4
+    6492: math::AvgNTest.avgN
+    6552: math::SSTest.testplat
+    6756: math::MathTest.add2
+    6804: math::MathTest.add4
+    6860: math::MathTest.sub2
+    6908: math::MathTest.sub4
+    6964: math::MathTest.mul2
+    7012: math::MathTest.mul4
+    7068: math::MathTest.div2
+    7120: math::MathTest.avg10
+    7240: math::MathTest.min
+    7288: math::MathTest.max
+    7336: math::MathTest.minmax
+    7388: math::MathTest.foff
+    7436: math::MathTest.rnd
+    7492: math::TimeAvgTest.ta
+    7560: pricomp::PrioBoolTest.b
+    7652: pricomp::PrioFloatTest.f
+    7772: pricomp::PrioIntTest.f
+    7892: sox::SoxSession.authTemp
+    7928: sox::SoxSession.authTempOut
+    7936: sox::SoxSession.authDigest
+    7956: sys::ActionTest.fooAction
+    8056: sys::ActionTest.barAction
+    8168: sys::ActionTest.bazAction
+    8284: sys::ActionTest.abuf
+    8296: sys::ArrayTest.za
+    8304: sys::ArrayTest.ba
+    8312: sys::ArrayTest.sa
+    8324: sys::ArrayTest.ia
+    8344: sys::ArrayTest.fa
+    8364: sys::ArrayTest.ja
+    8404: sys::ArrayTest.da
+    8444: sys::ArrayTest.x
+    8732: sys::ArrayTest.y
+    8744: sys::BufTest.buf
+    9772: sys::BufTest.copyBuf
+    9780: sys::BufTest.in
+    9792: sys::BufTest.out
+    9800: sys::BufTest.bytes
+    9812: sys::BufTest.str
+    9820: sys::FieldTest.a
+    9912: sys::FileStore.sys
+    9920: sys::InheritTest.a
+    10020: sys::InheritTest.testComp
+    10160: sys::InheritTest.subTestComp
+    10320: sys::Str.temp
+    10352: sys::StrTest.s
+    10360: sys::Sys.out
+    10364: sys::Sys.app
+    10604: sys::Sys.nullOut
+    10608: sys::Sys.nullIn
+    10612: sys::Sys.logLevels
+    10620: sys::UserTest.u
+    10688: timing::DlyOnOffTest.dlyOn
+    10744: timing::DlyOnOffTest.dlyOff
+    10800: timing::OneShotTest.sh
+    10860: timing::TimerTest.t
+    10924: types::ConstTest.b
+    10964: types::ConstTest.f
+    11004: types::ConstTest.i
+    11044: types::F2B_B2FTest.f2b
+    11104: types::F2B_B2FTest.b2f
+    11164: types::F2I_I2FTest.f2i
+    11208: types::F2I_I2FTest.i2f
+    11252: types::F2I_I2FTest.l2f
+    11300: types::WriteTest.b
+    11340: types::WriteTest.f
+    11384: types::WriteTest.i
+    11428: web::Base64.remainder
+  ---------------------
+  WriteImage [$OUT/x86-test.scode] (142984 bytes)
+  +----------------------------------
+  |  Data:     11.2kb (11432 bytes)
+  |  Code:    139.6kb (142984 bytes)
+  |  Total:   150.8kb (154416 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

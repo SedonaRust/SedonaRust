@@ -1,0 +1,9 @@
+  ReadKits [3 kits]
+  WriteImage [$OUT/block2.scode] (19402 bytes)
+  +----------------------------------
+  |  Data:      0.5kb (496 bytes)
+  |  Code:     18.9kb (19402 bytes)
+  |  Total:    19.4kb (19898 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

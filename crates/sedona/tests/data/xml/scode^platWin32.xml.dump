@@ -1,0 +1,73 @@
+P	UTF-8	false
+E	0	sedonaCode	sedonaCode	~null~	~null~	6	6	16
+S	<sedonaCode endian='little' blockSize='4' refSize='4' main='sys::Sys.main' debug='false' test='false'>
+A	endian	~null~	~null~	little
+A	blockSize	~null~	~null~	4
+A	refSize	~null~	~null~	4
+A	main	~null~	~null~	sys::Sys.main
+A	debug	~null~	~null~	false
+A	test	~null~	~null~	false
+E	1	depend	depend	~null~	~null~	15	2	0
+S	<depend on='sys 1.2' test='true'>
+A	on	~null~	~null~	sys 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	2	0
+S	<depend on='sox 1.2' test='true'>
+A	on	~null~	~null~	sox 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	17	2	0
+S	<depend on='inet 1.2' test='true'>
+A	on	~null~	~null~	inet 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	18	2	0
+S	<depend on='web 1.2' test='true'>
+A	on	~null~	~null~	web 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	23	2	0
+S	<depend on='pstore 1.2' test='true'>
+A	on	~null~	~null~	pstore 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	24	2	0
+S	<depend on='datetime 1.2' test='true'>
+A	on	~null~	~null~	datetime 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	25	2	0
+S	<depend on='datetimeStd 1.2' test='true'>
+A	on	~null~	~null~	datetimeStd 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	26	2	0
+S	<depend on='basicSchedule 1.2' test='true'>
+A	on	~null~	~null~	basicSchedule 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	27	2	0
+S	<depend on='platWin32 1.2' test='true'>
+A	on	~null~	~null~	platWin32 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	30	2	0
+S	<depend on='func 1.2' test='true'>
+A	on	~null~	~null~	func 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	31	2	0
+S	<depend on='hvac 1.2' test='true'>
+A	on	~null~	~null~	hvac 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	32	2	0
+S	<depend on='logic 1.2' test='true'>
+A	on	~null~	~null~	logic 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	33	2	0
+S	<depend on='math 1.2' test='true'>
+A	on	~null~	~null~	math 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	34	2	0
+S	<depend on='timing 1.2' test='true'>
+A	on	~null~	~null~	timing 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	35	2	0
+S	<depend on='types 1.2' test='true'>
+A	on	~null~	~null~	types 1.2
+A	test	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	36	2	0
+S	<depend on='pricomp 1.2' test='true'>
+A	on	~null~	~null~	pricomp 1.2
+A	test	~null~	~null~	true

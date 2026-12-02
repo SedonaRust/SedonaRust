@@ -1,0 +1,5 @@
+<sedonaKit name="incnorecursive" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <include from="basicSchedule 1.2"><type name="DailySchedule"/></include>
+  <source dir="src" />
+</sedonaKit>

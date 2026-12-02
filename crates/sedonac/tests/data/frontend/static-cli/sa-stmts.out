@@ -1,0 +1,21 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:10:5: Not a statement
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:11:10: Local variable type must be int, not byte
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:12:11: Local variable type must be int, not short
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:13:9: If condition must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:14:12: For condition must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:15:22: Foreach requires array type, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:16:22: Foreach without length requires bounded array type
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:17:27: Foreach length must be int, not type'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:18:14: Invalid type 'sys::Str' to iterator 'int[4]'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:20:12: While condition must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:21:25: Do/while condition must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:22:12: Assert condition must be bool, not 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:23:13: Switch condition must be int, not 'bool'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:24:23: Case label not an int literal
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:24:53: Duplicate case label
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:27:3: Must return a value from non-void method
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:28:21: Cannot return 'bool' as 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-stmts/A.sedona:31:21: Cannot return 'sys::Obj' as 'int'
+*** FAILED with 18 error(s) and 0 warning(s) ***
+exit=1

@@ -1,0 +1,4 @@
+class Foo extends sys::Obj
+{
+  define int x = {1,2}
+}

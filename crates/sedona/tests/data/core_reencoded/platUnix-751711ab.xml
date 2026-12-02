@@ -1,0 +1,23 @@
+<?xml version='1.0'?>
+<kitManifest
+   name="platUnix"
+   checksum="751711ab"
+   hasNatives="false"
+   doc="true"
+   version="1.2.29"
+   vendor="Tridium"
+   description="Platform support for Unix based devices"
+   buildHost="Umuts-MacBook-Pro.local"
+   buildTime="2026-12-01T13:43:09.862Z"
+>
+
+<!-- Dependencies -->
+<depends>
+  <depend on="sys 1.0+"/>
+</depends>
+
+<!-- platUnix::UnixPlatformService -->
+<type id="0" name="UnixPlatformService" sizeof="204" base="sys::PlatformService">
+</type>
+
+</kitManifest>

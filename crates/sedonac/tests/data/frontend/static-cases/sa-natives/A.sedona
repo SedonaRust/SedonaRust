@@ -1,0 +1,12 @@
+class Nat
+{
+  static native void a()
+  static native void b()
+  static native int c()
+  void notNative() {}
+  native void ok()
+  native void noId()
+}
+class Sub extends Nat
+{
+}

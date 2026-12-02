@@ -1,0 +1,11 @@
+  Parse [2 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:1:1: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TBase'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:3:3: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:4:3: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:4:11: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:6:11: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:7:11: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:8:17: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TItem'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-depend/A.sedona:1:1: Runtime class 'sa7::Rt' cannot depend on test class 'sa7::TBase'
+*** FAILED with 8 error(s) and 0 warning(s) ***
+exit=1

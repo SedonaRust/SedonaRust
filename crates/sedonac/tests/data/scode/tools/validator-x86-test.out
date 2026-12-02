@@ -1,0 +1,4819 @@
+
+
+Decoding $DATA/x86-test.scode:
+
+
+Parsing header fields....
+
+  Platform is little endian.
+  vmMagic      = 0x5ed0ba07
+  majorVer     = 1
+  minorVer     = 5
+  blockSize    = 4
+  refSize      = 4
+  imageSize    = 0x22e88	(142984)
+  dataSize     = 0x2ca8	(11432)
+  boot bix     = 0x7
+  test tab bix = 0x71f1
+  kit tab bix  = 0x378
+  num kits     = 18
+  scode flags  = 0x3  (test=true, debug=true)
+
+Parsing bootstrap....
+
+Bootstrap: numParams = 2, numLocals = 0
+Main bix = 0x8ac6
+Static init call to bix = 0x60c8
+Static init call to bix = 0x4020
+Static init call to bix = 0x46ae
+Static init call to bix = 0x4884
+Static init call to bix = 0x4e02
+Static init call to bix = 0x51a6
+Static init call to bix = 0x545d
+Static init call to bix = 0x5535
+Static init call to bix = 0x565e
+Static init call to bix = 0x5e36
+Static init call to bix = 0x5f75
+Static init call to bix = 0x6274
+Static init call to bix = 0x1828
+Static init call to bix = 0xece
+Static init call to bix = 0x11e4
+Static init call to bix = 0x19d8
+Static init call to bix = 0x1a65
+Static init call to bix = 0x1ad0
+Static init call to bix = 0x1b0b
+Static init call to bix = 0x1c5f
+Static init call to bix = 0x1c96
+Static init call to bix = 0x1e10
+Static init call to bix = 0x1f20
+Static init call to bix = 0x1f9b
+Static init call to bix = 0x2029
+Static init call to bix = 0x20b5
+Static init call to bix = 0x21c7
+Static init call to bix = 0x2246
+Static init call to bix = 0x22b5
+Static init call to bix = 0x23b9
+Static init call to bix = 0x23d8
+Static init call to bix = 0x248e
+Static init call to bix = 0x2543
+Static init call to bix = 0x2648
+Static init call to bix = 0x273d
+Static init call to bix = 0x27f9
+Static init call to bix = 0x285f
+Static init call to bix = 0x28d5
+Static init call to bix = 0x2919
+Static init call to bix = 0x2983
+Static init call to bix = 0x29e6
+Static init call to bix = 0x2b68
+Static init call to bix = 0x2b9f
+Static init call to bix = 0x2bde
+Static init call to bix = 0x2c52
+Static init call to bix = 0x2d25
+Static init call to bix = 0x2e26
+Static init call to bix = 0x2e5c
+Static init call to bix = 0x2fef
+Static init call to bix = 0x310a
+Static init call to bix = 0x31be
+Static init call to bix = 0x326a
+Static init call to bix = 0x3312
+Static init call to bix = 0x35f2
+Static init call to bix = 0x3d4c
+Static init call to bix = 0x6308
+Static init call to bix = 0x63ac
+Static init call to bix = 0x6467
+Static init call to bix = 0x6504
+Static init call to bix = 0x6576
+Static init call to bix = 0x65be
+Static init call to bix = 0x66c8
+ Main bix is 6098
+Bootstrap section ended at scode offset 121
+
+Parsing kit list....
+
+
+Kit 0 at bix 0x304
+  Name    = sys-d3984c51  ver 1.2.29
+  NameBix = 0x8201, verBix = 0x7655
+  # types = 26
+
+	Type 0 at bix 0x381
+  	Name    = void  NameBix = 0x84b8
+  	kitBix  = 304
+
+	Type 1 at bix 0x383
+  	Name    = bool  NameBix = 0x7bc5
+  	kitBix  = 304
+
+	Type 2 at bix 0x385
+  	Name    = byte  NameBix = 0x7bd0
+  	kitBix  = 304
+
+	Type 3 at bix 0x387
+  	Name    = short  NameBix = 0x818a
+  	kitBix  = 304
+
+	Type 4 at bix 0x389
+  	Name    = int  NameBix = 0x7e64
+  	kitBix  = 304
+
+	Type 5 at bix 0x38b
+  	Name    = long  NameBix = 0x7f16
+  	kitBix  = 304
+
+	Type 6 at bix 0x38d
+  	Name    = float  NameBix = 0x7d93
+  	kitBix  = 304
+
+	Type 7 at bix 0x38f
+  	Name    = double  NameBix = 0x7cdf
+  	kitBix  = 304
+
+	Type 8 at bix 0x5b6
+  	Name    = Buf  NameBix = 0x7817
+  	kitBix  = 304
+  	baseBix = 0
+  	initBix = 49b1
+  	Size    = 4  # slots = 0
+
+	Type 9 at bix 0x391
+  	Name    = Component  NameBix = 0x7834
+  	kitBix  = 304
+  	baseBix = 0
+  	initBix = c07
+  	Size    = 36  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 10 at bix 0x585
+  	Name    = App  NameBix = 0x77e7
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 4389
+  	Size    = 240  # slots = 12
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x976
+  		Name    = save  NameBix = 0x8105
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 2 at bix 0x978
+  		Name    = hibernate  NameBix = 0x7df7
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 3 at bix 0x97a
+  		Name    = quit  NameBix = 0x808f
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 4 at bix 0x97c
+  		Name    = restart  NameBix = 0x80e6
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 5 at bix 0x97e
+  		Name    = reboot  NameBix = 0x80be
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 6 at bix 0x980
+  		Name    = deviceName  NameBix = 0x7cab
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 78 ONLY if method!
+
+		Slot 7 at bix 0x982
+  		Name    = appName  NameBix = 0x7b73
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 8c ONLY if method!
+
+		Slot 8 at bix 0x984
+  		Name    = scanPeriod  NameBix = 0x8130
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 9 at bix 0x986
+  		Name    = guardTime  NameBix = 0x7dec
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 10 at bix 0x988
+  		Name    = timeToSteadyState  NameBix = 0x8372
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 11 at bix 0x98a
+  		Name    = hibernationResetsSteadyState  NameBix = 0x7dfa
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+	Type 11 at bix 0x5b9
+  	Name    = Folder  NameBix = 0x7904
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 55f6
+  	Size    = 36  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 12 at bix 0x3ab
+  	Name    = Service  NameBix = 0x7a30
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 12a7
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 13 at bix 0x5bd
+  	Name    = PlatformService  NameBix = 0x79b1
+  	kitBix  = 304
+  	baseBix = 3ab
+  	initBix = 5b84
+  	Size    = 204  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x9d6
+  		Name    = restart  NameBix = 0x80e6
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = 15 ONLY if method!
+
+		Slot 2 at bix 0x9d8
+  		Name    = reboot  NameBix = 0x80be
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = 16 ONLY if method!
+
+		Slot 3 at bix 0x9da
+  		Name    = platformId  NameBix = 0x8019
+  		fpBix   = 5b6  rtFlags = 4
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x9dc
+  		Name    = platformVer  NameBix = 0x8028
+  		fpBix   = 5b6  rtFlags = 4
+  		codeBix = b4 ONLY if method!
+
+		Slot 5 at bix 0x9de
+  		Name    = memAvailable  NameBix = 0x7f57
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 14 at bix 0x5c3
+  	Name    = RateFolder  NameBix = 0x79e0
+  	kitBix  = 304
+  	baseBix = 5b9
+  	initBix = 5b9e
+  	Size    = 44  # slots = 2
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x9e0
+  		Name    = appCyclesToSkip  NameBix = 0x7b6f
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+	Type 15 at bix 0x5f0
+  	Name    = User  NameBix = 0x7ad3
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 6228
+  	Size    = 68  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa1e
+  		Name    = cred  NameBix = 0x7c72
+  		fpBix   = 5b6  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 2 at bix 0xa20
+  		Name    = perm  NameBix = 0x8012
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0xa22
+  		Name    = prov  NameBix = 0x8077
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+	Type 16 at bix 0x5f5
+  	Name    = UserService  NameBix = 0x7ad5
+  	kitBix  = 304
+  	baseBix = 3ab
+  	initBix = 622f
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 17 at bix 0x578
+  	Name    = AbstractBase  NameBix = 0x77c5
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 3e3a
+  	Size    = 96  # slots = 9
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x962
+  		Name    = absBuf  NameBix = 0x7b27
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 40 ONLY if method!
+
+		Slot 2 at bix 0x964
+  		Name    = doAbstract  NameBix = 0x7cbd
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0x966
+  		Name    = doBool  NameBix = 0x7cc4
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 4 at bix 0x968
+  		Name    = doInt  NameBix = 0x7cd6
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 5 at bix 0x96a
+  		Name    = doLong  NameBix = 0x7cd8
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 6 at bix 0x96c
+  		Name    = doFloat  NameBix = 0x7cd2
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 7 at bix 0x96e
+  		Name    = doDouble  NameBix = 0x7ccf
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 8 at bix 0x970
+  		Name    = doBuf  NameBix = 0x7cc6
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+	Type 18 at bix 0x580
+  	Name    = AbstractTestComp  NameBix = 0x77c9
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 3e4b
+  	Size    = 44  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x972
+  		Name    = az  NameBix = 0x7b86
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x974
+  		Name    = ai  NameBix = 0x7b55
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 19 at bix 0x58e
+  	Name    = AppDbg  NameBix = 0x77e8
+  	kitBix  = 304
+  	baseBix = 391
+  	initBix = 4494
+  	Size    = 168  # slots = 21
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x98c
+  		Name    = enable  NameBix = 0x7cfe
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x98e
+  		Name    = print  NameBix = 0x803f
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x990
+  		Name    = scanCyclesPerUpdate  NameBix = 0x8121
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0x992
+  		Name    = execAvg  NameBix = 0x7d27
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 5 at bix 0x994
+  		Name    = execMin  NameBix = 0x7d2e
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 6 at bix 0x996
+  		Name    = execMax  NameBix = 0x7d29
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 7 at bix 0x998
+  		Name    = execMinMin  NameBix = 0x7d30
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 8 at bix 0x99a
+  		Name    = execMaxMax  NameBix = 0x7d2b
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 9 at bix 0x99c
+  		Name    = workAvg  NameBix = 0x84df
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 40 ONLY if method!
+
+		Slot 10 at bix 0x99e
+  		Name    = workMin  NameBix = 0x84eb
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 44 ONLY if method!
+
+		Slot 11 at bix 0x9a0
+  		Name    = workMax  NameBix = 0x84e6
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 48 ONLY if method!
+
+		Slot 12 at bix 0x9a2
+  		Name    = workMinMin  NameBix = 0x84ed
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 4c ONLY if method!
+
+		Slot 13 at bix 0x9a4
+  		Name    = workMaxMax  NameBix = 0x84e8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 50 ONLY if method!
+
+		Slot 14 at bix 0x9a6
+  		Name    = scanAvg  NameBix = 0x811f
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 54 ONLY if method!
+
+		Slot 15 at bix 0x9a8
+  		Name    = scanMin  NameBix = 0x812b
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 58 ONLY if method!
+
+		Slot 16 at bix 0x9aa
+  		Name    = scanMax  NameBix = 0x8126
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 5c ONLY if method!
+
+		Slot 17 at bix 0x9ac
+  		Name    = scanMinMin  NameBix = 0x812d
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 60 ONLY if method!
+
+		Slot 18 at bix 0x9ae
+  		Name    = scanMaxMax  NameBix = 0x8128
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 64 ONLY if method!
+
+		Slot 19 at bix 0x9b0
+  		Name    = overruns  NameBix = 0x7ff4
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 68 ONLY if method!
+
+		Slot 20 at bix 0x9b2
+  		Name    = resetValues  NameBix = 0x80e3
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+	Type 20 at bix 0x59c
+  	Name    = FooAction  NameBix = 0x7906
+  	kitBix  = 304
+  	baseBix = 578
+  	initBix = 4891
+  	Size    = 100  # slots = 10
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x962
+  		Name    = absBuf  NameBix = 0x7b27
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 40 ONLY if method!
+
+		Slot 2 at bix 0x9b4
+  		Name    = doAbstract  NameBix = 0x7cbd
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0x966
+  		Name    = doBool  NameBix = 0x7cc4
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 4 at bix 0x968
+  		Name    = doInt  NameBix = 0x7cd6
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 5 at bix 0x96a
+  		Name    = doLong  NameBix = 0x7cd8
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 6 at bix 0x96c
+  		Name    = doFloat  NameBix = 0x7cd2
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 7 at bix 0x96e
+  		Name    = doDouble  NameBix = 0x7ccf
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 8 at bix 0x970
+  		Name    = doBuf  NameBix = 0x7cc6
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 9 at bix 0x9b6
+  		Name    = fooInt1  NameBix = 0x7d9c
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+	Type 21 at bix 0x5a4
+  	Name    = BarAction  NameBix = 0x780a
+  	kitBix  = 304
+  	baseBix = 59c
+  	initBix = 48ab
+  	Size    = 112  # slots = 11
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x962
+  		Name    = absBuf  NameBix = 0x7b27
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 40 ONLY if method!
+
+		Slot 2 at bix 0x9b4
+  		Name    = doAbstract  NameBix = 0x7cbd
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0x9b8
+  		Name    = doBool  NameBix = 0x7cc4
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 4 at bix 0x9ba
+  		Name    = doInt  NameBix = 0x7cd6
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 5 at bix 0x9bc
+  		Name    = doLong  NameBix = 0x7cd8
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 6 at bix 0x9be
+  		Name    = doFloat  NameBix = 0x7cd2
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 7 at bix 0x9c0
+  		Name    = doDouble  NameBix = 0x7ccf
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 8 at bix 0x9c2
+  		Name    = doBuf  NameBix = 0x7cc6
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 9 at bix 0x9b6
+  		Name    = fooInt1  NameBix = 0x7d9c
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+		Slot 10 at bix 0x9c4
+  		Name    = barBuf  NameBix = 0x7bb3
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 64 ONLY if method!
+
+	Type 22 at bix 0x5ad
+  	Name    = BazAction  NameBix = 0x7811
+  	kitBix  = 304
+  	baseBix = 5a4
+  	initBix = 48ce
+  	Size    = 116  # slots = 12
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x962
+  		Name    = absBuf  NameBix = 0x7b27
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 40 ONLY if method!
+
+		Slot 2 at bix 0x9c6
+  		Name    = doAbstract  NameBix = 0x7cbd
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0x9c8
+  		Name    = doBool  NameBix = 0x7cc4
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 4 at bix 0x9ca
+  		Name    = doInt  NameBix = 0x7cd6
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 5 at bix 0x9cc
+  		Name    = doLong  NameBix = 0x7cd8
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 6 at bix 0x9ce
+  		Name    = doFloat  NameBix = 0x7cd2
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 7 at bix 0x9d0
+  		Name    = doDouble  NameBix = 0x7ccf
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 8 at bix 0x9d2
+  		Name    = doBuf  NameBix = 0x7cc6
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 9 at bix 0x9b6
+  		Name    = fooInt1  NameBix = 0x7d9c
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+		Slot 10 at bix 0x9c4
+  		Name    = barBuf  NameBix = 0x7bb3
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 64 ONLY if method!
+
+		Slot 11 at bix 0x9d4
+  		Name    = bazFloat  NameBix = 0x7bbb
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+	Type 23 at bix 0x5c7
+  	Name    = TestComp  NameBix = 0x7a86
+  	kitBix  = 304
+  	baseBix = 580
+  	initBix = 5fec
+  	Size    = 140  # slots = 28
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x972
+  		Name    = az  NameBix = 0x7b86
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x974
+  		Name    = ai  NameBix = 0x7b55
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x9e2
+  		Name    = z1  NameBix = 0x8563
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x9e4
+  		Name    = z2  NameBix = 0x8564
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 5 at bix 0x9e6
+  		Name    = b1  NameBix = 0x7b88
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 2e ONLY if method!
+
+		Slot 6 at bix 0x9e8
+  		Name    = b2  NameBix = 0x7b89
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2f ONLY if method!
+
+		Slot 7 at bix 0x9ea
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 3a ONLY if method!
+
+		Slot 8 at bix 0x9ec
+  		Name    = s2  NameBix = 0x8104
+  		fpBix   = 387  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 9 at bix 0x9ee
+  		Name    = i1  NameBix = 0x7e20
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 10 at bix 0x9f0
+  		Name    = i2  NameBix = 0x7e21
+  		fpBix   = 389  rtFlags = 8
+  		codeBix = 44 ONLY if method!
+
+		Slot 11 at bix 0x9f2
+  		Name    = j1  NameBix = 0x7eab
+  		fpBix   = 38b  rtFlags = 10
+  		codeBix = 48 ONLY if method!
+
+		Slot 12 at bix 0x9f4
+  		Name    = j2  NameBix = 0x7eac
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 50 ONLY if method!
+
+		Slot 13 at bix 0x9f6
+  		Name    = f1  NameBix = 0x7d3b
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 58 ONLY if method!
+
+		Slot 14 at bix 0x9f8
+  		Name    = f2  NameBix = 0x7d3c
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 5c ONLY if method!
+
+		Slot 15 at bix 0x9fa
+  		Name    = d1  NameBix = 0x7c7d
+  		fpBix   = 38f  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+		Slot 16 at bix 0x9fc
+  		Name    = d2  NameBix = 0x7c7e
+  		fpBix   = 38f  rtFlags = 0
+  		codeBix = 68 ONLY if method!
+
+		Slot 17 at bix 0x9fe
+  		Name    = bufA  NameBix = 0x7bca
+  		fpBix   = 5b6  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+		Slot 18 at bix 0xa00
+  		Name    = bufB  NameBix = 0x7bcc
+  		fpBix   = 5b6  rtFlags = 0
+  		codeBix = 78 ONLY if method!
+
+		Slot 19 at bix 0xa02
+  		Name    = str  NameBix = 0x81ea
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 80 ONLY if method!
+
+		Slot 20 at bix 0xa04
+  		Name    = incI1  NameBix = 0x7e46
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 21 at bix 0xa06
+  		Name    = setZ1  NameBix = 0x8185
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 22 at bix 0xa08
+  		Name    = addI1  NameBix = 0x7b41
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 23 at bix 0xa0a
+  		Name    = addJ1  NameBix = 0x7b43
+  		fpBix   = 38b  rtFlags = 9
+  		codeBix = 11 ONLY if method!
+
+		Slot 24 at bix 0xa0c
+  		Name    = addF1  NameBix = 0x7b3f
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = 12 ONLY if method!
+
+		Slot 25 at bix 0xa0e
+  		Name    = addD1  NameBix = 0x7b3d
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = 13 ONLY if method!
+
+		Slot 26 at bix 0xa10
+  		Name    = actionBuf  NameBix = 0x7b33
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 14 ONLY if method!
+
+		Slot 27 at bix 0xa12
+  		Name    = actionStr  NameBix = 0x7b36
+  		fpBix   = 5b6  rtFlags = 5
+  		codeBix = 15 ONLY if method!
+
+	Type 24 at bix 0x5d8
+  	Name    = SubTestComp  NameBix = 0x7a67
+  	kitBix  = 304
+  	baseBix = 5c7
+  	initBix = 601a
+  	Size    = 160  # slots = 33
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x972
+  		Name    = az  NameBix = 0x7b86
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x974
+  		Name    = ai  NameBix = 0x7b55
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x9e2
+  		Name    = z1  NameBix = 0x8563
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x9e4
+  		Name    = z2  NameBix = 0x8564
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 5 at bix 0x9e6
+  		Name    = b1  NameBix = 0x7b88
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 2e ONLY if method!
+
+		Slot 6 at bix 0x9e8
+  		Name    = b2  NameBix = 0x7b89
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2f ONLY if method!
+
+		Slot 7 at bix 0x9ea
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 3a ONLY if method!
+
+		Slot 8 at bix 0x9ec
+  		Name    = s2  NameBix = 0x8104
+  		fpBix   = 387  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 9 at bix 0x9ee
+  		Name    = i1  NameBix = 0x7e20
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 10 at bix 0x9f0
+  		Name    = i2  NameBix = 0x7e21
+  		fpBix   = 389  rtFlags = 8
+  		codeBix = 44 ONLY if method!
+
+		Slot 11 at bix 0x9f2
+  		Name    = j1  NameBix = 0x7eab
+  		fpBix   = 38b  rtFlags = 10
+  		codeBix = 48 ONLY if method!
+
+		Slot 12 at bix 0x9f4
+  		Name    = j2  NameBix = 0x7eac
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 50 ONLY if method!
+
+		Slot 13 at bix 0x9f6
+  		Name    = f1  NameBix = 0x7d3b
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 58 ONLY if method!
+
+		Slot 14 at bix 0x9f8
+  		Name    = f2  NameBix = 0x7d3c
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 5c ONLY if method!
+
+		Slot 15 at bix 0x9fa
+  		Name    = d1  NameBix = 0x7c7d
+  		fpBix   = 38f  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+		Slot 16 at bix 0x9fc
+  		Name    = d2  NameBix = 0x7c7e
+  		fpBix   = 38f  rtFlags = 0
+  		codeBix = 68 ONLY if method!
+
+		Slot 17 at bix 0x9fe
+  		Name    = bufA  NameBix = 0x7bca
+  		fpBix   = 5b6  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+		Slot 18 at bix 0xa00
+  		Name    = bufB  NameBix = 0x7bcc
+  		fpBix   = 5b6  rtFlags = 0
+  		codeBix = 78 ONLY if method!
+
+		Slot 19 at bix 0xa02
+  		Name    = str  NameBix = 0x81ea
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 80 ONLY if method!
+
+		Slot 20 at bix 0xa04
+  		Name    = incI1  NameBix = 0x7e46
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 21 at bix 0xa06
+  		Name    = setZ1  NameBix = 0x8185
+  		fpBix   = 383  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 22 at bix 0xa08
+  		Name    = addI1  NameBix = 0x7b41
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 23 at bix 0xa0a
+  		Name    = addJ1  NameBix = 0x7b43
+  		fpBix   = 38b  rtFlags = 9
+  		codeBix = 11 ONLY if method!
+
+		Slot 24 at bix 0xa0c
+  		Name    = addF1  NameBix = 0x7b3f
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = 12 ONLY if method!
+
+		Slot 25 at bix 0xa0e
+  		Name    = addD1  NameBix = 0x7b3d
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = 13 ONLY if method!
+
+		Slot 26 at bix 0xa10
+  		Name    = actionBuf  NameBix = 0x7b33
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = 14 ONLY if method!
+
+		Slot 27 at bix 0xa12
+  		Name    = actionStr  NameBix = 0x7b36
+  		fpBix   = 5b6  rtFlags = 5
+  		codeBix = 15 ONLY if method!
+
+		Slot 28 at bix 0xa14
+  		Name    = sb  NameBix = 0x811e
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 8c ONLY if method!
+
+		Slot 29 at bix 0xa16
+  		Name    = si  NameBix = 0x818f
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 90 ONLY if method!
+
+		Slot 30 at bix 0xa18
+  		Name    = sf  NameBix = 0x8189
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 94 ONLY if method!
+
+		Slot 31 at bix 0xa1a
+  		Name    = sd  NameBix = 0x8135
+  		fpBix   = 38f  rtFlags = 2
+  		codeBix = 98 ONLY if method!
+
+		Slot 32 at bix 0xa1c
+  		Name    = addSI  NameBix = 0x7b51
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 1a ONLY if method!
+
+	Type 25 at bix 0x5ec
+  	Name    = TestService  NameBix = 0x7a8f
+  	kitBix  = 304
+  	baseBix = 3ab
+  	initBix = 61bd
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+Kit 1 at bix 0x314
+  Name    = basicSchedule-7fdca638  ver 1.2.29
+  NameBix = 0x7bb7, verBix = 0x7655
+  # types = 3
+
+	Type 0 at bix 0x395
+  	Name    = DailySchedule  NameBix = 0x7860
+  	kitBix  = 314
+  	baseBix = 391
+  	initBix = c45
+  	Size    = 48  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x66e
+  		Name    = start1  NameBix = 0x81ca
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x670
+  		Name    = dur1  NameBix = 0x7ce5
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 26 ONLY if method!
+
+		Slot 3 at bix 0x672
+  		Name    = start2  NameBix = 0x81cc
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0x674
+  		Name    = dur2  NameBix = 0x7ce7
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 2a ONLY if method!
+
+	Type 1 at bix 0x39b
+  	Name    = DailyScheduleBool  NameBix = 0x7864
+  	kitBix  = 314
+  	baseBix = 395
+  	initBix = c58
+  	Size    = 52  # slots = 9
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x66e
+  		Name    = start1  NameBix = 0x81ca
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x670
+  		Name    = dur1  NameBix = 0x7ce5
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 26 ONLY if method!
+
+		Slot 3 at bix 0x672
+  		Name    = start2  NameBix = 0x81cc
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0x674
+  		Name    = dur2  NameBix = 0x7ce7
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 2a ONLY if method!
+
+		Slot 5 at bix 0x676
+  		Name    = val1  NameBix = 0x83d4
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 6 at bix 0x678
+  		Name    = val2  NameBix = 0x83d6
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 31 ONLY if method!
+
+		Slot 7 at bix 0x67a
+  		Name    = defVal  NameBix = 0x7c9a
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 32 ONLY if method!
+
+		Slot 8 at bix 0x67c
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 33 ONLY if method!
+
+	Type 2 at bix 0x3a3
+  	Name    = DailyScheduleFloat  NameBix = 0x786f
+  	kitBix  = 314
+  	baseBix = 395
+  	initBix = ee1
+  	Size    = 64  # slots = 9
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x66e
+  		Name    = start1  NameBix = 0x81ca
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x670
+  		Name    = dur1  NameBix = 0x7ce5
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 26 ONLY if method!
+
+		Slot 3 at bix 0x672
+  		Name    = start2  NameBix = 0x81cc
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0x674
+  		Name    = dur2  NameBix = 0x7ce7
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 2a ONLY if method!
+
+		Slot 5 at bix 0x67e
+  		Name    = val1  NameBix = 0x83d4
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 6 at bix 0x680
+  		Name    = val2  NameBix = 0x83d6
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 7 at bix 0x682
+  		Name    = defVal  NameBix = 0x7c9a
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 8 at bix 0x684
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+Kit 2 at bix 0x319
+  Name    = datetime-3a280dce  ver 1.2.29
+  NameBix = 0x7c83, verBix = 0x7655
+  # types = 1
+
+	Type 0 at bix 0x3af
+  	Name    = DateTimeService  NameBix = 0x787f
+  	kitBix  = 319
+  	baseBix = 3ab
+  	initBix = 12ed
+  	Size    = 128  # slots = 14
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x686
+  		Name    = nanos  NameBix = 0x7f85
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 2 at bix 0x688
+  		Name    = hour  NameBix = 0x7e09
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x68a
+  		Name    = minute  NameBix = 0x7f6c
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 4 at bix 0x68c
+  		Name    = second  NameBix = 0x8137
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2a ONLY if method!
+
+		Slot 5 at bix 0x68e
+  		Name    = year  NameBix = 0x8558
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 6 at bix 0x690
+  		Name    = month  NameBix = 0x7f77
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2b ONLY if method!
+
+		Slot 7 at bix 0x692
+  		Name    = day  NameBix = 0x7c90
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 8 at bix 0x694
+  		Name    = dayOfWeek  NameBix = 0x7c91
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 9 at bix 0x696
+  		Name    = utcOffset  NameBix = 0x83d1
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 10 at bix 0x698
+  		Name    = osUtcOffset  NameBix = 0x7fc5
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 2e ONLY if method!
+
+		Slot 11 at bix 0x69a
+  		Name    = tz  NameBix = 0x83a1
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 48 ONLY if method!
+
+		Slot 12 at bix 0x69c
+  		Name    = refresh  NameBix = 0x80c8
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 13 at bix 0x69e
+  		Name    = setSysClock  NameBix = 0x817a
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+Kit 3 at bix 0x31d
+  Name    = datetimeStd-fc5628d7  ver 1.2.29
+  NameBix = 0x7c8d, verBix = 0x7655
+  # types = 1
+
+	Type 0 at bix 0x3b9
+  	Name    = DateTimeServiceStd  NameBix = 0x7883
+  	kitBix  = 31d
+  	baseBix = 3af
+  	initBix = 183a
+  	Size    = 128  # slots = 14
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x686
+  		Name    = nanos  NameBix = 0x7f85
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 2 at bix 0x688
+  		Name    = hour  NameBix = 0x7e09
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x68a
+  		Name    = minute  NameBix = 0x7f6c
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 4 at bix 0x68c
+  		Name    = second  NameBix = 0x8137
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2a ONLY if method!
+
+		Slot 5 at bix 0x68e
+  		Name    = year  NameBix = 0x8558
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 6 at bix 0x690
+  		Name    = month  NameBix = 0x7f77
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2b ONLY if method!
+
+		Slot 7 at bix 0x692
+  		Name    = day  NameBix = 0x7c90
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 8 at bix 0x694
+  		Name    = dayOfWeek  NameBix = 0x7c91
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 9 at bix 0x696
+  		Name    = utcOffset  NameBix = 0x83d1
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 10 at bix 0x698
+  		Name    = osUtcOffset  NameBix = 0x7fc5
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 2e ONLY if method!
+
+		Slot 11 at bix 0x69a
+  		Name    = tz  NameBix = 0x83a1
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 48 ONLY if method!
+
+		Slot 12 at bix 0x69c
+  		Name    = refresh  NameBix = 0x80c8
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 13 at bix 0x69e
+  		Name    = setSysClock  NameBix = 0x817a
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+Kit 4 at bix 0x321
+  Name    = driver-b4cc82ce  ver 1.2.29
+  NameBix = 0x7ce1, verBix = 0x7655
+  # types = 7
+
+	Type 0 at bix 0x3c3
+  	Name    = Point  NameBix = 0x79b5
+  	kitBix  = 321
+  	baseBix = 391
+  	initBix = 186b
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6a0
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6a2
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6a4
+  		Name    = address  NameBix = 0x7b53
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 1 at bix 0x3c8
+  	Name    = AiPoint  NameBix = 0x77d7
+  	kitBix  = 321
+  	baseBix = 3c3
+  	initBix = 1873
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6a0
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6a2
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6a4
+  		Name    = address  NameBix = 0x7b53
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6a6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+	Type 2 at bix 0x3ce
+  	Name    = AoPoint  NameBix = 0x77e5
+  	kitBix  = 321
+  	baseBix = 3c8
+  	initBix = 1892
+  	Size    = 72  # slots = 8
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6a0
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6a2
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6a4
+  		Name    = address  NameBix = 0x7b53
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6a6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x6a8
+  		Name    = inMax  NameBix = 0x7e3d
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 6 at bix 0x6aa
+  		Name    = inMin  NameBix = 0x7e3f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 7 at bix 0x6ac
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+	Type 3 at bix 0x3d5
+  	Name    = Device  NameBix = 0x7896
+  	kitBix  = 321
+  	baseBix = 391
+  	initBix = 1914
+  	Size    = 76  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6ae
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6b0
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6b2
+  		Name    = enable  NameBix = 0x7cfe
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 25 ONLY if method!
+
+	Type 4 at bix 0x3da
+  	Name    = DeviceNetwork  NameBix = 0x7898
+  	kitBix  = 321
+  	baseBix = 3ab
+  	initBix = 193e
+  	Size    = 48  # slots = 2
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6b4
+  		Name    = pingTimeSec  NameBix = 0x8016
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+	Type 5 at bix 0x3de
+  	Name    = DiPoint  NameBix = 0x789c
+  	kitBix  = 321
+  	baseBix = 3c3
+  	initBix = 1944
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6a0
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6a2
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6a4
+  		Name    = address  NameBix = 0x7b53
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6b6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+	Type 6 at bix 0x3e4
+  	Name    = DoPoint  NameBix = 0x78ab
+  	kitBix  = 321
+  	baseBix = 3c3
+  	initBix = 195e
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6a0
+  		Name    = fault  NameBix = 0x7d4e
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6a2
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6a4
+  		Name    = address  NameBix = 0x7b53
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6b8
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+Kit 5 at bix 0x328
+  Name    = func-821b7396  ver 1.2.29
+  NameBix = 0x7db3, verBix = 0x7655
+  # types = 12
+
+	Type 0 at bix 0x3ea
+  	Name    = Cmpr  NameBix = 0x782c
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1975
+  	Size    = 48  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6ba
+  		Name    = xgy  NameBix = 0x8547
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6bc
+  		Name    = xey  NameBix = 0x8546
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x6be
+  		Name    = xly  NameBix = 0x8548
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x6c0
+  		Name    = x  NameBix = 0x853a
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 5 at bix 0x6c2
+  		Name    = y  NameBix = 0x854d
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 1 at bix 0x3f0
+  	Name    = Count  NameBix = 0x7847
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 19f7
+  	Size    = 52  # slots = 8
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6c4
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 2 at bix 0x6c6
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0x6c8
+  		Name    = preset  NameBix = 0x803b
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x6ca
+  		Name    = dir  NameBix = 0x7cb0
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 25 ONLY if method!
+
+		Slot 5 at bix 0x6cc
+  		Name    = enable  NameBix = 0x7cfe
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 6 at bix 0x6ce
+  		Name    = r  NameBix = 0x8091
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 7 at bix 0x6d0
+  		Name    = reset  NameBix = 0x80de
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+	Type 2 at bix 0x3f7
+  	Name    = Freq  NameBix = 0x7909
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1a84
+  	Size    = 56  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6d2
+  		Name    = pps  NameBix = 0x8033
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x6d4
+  		Name    = ppm  NameBix = 0x8032
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x6d6
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 3 at bix 0x3fc
+  	Name    = Hysteresis  NameBix = 0x7928
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1b27
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6d8
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x6da
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0x6dc
+  		Name    = risingEdge  NameBix = 0x80f7
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6de
+  		Name    = fallingEdge  NameBix = 0x7d49
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+	Type 4 at bix 0x402
+  	Name    = IRamp  NameBix = 0x792c
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1b4e
+  	Size    = 72  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6e0
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x6e2
+  		Name    = min  NameBix = 0x7f61
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x6e4
+  		Name    = max  NameBix = 0x7f4c
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x6e6
+  		Name    = delta  NameBix = 0x7ca4
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 5 at bix 0x6e8
+  		Name    = secs  NameBix = 0x8139
+  		fpBix   = 38b  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+	Type 5 at bix 0x408
+  	Name    = LP  NameBix = 0x7945
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1bf0
+  	Size    = 128  # slots = 14
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x6ea
+  		Name    = enable  NameBix = 0x7cfe
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x6ec
+  		Name    = sp  NameBix = 0x81c2
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x6ee
+  		Name    = cv  NameBix = 0x7c74
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x6f0
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x6f2
+  		Name    = kp  NameBix = 0x7ed6
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 6 at bix 0x6f4
+  		Name    = ki  NameBix = 0x7ec8
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 7 at bix 0x6f6
+  		Name    = kd  NameBix = 0x7ec4
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 8 at bix 0x6f8
+  		Name    = max  NameBix = 0x7f4c
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 9 at bix 0x6fa
+  		Name    = min  NameBix = 0x7f61
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 44 ONLY if method!
+
+		Slot 10 at bix 0x6fc
+  		Name    = bias  NameBix = 0x7bc1
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 48 ONLY if method!
+
+		Slot 11 at bix 0x6fe
+  		Name    = maxDelta  NameBix = 0x7f4d
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 4c ONLY if method!
+
+		Slot 12 at bix 0x700
+  		Name    = direct  NameBix = 0x7cb1
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 25 ONLY if method!
+
+		Slot 13 at bix 0x702
+  		Name    = exTime  NameBix = 0x7d25
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 50 ONLY if method!
+
+	Type 6 at bix 0x412
+  	Name    = Limiter  NameBix = 0x7951
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1c73
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x704
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x706
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x708
+  		Name    = lowLmt  NameBix = 0x7f25
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x70a
+  		Name    = highLmt  NameBix = 0x7e02
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+	Type 7 at bix 0x418
+  	Name    = Linearize  NameBix = 0x7956
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1d4e
+  	Size    = 128  # slots = 23
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x70c
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x70e
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x710
+  		Name    = x0  NameBix = 0x853b
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x712
+  		Name    = y0  NameBix = 0x854e
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x714
+  		Name    = x1  NameBix = 0x853c
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 6 at bix 0x716
+  		Name    = y1  NameBix = 0x854f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 7 at bix 0x718
+  		Name    = x2  NameBix = 0x853d
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 8 at bix 0x71a
+  		Name    = y2  NameBix = 0x8550
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 9 at bix 0x71c
+  		Name    = x3  NameBix = 0x853e
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 44 ONLY if method!
+
+		Slot 10 at bix 0x71e
+  		Name    = y3  NameBix = 0x8551
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 48 ONLY if method!
+
+		Slot 11 at bix 0x720
+  		Name    = x4  NameBix = 0x853f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 4c ONLY if method!
+
+		Slot 12 at bix 0x722
+  		Name    = y4  NameBix = 0x8552
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 50 ONLY if method!
+
+		Slot 13 at bix 0x724
+  		Name    = x5  NameBix = 0x8540
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 54 ONLY if method!
+
+		Slot 14 at bix 0x726
+  		Name    = y5  NameBix = 0x8553
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 58 ONLY if method!
+
+		Slot 15 at bix 0x728
+  		Name    = x6  NameBix = 0x8541
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 5c ONLY if method!
+
+		Slot 16 at bix 0x72a
+  		Name    = y6  NameBix = 0x8554
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 60 ONLY if method!
+
+		Slot 17 at bix 0x72c
+  		Name    = x7  NameBix = 0x8542
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 64 ONLY if method!
+
+		Slot 18 at bix 0x72e
+  		Name    = y7  NameBix = 0x8555
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 68 ONLY if method!
+
+		Slot 19 at bix 0x730
+  		Name    = x8  NameBix = 0x8543
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 6c ONLY if method!
+
+		Slot 20 at bix 0x732
+  		Name    = y8  NameBix = 0x8556
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+		Slot 21 at bix 0x734
+  		Name    = x9  NameBix = 0x8544
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 74 ONLY if method!
+
+		Slot 22 at bix 0x736
+  		Name    = y9  NameBix = 0x8557
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 78 ONLY if method!
+
+	Type 8 at bix 0x427
+  	Name    = Ramp  NameBix = 0x79db
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1e3f
+  	Size    = 68  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x738
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x73a
+  		Name    = min  NameBix = 0x7f61
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x73c
+  		Name    = max  NameBix = 0x7f4c
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x73e
+  		Name    = period  NameBix = 0x8010
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 5 at bix 0x740
+  		Name    = rampType  NameBix = 0x8094
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+	Type 9 at bix 0x42d
+  	Name    = SRLatch  NameBix = 0x79fb
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1f38
+  	Size    = 44  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x742
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x744
+  		Name    = s  NameBix = 0x8102
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x746
+  		Name    = r  NameBix = 0x8091
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+	Type 10 at bix 0x432
+  	Name    = TickTock  NameBix = 0x7a95
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 1fb3
+  	Size    = 52  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x748
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x74a
+  		Name    = ticksPerSec  NameBix = 0x836d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+	Type 11 at bix 0x437
+  	Name    = UpDn  NameBix = 0x7ace
+  	kitBix  = 328
+  	baseBix = 391
+  	initBix = 204e
+  	Size    = 52  # slots = 8
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x74c
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 2 at bix 0x74e
+  		Name    = ovr  NameBix = 0x7ff9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0x750
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 4 at bix 0x752
+  		Name    = rst  NameBix = 0x80fc
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 5 at bix 0x754
+  		Name    = cDwn  NameBix = 0x7bd5
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 27 ONLY if method!
+
+		Slot 6 at bix 0x756
+  		Name    = limit  NameBix = 0x7ee1
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 7 at bix 0x758
+  		Name    = holdAtLimit  NameBix = 0x7e06
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+Kit 6 at bix 0x331
+  Name    = hvac-7264c67c  ver 1.2.29
+  NameBix = 0x7e17, verBix = 0x7655
+  # types = 4
+
+	Type 0 at bix 0x43e
+  	Name    = LSeq  NameBix = 0x7948
+  	kitBix  = 331
+  	baseBix = 391
+  	initBix = 20fa
+  	Size    = 84  # slots = 24
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x75a
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 2 at bix 0x75c
+  		Name    = inMin  NameBix = 0x7e3f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 3 at bix 0x75e
+  		Name    = inMax  NameBix = 0x7e3d
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 4 at bix 0x760
+  		Name    = numOuts  NameBix = 0x7fa4
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 44 ONLY if method!
+
+		Slot 5 at bix 0x762
+  		Name    = delta  NameBix = 0x7ca4
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 48 ONLY if method!
+
+		Slot 6 at bix 0x764
+  		Name    = dOn  NameBix = 0x7c7f
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 7 at bix 0x766
+  		Name    = out1  NameBix = 0x7fc9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 8 at bix 0x768
+  		Name    = out2  NameBix = 0x7fd9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 9 at bix 0x76a
+  		Name    = out3  NameBix = 0x7fdb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 10 at bix 0x76c
+  		Name    = out4  NameBix = 0x7fdd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 11 at bix 0x76e
+  		Name    = out5  NameBix = 0x7fdf
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 12 at bix 0x770
+  		Name    = out6  NameBix = 0x7fe1
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2a ONLY if method!
+
+		Slot 13 at bix 0x772
+  		Name    = out7  NameBix = 0x7fe3
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2b ONLY if method!
+
+		Slot 14 at bix 0x774
+  		Name    = out8  NameBix = 0x7fe5
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 15 at bix 0x776
+  		Name    = out9  NameBix = 0x7fe7
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 16 at bix 0x778
+  		Name    = out10  NameBix = 0x7fcb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2e ONLY if method!
+
+		Slot 17 at bix 0x77a
+  		Name    = out11  NameBix = 0x7fcd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2f ONLY if method!
+
+		Slot 18 at bix 0x77c
+  		Name    = out12  NameBix = 0x7fcf
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 19 at bix 0x77e
+  		Name    = out13  NameBix = 0x7fd1
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 31 ONLY if method!
+
+		Slot 20 at bix 0x780
+  		Name    = out14  NameBix = 0x7fd3
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 32 ONLY if method!
+
+		Slot 21 at bix 0x782
+  		Name    = out15  NameBix = 0x7fd5
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 33 ONLY if method!
+
+		Slot 22 at bix 0x784
+  		Name    = out16  NameBix = 0x7fd7
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 23 at bix 0x786
+  		Name    = ovfl  NameBix = 0x7ff7
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 35 ONLY if method!
+
+	Type 1 at bix 0x44d
+  	Name    = ReheatSeq  NameBix = 0x79ea
+  	kitBix  = 331
+  	baseBix = 391
+  	initBix = 21f8
+  	Size    = 68  # slots = 13
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x788
+  		Name    = out1  NameBix = 0x7fc9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x78a
+  		Name    = out2  NameBix = 0x7fd9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x78c
+  		Name    = out3  NameBix = 0x7fdb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x78e
+  		Name    = out4  NameBix = 0x7fdd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 5 at bix 0x790
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 6 at bix 0x792
+  		Name    = enable  NameBix = 0x7cfe
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 7 at bix 0x794
+  		Name    = dOn  NameBix = 0x7c7f
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 8 at bix 0x796
+  		Name    = hysteresis  NameBix = 0x7e1c
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 9 at bix 0x798
+  		Name    = threshold1  NameBix = 0x8361
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 10 at bix 0x79a
+  		Name    = threshold2  NameBix = 0x8364
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 11 at bix 0x79c
+  		Name    = threshold3  NameBix = 0x8367
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 3c ONLY if method!
+
+		Slot 12 at bix 0x79e
+  		Name    = threshold4  NameBix = 0x836a
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+	Type 2 at bix 0x457
+  	Name    = Reset  NameBix = 0x79f1
+  	kitBix  = 331
+  	baseBix = 391
+  	initBix = 2274
+  	Size    = 64  # slots = 7
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7a0
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7a2
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x7a4
+  		Name    = inMin  NameBix = 0x7e3f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x7a6
+  		Name    = inMax  NameBix = 0x7e3d
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x7a8
+  		Name    = outMin  NameBix = 0x7feb
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 34 ONLY if method!
+
+		Slot 6 at bix 0x7aa
+  		Name    = outMax  NameBix = 0x7fe9
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+	Type 3 at bix 0x45e
+  	Name    = Tstat  NameBix = 0x7ab0
+  	kitBix  = 331
+  	baseBix = 391
+  	initBix = 22df
+  	Size    = 52  # slots = 8
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7ac
+  		Name    = diff  NameBix = 0x7cae
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x7ae
+  		Name    = isHeating  NameBix = 0x7e8a
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0x7b0
+  		Name    = sp  NameBix = 0x81c2
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x7b2
+  		Name    = cv  NameBix = 0x7c74
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x7b4
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 6 at bix 0x7b6
+  		Name    = raise  NameBix = 0x8092
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 7 at bix 0x7b8
+  		Name    = lower  NameBix = 0x7f27
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+Kit 7 at bix 0x336
+  Name    = inet-25648ba7  ver 1.2.29
+  NameBix = 0x7e50, verBix = 0x7655
+  # types = 0
+
+Kit 8 at bix 0x339
+  Name    = logManager-da7714f6  ver 1.2.29
+  NameBix = 0x7f08, verBix = 0x7655
+  # types = 2
+
+	Type 0 at bix 0x465
+  	Name    = LogCfg  NameBix = 0x7962
+  	kitBix  = 339
+  	baseBix = 391
+  	initBix = 2759
+  	Size    = 108  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7ba
+  		Name    = logName  NameBix = 0x7f10
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x7bc
+  		Name    = logLevel  NameBix = 0x7f05
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+	Type 1 at bix 0x46a
+  	Name    = LogMgr  NameBix = 0x7964
+  	kitBix  = 339
+  	baseBix = 391
+  	initBix = 27b5
+  	Size    = 48  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+Kit 9 at bix 0x33d
+  Name    = logic-9fe95ce1  ver 1.2.29
+  NameBix = 0x7f12, verBix = 0x7655
+  # types = 13
+
+	Type 0 at bix 0x46e
+  	Name    = ADemux2  NameBix = 0x77bd
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 27c6
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7be
+  		Name    = out1  NameBix = 0x7fc9
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x7c0
+  		Name    = out2  NameBix = 0x7fd9
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x7c2
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x7c4
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 1 at bix 0x474
+  	Name    = ASW  NameBix = 0x77c2
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2804
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7c6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x7c8
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x7ca
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x7cc
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 2 at bix 0x47a
+  	Name    = ASW4  NameBix = 0x77c3
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 281e
+  	Size    = 64  # slots = 8
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7ce
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7d0
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x7d2
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x7d4
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x7d6
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 6 at bix 0x7d8
+  		Name    = startsAt  NameBix = 0x81db
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 38 ONLY if method!
+
+		Slot 7 at bix 0x7da
+  		Name    = sel  NameBix = 0x8140
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+	Type 3 at bix 0x481
+  	Name    = And2  NameBix = 0x77db
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2832
+  	Size    = 40  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7dc
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7de
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x7e0
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+	Type 4 at bix 0x486
+  	Name    = And4  NameBix = 0x77e0
+  	kitBix  = 33d
+  	baseBix = 481
+  	initBix = 2878
+  	Size    = 44  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7dc
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7de
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x7e0
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x7e2
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 5 at bix 0x7e4
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+	Type 5 at bix 0x48c
+  	Name    = B2P  NameBix = 0x77ff
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 28e6
+  	Size    = 40  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7e6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7e8
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+	Type 6 at bix 0x491
+  	Name    = BSW  NameBix = 0x7802
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2928
+  	Size    = 40  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7ea
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x7ec
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x7ee
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x7f0
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+	Type 7 at bix 0x497
+  	Name    = DemuxI2B4  NameBix = 0x788f
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 299e
+  	Size    = 48  # slots = 7
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7f2
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x7f4
+  		Name    = out1  NameBix = 0x7fc9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0x7f6
+  		Name    = out2  NameBix = 0x7fd9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 4 at bix 0x7f8
+  		Name    = out3  NameBix = 0x7fdb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 5 at bix 0x7fa
+  		Name    = out4  NameBix = 0x7fdd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 6 at bix 0x7fc
+  		Name    = startsAt  NameBix = 0x81db
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 8 at bix 0x49e
+  	Name    = ISW  NameBix = 0x792e
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 29f1
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x7fe
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x800
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x802
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x804
+  		Name    = s1  NameBix = 0x8103
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 9 at bix 0x4a4
+  	Name    = Not  NameBix = 0x798e
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2b7c
+  	Size    = 40  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x806
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x808
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+	Type 10 at bix 0x4a9
+  	Name    = Or2  NameBix = 0x79a3
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2bb1
+  	Size    = 40  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x80a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x80c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x80e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+	Type 11 at bix 0x4ae
+  	Name    = Or4  NameBix = 0x79a6
+  	kitBix  = 33d
+  	baseBix = 4a9
+  	initBix = 2bf7
+  	Size    = 44  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x80a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x80c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x80e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x810
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 5 at bix 0x812
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+	Type 12 at bix 0x4b4
+  	Name    = Xor  NameBix = 0x7b03
+  	kitBix  = 33d
+  	baseBix = 391
+  	initBix = 2d38
+  	Size    = 40  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x814
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x816
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x818
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+Kit 10 at bix 0x347
+  Name    = math-c22b255c  ver 1.2.29
+  NameBix = 0x7f4a, verBix = 0x7655
+  # types = 16
+
+	Type 0 at bix 0x4b9
+  	Name    = Add2  NameBix = 0x77d1
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 2d43
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x81a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x81c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x81e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 1 at bix 0x4be
+  	Name    = Add4  NameBix = 0x77d3
+  	kitBix  = 347
+  	baseBix = 4b9
+  	initBix = 2d50
+  	Size    = 56  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x81a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x81c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x81e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x820
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x822
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+	Type 2 at bix 0x4c4
+  	Name    = Avg10  NameBix = 0x77f7
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 2d8e
+  	Size    = 120  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x824
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x826
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x828
+  		Name    = maxTime  NameBix = 0x7f54
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+	Type 3 at bix 0x4c9
+  	Name    = AvgN  NameBix = 0x77f9
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 2dba
+  	Size    = 60  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x82a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x82c
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x82e
+  		Name    = numSamplesToAvg  NameBix = 0x7fa6
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x830
+  		Name    = reset  NameBix = 0x80de
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 4 at bix 0x4cf
+  	Name    = Div2  NameBix = 0x78a1
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 2e37
+  	Size    = 52  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x832
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x834
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x836
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x838
+  		Name    = div0  NameBix = 0x7cbb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+	Type 5 at bix 0x4d5
+  	Name    = FloatOffset  NameBix = 0x78fe
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 2e42
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x83a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x83c
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x83e
+  		Name    = offset  NameBix = 0x7fab
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 6 at bix 0x4da
+  	Name    = Max  NameBix = 0x7971
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 300f
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x840
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x842
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x844
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 7 at bix 0x4df
+  	Name    = Min  NameBix = 0x797b
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 301e
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x846
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x848
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x84a
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 8 at bix 0x4e4
+  	Name    = MinMax  NameBix = 0x797c
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 3044
+  	Size    = 52  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x84c
+  		Name    = minOut  NameBix = 0x7f6a
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x84e
+  		Name    = maxOut  NameBix = 0x7f52
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x850
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x852
+  		Name    = r  NameBix = 0x8091
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 5 at bix 0x854
+  		Name    = reset  NameBix = 0x80de
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+	Type 9 at bix 0x4ea
+  	Name    = Mul2  NameBix = 0x7985
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 304f
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x856
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x858
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x85a
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 10 at bix 0x4ef
+  	Name    = Mul4  NameBix = 0x7987
+  	kitBix  = 347
+  	baseBix = 4ea
+  	initBix = 305c
+  	Size    = 56  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x856
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x858
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x85a
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x85c
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x85e
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+	Type 11 at bix 0x4f5
+  	Name    = Neg  NameBix = 0x798b
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 3066
+  	Size    = 44  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x860
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x862
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 12 at bix 0x4fa
+  	Name    = Round  NameBix = 0x79f6
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 3093
+  	Size    = 56  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x864
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x866
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x868
+  		Name    = decimalPlaces  NameBix = 0x7c95
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 13 at bix 0x4ff
+  	Name    = Sub2  NameBix = 0x7a63
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 309f
+  	Size    = 48  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x86a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x86c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x86e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 14 at bix 0x504
+  	Name    = Sub4  NameBix = 0x7a65
+  	kitBix  = 347
+  	baseBix = 4ff
+  	initBix = 30ac
+  	Size    = 56  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x86a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x86c
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x86e
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x870
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 5 at bix 0x872
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+	Type 15 at bix 0x50a
+  	Name    = TimeAvg  NameBix = 0x7a9c
+  	kitBix  = 347
+  	baseBix = 391
+  	initBix = 30d8
+  	Size    = 68  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x874
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 2 at bix 0x876
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 3 at bix 0x878
+  		Name    = time  NameBix = 0x8370
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x87a
+  		Name    = reset  NameBix = 0x80de
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+Kit 11 at bix 0x352
+  Name    = pricomp-b5cd6698  ver 1.2.29
+  NameBix = 0x803d, verBix = 0x7655
+  # types = 4
+
+	Type 0 at bix 0x510
+  	Name    = Prioritized  NameBix = 0x79c4
+  	kitBix  = 352
+  	baseBix = 391
+  	initBix = 332d
+  	Size    = 48  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x87c
+  		Name    = sourceLevel  NameBix = 0x81ae
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x87e
+  		Name    = overrideExpTime  NameBix = 0x7ff0
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 1 at bix 0x515
+  	Name    = PrioritizedBool  NameBix = 0x79c7
+  	kitBix  = 352
+  	baseBix = 510
+  	initBix = 33ce
+  	Size    = 92  # slots = 29
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x87c
+  		Name    = sourceLevel  NameBix = 0x81ae
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x87e
+  		Name    = overrideExpTime  NameBix = 0x7ff0
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x880
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x882
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 31 ONLY if method!
+
+		Slot 5 at bix 0x884
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 32 ONLY if method!
+
+		Slot 6 at bix 0x886
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 33 ONLY if method!
+
+		Slot 7 at bix 0x888
+  		Name    = in5  NameBix = 0x7e36
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 8 at bix 0x88a
+  		Name    = in6  NameBix = 0x7e37
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 35 ONLY if method!
+
+		Slot 9 at bix 0x88c
+  		Name    = in7  NameBix = 0x7e38
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 36 ONLY if method!
+
+		Slot 10 at bix 0x88e
+  		Name    = in8  NameBix = 0x7e39
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 37 ONLY if method!
+
+		Slot 11 at bix 0x890
+  		Name    = in9  NameBix = 0x7e3a
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 12 at bix 0x892
+  		Name    = in10  NameBix = 0x7e25
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 39 ONLY if method!
+
+		Slot 13 at bix 0x894
+  		Name    = in11  NameBix = 0x7e27
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3a ONLY if method!
+
+		Slot 14 at bix 0x896
+  		Name    = in12  NameBix = 0x7e29
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3b ONLY if method!
+
+		Slot 15 at bix 0x898
+  		Name    = in13  NameBix = 0x7e2b
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 16 at bix 0x89a
+  		Name    = in14  NameBix = 0x7e2d
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3d ONLY if method!
+
+		Slot 17 at bix 0x89c
+  		Name    = in15  NameBix = 0x7e2f
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3e ONLY if method!
+
+		Slot 18 at bix 0x89e
+  		Name    = in16  NameBix = 0x7e31
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 3f ONLY if method!
+
+		Slot 19 at bix 0x8a0
+  		Name    = fallback  NameBix = 0x7d46
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 40 ONLY if method!
+
+		Slot 20 at bix 0x8a2
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 41 ONLY if method!
+
+		Slot 21 at bix 0x8a4
+  		Name    = minActiveTime  NameBix = 0x7f62
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 44 ONLY if method!
+
+		Slot 22 at bix 0x8a6
+  		Name    = minInactiveTime  NameBix = 0x7f66
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 48 ONLY if method!
+
+		Slot 23 at bix 0x8a8
+  		Name    = emergencySetActive  NameBix = 0x7cf3
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 24 at bix 0x8aa
+  		Name    = emergencySetInactive  NameBix = 0x7cf8
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 25 at bix 0x8ac
+  		Name    = emergencyAuto  NameBix = 0x7ceb
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 26 at bix 0x8ae
+  		Name    = manualSetActive  NameBix = 0x7f3e
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 27 at bix 0x8b0
+  		Name    = manualSetInactive  NameBix = 0x7f42
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 28 at bix 0x8b2
+  		Name    = manualAuto  NameBix = 0x7f38
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+	Type 2 at bix 0x527
+  	Name    = PrioritizedFloat  NameBix = 0x79cb
+  	kitBix  = 352
+  	baseBix = 510
+  	initBix = 3455
+  	Size    = 120  # slots = 25
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x87c
+  		Name    = sourceLevel  NameBix = 0x81ae
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x87e
+  		Name    = overrideExpTime  NameBix = 0x7ff0
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x8b4
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x8b6
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 5 at bix 0x8b8
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 6 at bix 0x8ba
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 7 at bix 0x8bc
+  		Name    = in5  NameBix = 0x7e36
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 40 ONLY if method!
+
+		Slot 8 at bix 0x8be
+  		Name    = in6  NameBix = 0x7e37
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 44 ONLY if method!
+
+		Slot 9 at bix 0x8c0
+  		Name    = in7  NameBix = 0x7e38
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 48 ONLY if method!
+
+		Slot 10 at bix 0x8c2
+  		Name    = in8  NameBix = 0x7e39
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 4c ONLY if method!
+
+		Slot 11 at bix 0x8c4
+  		Name    = in9  NameBix = 0x7e3a
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 50 ONLY if method!
+
+		Slot 12 at bix 0x8c6
+  		Name    = in10  NameBix = 0x7e25
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 54 ONLY if method!
+
+		Slot 13 at bix 0x8c8
+  		Name    = in11  NameBix = 0x7e27
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 58 ONLY if method!
+
+		Slot 14 at bix 0x8ca
+  		Name    = in12  NameBix = 0x7e29
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 5c ONLY if method!
+
+		Slot 15 at bix 0x8cc
+  		Name    = in13  NameBix = 0x7e2b
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 60 ONLY if method!
+
+		Slot 16 at bix 0x8ce
+  		Name    = in14  NameBix = 0x7e2d
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 64 ONLY if method!
+
+		Slot 17 at bix 0x8d0
+  		Name    = in15  NameBix = 0x7e2f
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 68 ONLY if method!
+
+		Slot 18 at bix 0x8d2
+  		Name    = in16  NameBix = 0x7e31
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 6c ONLY if method!
+
+		Slot 19 at bix 0x8d4
+  		Name    = fallback  NameBix = 0x7d46
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+		Slot 20 at bix 0x8d6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 74 ONLY if method!
+
+		Slot 21 at bix 0x8d8
+  		Name    = emergencySet  NameBix = 0x7cef
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 22 at bix 0x8da
+  		Name    = emergencyAuto  NameBix = 0x7ceb
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 23 at bix 0x8dc
+  		Name    = manualSet  NameBix = 0x7f3b
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 24 at bix 0x8de
+  		Name    = manualAuto  NameBix = 0x7f38
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+	Type 3 at bix 0x537
+  	Name    = PrioritizedInt  NameBix = 0x79d0
+  	kitBix  = 352
+  	baseBix = 510
+  	initBix = 34dc
+  	Size    = 120  # slots = 25
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x87c
+  		Name    = sourceLevel  NameBix = 0x81ae
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x87e
+  		Name    = overrideExpTime  NameBix = 0x7ff0
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x8e0
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 4 at bix 0x8e2
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 5 at bix 0x8e4
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 6 at bix 0x8e6
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 3c ONLY if method!
+
+		Slot 7 at bix 0x8e8
+  		Name    = in5  NameBix = 0x7e36
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 40 ONLY if method!
+
+		Slot 8 at bix 0x8ea
+  		Name    = in6  NameBix = 0x7e37
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 44 ONLY if method!
+
+		Slot 9 at bix 0x8ec
+  		Name    = in7  NameBix = 0x7e38
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 48 ONLY if method!
+
+		Slot 10 at bix 0x8ee
+  		Name    = in8  NameBix = 0x7e39
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 4c ONLY if method!
+
+		Slot 11 at bix 0x8f0
+  		Name    = in9  NameBix = 0x7e3a
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 50 ONLY if method!
+
+		Slot 12 at bix 0x8f2
+  		Name    = in10  NameBix = 0x7e25
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 54 ONLY if method!
+
+		Slot 13 at bix 0x8f4
+  		Name    = in11  NameBix = 0x7e27
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 58 ONLY if method!
+
+		Slot 14 at bix 0x8f6
+  		Name    = in12  NameBix = 0x7e29
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 5c ONLY if method!
+
+		Slot 15 at bix 0x8f8
+  		Name    = in13  NameBix = 0x7e2b
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 60 ONLY if method!
+
+		Slot 16 at bix 0x8fa
+  		Name    = in14  NameBix = 0x7e2d
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 64 ONLY if method!
+
+		Slot 17 at bix 0x8fc
+  		Name    = in15  NameBix = 0x7e2f
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 68 ONLY if method!
+
+		Slot 18 at bix 0x8fe
+  		Name    = in16  NameBix = 0x7e31
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 6c ONLY if method!
+
+		Slot 19 at bix 0x900
+  		Name    = fallback  NameBix = 0x7d46
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 70 ONLY if method!
+
+		Slot 20 at bix 0x902
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 74 ONLY if method!
+
+		Slot 21 at bix 0x904
+  		Name    = emergencySet  NameBix = 0x7cef
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 22 at bix 0x906
+  		Name    = emergencyAuto  NameBix = 0x7ceb
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 23 at bix 0x908
+  		Name    = manualSet  NameBix = 0x7f3b
+  		fpBix   = 38b  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 24 at bix 0x90a
+  		Name    = manualAuto  NameBix = 0x7f38
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+Kit 12 at bix 0x357
+  Name    = pstore-7ea2cb06  ver 1.2.29
+  NameBix = 0x8079, verBix = 0x7655
+  # types = 3
+
+	Type 0 at bix 0x547
+  	Name    = PstoreFile  NameBix = 0x79d4
+  	kitBix  = 357
+  	baseBix = 391
+  	initBix = 3580
+  	Size    = 56  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x90c
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x90e
+  		Name    = resvOffset  NameBix = 0x80ef
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x910
+  		Name    = resvSize  NameBix = 0x80f2
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 1 at bix 0x54c
+  	Name    = PstoreService  NameBix = 0x79d7
+  	kitBix  = 357
+  	baseBix = 3ab
+  	initBix = 35ad
+  	Size    = 152  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x912
+  		Name    = filename  NameBix = 0x7d74
+  		fpBix   = 5b6  rtFlags = 6
+  		codeBix = 34 ONLY if method!
+
+		Slot 2 at bix 0x914
+  		Name    = fileSize  NameBix = 0x7d6e
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x916
+  		Name    = size  NameBix = 0x8190
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x918
+  		Name    = validateAll  NameBix = 0x83db
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+	Type 2 at bix 0x552
+  	Name    = TestPstoreFile  NameBix = 0x7a8b
+  	kitBix  = 357
+  	baseBix = 547
+  	initBix = 35eb
+  	Size    = 60  # slots = 13
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x90c
+  		Name    = status  NameBix = 0x81e1
+  		fpBix   = 385  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x90e
+  		Name    = resvOffset  NameBix = 0x80ef
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x910
+  		Name    = resvSize  NameBix = 0x80f2
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+		Slot 4 at bix 0x91a
+  		Name    = result  NameBix = 0x80e8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 5 at bix 0x91c
+  		Name    = verifyOwner  NameBix = 0x8457
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 6 at bix 0x91e
+  		Name    = verifyClaim  NameBix = 0x8411
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 7 at bix 0x920
+  		Name    = verifyTell  NameBix = 0x8492
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 8 at bix 0x922
+  		Name    = verifySeek  NameBix = 0x8481
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 9 at bix 0x924
+  		Name    = verifyRead  NameBix = 0x846a
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 10 at bix 0x926
+  		Name    = verifyWrite  NameBix = 0x84a8
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 11 at bix 0x928
+  		Name    = verifyReadS4  NameBix = 0x846d
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = 11 ONLY if method!
+
+		Slot 12 at bix 0x92a
+  		Name    = verifyWriteI4  NameBix = 0x84ab
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 12 ONLY if method!
+
+Kit 13 at bix 0x35c
+  Name    = sox-397a84dd  ver 1.2.29
+  NameBix = 0x81b1, verBix = 0x7655
+  # types = 3
+
+	Type 0 at bix 0x55c
+  	Name    = SoxCert  NameBix = 0x7a39
+  	kitBix  = 35c
+  	baseBix = 391
+  	initBix = 370c
+  	Size    = 72  # slots = 14
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x92c
+  		Name    = z  NameBix = 0x8562
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x92e
+  		Name    = b  NameBix = 0x7b87
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0x930
+  		Name    = s  NameBix = 0x8102
+  		fpBix   = 387  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 4 at bix 0x932
+  		Name    = i  NameBix = 0x7e1f
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 5 at bix 0x934
+  		Name    = l  NameBix = 0x7ed7
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 6 at bix 0x936
+  		Name    = f  NameBix = 0x7d3a
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 7 at bix 0x938
+  		Name    = d  NameBix = 0x7c7c
+  		fpBix   = 38f  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 8 at bix 0x93a
+  		Name    = buf  NameBix = 0x7bc9
+  		fpBix   = 5b6  rtFlags = 0
+  		codeBix = 40 ONLY if method!
+
+		Slot 9 at bix 0x93c
+  		Name    = av  NameBix = 0x7b82
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 10 at bix 0x93e
+  		Name    = ai  NameBix = 0x7b55
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 11 at bix 0x940
+  		Name    = ad  NameBix = 0x7b3b
+  		fpBix   = 38f  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 12 at bix 0x942
+  		Name    = abuf  NameBix = 0x7b2c
+  		fpBix   = 5b6  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 13 at bix 0x944
+  		Name    = name2buf  NameBix = 0x7f80
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+	Type 1 at bix 0x566
+  	Name    = SoxService  NameBix = 0x7a3e
+  	kitBix  = 35c
+  	baseBix = 3ab
+  	initBix = 3c04
+  	Size    = 3524  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x946
+  		Name    = port  NameBix = 0x802b
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 2a ONLY if method!
+
+		Slot 2 at bix 0x948
+  		Name    = receiveMax  NameBix = 0x80c2
+  		fpBix   = 385  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x94a
+  		Name    = eventsPerSec  NameBix = 0x7d21
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 2c ONLY if method!
+
+	Type 2 at bix 0x56b
+  	Name    = SoxTest  NameBix = 0x7a4e
+  	kitBix  = 35c
+  	baseBix = 391
+  	initBix = 3e12
+  	Size    = 48  # slots = 11
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x94c
+  		Name    = verifies  NameBix = 0x83f2
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0x94e
+  		Name    = failures  NameBix = 0x7d43
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0x950
+  		Name    = verifyTrue  NameBix = 0x8499
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 4 at bix 0x952
+  		Name    = changeProps  NameBix = 0x7bfa
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 5 at bix 0x954
+  		Name    = verifySub  NameBix = 0x8487
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+		Slot 6 at bix 0x956
+  		Name    = verifyAdd  NameBix = 0x83fb
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = d ONLY if method!
+
+		Slot 7 at bix 0x958
+  		Name    = verifyRename  NameBix = 0x8471
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = e ONLY if method!
+
+		Slot 8 at bix 0x95a
+  		Name    = verifyReorderCallback  NameBix = 0x8475
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = f ONLY if method!
+
+		Slot 9 at bix 0x95c
+  		Name    = verifyDelete  NameBix = 0x8417
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 10 ONLY if method!
+
+		Slot 10 at bix 0x95e
+  		Name    = verifyClose  NameBix = 0x8414
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = 11 ONLY if method!
+
+Kit 14 at bix 0x361
+  Name    = soxcert-69ef332c  ver 1.2.29
+  NameBix = 0x81c0, verBix = 0x7655
+  # types = 1
+
+	Type 0 at bix 0x574
+  	Name    = CertComp  NameBix = 0x7821
+  	kitBix  = 361
+  	baseBix = 391
+  	initBix = 3e17
+  	Size    = 40  # slots = 2
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0x960
+  		Name    = certInt  NameBix = 0x7bf3
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+Kit 15 at bix 0x365
+  Name    = timing-aeaac82a  ver 1.2.29
+  NameBix = 0x8377, verBix = 0x7655
+  # types = 4
+
+	Type 0 at bix 0x5f9
+  	Name    = DlyOff  NameBix = 0x78a3
+  	kitBix  = 365
+  	baseBix = 391
+  	initBix = 629c
+  	Size    = 56  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa24
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa26
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0xa28
+  		Name    = delayTime  NameBix = 0x7c9e
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0xa2a
+  		Name    = hold  NameBix = 0x7e04
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 1 at bix 0x5ff
+  	Name    = DlyOn  NameBix = 0x78a5
+  	kitBix  = 365
+  	baseBix = 391
+  	initBix = 62c5
+  	Size    = 56  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa2c
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa2e
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0xa30
+  		Name    = delayTime  NameBix = 0x7c9e
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0xa32
+  		Name    = hold  NameBix = 0x7e04
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 2 at bix 0x605
+  	Name    = OneShot  NameBix = 0x799a
+  	kitBix  = 365
+  	baseBix = 391
+  	initBix = 6328
+  	Size    = 60  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa34
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa36
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0xa38
+  		Name    = pulseWidth  NameBix = 0x807f
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0xa3a
+  		Name    = canRetrig  NameBix = 0x7be0
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 26 ONLY if method!
+
+		Slot 5 at bix 0xa3c
+  		Name    = clear  NameBix = 0x7c2c
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+	Type 3 at bix 0x60b
+  	Name    = Timer  NameBix = 0x7aa1
+  	kitBix  = 365
+  	baseBix = 391
+  	initBix = 63ed
+  	Size    = 64  # slots = 7
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa3e
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa40
+  		Name    = run  NameBix = 0x80fd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0xa42
+  		Name    = time  NameBix = 0x8370
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+		Slot 4 at bix 0xa44
+  		Name    = left  NameBix = 0x7ed8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 5 at bix 0xa46
+  		Name    = resetTimer  NameBix = 0x80e0
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 6 at bix 0xa48
+  		Name    = startTimer  NameBix = 0x81d1
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+Kit 16 at bix 0x36a
+  Name    = types-10936551  ver 1.2.29
+  NameBix = 0x839f, verBix = 0x7655
+  # types = 11
+
+	Type 0 at bix 0x612
+  	Name    = B2F  NameBix = 0x77fe
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 6480
+  	Size    = 60  # slots = 19
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa4a
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+		Slot 2 at bix 0xa4c
+  		Name    = count  NameBix = 0x7c70
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 3 at bix 0xa4e
+  		Name    = in1  NameBix = 0x7e24
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 4 at bix 0xa50
+  		Name    = in2  NameBix = 0x7e33
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 5 at bix 0xa52
+  		Name    = in3  NameBix = 0x7e34
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 6 at bix 0xa54
+  		Name    = in4  NameBix = 0x7e35
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 7 at bix 0xa56
+  		Name    = in5  NameBix = 0x7e36
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 8 at bix 0xa58
+  		Name    = in6  NameBix = 0x7e37
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 9 at bix 0xa5a
+  		Name    = in7  NameBix = 0x7e38
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2a ONLY if method!
+
+		Slot 10 at bix 0xa5c
+  		Name    = in8  NameBix = 0x7e39
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2b ONLY if method!
+
+		Slot 11 at bix 0xa5e
+  		Name    = in9  NameBix = 0x7e3a
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 12 at bix 0xa60
+  		Name    = in10  NameBix = 0x7e25
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 13 at bix 0xa62
+  		Name    = in11  NameBix = 0x7e27
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2e ONLY if method!
+
+		Slot 14 at bix 0xa64
+  		Name    = in12  NameBix = 0x7e29
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2f ONLY if method!
+
+		Slot 15 at bix 0xa66
+  		Name    = in13  NameBix = 0x7e2b
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 16 at bix 0xa68
+  		Name    = in14  NameBix = 0x7e2d
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 31 ONLY if method!
+
+		Slot 17 at bix 0xa6a
+  		Name    = in15  NameBix = 0x7e2f
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 32 ONLY if method!
+
+		Slot 18 at bix 0xa6c
+  		Name    = in16  NameBix = 0x7e31
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 33 ONLY if method!
+
+	Type 1 at bix 0x61f
+  	Name    = ConstBool  NameBix = 0x7837
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 6491
+  	Size    = 40  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa6e
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa70
+  		Name    = setTrue  NameBix = 0x8183
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0xa72
+  		Name    = setFalse  NameBix = 0x8161
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 4 at bix 0xa74
+  		Name    = setNull  NameBix = 0x8171
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+	Type 2 at bix 0x625
+  	Name    = ConstFloat  NameBix = 0x783a
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 649e
+  	Size    = 40  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa76
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa78
+  		Name    = set  NameBix = 0x814c
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 3 at bix 0xa7a
+  		Name    = setNull  NameBix = 0x8171
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+	Type 3 at bix 0x62a
+  	Name    = ConstInt  NameBix = 0x783d
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 64a7
+  	Size    = 40  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa7c
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xa7e
+  		Name    = set  NameBix = 0x814c
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+	Type 4 at bix 0x62f
+  	Name    = F2B  NameBix = 0x78c9
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 651a
+  	Size    = 60  # slots = 19
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xa80
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 38 ONLY if method!
+
+		Slot 2 at bix 0xa82
+  		Name    = out1  NameBix = 0x7fc9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 3 at bix 0xa84
+  		Name    = out2  NameBix = 0x7fd9
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 4 at bix 0xa86
+  		Name    = out3  NameBix = 0x7fdb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 26 ONLY if method!
+
+		Slot 5 at bix 0xa88
+  		Name    = out4  NameBix = 0x7fdd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 27 ONLY if method!
+
+		Slot 6 at bix 0xa8a
+  		Name    = out5  NameBix = 0x7fdf
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 7 at bix 0xa8c
+  		Name    = out6  NameBix = 0x7fe1
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 29 ONLY if method!
+
+		Slot 8 at bix 0xa8e
+  		Name    = out7  NameBix = 0x7fe3
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2a ONLY if method!
+
+		Slot 9 at bix 0xa90
+  		Name    = out8  NameBix = 0x7fe5
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2b ONLY if method!
+
+		Slot 10 at bix 0xa92
+  		Name    = out9  NameBix = 0x7fe7
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+		Slot 11 at bix 0xa94
+  		Name    = out10  NameBix = 0x7fcb
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2d ONLY if method!
+
+		Slot 12 at bix 0xa96
+  		Name    = out11  NameBix = 0x7fcd
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2e ONLY if method!
+
+		Slot 13 at bix 0xa98
+  		Name    = out12  NameBix = 0x7fcf
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 2f ONLY if method!
+
+		Slot 14 at bix 0xa9a
+  		Name    = out13  NameBix = 0x7fd1
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 30 ONLY if method!
+
+		Slot 15 at bix 0xa9c
+  		Name    = out14  NameBix = 0x7fd3
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 31 ONLY if method!
+
+		Slot 16 at bix 0xa9e
+  		Name    = out15  NameBix = 0x7fd5
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 32 ONLY if method!
+
+		Slot 17 at bix 0xaa0
+  		Name    = out16  NameBix = 0x7fd7
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 33 ONLY if method!
+
+		Slot 18 at bix 0xaa2
+  		Name    = ovrf  NameBix = 0x7ffa
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 34 ONLY if method!
+
+	Type 5 at bix 0x63c
+  	Name    = F2I  NameBix = 0x78cd
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 6580
+  	Size    = 44  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xaa4
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xaa6
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 6 at bix 0x641
+  	Name    = I2F  NameBix = 0x792b
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 65ca
+  	Size    = 44  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xaa8
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xaaa
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+	Type 7 at bix 0x646
+  	Name    = L2F  NameBix = 0x7944
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 65d4
+  	Size    = 48  # slots = 3
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xaac
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38b  rtFlags = 0
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xaae
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 2c ONLY if method!
+
+	Type 8 at bix 0x64b
+  	Name    = WriteBool  NameBix = 0x7af6
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 65ea
+  	Size    = 40  # slots = 6
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xab0
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 383  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xab2
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 383  rtFlags = 0
+  		codeBix = 25 ONLY if method!
+
+		Slot 3 at bix 0xab4
+  		Name    = setTrue  NameBix = 0x8183
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 4 at bix 0xab6
+  		Name    = setFalse  NameBix = 0x8161
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+		Slot 5 at bix 0xab8
+  		Name    = setNull  NameBix = 0x8171
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = c ONLY if method!
+
+	Type 9 at bix 0x651
+  	Name    = WriteFloat  NameBix = 0x7af9
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 65fc
+  	Size    = 44  # slots = 5
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xaba
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 38d  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xabc
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 38d  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0xabe
+  		Name    = set  NameBix = 0x814c
+  		fpBix   = 38d  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+		Slot 4 at bix 0xac0
+  		Name    = setNull  NameBix = 0x8171
+  		fpBix   = 381  rtFlags = 1
+  		codeBix = b ONLY if method!
+
+	Type 10 at bix 0x657
+  	Name    = WriteInt  NameBix = 0x7afc
+  	kitBix  = 36a
+  	baseBix = 391
+  	initBix = 660a
+  	Size    = 44  # slots = 4
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xac2
+  		Name    = in  NameBix = 0x7e23
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 24 ONLY if method!
+
+		Slot 2 at bix 0xac4
+  		Name    = out  NameBix = 0x7fc8
+  		fpBix   = 389  rtFlags = 0
+  		codeBix = 28 ONLY if method!
+
+		Slot 3 at bix 0xac6
+  		Name    = set  NameBix = 0x814c
+  		fpBix   = 389  rtFlags = 1
+  		codeBix = a ONLY if method!
+
+Kit 17 at bix 0x373
+  Name    = web-671fe803  ver 1.2.29
+  NameBix = 0x84d1, verBix = 0x7655
+  # types = 4
+
+	Type 0 at bix 0x65c
+  	Name    = Weblet  NameBix = 0x7af1
+  	kitBix  = 373
+  	baseBix = 391
+  	initBix = 685c
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 1 at bix 0x660
+  	Name    = SpyRESTWeblet  NameBix = 0x7a50
+  	kitBix  = 373
+  	baseBix = 65c
+  	initBix = 6c71
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 2 at bix 0x664
+  	Name    = SpyWeblet  NameBix = 0x7a54
+  	kitBix  = 373
+  	baseBix = 65c
+  	initBix = 7032
+  	Size    = 40  # slots = 1
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+	Type 3 at bix 0x668
+  	Name    = WebService  NameBix = 0x7aee
+  	kitBix  = 373
+  	baseBix = 3ab
+  	initBix = 71e3
+  	Size    = 12084  # slots = 2
+
+		Slot 0 at bix 0x66c
+  		Name    = meta  NameBix = 0x7f5d
+  		fpBix   = 389  rtFlags = 2
+  		codeBix = 14 ONLY if method!
+
+		Slot 1 at bix 0xac8
+  		Name    = port  NameBix = 0x802b
+  		fpBix   = 387  rtFlags = 2
+  		codeBix = 28 ONLY if method!
+
+endTypeBix = 0x66c
+endSlotBix = 0xac8
+
+Parsing log list....
+
+
+endLogBix = 0xac9
+
+Parsing method list....
+
+
+Parsing method at bix = 0xac9
+2b24     0x87   : Num params               135
+2b25     0x03   : Num locals               3
+2b26     0x28   : LoadLocal3               
+2b27     0x00   : Nop                      
+2b28     0x00   : Nop                      
+2b29     0x00   : Nop                      
+2b2a     0x86   : Pop2                     
+2b2b     0x7c   : FloatToLong              
+2b2c     0x01   : LoadIM1                  
+2b2d     0x00   : Nop                      
+2b2e     0x0b   : LoadL1                   
+2b2f     0x7f   : DoubleToLong             
+2b30     0x02   : LoadI0                   
+2b31     0x00   : Nop                      
+2b32     0xb4   : Add16BitArray            
+2b33     0x81   : ObjEq                    
+2b34     0x03   : LoadI1                   
+2b35     0x00   : Nop                      
+2b36     0x02   : LoadI0                   
+2b37     0x82   : ObjNotEq                 
+2b38     0x04   : LoadI2                   
+2b39     0x00   : Nop                      
+2b3a     0xd2   : LoadConstStatic          

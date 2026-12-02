@@ -1,0 +1,19 @@
+class Foo extends Nope
+{
+  define int Max = 4
+  define float FMax = 4.0
+  int notDefine
+  Bar x
+  Add2 amb
+  int[Foo.nope] a1
+  int[Nope.nope] a2
+  int[Foo.m] a3
+  int[Foo.notDefine] a4
+  int[FMax] a5
+  int[Max] ok
+  void m(Baz b)
+  {
+    Qux q = null
+    Str[sys::Foo.x] y
+  }
+}

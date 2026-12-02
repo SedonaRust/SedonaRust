@@ -1,0 +1,287 @@
+entry PlatformManifestServer.ir
+type platWin32::PlatformManifestServer name=PlatformManifestServer flags=20 id=-1 base=sys::MemoryFileStore
+  slots=6 byName=6
+  method platWin32::PlatformManifestServer._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [sys::MemoryFileStore._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::PlatformManifestServer]
+      3 229 LoadParam0Call [sys::FileStore.insert]
+      4 133 Pop [null]
+      5 226 ReturnVoid [null]
+  method platWin32::PlatformManifestServer.accept name=accept flags=384 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=0
+    code=4
+      0 30 LoadParam1 [null]
+      1 24 LoadStr ["p:"]
+      2 221 Call [sys::Str.startsWith]
+      3 227 ReturnPop [null]
+  method platWin32::PlatformManifestServer.getMemorySize name=getMemorySize flags=384 rtFlags=1 id=-1
+    ret=int params=(sys::File) nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 223 CallNative [platWin32::PlatformManifestServer.getPmSize]
+      2 227 ReturnPop [null]
+  method platWin32::PlatformManifestServer.openMemoryFile name=openMemoryFile flags=384 rtFlags=1 id=-1
+    ret=bool params=(sys::MemoryFile) nativeId=null maxLocals=0
+    code=23
+      0 30 LoadParam1 [null]
+      1 221 Call [sys::MemoryFile.writable]
+      2 144 JumpZero [5]
+      3 2 LoadI0 [null]
+      4 227 ReturnPop [null]
+      5 30 LoadParam1 [null]
+      6 199 LoadRefFieldU1 [sys::MemoryFile.file]
+      7 199 LoadRefFieldU1 [sys::File.name]
+      8 24 LoadStr ["p:"]
+      9 221 Call [sys::Str.equals]
+      10 143 JumpNonZero [13]
+      11 2 LoadI0 [null]
+      12 227 ReturnPop [null]
+      13 30 LoadParam1 [null]
+      14 29 LoadParam0 [null]
+      15 223 CallNative [platWin32::PlatformManifestServer.getPmSize]
+      16 185 Store32BitFieldU1 [sys::MemoryFile.size]
+      17 30 LoadParam1 [null]
+      18 29 LoadParam0 [null]
+      19 223 CallNative [platWin32::PlatformManifestServer.getPmBytes]
+      20 203 StoreRefFieldU1 [sys::MemoryFile.mem]
+      21 3 LoadI1 [null]
+      22 227 ReturnPop [null]
+  method platWin32::PlatformManifestServer.getPmSize name=getPmSize flags=576 rtFlags=1 id=-1
+    ret=int params=() nativeId=1::1 maxLocals=0
+    code=null
+  method platWin32::PlatformManifestServer.getPmBytes name=getPmBytes flags=576 rtFlags=1 id=-1
+    ret=byte[] params=() nativeId=1::2 maxLocals=0
+    code=null
+entry Win32PlatformService.ir
+type platWin32::Win32PlatformService name=Win32PlatformService flags=16 id=-1 base=sys::PlatformService
+  slots=2 byName=2
+  field platWin32::Win32PlatformService.pmServer name=pmServer flags=272 rtFlags=0 id=-1
+    type=platWin32::PlatformManifestServer arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method platWin32::Win32PlatformService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=8
+      0 229 LoadParam0Call [sys::PlatformService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::Win32PlatformService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [platWin32::Win32PlatformService]
+      5 215 LoadParam0InlineFieldU1 [platWin32::Win32PlatformService.pmServer]
+      6 221 Call [platWin32::PlatformManifestServer._iInit]
+      7 226 ReturnVoid [null]
+entry Win32HibPlatformService.ir
+type platWin32::Win32HibPlatformService name=Win32HibPlatformService flags=16 id=-1 base=platWin32::Win32PlatformService
+  slots=2 byName=2
+  method platWin32::Win32HibPlatformService.work name=work flags=384 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=4
+      0 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      1 222 CallVirtual [sys::App.hibernate]
+      2 2 LoadI0 [null]
+      3 227 ReturnPop [null]
+  method platWin32::Win32HibPlatformService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [platWin32::Win32PlatformService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::Win32HibPlatformService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [platWin32::Win32HibPlatformService]
+      5 226 ReturnVoid [null]
+entry Win32ProvDbFileStore.ir
+type platWin32::Win32ProvDbFileStore name=Win32ProvDbFileStore flags=20 id=-1 base=sys::FileStore
+  slots=12 byName=12
+  method platWin32::Win32ProvDbFileStore.size name=size flags=8576 rtFlags=1 id=-1
+    ret=int params=(sys::File) nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 199 LoadRefFieldU1 [sys::File.name]
+      3 221 Call [platWin32::Win32ProvDbFileStore.substPath]
+      4 223 CallNative [sys::FileStore.doSize]
+      5 227 ReturnPop [null]
+  method platWin32::Win32ProvDbFileStore.open name=open flags=8576 rtFlags=1 id=-1
+    ret=bool params=(sys::File,sys::Str) nativeId=null maxLocals=0
+    code=12
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 30 LoadParam1 [null]
+      3 199 LoadRefFieldU1 [sys::File.name]
+      4 221 Call [platWin32::Win32ProvDbFileStore.substPath]
+      5 31 LoadParam2 [null]
+      6 223 CallNative [sys::FileStore.doOpen]
+      7 203 StoreRefFieldU1 [sys::File.fp]
+      8 30 LoadParam1 [null]
+      9 199 LoadRefFieldU1 [sys::File.fp]
+      10 132 NotEqZero [null]
+      11 227 ReturnPop [null]
+  method platWin32::Win32ProvDbFileStore.accept name=accept flags=8576 rtFlags=1 id=-1
+    ret=bool params=(sys::Str) nativeId=null maxLocals=0
+    code=5
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 199 LoadRefFieldU1 [platWin32::Win32ProvDbFileStore.prefix]
+      3 221 Call [sys::Str.startsWith]
+      4 227 ReturnPop [null]
+  method platWin32::Win32ProvDbFileStore.substPath name=substPath flags=32 rtFlags=1 id=-1
+    ret=sys::Str params=(sys::Str) nativeId=null maxLocals=2
+    code=51
+      0 30 LoadParam1 [null]
+      1 29 LoadParam0 [null]
+      2 199 LoadRefFieldU1 [platWin32::Win32ProvDbFileStore.prefix]
+      3 221 Call [sys::Str.length]
+      4 221 Call [sys::Str.suffix]
+      5 47 StoreLocal0 [null]
+      6 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.pathBuf]
+      7 221 Call [sys::Buf.clear]
+      8 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      9 29 LoadParam0 [null]
+      10 199 LoadRefFieldU1 [platWin32::Win32ProvDbFileStore.pathStr]
+      11 221 Call [sys::Str.toBytes]
+      12 2 LoadI0 [null]
+      13 29 LoadParam0 [null]
+      14 199 LoadRefFieldU1 [platWin32::Win32ProvDbFileStore.pathStr]
+      15 221 Call [sys::Str.length]
+      16 222 CallVirtual [sys::BufOutStream.writeBytes]
+      17 133 Pop [null]
+      18 37 LoadLocal0 [null]
+      19 8 LoadIntU1 [45]
+      20 221 Call [sys::Str.index]
+      21 48 StoreLocal1 [null]
+      22 38 LoadLocal1 [null]
+      23 2 LoadI0 [null]
+      24 154 JumpIntLt [36]
+      25 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      26 37 LoadLocal0 [null]
+      27 221 Call [sys::Str.toBytes]
+      28 2 LoadI0 [null]
+      29 38 LoadLocal1 [null]
+      30 222 CallVirtual [sys::BufOutStream.writeBytes]
+      31 133 Pop [null]
+      32 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      33 8 LoadIntU1 [92]
+      34 222 CallVirtual [sys::BufOutStream.write]
+      35 133 Pop [null]
+      36 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      37 37 LoadLocal0 [null]
+      38 221 Call [sys::Str.toBytes]
+      39 2 LoadI0 [null]
+      40 37 LoadLocal0 [null]
+      41 221 Call [sys::Str.length]
+      42 222 CallVirtual [sys::BufOutStream.writeBytes]
+      43 133 Pop [null]
+      44 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      45 2 LoadI0 [null]
+      46 222 CallVirtual [sys::BufOutStream.write]
+      47 133 Pop [null]
+      48 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.pathBuf]
+      49 221 Call [sys::Buf.toStr]
+      50 227 ReturnPop [null]
+  method platWin32::Win32ProvDbFileStore._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=(sys::Str,sys::Str) nativeId=null maxLocals=0
+    code=12
+      0 229 LoadParam0Call [sys::FileStore._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::Win32ProvDbFileStore]
+      3 29 LoadParam0 [null]
+      4 30 LoadParam1 [null]
+      5 203 StoreRefFieldU1 [platWin32::Win32ProvDbFileStore.prefix]
+      6 29 LoadParam0 [null]
+      7 31 LoadParam2 [null]
+      8 203 StoreRefFieldU1 [platWin32::Win32ProvDbFileStore.pathStr]
+      9 229 LoadParam0Call [sys::FileStore.insert]
+      10 133 Pop [null]
+      11 226 ReturnVoid [null]
+  field platWin32::Win32ProvDbFileStore.prefix name=prefix flags=256 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platWin32::Win32ProvDbFileStore.pathStr name=pathStr flags=256 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platWin32::Win32ProvDbFileStore.maxPathLen name=maxPathLen flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=256 loc=platWin32-3746c8c1-1.2.29.kit|Win32ProvDbFileStore.ir:115:40
+    ctorLengthArg=null
+  field platWin32::Win32ProvDbFileStore.pathBuf name=pathBuf flags=4368 rtFlags=0 id=-1
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Name platWin32::Win32ProvDbFileStore.maxPathLen target=null loc=platWin32-3746c8c1-1.2.29.kit|Win32ProvDbFileStore.ir:119:22
+  field platWin32::Win32ProvDbFileStore.fullpath name=fullpath flags=4368 rtFlags=0 id=-1
+    type=sys::BufOutStream arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field platWin32::Win32ProvDbFileStore.mfStore name=mfStore flags=4368 rtFlags=0 id=-1
+    type=platWin32::Win32ProvDbFileStore arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method platWin32::Win32ProvDbFileStore._sInit name=_sInit flags=4352 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=11
+      0 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.pathBuf]
+      1 28 LoadDefine [platWin32::Win32ProvDbFileStore.maxPathLen]
+      2 221 Call [sys::Buf._iInit]
+      3 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.fullpath]
+      4 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.pathBuf]
+      5 221 Call [sys::BufOutStream._iInit]
+      6 218 LoadDataInlineFieldU1 [platWin32::Win32ProvDbFileStore.mfStore]
+      7 24 LoadStr ["m:"]
+      8 24 LoadStr ["manifests\\"]
+      9 221 Call [platWin32::Win32ProvDbFileStore._iInit]
+      10 226 ReturnVoid [null]
+entry Win32WdftPlatformService.ir
+type platWin32::Win32WdftPlatformService name=Win32WdftPlatformService flags=16 id=-1 base=platWin32::Win32PlatformService
+  slots=2 byName=2
+  method platWin32::Win32WdftPlatformService.workDuringFreeTime name=workDuringFreeTime flags=384 rtFlags=1 id=-1
+    ret=bool params=(long) nativeId=null maxLocals=0
+    code=10
+      0 34 LoadParamWide [1]
+      1 22 LoadLong [100000000L]
+      2 79 LongGt [null]
+      3 144 JumpZero [8]
+      4 22 LoadLong [50000000L]
+      5 225 CallNativeVoid [sys::Sys.sleep]
+      6 3 LoadI1 [null]
+      7 227 ReturnPop [null]
+      8 2 LoadI0 [null]
+      9 227 ReturnPop [null]
+  method platWin32::Win32WdftPlatformService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [platWin32::Win32PlatformService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::Win32WdftPlatformService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [platWin32::Win32WdftPlatformService]
+      5 226 ReturnVoid [null]
+entry Win32YieldPlatformService.ir
+type platWin32::Win32YieldPlatformService name=Win32YieldPlatformService flags=16 id=-1 base=platWin32::Win32PlatformService
+  slots=4 byName=4
+  method platWin32::Win32YieldPlatformService.yieldRequired name=yieldRequired flags=8576 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=2
+      0 3 LoadI1 [null]
+      1 227 ReturnPop [null]
+  method platWin32::Win32YieldPlatformService.yield name=yield flags=8576 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=null maxLocals=0
+    code=3
+      0 34 LoadParamWide [1]
+      1 225 CallNativeVoid [platWin32::Win32YieldPlatformService.doYield]
+      2 226 ReturnVoid [null]
+  method platWin32::Win32YieldPlatformService.doYield name=doYield flags=4192 rtFlags=1 id=-1
+    ret=void params=(long) nativeId=1::0 maxLocals=0
+    code=null
+  method platWin32::Win32YieldPlatformService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [platWin32::Win32PlatformService._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [platWin32::Win32YieldPlatformService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [platWin32::Win32YieldPlatformService]
+      5 226 ReturnVoid [null]

@@ -1,0 +1,29 @@
+class DA
+{
+  int m(int p)
+  {
+    int a
+    int b
+    int c
+    int[] arr
+    if (p > 0) a = 1
+    b = a + 1
+    c = c + 1
+    arr[0] = 1
+    foreach (int i : arr, 3) { b += i }
+    int d
+    d = p > 1 ? (c = 1) : 2
+    return a + b + c + d
+  }
+  void n()
+  {
+    int e
+    while (true) { if (e > 0) break; e = 1 }
+    int f
+    f++
+    int g
+    Sys.out.printInt(g)
+    int h
+    h = h
+  }
+}

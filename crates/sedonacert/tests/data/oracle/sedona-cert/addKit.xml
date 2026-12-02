@@ -1,0 +1,18 @@
+<sedonaCode name="addKit-cert" endian="little" armDouble="false" blockSize="4" refSize="4" main="sys::Sys.main" debug="true" test="true">
+ <depend on="sys 1.2.29=,0xd3984c51"/>
+ <depend on="basicSchedule 1.2.29=,0x7fdca638"/>
+ <depend on="datetime 1.2.29=,0x3a280dce"/>
+ <depend on="datetimeStd 1.2.29=,0xfc5628d7"/>
+ <depend on="func 1.2.29=,0x821b7396"/>
+ <depend on="hvac 1.2.29=,0x7264c67c"/>
+ <depend on="inet 1.2.29=,0x25648ba7"/>
+ <depend on="logic 1.2.29=,0x9fe95ce1"/>
+ <depend on="math 1.2.29=,0xc22b255c"/>
+ <depend on="platUnix 1.2.29=,0x751711ab"/>
+ <depend on="pstore 1.2.29=,0x7ea2cb06"/>
+ <depend on="sox 1.2.29=,0x397a84dd"/>
+ <depend on="soxcert 1.2.29=,0x69ef332c"/>
+ <depend on="timing 1.2.29=,0xaeaac82a"/>
+ <depend on="types 1.2.29=,0x10936551"/>
+ <depend on="web 1.2.29=,0x671fe803"/>
+</sedonaCode>

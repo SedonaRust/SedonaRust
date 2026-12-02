@@ -1,0 +1,210 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	4
+S	<kitManifest name='pstore' checksum='7ea2cb06' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Persistent random access, block storage for app data' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.816-05:00'>
+A	name	~null~	~null~	pstore
+A	checksum	~null~	~null~	7ea2cb06
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Persistent random access, block storage for app data
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.816-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	4
+S	<type id='0' name='PstoreFile' sizeof='56' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	PstoreFile
+A	sizeof	~null~	~null~	56
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	21	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	22	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/file.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/file.png
+E	2	slot	slot	~null~	~null~	24	4	1
+S	<slot id='0' name='status' type='byte' default='1'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	status
+A	type	~null~	~null~	byte
+A	default	~null~	~null~	1
+E	3	facets	facets	~null~	~null~	25	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	26	2	0
+S	<str name='range' val='ok, inactive, badParent, serviceErr, badOffset, badSize, dupRange, formatErr'>
+A	name	~null~	~null~	range
+A	val	~null~	~null~	ok, inactive, badParent, serviceErr, badOffset, badSize, dupRange, formatErr
+E	4	bool	bool	~null~	~null~	27	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	30	4	1
+S	<slot id='1' name='resvOffset' type='int' flags='c'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	resvOffset
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	31	0	2
+S	<facets>
+E	4	bool	bool	~null~	~null~	32	2	0
+S	<bool name='defaultOnClone' val='true'>
+A	name	~null~	~null~	defaultOnClone
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	33	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	36	4	1
+S	<slot id='2' name='resvSize' type='int' flags='c'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	resvSize
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+E	3	facets	facets	~null~	~null~	37	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	38	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	44	4	5
+S	<type id='1' name='PstoreService' sizeof='152' base='sys::Service'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	PstoreService
+A	sizeof	~null~	~null~	152
+A	base	~null~	~null~	sys::Service
+E	2	facets	facets	~null~	~null~	45	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	46	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/database.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/database.png
+E	2	slot	slot	~null~	~null~	48	5	1
+S	<slot id='0' name='filename' type='sys::Buf' flags='cs' default='data.pstore'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	filename
+A	type	~null~	~null~	sys::Buf
+A	flags	~null~	~null~	cs
+A	default	~null~	~null~	data.pstore
+E	3	facets	facets	~null~	~null~	49	0	4
+S	<facets>
+E	4	bool	bool	~null~	~null~	50	2	0
+S	<bool name='asStr' val='true'>
+A	name	~null~	~null~	asStr
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	51	2	0
+S	<bool name='defaultOnClone' val='true'>
+A	name	~null~	~null~	defaultOnClone
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	52	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	4	int	int	~null~	~null~	53	2	0
+S	<int name='max' val='32'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	32
+E	2	slot	slot	~null~	~null~	56	5	1
+S	<slot id='1' name='fileSize' type='int' flags='c' default='32768'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	fileSize
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	32768
+E	3	facets	facets	~null~	~null~	57	0	2
+S	<facets>
+E	4	bool	bool	~null~	~null~	58	2	0
+S	<bool name='defaultOnClone' val='true'>
+A	name	~null~	~null~	defaultOnClone
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	59	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	62	4	1
+S	<slot id='2' name='size' type='int' default='0'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	size
+A	type	~null~	~null~	int
+A	default	~null~	~null~	0
+E	3	facets	facets	~null~	~null~	63	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	64	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	67	4	0
+S	<slot id='3' name='validateAll' type='void' flags='a'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	validateAll
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	1	type	type	~null~	~null~	71	4	10
+S	<type id='2' name='TestPstoreFile' sizeof='60' base='pstore::PstoreFile'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	TestPstoreFile
+A	sizeof	~null~	~null~	60
+A	base	~null~	~null~	pstore::PstoreFile
+E	2	facets	facets	~null~	~null~	72	0	1
+S	<facets>
+E	3	bool	bool	~null~	~null~	73	2	0
+S	<bool name='testonly' val='true'>
+A	name	~null~	~null~	testonly
+A	val	~null~	~null~	true
+E	2	slot	slot	~null~	~null~	75	3	0
+S	<slot id='0' name='result' type='int'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	result
+A	type	~null~	~null~	int
+E	2	slot	slot	~null~	~null~	76	4	0
+S	<slot id='1' name='verifyOwner' type='void' flags='a'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	verifyOwner
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	77	4	0
+S	<slot id='2' name='verifyClaim' type='void' flags='a'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	verifyClaim
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	78	4	0
+S	<slot id='3' name='verifyTell' type='void' flags='a'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	verifyTell
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	79	4	0
+S	<slot id='4' name='verifySeek' type='int' flags='a'>
+A	id	~null~	~null~	4
+A	name	~null~	~null~	verifySeek
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	80	4	0
+S	<slot id='5' name='verifyRead' type='void' flags='a'>
+A	id	~null~	~null~	5
+A	name	~null~	~null~	verifyRead
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	81	4	0
+S	<slot id='6' name='verifyWrite' type='int' flags='a'>
+A	id	~null~	~null~	6
+A	name	~null~	~null~	verifyWrite
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	82	4	0
+S	<slot id='7' name='verifyReadS4' type='void' flags='a'>
+A	id	~null~	~null~	7
+A	name	~null~	~null~	verifyReadS4
+A	type	~null~	~null~	void
+A	flags	~null~	~null~	a
+E	2	slot	slot	~null~	~null~	83	4	0
+S	<slot id='8' name='verifyWriteI4' type='int' flags='a'>
+A	id	~null~	~null~	8
+A	name	~null~	~null~	verifyWriteI4
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	a

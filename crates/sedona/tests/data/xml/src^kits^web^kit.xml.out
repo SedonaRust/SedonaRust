@@ -1,0 +1,6 @@
+<sedonaKit name="web" vendor="Tridium" description="Web service and servlet engine" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <depend on="inet 1.2+"/>
+ <depend on="sox 1.2+"/>
+ <source dir="."/>
+</sedonaKit>

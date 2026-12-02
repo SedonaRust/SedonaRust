@@ -1,0 +1,11 @@
+[WARNING] $ROOT/crates/sedonac/tests/data/namespace/scode/img-deprecated.xml:1: 'name' attribute is deprecated and will be ignored.
+[WARNING] $ROOT/crates/sedonac/tests/data/namespace/scode/img-deprecated.xml:1: 'unhibernate' attribute is deprecated. Use 'resume' instead.
+  ReadKits [1 kits]
+  WriteImage [$CWD/out/img-deprecated.scode] (15716 bytes)
+  +----------------------------------
+  |  Data:      0.4kb (368 bytes)
+  |  Code:     15.3kb (15716 bytes)
+  |  Total:    15.7kb (16084 bytes)
+  +----------------------------------
+*** Success with 2 warning(s) ***
+exit=0

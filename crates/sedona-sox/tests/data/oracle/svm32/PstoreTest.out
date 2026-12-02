@@ -1,0 +1,13 @@
+-- sedonac.test.PstoreTest.test-- Compile <home>/test/kits.xml  ReadKits [4 kits]
+  WriteImage [<home>/test/kits.scode] (69692 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5540 bytes)
+  |  Code:     68.1kb (69692 bytes)
+  |  Total:    73.5kb (75232 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+Connected to pstore VM
+ [101 verifies]
+
+ALL TESTS PASSED 101 total verifies [<ms>]
+#normalize: 0 x '  DROPPING msgType=5 ' removed

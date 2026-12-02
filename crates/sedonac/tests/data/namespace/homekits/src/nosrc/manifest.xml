@@ -1,0 +1,15 @@
+<?xml version='1.0'?>
+<kitManifest
+   name="nosrc"
+   checksum="0000beef"
+   hasNatives="false"
+   doc="false"
+   version="1.0"
+   vendor="Tridium"
+   description="test fixture"
+>
+<depends>
+  <depend on="sys 1.2"/>
+  
+</depends>
+</kitManifest>

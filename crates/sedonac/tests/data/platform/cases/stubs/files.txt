@@ -1,0 +1,15 @@
+.par/platformManifest.xml generated
+datetimeStd_native_stubs.c generated
+errorcodes.h 1846 ae70cc27
+inet_native_stubs.c generated
+main.c 10196 8d2a2712
+nativetable.c generated
+platformManifest.c zip
+pm.zip zip
+scode.h 28575 cce313d6
+sedona.h 12024 41c522f3
+sedonaPlatform.h generated
+sys_Str.c 395 b1492772
+sys_Sys.c 4506 dae1456d
+sys_native_stubs.c generated
+vm.c 49605 e9740f5a

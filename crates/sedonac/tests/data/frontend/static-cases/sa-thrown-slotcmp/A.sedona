@@ -1,0 +1,5 @@
+class N extends Component
+{
+  property double pd
+  bool m() { return type.slot(0) == N.pd }
+}

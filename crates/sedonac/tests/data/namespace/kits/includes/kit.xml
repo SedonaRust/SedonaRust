@@ -1,0 +1,7 @@
+<sedonaKit name="includes" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <include from="sys 1.2"><type name="Obj"/></include>
+  <include from="inet 1.2"><type name="Foo"/><type name="Bar"/></include>
+  <include from="inet 1.2"><type name="Baz"/></include>
+  <source dir="src" />
+</sedonaKit>

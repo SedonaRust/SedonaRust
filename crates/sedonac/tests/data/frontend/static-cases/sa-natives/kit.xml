@@ -1,0 +1,13 @@
+<sedonaKit name='sa11' vendor='sa' description=''>
+  <depend on='sys 1.0+' />
+  <source dir='.' />
+  <native qname='sa11::Nat.a' id='9::0' />
+  <native qname='sa11::Nat.b' id='9::0' />
+  <native qname='sys::Sys.ticks' id='9::1' />
+  <native qname='sa11::Nat.notNative' id='9::2' />
+  <native qname='sa11::Nat.a' id='9::3' />
+  <native qname='sa11::Nat.missing' id='9::4' />
+  <native qname='sa11::Missing.x' id='9::5' />
+  <native qname='sa11::Nat.ok' id='9::6' />
+  <native qname='sa11::Sub.ok' id='9::7' />
+</sedonaKit>

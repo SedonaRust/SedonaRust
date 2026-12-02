@@ -1,0 +1,9 @@
+  ReadKits [2 kits]
+FAILED Unresolvable type badir::NoBase used by badir::Bad
+error Unresolvable type badir::NoBase used by badir::Bad
+error $HOME/kits/badir/badir-0000beef-1.0.kit|Bad.ir:5:22: Unknown ctorLengthArg 'badir::Bad.noSuch' for 'badir::Bad.buf'
+error Unresolvable type nosuch::Type used by badir::Bad.f
+error Unresolvable type nosuch::Param used by badir::Bad.m
+error Unresolvable slot sys::Sys.nope in badir::Bad.m
+error Unresolvable slot badir::Bad.missing in badir::Bad.m
+image endian=76 blockSize=4 refSize=4 main=sys::Sys.main resume=sys::Sys.resume debug=false test=true armDouble=false

@@ -1,0 +1,4 @@
+  ReadKits [1 kits]
+Unresolved main method: sys::Sys.foo
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

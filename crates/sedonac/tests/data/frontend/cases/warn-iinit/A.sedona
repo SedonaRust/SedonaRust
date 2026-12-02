@@ -1,0 +1,5 @@
+// an inline primitive field: Normalize prints "WARNING: missing instance init"
+class Foo
+{
+  inline int x
+}

@@ -1,0 +1,13 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:1:19: Unknown type 'Nope'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:1:19: Unknown type 'Nope'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:6:3: Unknown type 'Bar'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:7:3: Ambiguous type 'control::Add2' and 'math::Add2'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:8:7: Unresolved define 'Foo.nope'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:9:7: Unresolved base type in define 'Nope.nope'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:10:7: Expected define field, not method 'Foo.m'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:11:7: Expected 'Foo.notDefine' to be a define
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:12:7: Array length define must be int type
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:14:10: Unknown type 'Baz'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:16:5: Unknown type 'Qux'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-types/A.sedona:17:9: Unresolved base type in define 'sys::Foo.x'

@@ -1,0 +1,31 @@
+-- sedonac.test.DaspTest.test
+  SendWindow Success: 152 verifies [25ms]
+  ReceiveWindow Success: 5600001 verifies [37ms]
+
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING 61739 m 115
+  DROPPING 61742 m 115
+  DROPPING 61745 m 115
+  DROPPING 61748 m 115
+  DROPPING 61751 m 115
+  DROPPING 61754 m 115
+  DROPPING 61757 m 115
+  DROPPING 61760 m 115
+[>] Close...
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING 51800 m 115
+  DROPPING 51803 m 115
+  DROPPING 51806 m 115
+  DROPPING 51809 m 115
+  DROPPING 51812 m 115
+  DROPPING 51815 m 115
+  DROPPING 51818 m 115
+  DROPPING 51821 m 115
+[>] Close...
+ [289 verifies]
+
+ALL TESTS PASSED 289 total verifies [2725ms]

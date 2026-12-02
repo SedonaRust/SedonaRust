@@ -1,0 +1,4 @@
+  Parse [1 files]
+WARNING: missing instance init: int
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/warn-iinit/A.sedona:4:3: Cannot use 'inline' modifier on 'int' field
+error $ROOT/crates/sedonac/tests/data/frontend/cases/warn-iinit/A.sedona:4:3: Cannot use 'inline' modifier on 'int' field

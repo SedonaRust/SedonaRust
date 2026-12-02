@@ -1,0 +1,4 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-normexpr-setter/A.sedona:6:5: Inline field 'sa9::N.bp' is not assignable
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

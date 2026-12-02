@@ -1,0 +1,345 @@
+  InitKitCompile
+    $ROOT/src/kits/control/DemuxI2B4.sedona
+    $ROOT/src/kits/control/LP.sedona
+    $ROOT/src/kits/control/MinMax.sedona
+    $ROOT/src/kits/control/ASW.sedona
+    $ROOT/src/kits/control/Or4.sedona
+    $ROOT/src/kits/control/Hysteresis.sedona
+    $ROOT/src/kits/control/OneShot.sedona
+    $ROOT/src/kits/control/Tstat.sedona
+    $ROOT/src/kits/control/IRamp.sedona
+    $ROOT/src/kits/control/Mul4.sedona
+    $ROOT/src/kits/control/ADemux2.sedona
+    $ROOT/src/kits/control/Linearize.sedona
+    $ROOT/src/kits/control/F2B.sedona
+    $ROOT/src/kits/control/TickTock.sedona
+    $ROOT/src/kits/control/Limiter.sedona
+    $ROOT/src/kits/control/L2F.sedona
+    $ROOT/src/kits/control/Or2.sedona
+    $ROOT/src/kits/control/Max.sedona
+    $ROOT/src/kits/control/ConstBool.sedona
+    $ROOT/src/kits/control/Min.sedona
+    $ROOT/src/kits/control/Avg10.sedona
+    $ROOT/src/kits/control/Ramp.sedona
+    $ROOT/src/kits/control/DlyOn.sedona
+    $ROOT/src/kits/control/TimeAvg.sedona
+    $ROOT/src/kits/control/SRLatch.sedona
+    $ROOT/src/kits/control/Not.sedona
+    $ROOT/src/kits/control/Mul2.sedona
+    $ROOT/src/kits/control/Timer.sedona
+    $ROOT/src/kits/control/B2F.sedona
+    $ROOT/src/kits/control/Sub4.sedona
+    $ROOT/src/kits/control/I2F.sedona
+    $ROOT/src/kits/control/ASW4.sedona
+    $ROOT/src/kits/control/Reset.sedona
+    $ROOT/src/kits/control/Round.sedona
+    $ROOT/src/kits/control/Add4.sedona
+    $ROOT/src/kits/control/LSeq.sedona
+    $ROOT/src/kits/control/Count.sedona
+    $ROOT/src/kits/control/Cmpr.sedona
+    $ROOT/src/kits/control/ISW.sedona
+    $ROOT/src/kits/control/And4.sedona
+    $ROOT/src/kits/control/FloatOffset.sedona
+    $ROOT/src/kits/control/Xor.sedona
+    $ROOT/src/kits/control/UpDn.sedona
+    $ROOT/src/kits/control/BSW.sedona
+    $ROOT/src/kits/control/ReheatSeq.sedona
+    $ROOT/src/kits/control/B2P.sedona
+    $ROOT/src/kits/control/WriteFloat.sedona
+    $ROOT/src/kits/control/WriteBool.sedona
+    $ROOT/src/kits/control/ConstFloat.sedona
+    $ROOT/src/kits/control/WriteInt.sedona
+    $ROOT/src/kits/control/Sub2.sedona
+    $ROOT/src/kits/control/AvgN.sedona
+    $ROOT/src/kits/control/DlyOff.sedona
+    $ROOT/src/kits/control/Freq.sedona
+    $ROOT/src/kits/control/And2.sedona
+    $ROOT/src/kits/control/ConstInt.sedona
+    $ROOT/src/kits/control/Div2.sedona
+    $ROOT/src/kits/control/Neg.sedona
+    $ROOT/src/kits/control/F2I.sedona
+    $ROOT/src/kits/control/Add2.sedona
+    $ROOT/src/kits/control/test/Or4Test.sedona
+    $ROOT/src/kits/control/test/UpDnTest.sedona
+    $ROOT/src/kits/control/test/SwTest.sedona
+    $ROOT/src/kits/control/test/TstatTest.sedona
+    $ROOT/src/kits/control/test/BSWTest.sedona
+    $ROOT/src/kits/control/test/F2B_B2FTest.sedona
+    $ROOT/src/kits/control/test/FreqTest.sedona
+    $ROOT/src/kits/control/test/F2I_I2FTest.sedona
+    $ROOT/src/kits/control/test/SRLatchTest.sedona
+    $ROOT/src/kits/control/test/And4Test.sedona
+    $ROOT/src/kits/control/test/LinearizeTest.sedona
+    $ROOT/src/kits/control/test/LSeqTest.sedona
+    $ROOT/src/kits/control/test/OneShotTest.sedona
+    $ROOT/src/kits/control/test/LPTest.sedona
+    $ROOT/src/kits/control/test/HysterTest.sedona
+    $ROOT/src/kits/control/test/LimiterTest.sedona
+    $ROOT/src/kits/control/test/WriteTest.sedona
+    $ROOT/src/kits/control/test/MathTest.sedona
+    $ROOT/src/kits/control/test/SSTest.sedona
+    $ROOT/src/kits/control/test/LogicTest.sedona
+    $ROOT/src/kits/control/test/And2Test.sedona
+    $ROOT/src/kits/control/test/CountTest.sedona
+    $ROOT/src/kits/control/test/RampTest.sedona
+    $ROOT/src/kits/control/test/ConstTest.sedona
+    $ROOT/src/kits/control/test/DemuxI2B4Test.sedona
+    $ROOT/src/kits/control/test/AvgNTest.sedona
+    $ROOT/src/kits/control/test/TimeAvgTest.sedona
+    $ROOT/src/kits/control/test/TickTockTest.sedona
+    $ROOT/src/kits/control/test/Or2Test.sedona
+    $ROOT/src/kits/control/test/DlyOnOffTest.sedona
+    $ROOT/src/kits/control/test/ADemux2Test.sedona
+    $ROOT/src/kits/control/test/NotTest.sedona
+    $ROOT/src/kits/control/test/ReheatSeqTest.sedona
+    $ROOT/src/kits/control/test/TimerTest.sedona
+  ResolveDepends
+    Resolve 'sys 1.2+' -> sys-d3984c51-1.2.29.kit
+  OrderTypes
+    sys::Obj
+    sys::Virtual
+    sys::Component
+    sys::AbstractBase
+    sys::AbstractTestComp
+    sys::Test
+    sys::ActionTest
+    sys::App
+    sys::AppDbg
+    sys::AppTest
+    sys::ArrayTest
+    sys::FooAction
+    sys::BarAction
+    sys::BazAction
+    sys::BoolTest
+    sys::Buf
+    sys::InStream
+    sys::BufInStream
+    sys::OutStream
+    sys::BufOutStream
+    sys::BufTest
+    sys::CompTest
+    sys::DoubleTest
+    sys::Err
+    sys::ExprTest
+    sys::FieldTest
+    sys::File
+    sys::FileInStream
+    sys::FileOutStream
+    sys::FileStore
+    sys::FloatTest
+    sys::Folder
+    sys::InheritTest
+    sys::IntTest
+    sys::Kit
+    sys::Link
+    sys::Log
+    sys::LongTest
+    sys::MemoryFile
+    sys::MemoryFileStore
+    sys::NullInStream
+    sys::NullOutStream
+    sys::OptimizeTest
+    sys::Service
+    sys::PlatformService
+    sys::RateFolder
+    sys::Slot
+    sys::StdOutStream
+    sys::StmtTest
+    sys::Str
+    sys::StrTest
+    sys::TestComp
+    sys::SubTestComp
+    sys::Sys
+    sys::SysTest
+    sys::TestBar
+    sys::TestFoo
+    sys::TestService
+    sys::TestSubFoo
+    sys::Type
+    sys::Units
+    sys::User
+    sys::UserService
+    sys::UserTest
+    sys::Watch
+  ResolveIR
+  Parse [94 files]
+  MountAstIntoNamespace
+  ResolveTypes
+  OrderTypes
+    control::ADemux2
+    control::ADemux2Test
+    control::ASW
+    control::ASW4
+    control::Add2
+    control::Add4
+    control::And2
+    control::And2Test
+    control::And4
+    control::And4Test
+    control::Avg10
+    control::AvgN
+    control::AvgNTest
+    control::B2F
+    control::B2P
+    control::BSW
+    control::BSWTest
+    control::Cmpr
+    control::ConstBool
+    control::ConstFloat
+    control::ConstInt
+    control::ConstTest
+    control::Count
+    control::CountTest
+    control::DemuxI2B4
+    control::DemuxI2B4Test
+    control::Div2
+    control::DlyOff
+    control::DlyOn
+    control::DlyOnOffTest
+    control::F2B
+    control::F2B_B2FTest
+    control::F2I
+    control::F2I_I2FTest
+    control::FloatOffset
+    control::Freq
+    control::FreqTest
+    control::HysterTest
+    control::Hysteresis
+    control::I2F
+    control::IRamp
+    control::ISW
+    control::L2F
+    control::LP
+    control::LPTest
+    control::LSeq
+    control::LSeqTest
+    control::Limiter
+    control::LimiterTest
+    control::Linearize
+    control::LinearizeTest
+    control::LogicTest
+    control::SSTest
+    control::MathTest
+    control::Max
+    control::Min
+    control::MinMax
+    control::Mul2
+    control::Mul4
+    control::Neg
+    control::Not
+    control::NotTest
+    control::OneShot
+    control::OneShotTest
+    control::Or2
+    control::Or2Test
+    control::Or4
+    control::Or4Test
+    control::Ramp
+    control::RampTest
+    control::ReheatSeq
+    control::ReheatSeqTest
+    control::Reset
+    control::Round
+    control::SRLatch
+    control::SRLatchTest
+    control::Sub2
+    control::Sub4
+    control::SwTest
+    control::TickTock
+    control::TickTockTest
+    control::TimeAvg
+    control::TimeAvgTest
+    control::Timer
+    control::TimerTest
+    control::Tstat
+    control::TstatTest
+    control::UpDn
+    control::UpDnTest
+    control::WriteBool
+    control::WriteFloat
+    control::WriteInt
+    control::WriteTest
+    control::Xor
+  Inherit
+  InstanceInit
+  ResolveExpr
+  ConstFolding
+  ResolveFacets
+  CheckErrors
+  NormalizeExpr
+  ResolveNatives [0]
+  Static Analysis
+  Assemble
+  FieldLayout
+  BuildManifest
+  OptimizeIr
+  WriteKit [$OUT/kits/control/control-808b7db3-1.2.29.kit]
+  WriteManifest [$OUT/manifests/control/control-808b7db3.xml]
+  WriteDoc [$OUT/api/control]
+    MakeDir [$OUT/api/control]
+  WriteMd [$OUT/api/control]
+    Delete [$OUT/api/control]
+    Delete [$OUT/api/control/AvgN.html]
+    Delete [$OUT/api/control/ConstInt.html]
+    Delete [$OUT/api/control/Reset.html]
+    Delete [$OUT/api/control/WriteBool.html]
+    Delete [$OUT/api/control/Avg10.html]
+    Delete [$OUT/api/control/UpDn.html]
+    Delete [$OUT/api/control/index.html]
+    Delete [$OUT/api/control/Add4.html]
+    Delete [$OUT/api/control/And2.html]
+    Delete [$OUT/api/control/Round.html]
+    Delete [$OUT/api/control/F2I.html]
+    Delete [$OUT/api/control/Sub2.html]
+    Delete [$OUT/api/control/Limiter.html]
+    Delete [$OUT/api/control/ADemux2.html]
+    Delete [$OUT/api/control/DemuxI2B4.html]
+    Delete [$OUT/api/control/MinMax.html]
+    Delete [$OUT/api/control/B2P.html]
+    Delete [$OUT/api/control/ASW4.html]
+    Delete [$OUT/api/control/BSW.html]
+    Delete [$OUT/api/control/Neg.html]
+    Delete [$OUT/api/control/OneShot.html]
+    Delete [$OUT/api/control/F2B.html]
+    Delete [$OUT/api/control/TimeAvg.html]
+    Delete [$OUT/api/control/Count.html]
+    Delete [$OUT/api/control/Sub4.html]
+    Delete [$OUT/api/control/LP.html]
+    Delete [$OUT/api/control/DlyOff.html]
+    Delete [$OUT/api/control/Add2.html]
+    Delete [$OUT/api/control/I2F.html]
+    Delete [$OUT/api/control/LSeq.html]
+    Delete [$OUT/api/control/ConstBool.html]
+    Delete [$OUT/api/control/And4.html]
+    Delete [$OUT/api/control/Hysteresis.html]
+    Delete [$OUT/api/control/Timer.html]
+    Delete [$OUT/api/control/Div2.html]
+    Delete [$OUT/api/control/WriteFloat.html]
+    Delete [$OUT/api/control/ISW.html]
+    Delete [$OUT/api/control/Cmpr.html]
+    Delete [$OUT/api/control/IRamp.html]
+    Delete [$OUT/api/control/TickTock.html]
+    Delete [$OUT/api/control/L2F.html]
+    Delete [$OUT/api/control/Max.html]
+    Delete [$OUT/api/control/Mul2.html]
+    Delete [$OUT/api/control/Freq.html]
+    Delete [$OUT/api/control/ConstFloat.html]
+    Delete [$OUT/api/control/FloatOffset.html]
+    Delete [$OUT/api/control/Ramp.html]
+    Delete [$OUT/api/control/Min.html]
+    Delete [$OUT/api/control/SRLatch.html]
+    Delete [$OUT/api/control/Or4.html]
+    Delete [$OUT/api/control/Xor.html]
+    Delete [$OUT/api/control/Linearize.html]
+    Delete [$OUT/api/control/B2F.html]
+    Delete [$OUT/api/control/Not.html]
+    Delete [$OUT/api/control/Tstat.html]
+    Delete [$OUT/api/control/DlyOn.html]
+    Delete [$OUT/api/control/ASW.html]
+    Delete [$OUT/api/control/ReheatSeq.html]
+    Delete [$OUT/api/control/Mul4.html]
+    Delete [$OUT/api/control/Or2.html]
+    Delete [$OUT/api/control/WriteInt.html]
+    MakeDir [$OUT/api/control]
+*** Success! ***
+exit=0

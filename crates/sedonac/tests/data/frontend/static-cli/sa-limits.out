@@ -1,0 +1,8 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-limits/A.sedona:6:3: Too many parameters
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-limits/A.sedona:7:3: Too many locals
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-limits/A.sedona:269:19: Cannot access static field 'sa19::Lim.sx' on instance
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-limits/A.sedona:270:11: Cannot access static field 'sa19::Lim.sx' on instance
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-limits/A.sedona:275:21: Protected method 'sa19::Lim.prot' not accessible
+*** FAILED with 5 error(s) and 0 warning(s) ***
+exit=1

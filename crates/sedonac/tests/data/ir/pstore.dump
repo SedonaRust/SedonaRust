@@ -1,0 +1,622 @@
+entry PstoreFile.ir
+type pstore::PstoreFile name=PstoreFile flags=16 id=-1 base=sys::Component
+  @niagaraIcon sedona.Str "module://icons/x16/file.png"
+  slots=25 byName=25
+  field pstore::PstoreFile.statusRange name=statusRange flags=4364 rtFlags=0 id=-1
+    type=sys::Str arrayInit=false ctorLengthParam=-1
+    define=Literal id=9 type=sys::Str code="ok, inactive, badParent, serviceErr, badOffset, badSize, dupRange, formatErr" loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:5:46
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusOk name=statusOk flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=0 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:7:38
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusInactive name=statusInactive flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=1 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:9:44
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusBadParent name=statusBadParent flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=2 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:11:45
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusServiceErr name=statusServiceErr flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=3 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:13:46
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusBadOffset name=statusBadOffset flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=4 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:15:45
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusBadSize name=statusBadSize flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=5 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:17:43
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusDupRange name=statusDupRange flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=6 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:19:44
+    ctorLengthArg=null
+  field pstore::PstoreFile.statusFormatErr name=statusFormatErr flags=4364 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=Literal id=3 type=int code=7 loc=pstore-7ea2cb06-1.2.29.kit|PstoreFile.ir:21:45
+    ctorLengthArg=null
+  field pstore::PstoreFile.status name=status flags=1280 rtFlags=0 id=-1
+    @range sedona.Str "ok, inactive, badParent, serviceErr, badOffset, badSize, dupRange, formatErr"
+    @readonly TRUE true
+    type=byte arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pstore::PstoreFile.resvOffset name=resvOffset flags=1280 rtFlags=2 id=-1
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pstore::PstoreFile.resvSize name=resvSize flags=1280 rtFlags=2 id=-1
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pstore::PstoreFile.isOwner name=isOwner flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=0
+    code=13
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 144 JumpZero [11]
+      3 29 LoadParam0 [null]
+      4 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      5 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      6 29 LoadParam0 [null]
+      7 129 ObjEq [null]
+      8 144 JumpZero [11]
+      9 3 LoadI1 [null]
+      10 142 Jump [12]
+      11 2 LoadI0 [null]
+      12 227 ReturnPop [null]
+  method pstore::PstoreFile.claim name=claim flags=256 rtFlags=1 id=-1
+    ret=bool params=() nativeId=null maxLocals=1
+    code=34
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 143 JumpNonZero [5]
+      3 2 LoadI0 [null]
+      4 227 ReturnPop [null]
+      5 29 LoadParam0 [null]
+      6 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      7 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      8 29 LoadParam0 [null]
+      9 129 ObjEq [null]
+      10 144 JumpZero [13]
+      11 3 LoadI1 [null]
+      12 227 ReturnPop [null]
+      13 29 LoadParam0 [null]
+      14 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      15 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      16 47 StoreLocal0 [null]
+      17 37 LoadLocal0 [null]
+      18 144 JumpZero [23]
+      19 37 LoadLocal0 [null]
+      20 37 LoadLocal0 [null]
+      21 221 Call [pstore::PstoreFile.tell]
+      22 185 Store32BitFieldU1 [pstore::PstoreFile.pos]
+      23 29 LoadParam0 [null]
+      24 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      25 29 LoadParam0 [null]
+      26 203 StoreRefFieldU1 [pstore::PstoreService.owner]
+      27 29 LoadParam0 [null]
+      28 29 LoadParam0 [null]
+      29 181 Load32BitFieldU1 [pstore::PstoreFile.pos]
+      30 221 Call [pstore::PstoreFile.seek]
+      31 133 Pop [null]
+      32 3 LoadI1 [null]
+      33 227 ReturnPop [null]
+  method pstore::PstoreFile.tell name=tell flags=256 rtFlags=1 id=-1
+    ret=int params=() nativeId=null maxLocals=0
+    code=19
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 144 JumpZero [9]
+      3 29 LoadParam0 [null]
+      4 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      5 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      6 29 LoadParam0 [null]
+      7 130 ObjNotEq [null]
+      8 144 JumpZero [11]
+      9 1 LoadIM1 [null]
+      10 227 ReturnPop [null]
+      11 29 LoadParam0 [null]
+      12 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      13 212 LoadInlineFieldU1 [pstore::PstoreService.file]
+      14 221 Call [sys::File.tell]
+      15 29 LoadParam0 [null]
+      16 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      17 67 IntSub [null]
+      18 227 ReturnPop [null]
+  method pstore::PstoreFile.seek name=seek flags=256 rtFlags=1 id=-1
+    ret=bool params=(int) nativeId=null maxLocals=0
+    code=27
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 144 JumpZero [16]
+      3 29 LoadParam0 [null]
+      4 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      5 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      6 29 LoadParam0 [null]
+      7 130 ObjNotEq [null]
+      8 143 JumpNonZero [16]
+      9 30 LoadParam1 [null]
+      10 2 LoadI0 [null]
+      11 154 JumpIntLt [16]
+      12 30 LoadParam1 [null]
+      13 29 LoadParam0 [null]
+      14 181 Load32BitFieldU1 [pstore::PstoreFile.resvSize]
+      15 154 JumpIntLt [18]
+      16 2 LoadI0 [null]
+      17 227 ReturnPop [null]
+      18 29 LoadParam0 [null]
+      19 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      20 212 LoadInlineFieldU1 [pstore::PstoreService.file]
+      21 29 LoadParam0 [null]
+      22 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      23 30 LoadParam1 [null]
+      24 66 IntAdd [null]
+      25 221 Call [sys::File.seek]
+      26 227 ReturnPop [null]
+  method pstore::PstoreFile.in name=in flags=256 rtFlags=1 id=-1
+    ret=sys::InStream params=() nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 144 JumpZero [9]
+      3 29 LoadParam0 [null]
+      4 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      5 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      6 29 LoadParam0 [null]
+      7 130 ObjNotEq [null]
+      8 144 JumpZero [11]
+      9 218 LoadDataInlineFieldU1 [sys::Sys.nullIn]
+      10 227 ReturnPop [null]
+      11 29 LoadParam0 [null]
+      12 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      13 212 LoadInlineFieldU1 [pstore::PstoreService.file]
+      14 212 LoadInlineFieldU1 [sys::File.in]
+      15 227 ReturnPop [null]
+  method pstore::PstoreFile.out name=out flags=256 rtFlags=1 id=-1
+    ret=sys::OutStream params=() nativeId=null maxLocals=0
+    code=16
+      0 29 LoadParam0 [null]
+      1 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      2 144 JumpZero [9]
+      3 29 LoadParam0 [null]
+      4 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      5 199 LoadRefFieldU1 [pstore::PstoreService.owner]
+      6 29 LoadParam0 [null]
+      7 130 ObjNotEq [null]
+      8 144 JumpZero [11]
+      9 218 LoadDataInlineFieldU1 [sys::Sys.nullOut]
+      10 227 ReturnPop [null]
+      11 29 LoadParam0 [null]
+      12 199 LoadRefFieldU1 [pstore::PstoreFile.service]
+      13 212 LoadInlineFieldU1 [pstore::PstoreService.file]
+      14 212 LoadInlineFieldU1 [sys::File.out]
+      15 227 ReturnPop [null]
+  method pstore::PstoreFile.changed name=changed flags=8576 rtFlags=1 id=-1
+    ret=void params=(sys::Slot) nativeId=null maxLocals=0
+    code=18
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 221 Call [sys::Component.changed]
+      3 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      4 221 Call [sys::App.isRunning]
+      5 143 JumpNonZero [7]
+      6 226 ReturnVoid [null]
+      7 30 LoadParam1 [null]
+      8 163 Load8BitFieldU1 [sys::Slot.id]
+      9 239 LoadSlotId [pstore::PstoreFile.resvOffset]
+      10 150 JumpIntEq [15]
+      11 30 LoadParam1 [null]
+      12 163 Load8BitFieldU1 [sys::Slot.id]
+      13 239 LoadSlotId [pstore::PstoreFile.resvSize]
+      14 151 JumpIntNotEq [17]
+      15 29 LoadParam0 [null]
+      16 222 CallVirtual [pstore::PstoreFile.validate]
+      17 226 ReturnVoid [null]
+  method pstore::PstoreFile.start name=start flags=8576 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=3
+      0 29 LoadParam0 [null]
+      1 222 CallVirtual [pstore::PstoreFile.validate]
+      2 226 ReturnVoid [null]
+  method pstore::PstoreFile.validate name=validate flags=8448 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=3
+    code=92
+      0 29 LoadParam0 [null]
+      1 16 LoadNull [null]
+      2 203 StoreRefFieldU1 [pstore::PstoreFile.service]
+      3 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      4 29 LoadParam0 [null]
+      5 172 Load16BitFieldU1 [sys::Component.parent]
+      6 221 Call [sys::App.lookup]
+      7 47 StoreLocal0 [null]
+      8 37 LoadLocal0 [null]
+      9 144 JumpZero [15]
+      10 37 LoadLocal0 [null]
+      11 208 LoadConstFieldU1 [sys::Component.type]
+      12 26 LoadType [pstore::PstoreService]
+      13 221 Call [sys::Type.is]
+      14 143 JumpNonZero [20]
+      15 29 LoadParam0 [null]
+      16 27 LoadSlot [pstore::PstoreFile.status]
+      17 28 LoadDefine [pstore::PstoreFile.statusBadParent]
+      18 221 Call [sys::Component.setInt]
+      19 226 ReturnVoid [null]
+      20 37 LoadLocal0 [null]
+      21 48 StoreLocal1 [null]
+      22 38 LoadLocal1 [null]
+      23 181 Load32BitFieldU1 [pstore::PstoreService.size]
+      24 2 LoadI0 [null]
+      25 152 JumpIntGt [31]
+      26 29 LoadParam0 [null]
+      27 27 LoadSlot [pstore::PstoreFile.status]
+      28 28 LoadDefine [pstore::PstoreFile.statusServiceErr]
+      29 221 Call [sys::Component.setInt]
+      30 226 ReturnVoid [null]
+      31 29 LoadParam0 [null]
+      32 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      33 2 LoadI0 [null]
+      34 154 JumpIntLt [40]
+      35 29 LoadParam0 [null]
+      36 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      37 38 LoadLocal1 [null]
+      38 181 Load32BitFieldU1 [pstore::PstoreService.size]
+      39 154 JumpIntLt [45]
+      40 29 LoadParam0 [null]
+      41 27 LoadSlot [pstore::PstoreFile.status]
+      42 28 LoadDefine [pstore::PstoreFile.statusBadOffset]
+      43 221 Call [sys::Component.setInt]
+      44 226 ReturnVoid [null]
+      45 29 LoadParam0 [null]
+      46 181 Load32BitFieldU1 [pstore::PstoreFile.resvSize]
+      47 2 LoadI0 [null]
+      48 155 JumpIntLtEq [57]
+      49 29 LoadParam0 [null]
+      50 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      51 29 LoadParam0 [null]
+      52 181 Load32BitFieldU1 [pstore::PstoreFile.resvSize]
+      53 66 IntAdd [null]
+      54 38 LoadLocal1 [null]
+      55 181 Load32BitFieldU1 [pstore::PstoreService.size]
+      56 154 JumpIntLt [62]
+      57 29 LoadParam0 [null]
+      58 27 LoadSlot [pstore::PstoreFile.status]
+      59 28 LoadDefine [pstore::PstoreFile.statusBadSize]
+      60 221 Call [sys::Component.setInt]
+      61 226 ReturnVoid [null]
+      62 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      63 38 LoadLocal1 [null]
+      64 172 Load16BitFieldU1 [sys::Component.children]
+      65 221 Call [sys::App.lookup]
+      66 49 StoreLocal2 [null]
+      67 39 LoadLocal2 [null]
+      68 144 JumpZero [84]
+      69 29 LoadParam0 [null]
+      70 39 LoadLocal2 [null]
+      71 221 Call [pstore::PstoreFile.overlaps]
+      72 144 JumpZero [78]
+      73 29 LoadParam0 [null]
+      74 27 LoadSlot [pstore::PstoreFile.status]
+      75 28 LoadDefine [pstore::PstoreFile.statusDupRange]
+      76 221 Call [sys::Component.setInt]
+      77 226 ReturnVoid [null]
+      78 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      79 39 LoadLocal2 [null]
+      80 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      81 221 Call [sys::App.lookup]
+      82 49 StoreLocal2 [null]
+      83 142 Jump [67]
+      84 29 LoadParam0 [null]
+      85 27 LoadSlot [pstore::PstoreFile.status]
+      86 28 LoadDefine [pstore::PstoreFile.statusOk]
+      87 221 Call [sys::Component.setInt]
+      88 29 LoadParam0 [null]
+      89 38 LoadLocal1 [null]
+      90 203 StoreRefFieldU1 [pstore::PstoreFile.service]
+      91 226 ReturnVoid [null]
+  method pstore::PstoreFile.overlaps name=overlaps flags=512 rtFlags=1 id=-1
+    ret=bool params=(sys::Component) nativeId=null maxLocals=5
+    code=41
+      0 29 LoadParam0 [null]
+      1 30 LoadParam1 [null]
+      2 129 ObjEq [null]
+      3 144 JumpZero [6]
+      4 2 LoadI0 [null]
+      5 227 ReturnPop [null]
+      6 30 LoadParam1 [null]
+      7 208 LoadConstFieldU1 [sys::Component.type]
+      8 26 LoadType [pstore::PstoreFile]
+      9 221 Call [sys::Type.is]
+      10 143 JumpNonZero [13]
+      11 2 LoadI0 [null]
+      12 227 ReturnPop [null]
+      13 30 LoadParam1 [null]
+      14 47 StoreLocal0 [null]
+      15 29 LoadParam0 [null]
+      16 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      17 48 StoreLocal1 [null]
+      18 38 LoadLocal1 [null]
+      19 29 LoadParam0 [null]
+      20 181 Load32BitFieldU1 [pstore::PstoreFile.resvSize]
+      21 66 IntAdd [null]
+      22 49 StoreLocal2 [null]
+      23 37 LoadLocal0 [null]
+      24 181 Load32BitFieldU1 [pstore::PstoreFile.resvOffset]
+      25 50 StoreLocal3 [null]
+      26 40 LoadLocal3 [null]
+      27 37 LoadLocal0 [null]
+      28 181 Load32BitFieldU1 [pstore::PstoreFile.resvSize]
+      29 66 IntAdd [null]
+      30 51 StoreLocal4 [null]
+      31 39 LoadLocal2 [null]
+      32 40 LoadLocal3 [null]
+      33 155 JumpIntLtEq [39]
+      34 41 LoadLocal4 [null]
+      35 38 LoadLocal1 [null]
+      36 155 JumpIntLtEq [39]
+      37 3 LoadI1 [null]
+      38 142 Jump [40]
+      39 2 LoadI0 [null]
+      40 227 ReturnPop [null]
+  field pstore::PstoreFile.service name=service flags=512 rtFlags=0 id=-1
+    type=pstore::PstoreService arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pstore::PstoreFile.pos name=pos flags=512 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pstore::PstoreFile._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 229 LoadParam0Call [sys::Component._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pstore::PstoreFile]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pstore::PstoreFile]
+      5 29 LoadParam0 [null]
+      6 28 LoadDefine [pstore::PstoreFile.statusInactive]
+      7 167 Store8BitFieldU1 [pstore::PstoreFile.status]
+      8 226 ReturnVoid [null]
+entry PstoreService.ir
+type pstore::PstoreService name=PstoreService flags=16 id=-1 base=sys::Service
+  @niagaraIcon sedona.Str "module://icons/x16/database.png"
+  slots=9 byName=9
+  field pstore::PstoreService.filename name=filename flags=1296 rtFlags=6 id=-1
+    @asStr TRUE true
+    @defaultOnClone TRUE true
+    @config TRUE true
+    @max sedona.Int 32
+    type=sys::Buf arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=Literal id=3 type=int code=32 loc=pstore-7ea2cb06-1.2.29.kit|PstoreService.ir:11:22
+  field pstore::PstoreService.fileSize name=fileSize flags=1280 rtFlags=2 id=-1
+    @defaultOnClone TRUE true
+    @config TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pstore::PstoreService.size name=size flags=1280 rtFlags=0 id=-1
+    @readonly TRUE true
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pstore::PstoreService.loaded name=loaded flags=384 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=38
+      0 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      1 215 LoadParam0InlineFieldU1 [pstore::PstoreService.filename]
+      2 221 Call [sys::Buf.toStr]
+      3 203 StoreRefFieldU1 [sys::File.name]
+      4 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      5 24 LoadStr ["m"]
+      6 221 Call [sys::File.open]
+      7 143 JumpNonZero [9]
+      8 226 ReturnVoid [null]
+      9 29 LoadParam0 [null]
+      10 27 LoadSlot [pstore::PstoreService.size]
+      11 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      12 221 Call [sys::File.size]
+      13 221 Call [sys::Component.setInt]
+      14 29 LoadParam0 [null]
+      15 181 Load32BitFieldU1 [pstore::PstoreService.size]
+      16 29 LoadParam0 [null]
+      17 181 Load32BitFieldU1 [pstore::PstoreService.fileSize]
+      18 153 JumpIntGtEq [37]
+      19 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      20 29 LoadParam0 [null]
+      21 181 Load32BitFieldU1 [pstore::PstoreService.fileSize]
+      22 221 Call [sys::File.seek]
+      23 133 Pop [null]
+      24 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      25 212 LoadInlineFieldU1 [sys::File.out]
+      26 2 LoadI0 [null]
+      27 222 CallVirtual [sys::FileOutStream.write]
+      28 133 Pop [null]
+      29 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      30 212 LoadInlineFieldU1 [sys::File.out]
+      31 222 CallVirtual [sys::FileOutStream.flush]
+      32 29 LoadParam0 [null]
+      33 27 LoadSlot [pstore::PstoreService.size]
+      34 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      35 221 Call [sys::File.size]
+      36 221 Call [sys::Component.setInt]
+      37 226 ReturnVoid [null]
+  method pstore::PstoreService.stop name=stop flags=384 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=4
+      0 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      1 221 Call [sys::File.close]
+      2 133 Pop [null]
+      3 226 ReturnVoid [null]
+  method pstore::PstoreService.validateAll name=validateAll flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=1
+    code=21
+      0 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      1 29 LoadParam0 [null]
+      2 172 Load16BitFieldU1 [sys::Component.children]
+      3 221 Call [sys::App.lookup]
+      4 47 StoreLocal0 [null]
+      5 37 LoadLocal0 [null]
+      6 144 JumpZero [20]
+      7 37 LoadLocal0 [null]
+      8 208 LoadConstFieldU1 [sys::Component.type]
+      9 26 LoadType [pstore::PstoreFile]
+      10 221 Call [sys::Type.is]
+      11 144 JumpZero [14]
+      12 37 LoadLocal0 [null]
+      13 222 CallVirtual [pstore::PstoreFile.validate]
+      14 218 LoadDataInlineFieldU1 [sys::Sys.app]
+      15 37 LoadLocal0 [null]
+      16 172 Load16BitFieldU1 [sys::Component.nextSibling]
+      17 221 Call [sys::App.lookup]
+      18 47 StoreLocal0 [null]
+      19 142 Jump [5]
+      20 226 ReturnVoid [null]
+  field pstore::PstoreService.file name=file flags=272 rtFlags=0 id=-1
+    type=sys::File arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  field pstore::PstoreService.owner name=owner flags=32 rtFlags=0 id=-1
+    type=pstore::PstoreFile arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pstore::PstoreService._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=21
+      0 229 LoadParam0Call [sys::Service._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pstore::PstoreService]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pstore::PstoreService]
+      5 215 LoadParam0InlineFieldU1 [pstore::PstoreService.filename]
+      6 8 LoadIntU1 [32]
+      7 221 Call [sys::Buf._iInit]
+      8 215 LoadParam0InlineFieldU1 [pstore::PstoreService.filename]
+      9 24 LoadStr ["data.pstore"]
+      10 221 Call [sys::Buf.copyFromStr]
+      11 133 Pop [null]
+      12 29 LoadParam0 [null]
+      13 9 LoadIntU2 [32768]
+      14 185 Store32BitFieldU1 [pstore::PstoreService.fileSize]
+      15 29 LoadParam0 [null]
+      16 2 LoadI0 [null]
+      17 185 Store32BitFieldU1 [pstore::PstoreService.size]
+      18 215 LoadParam0InlineFieldU1 [pstore::PstoreService.file]
+      19 221 Call [sys::File._iInit]
+      20 226 ReturnVoid [null]
+entry TestPstoreFile.ir
+type pstore::TestPstoreFile name=TestPstoreFile flags=16 id=-1 base=pstore::PstoreFile
+  @testonly TRUE true
+  slots=10 byName=10
+  field pstore::TestPstoreFile.result name=result flags=1280 rtFlags=0 id=-1
+    type=int arrayInit=false ctorLengthParam=-1
+    define=null
+    ctorLengthArg=null
+  method pstore::TestPstoreFile.verifyOwner name=verifyOwner flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.isOwner]
+      3 144 JumpZero [6]
+      4 3 LoadI1 [null]
+      5 142 Jump [7]
+      6 2 LoadI0 [null]
+      7 221 Call [sys::Component.setInt]
+      8 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyClaim name=verifyClaim flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=9
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.claim]
+      3 144 JumpZero [6]
+      4 3 LoadI1 [null]
+      5 142 Jump [7]
+      6 2 LoadI0 [null]
+      7 221 Call [sys::Component.setInt]
+      8 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyTell name=verifyTell flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=5
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.tell]
+      3 221 Call [sys::Component.setInt]
+      4 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifySeek name=verifySeek flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=11
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 29 LoadParam0 [null]
+      3 30 LoadParam1 [null]
+      4 221 Call [pstore::PstoreFile.seek]
+      5 144 JumpZero [8]
+      6 3 LoadI1 [null]
+      7 142 Jump [9]
+      8 2 LoadI0 [null]
+      9 221 Call [sys::Component.setInt]
+      10 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyRead name=verifyRead flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.in]
+      3 222 CallVirtual [sys::InStream.read]
+      4 221 Call [sys::Component.setInt]
+      5 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyWrite name=verifyWrite flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=11
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.out]
+      3 30 LoadParam1 [null]
+      4 222 CallVirtual [sys::OutStream.write]
+      5 144 JumpZero [8]
+      6 3 LoadI1 [null]
+      7 142 Jump [9]
+      8 2 LoadI0 [null]
+      9 221 Call [sys::Component.setInt]
+      10 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyReadS4 name=verifyReadS4 flags=8450 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.in]
+      3 221 Call [sys::InStream.readS4]
+      4 221 Call [sys::Component.setInt]
+      5 226 ReturnVoid [null]
+  method pstore::TestPstoreFile.verifyWriteI4 name=verifyWriteI4 flags=8450 rtFlags=1 id=-1
+    ret=void params=(int) nativeId=null maxLocals=0
+    code=11
+      0 29 LoadParam0 [null]
+      1 27 LoadSlot [pstore::TestPstoreFile.result]
+      2 229 LoadParam0Call [pstore::PstoreFile.out]
+      3 30 LoadParam1 [null]
+      4 221 Call [sys::OutStream.writeI4]
+      5 144 JumpZero [8]
+      6 3 LoadI1 [null]
+      7 142 Jump [9]
+      8 2 LoadI0 [null]
+      9 221 Call [sys::Component.setInt]
+      10 226 ReturnVoid [null]
+  method pstore::TestPstoreFile._iInit name=_iInit flags=256 rtFlags=1 id=-1
+    ret=void params=() nativeId=null maxLocals=0
+    code=6
+      0 229 LoadParam0Call [pstore::PstoreFile._iInit]
+      1 29 LoadParam0 [null]
+      2 231 InitVirt [pstore::TestPstoreFile]
+      3 29 LoadParam0 [null]
+      4 232 InitComp [pstore::TestPstoreFile]
+      5 226 ReturnVoid [null]

@@ -1,0 +1,11 @@
+<sedonaKit name="serial" vendor="Tridium" description="Serial I/O support" includeSource="true" doc="true">
+ <depend on="sys 1.2+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+ <native qname="serial::SerialPortNative.doInitNative" id="3::0"/>
+ <native qname="serial::SerialPortNative.doCloseNative" id="3::1"/>
+ <native qname="serial::SerialPortNative.doReadNative" id="3::2"/>
+ <native qname="serial::SerialPortNative.doWriteNative" id="3::3"/>
+ <native qname="serial::SerialPortNative.doReadBytesNative" id="3::4"/>
+ <native qname="serial::SerialPortNative.doWriteBytesNative" id="3::5"/>
+</sedonaKit>

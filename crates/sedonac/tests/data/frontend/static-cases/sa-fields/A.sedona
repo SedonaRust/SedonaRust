@@ -1,0 +1,48 @@
+class Fld extends Component
+{
+  abstract int f1
+  virtual int f2
+  native int f3
+  action int f5
+  define inline Str f6 = "x"
+  static property int f7
+  const property int f8
+  private property int f9
+  const int f10
+  inline int f11
+  inline Abs f12
+  inline Cst f12b
+  int[3] f13 = {...}
+  inline Item f14 = {...}
+  inline int[3] f15 = {...}
+  define int[] f18 = {1, 2L}
+  define long[] f18b = {1L, 2}
+  define float[] f18c = {1f, 2d}
+  define double[] f18d = {1d, 2}
+  define Str[] f18e = {"a", 2}
+  define byte[] f18f = {1, 2}
+  define short[] f18g = {1, "x"}
+  define int f19
+  define Log f19b
+  define Fld f21 = null
+  define bool[] f21b = {true}
+  define int f22 = 2.0f
+  define float f22b = null
+  define Str f22c = null
+  define long f22d = 3
+  @config int f23
+  @asStr int f24
+  property Str f25
+  property byte f25b
+  property Buf(4) f25c
+  Buf(8) nb
+  inline Buf(2) bb = 0x[010203]
+  inline Buf(3) bs = "abc"
+  inline Buf(4) bs2 = "abc"
+  inline Str(3) ss = "abc"
+  int len = 4
+  @asStr property Buf(6) pb
+}
+abstract class Abs {}
+const class Cst {}
+class Item {}

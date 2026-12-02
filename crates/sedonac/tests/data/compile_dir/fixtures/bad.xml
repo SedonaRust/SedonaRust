@@ -1,0 +1,5 @@
+<sedonaDir>
+  <target name="test.sax" />
+  <target name="nothere.sax" />
+  <target name="platUnix.sax" />
+</sedonaDir>

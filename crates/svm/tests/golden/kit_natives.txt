@@ -1,0 +1,171 @@
+### serialClose
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialRead
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialWrite
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialReadBytes
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialWriteBytes
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialInitPort0
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Invalid port 0
+Cannot run VM (-1)
+exit=255
+### serialInitPort33
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Invalid port 33
+Cannot run VM (-1)
+exit=255
+stderr: portNum (33) is greater than last supported port (32)
+### serialClosePort33
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+stderr: portNum (33) is greater than last supported port (32)
+### serialClosePortM1
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (-1)
+exit=255
+### serialInitNoDevice
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Can't open ComPort /dev/ttyS31: Error invalid handle
+Cannot run VM (-1)
+exit=255
+### datetimeNow
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### datetimeUtcOffset
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 10 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### tcpFinishConnectClosed
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### tcpFinishConnectM5
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (1)
+exit=1
+### sysNullZeroLength
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (3)
+exit=3

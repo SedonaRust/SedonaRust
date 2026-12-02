@@ -1,0 +1,42 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	2
+S	<kitManifest name='soxcert' checksum='69ef332c' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Kit for use in sox certification tests' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.458-05:00'>
+A	name	~null~	~null~	soxcert
+A	checksum	~null~	~null~	69ef332c
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Kit for use in sox certification tests
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.458-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	2
+S	<type id='0' name='CertComp' sizeof='40' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	CertComp
+A	sizeof	~null~	~null~	40
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	21	0	1
+S	<facets>
+E	3	bool	bool	~null~	~null~	22	2	0
+S	<bool name='palette' val='false'>
+A	name	~null~	~null~	palette
+A	val	~null~	~null~	false
+E	2	slot	slot	~null~	~null~	24	5	1
+S	<slot id='0' name='certInt' type='int' flags='c' default='0'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	certInt
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	0
+E	3	facets	facets	~null~	~null~	25	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	26	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true

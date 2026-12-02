@@ -1,0 +1,10 @@
+<sedonaKit
+   name = "asmerr"
+   vendor = "Tridium"
+   description = "CodeAsm errors"
+   includeSource = "false"
+   doc = "false"
+>
+  <depend on="sys 1.2" />
+  <source dir="." />
+</sedonaKit>

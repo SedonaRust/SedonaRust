@@ -1,0 +1,38 @@
+internal class Unused {}
+internal class UsedAsField {}
+internal class UsedAsLocal {}
+internal class UsedAsParam {}
+internal class UsedAsRet {}
+internal class UsedAsCast {}
+internal class UsedStatic { static void s() {} }
+internal class UsedType extends Component {}
+internal class UsedSlot extends Component { property int q }
+class U
+{
+  UsedAsField f
+  private int pf
+  internal int inf
+  private void privUnused() {}
+  internal void intUnused() {}
+  private void privUsed() {}
+  internal void intUsed() {}
+  protected void prot() {}
+  private static void privStatic() {}
+  void m(UsedAsParam p)
+  {
+    UsedAsLocal l = null
+    privUsed()
+    intUsed()
+    Obj o = this
+    UsedAsCast c = (UsedAsCast)o
+    UsedStatic.s()
+    Type t = UsedType.type
+    Slot s = UsedSlot.q
+    pf = inf
+  }
+  UsedAsRet r() { return null }
+}
+class V extends U
+{
+  private void alsoUnused() {}
+}

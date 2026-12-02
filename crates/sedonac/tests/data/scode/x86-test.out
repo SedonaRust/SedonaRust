@@ -1,0 +1,9 @@
+  ReadKits [18 kits]
+  WriteImage [$OUT/x86-test.scode] (142984 bytes)
+  +----------------------------------
+  |  Data:     11.2kb (11432 bytes)
+  |  Code:    139.6kb (142984 bytes)
+  |  Total:   150.8kb (154416 bytes)
+  +----------------------------------
+*** Success! ***
+exit=0

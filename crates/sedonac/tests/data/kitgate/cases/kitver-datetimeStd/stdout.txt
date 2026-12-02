@@ -1,0 +1,5 @@
+  Parse [1 files]
+  WriteKit [$OUT/kits/datetimeStd/datetimeStd-fc5628d7-1.2.30.kit]
+  WriteManifest [$OUT/manifests/datetimeStd/datetimeStd-fc5628d7.xml]
+*** Success! ***
+exit=0

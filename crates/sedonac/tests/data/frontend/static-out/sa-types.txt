@@ -1,0 +1,11 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:1:1: Invalid combination of 'abstract' and 'final' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:1:1: Invalid combination of 'abstract' and 'final' modifiers
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:6:3: Virtual methods can only be used on sys::Virtual subclasses
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:7:3: Virtual methods can only be used on sys::Virtual subclasses
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:3:1: Cannot extend final class 'sa1::F1'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:10:1: Class 'C2' must be abstract since it contains abstract methods
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:10:12: Virtual methods can only be used on sys::Virtual subclasses
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:9:1: Concrete class 'Conc' must override 'sa1::Abs.m'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:9:1: Concrete class 'Conc' must override 'sa1::Abs.n'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-types/A.sedona:11:1: Cannot extend internal class 'sys::FileOutStream'. Not in same kit.

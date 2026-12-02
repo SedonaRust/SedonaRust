@@ -1,0 +1,6 @@
+<sedonaKit name="incauto" vendor="Tridium" description="x" version="1.0">
+  <depend on="sys 1.2" />
+  <depend on="datetime 1.2" />
+  <include from="basicSchedule 1.2"><type name="DailyScheduleBool"/><type name="DailyScheduleFloat"/></include>
+  <source dir="src" />
+</sedonaKit>

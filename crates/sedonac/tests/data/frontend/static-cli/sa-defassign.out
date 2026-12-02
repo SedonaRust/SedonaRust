@@ -1,0 +1,10 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:10:9: Local variable 'a' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:11:9: Local variable 'c' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:12:5: Local variable 'arr' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:21:24: Local variable 'e' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:23:5: Local variable 'f' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:25:22: Local variable 'g' may not have been initalized
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-defassign/A.sedona:27:9: Local variable 'h' may not have been initalized
+*** FAILED with 7 error(s) and 0 warning(s) ***
+exit=1

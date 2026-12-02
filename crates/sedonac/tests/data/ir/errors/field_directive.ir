@@ -1,0 +1,7 @@
+class Foo extends sys::Obj
+{
+  inline sys::Buf b
+  {
+    .bogus = 3
+  }
+}

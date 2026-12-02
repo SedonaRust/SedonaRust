@@ -1,0 +1,5 @@
+  Parse [1 files]
+  WriteKit [$OUT/kits/joinrevert/joinrevert-cca4867-1.2.29.kit]
+  WriteManifest [$OUT/manifests/joinrevert/joinrevert-0cca4867.xml]
+*** Success! ***
+exit=0

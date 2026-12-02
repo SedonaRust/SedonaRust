@@ -1,0 +1,50 @@
+class E2 extends Component
+{
+  int[4] arr
+  int[] parr
+  App app
+  private void pm() {}
+  void im() {}
+  static void s()
+  {
+    im()
+    E2.im()
+  }
+  void m(Obj o)
+  {
+    int[] a = parr + 1
+    int[] b = parr - 1
+    int[] c = arr * 2
+    parr += 1
+    bool r = app.running
+    Component cp = this; cp.propagateLinksTo()
+    Sys.free(o)
+    byte[] bs = (byte[])o
+    Obj o2 = (Obj)bs
+    long l = (long)2.5f
+    Str st = (Str)o
+    Item it = (Item)o
+    int x = -3
+    float f = -2.5f
+    int n = ~x
+    bool q = !r
+    q &= r
+    q |= true
+    q ^= false
+    x &= 1
+    x ^= 2
+    x >>= 1
+    x -= 1
+    x *= 2
+    x /= 2
+    x %= 3
+    bool cmp = this == o
+    bool cmp2 = o != this
+    bool cmp3 = st == it
+  }
+}
+class Item {}
+class Other
+{
+  void n(E2 e) { e.pm() }
+}

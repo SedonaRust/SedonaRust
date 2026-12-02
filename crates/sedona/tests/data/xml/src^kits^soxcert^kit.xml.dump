@@ -1,0 +1,14 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	12	5	2
+S	<sedonaKit name='soxcert' vendor='Tridium' description='Kit for use in sox certification tests' includeSource='true' doc='true'>
+A	name	~null~	~null~	soxcert
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Kit for use in sox certification tests
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	20	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	source	source	~null~	~null~	23	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.

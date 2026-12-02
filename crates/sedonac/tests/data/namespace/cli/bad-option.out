@@ -1,0 +1,24 @@
+ERROR: Unrecognized option -bogus
+
+usage:
+  sedonac [options] <input file>
+inputs:
+  dir          directory containing kit.xml file
+  kit.xml      compile Sedona source files into kit file
+  scode.xml    compile Sedona kits into a scode image
+  *.sax        convert sax to sab
+  *.sab        convert sab to sax
+options:
+  -doc         generate HTML Sedona docs for kit
+  -md          generate Markdown Sedona docs for kit
+  -outDir      output directory
+  -v           verbose logging
+  -ver         print version info and exit
+  -? -help     print this usage synopsis
+  -test        run test suite
+  -layout      dump field layout (when compiling image)
+  -kitVersion  force output kit to have specified version
+  -noOptimize  skip const folding and optimization steps
+  -noChecksum  exclude checksums from sax if input is sab file
+  -stageSim    stage platform for simulated SVM build
+exit=1

@@ -1,0 +1,4 @@
+class Foo extends sys::Obj
+{
+  public static native int m(int) = foo::3
+}

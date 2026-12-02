@@ -1,0 +1,9 @@
+<?xml version='1.0'?>
+<toc>
+<section name="First">
+  <chapter name="Alpha" href="alpha.html" blurb="the first chapter"/>
+</section>
+<section name="Second">
+  <chapter name="Beta" href="beta.html" blurb="the second &amp; chapter"/>
+</section>
+</toc>

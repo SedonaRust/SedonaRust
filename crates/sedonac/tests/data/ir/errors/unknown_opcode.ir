@@ -1,0 +1,7 @@
+class Foo extends sys::Obj
+{
+  public void m()
+  {
+    0:   Bogus 3
+  }
+}

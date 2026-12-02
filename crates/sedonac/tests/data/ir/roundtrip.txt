@@ -1,0 +1,1189 @@
+basicSchedule DailySchedule.ir DIFF
+  165 -   void _iInit()
+  165 +   public void _iInit()
+basicSchedule DailyScheduleBool.ir DIFF
+  43 -   void _iInit()
+  43 +   public void _iInit()
+basicSchedule test/DailyScheduleBoolTest.ir DIFF
+  1105 -   void _iInit()
+  1105 +   public void _iInit()
+  1113 -   static void _sInit()
+  1113 +   public static void _sInit()
+basicSchedule DailyScheduleFloat.ir DIFF
+  43 -   void _iInit()
+  43 +   public void _iInit()
+basicSchedule test/DailyScheduleFloatTest.ir DIFF
+  1108 -   void _iInit()
+  1108 +   public void _iInit()
+  1116 -   static void _sInit()
+  1116 +   public static void _sInit()
+control ADemux2.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+control test/ADemux2Test.ir DIFF
+  72 -   void _iInit()
+  72 +   public void _iInit()
+  80 -   static void _sInit()
+  80 +   public static void _sInit()
+control ASW.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+control ASW4.ir DIFF
+  68 -   void _iInit()
+  68 +   public void _iInit()
+control Add2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+control Add4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+control And2.ir DIFF
+  52 -   void _iInit()
+  52 +   public void _iInit()
+control test/And2Test.ir DIFF
+  77 -   void _iInit()
+  77 +   public void _iInit()
+  85 -   static void _sInit()
+  85 +   public static void _sInit()
+control And4.ir DIFF
+  70 -   void _iInit()
+  70 +   public void _iInit()
+control test/And4Test.ir DIFF
+  189 -   void _iInit()
+  189 +   public void _iInit()
+  197 -   static void _sInit()
+  197 +   public static void _sInit()
+control Avg10.ir DIFF
+  179 -   void _iInit()
+  179 +   public void _iInit()
+control AvgN.ir DIFF
+  110 -   void _iInit()
+  110 +   public void _iInit()
+control test/AvgNTest.ir DIFF
+  182 -   void _iInit()
+  182 +   public void _iInit()
+  190 -   static void _sInit()
+  190 +   public static void _sInit()
+control B2F.ir DIFF
+  93 -   void _iInit()
+  93 +   public void _iInit()
+control B2P.ir DIFF
+  42 -   void _iInit()
+  42 +   public void _iInit()
+control BSW.ir DIFF
+  39 -   void _iInit()
+  39 +   public void _iInit()
+control test/BSWTest.ir DIFF
+  187 -   void _iInit()
+  187 +   public void _iInit()
+  195 -   static void _sInit()
+  195 +   public static void _sInit()
+control Cmpr.ir DIFF
+  47 -   void _iInit()
+  47 +   public void _iInit()
+control ConstBool.ir DIFF
+  36 -   void _iInit()
+  36 +   public void _iInit()
+control ConstFloat.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+control ConstInt.ir DIFF
+  18 -   void _iInit()
+  18 +   public void _iInit()
+control test/ConstTest.ir DIFF
+  124 -   void _iInit()
+  124 +   public void _iInit()
+  132 -   static void _sInit()
+  132 +   public static void _sInit()
+control Count.ir DIFF
+  97 -   void _iInit()
+  97 +   public void _iInit()
+control test/CountTest.ir DIFF
+  184 -   void _iInit()
+  184 +   public void _iInit()
+  192 -   static void _sInit()
+  192 +   public static void _sInit()
+control DemuxI2B4.ir DIFF
+  77 -   void _iInit()
+  77 +   public void _iInit()
+control test/DemuxI2B4Test.ir DIFF
+  101 -   void _iInit()
+  101 +   public void _iInit()
+  109 -   static void _sInit()
+  109 +   public static void _sInit()
+control Div2.ir DIFF
+  43 -   void _iInit()
+  43 +   public void _iInit()
+control DlyOff.ir DIFF
+  104 -   void _iInit()
+  104 +   public void _iInit()
+control DlyOn.ir DIFF
+  104 -   void _iInit()
+  104 +   public void _iInit()
+control test/DlyOnOffTest.ir DIFF
+  91 -   void _iInit()
+  91 +   public void _iInit()
+  99 -   static void _sInit()
+  99 +   public static void _sInit()
+control F2B.ir DIFF
+  100 -   void _iInit()
+  100 +   public void _iInit()
+control test/F2B_B2FTest.ir DIFF
+  181 -   void _iInit()
+  181 +   public void _iInit()
+  189 -   static void _sInit()
+  189 +   public static void _sInit()
+control F2I.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+control test/F2I_I2FTest.ir DIFF
+  93 -   void _iInit()
+  93 +   public void _iInit()
+  101 -   static void _sInit()
+  101 +   public static void _sInit()
+control FloatOffset.ir DIFF
+  26 -   void _iInit()
+  26 +   public void _iInit()
+control Freq.ir DIFF
+  89 -   void _iInit()
+  89 +   public void _iInit()
+control test/FreqTest.ir DIFF
+  137 -   void _iInit()
+  137 +   public void _iInit()
+  145 -   static void _sInit()
+  145 +   public static void _sInit()
+control test/HysterTest.ir DIFF
+  109 -   void _iInit()
+  109 +   public void _iInit()
+  117 -   static void _sInit()
+  117 +   public static void _sInit()
+control Hysteresis.ir DIFF
+  72 -   void _iInit()
+  72 +   public void _iInit()
+control I2F.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+control IRamp.ir DIFF
+  103 -   void _iInit()
+  103 +   public void _iInit()
+control ISW.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+control L2F.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+control LP.ir DIFF
+  469 -   void _iInit()
+  469 +   public void _iInit()
+control test/LPTest.ir DIFF
+  162 -   void _iInit()
+  162 +   public void _iInit()
+  170 -   static void _sInit()
+  170 +   public static void _sInit()
+control LSeq.ir DIFF
+  252 -   void _iInit()
+  252 +   public void _iInit()
+control test/LSeqTest.ir DIFF
+  356 -   void _iInit()
+  356 +   public void _iInit()
+  364 -   static void _sInit()
+  364 +   public static void _sInit()
+control Limiter.ir DIFF
+  50 -   void _iInit()
+  50 +   public void _iInit()
+control test/LimiterTest.ir DIFF
+  57 -   void _iInit()
+  57 +   public void _iInit()
+  65 -   static void _sInit()
+  65 +   public static void _sInit()
+control Linearize.ir DIFF
+  523 -   void _iInit()
+  523 +   public void _iInit()
+control test/LinearizeTest.ir DIFF
+  391 -   void _iInit()
+  391 +   public void _iInit()
+  399 -   static void _sInit()
+  399 +   public static void _sInit()
+control test/LogicTest.ir DIFF
+  512 -   void _iInit()
+  512 +   public void _iInit()
+  520 -   static void _sInit()
+  520 +   public static void _sInit()
+control test/SSTest.ir DIFF
+  33 -   void _iInit()
+  33 +   public void _iInit()
+  41 -   static void _sInit()
+  41 +   public static void _sInit()
+control test/MathTest.ir DIFF
+  852 -   void _iInit()
+  852 +   public void _iInit()
+  860 -   static void _sInit()
+  860 +   public static void _sInit()
+control Max.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+control Min.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+control MinMax.ir DIFF
+  92 -   void _iInit()
+  92 +   public void _iInit()
+control Mul2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+control Mul4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+control Neg.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+control Not.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+control test/NotTest.ir DIFF
+  44 -   void _iInit()
+  44 +   public void _iInit()
+  52 -   static void _sInit()
+  52 +   public static void _sInit()
+control OneShot.ir DIFF
+  88 -   void _iInit()
+  88 +   public void _iInit()
+control test/OneShotTest.ir DIFF
+  190 -   void _iInit()
+  190 +   public void _iInit()
+  198 -   static void _sInit()
+  198 +   public static void _sInit()
+control Or2.ir DIFF
+  52 -   void _iInit()
+  52 +   public void _iInit()
+control test/Or2Test.ir DIFF
+  79 -   void _iInit()
+  79 +   public void _iInit()
+  87 -   static void _sInit()
+  87 +   public static void _sInit()
+control Or4.ir DIFF
+  70 -   void _iInit()
+  70 +   public void _iInit()
+control test/Or4Test.ir DIFF
+  182 -   void _iInit()
+  182 +   public void _iInit()
+  190 -   static void _sInit()
+  190 +   public static void _sInit()
+control Ramp.ir DIFF
+  144 -   void _iInit()
+  144 +   public void _iInit()
+control test/RampTest.ir DIFF
+  417 -   void _iInit()
+  417 +   public void _iInit()
+  425 -   static void _sInit()
+  425 +   public static void _sInit()
+control ReheatSeq.ir DIFF
+  152 -   void _iInit()
+  152 +   public void _iInit()
+control test/ReheatSeqTest.ir DIFF
+  141 -   void _iInit()
+  141 +   public void _iInit()
+  149 -   static void _sInit()
+  149 +   public static void _sInit()
+control Reset.ir DIFF
+  126 -   void _iInit()
+  126 +   public void _iInit()
+control Round.ir DIFF
+  123 -   void _iInit()
+  123 +   public void _iInit()
+control SRLatch.ir DIFF
+  62 -   void _iInit()
+  62 +   public void _iInit()
+control test/SRLatchTest.ir DIFF
+  131 -   void _iInit()
+  131 +   public void _iInit()
+  139 -   static void _sInit()
+  139 +   public static void _sInit()
+control Sub2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+control Sub4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+control test/SwTest.ir DIFF
+  319 -   void _iInit()
+  319 +   public void _iInit()
+  327 -   static void _sInit()
+  327 +   public static void _sInit()
+control TickTock.ir DIFF
+  64 -   void _iInit()
+  64 +   public void _iInit()
+control test/TickTockTest.ir DIFF
+  206 -   void _iInit()
+  206 +   public void _iInit()
+  214 -   static void _sInit()
+  214 +   public static void _sInit()
+control TimeAvg.ir DIFF
+  117 -   void _iInit()
+  117 +   public void _iInit()
+control test/TimeAvgTest.ir DIFF
+  79 -   void _iInit()
+  79 +   public void _iInit()
+  87 -   static void _sInit()
+  87 +   public static void _sInit()
+control Timer.ir DIFF
+  165 -   void _iInit()
+  165 +   public void _iInit()
+control test/TimerTest.ir DIFF
+  220 -   void _iInit()
+  220 +   public void _iInit()
+  228 -   static void _sInit()
+  228 +   public static void _sInit()
+control Tstat.ir DIFF
+  119 -   void _iInit()
+  119 +   public void _iInit()
+control test/TstatTest.ir DIFF
+  317 -   void _iInit()
+  317 +   public void _iInit()
+  325 -   static void _sInit()
+  325 +   public static void _sInit()
+control UpDn.ir DIFF
+  107 -   void _iInit()
+  107 +   public void _iInit()
+control test/UpDnTest.ir DIFF
+  164 -   void _iInit()
+  164 +   public void _iInit()
+  172 -   static void _sInit()
+  172 +   public static void _sInit()
+control WriteBool.ir DIFF
+  50 -   void _iInit()
+  50 +   public void _iInit()
+control WriteFloat.ir DIFF
+  41 -   void _iInit()
+  41 +   public void _iInit()
+control WriteInt.ir DIFF
+  32 -   void _iInit()
+  32 +   public void _iInit()
+control test/WriteTest.ir DIFF
+  252 -   void _iInit()
+  252 +   public void _iInit()
+  260 -   static void _sInit()
+  260 +   public static void _sInit()
+control Xor.ir DIFF
+  38 -   void _iInit()
+  38 +   public void _iInit()
+datetime DateTime.ir DIFF
+  461 -   void _iInit()
+  461 +   public void _iInit()
+datetime DateTimeService.ir DIFF
+  172 -   void _iInit()
+  172 +   public void _iInit()
+datetime test/DateTimeTest.ir DIFF
+  2168 -   void _iInit()
+  2168 +   public void _iInit()
+  2176 -   static void _sInit()
+  2176 +   public static void _sInit()
+datetime DayOfWeek.ir DIFF
+  18 -   void _iInit()
+  18 +   public void _iInit()
+datetime Month.ir DIFF
+  28 -   void _iInit()
+  28 +   public void _iInit()
+datetimeStd DateTimeServiceStd.ir DIFF
+  29 -   void _iInit()
+  29 +   public void _iInit()
+driver Point.ir DIFF
+  116 -   void _iInit()
+  116 +   public void _iInit()
+driver AiPoint.ir DIFF
+  6 -   void _iInit()
+  6 +   public void _iInit()
+driver AoPoint.ir DIFF
+  81 -   void _iInit()
+  81 +   public void _iInit()
+driver Device.ir DIFF
+  305 -   void _iInit()
+  305 +   public void _iInit()
+driver DeviceNetwork.ir DIFF
+  81 -   void _iInit()
+  81 +   public void _iInit()
+driver DiPoint.ir DIFF
+  6 -   void _iInit()
+  6 +   public void _iInit()
+driver DoPoint.ir DIFF
+  60 -   void _iInit()
+  60 +   public void _iInit()
+driver Status.ir DIFF
+  8 -   void _iInit()
+  8 +   public void _iInit()
+func Cmpr.ir DIFF
+  47 -   void _iInit()
+  47 +   public void _iInit()
+func test/CmprTest.ir DIFF
+  138 -   void _iInit()
+  138 +   public void _iInit()
+  146 -   static void _sInit()
+  146 +   public static void _sInit()
+func Count.ir DIFF
+  97 -   void _iInit()
+  97 +   public void _iInit()
+func test/CountTest.ir DIFF
+  184 -   void _iInit()
+  184 +   public void _iInit()
+  192 -   static void _sInit()
+  192 +   public static void _sInit()
+func Freq.ir DIFF
+  89 -   void _iInit()
+  89 +   public void _iInit()
+func test/FreqTest.ir DIFF
+  137 -   void _iInit()
+  137 +   public void _iInit()
+  145 -   static void _sInit()
+  145 +   public static void _sInit()
+func test/HysterTest.ir DIFF
+  109 -   void _iInit()
+  109 +   public void _iInit()
+  117 -   static void _sInit()
+  117 +   public static void _sInit()
+func Hysteresis.ir DIFF
+  72 -   void _iInit()
+  72 +   public void _iInit()
+func IRamp.ir DIFF
+  103 -   void _iInit()
+  103 +   public void _iInit()
+func LP.ir DIFF
+  469 -   void _iInit()
+  469 +   public void _iInit()
+func test/LPTest.ir DIFF
+  162 -   void _iInit()
+  162 +   public void _iInit()
+  170 -   static void _sInit()
+  170 +   public static void _sInit()
+func Limiter.ir DIFF
+  50 -   void _iInit()
+  50 +   public void _iInit()
+func test/LimiterTest.ir DIFF
+  57 -   void _iInit()
+  57 +   public void _iInit()
+  65 -   static void _sInit()
+  65 +   public static void _sInit()
+func Linearize.ir DIFF
+  523 -   void _iInit()
+  523 +   public void _iInit()
+func test/LinearizeTest.ir DIFF
+  391 -   void _iInit()
+  391 +   public void _iInit()
+  399 -   static void _sInit()
+  399 +   public static void _sInit()
+func Ramp.ir DIFF
+  144 -   void _iInit()
+  144 +   public void _iInit()
+func test/RampTest.ir DIFF
+  417 -   void _iInit()
+  417 +   public void _iInit()
+  425 -   static void _sInit()
+  425 +   public static void _sInit()
+func SRLatch.ir DIFF
+  62 -   void _iInit()
+  62 +   public void _iInit()
+func test/SRLatchTest.ir DIFF
+  131 -   void _iInit()
+  131 +   public void _iInit()
+  139 -   static void _sInit()
+  139 +   public static void _sInit()
+func TickTock.ir DIFF
+  64 -   void _iInit()
+  64 +   public void _iInit()
+func test/TickTockTest.ir DIFF
+  206 -   void _iInit()
+  206 +   public void _iInit()
+  214 -   static void _sInit()
+  214 +   public static void _sInit()
+func UpDn.ir DIFF
+  107 -   void _iInit()
+  107 +   public void _iInit()
+func test/UpDnTest.ir DIFF
+  164 -   void _iInit()
+  164 +   public void _iInit()
+  172 -   static void _sInit()
+  172 +   public static void _sInit()
+hvac LSeq.ir DIFF
+  252 -   void _iInit()
+  252 +   public void _iInit()
+hvac test/LSeqTest.ir DIFF
+  356 -   void _iInit()
+  356 +   public void _iInit()
+  364 -   static void _sInit()
+  364 +   public static void _sInit()
+hvac ReheatSeq.ir DIFF
+  152 -   void _iInit()
+  152 +   public void _iInit()
+hvac test/ReheatSeqTest.ir DIFF
+  141 -   void _iInit()
+  141 +   public void _iInit()
+  149 -   static void _sInit()
+  149 +   public static void _sInit()
+hvac Reset.ir DIFF
+  126 -   void _iInit()
+  126 +   public void _iInit()
+hvac test/ResetTest.ir DIFF
+  111 -   void _iInit()
+  111 +   public void _iInit()
+  119 -   static void _sInit()
+  119 +   public static void _sInit()
+hvac Tstat.ir DIFF
+  119 -   void _iInit()
+  119 +   public void _iInit()
+hvac test/TstatTest.ir DIFF
+  317 -   void _iInit()
+  317 +   public void _iInit()
+  325 -   static void _sInit()
+  325 +   public static void _sInit()
+inet Crypto.ir DIFF
+  6 -   void _iInit()
+  6 +   public void _iInit()
+inet test/CryptoTest.ir DIFF
+  52 -   void _iInit()
+  52 +   public void _iInit()
+  60 -   static void _sInit()
+  60 +   public static void _sInit()
+inet IpAddr.ir DIFF
+  510 -   void _iInit()
+  510 +   public void _iInit()
+  515 -   static void _sInit()
+  515 +   public static void _sInit()
+inet test/IpAddrTest.ir DIFF
+  252 -   void _iInit()
+  252 +   public void _iInit()
+  260 -   static void _sInit()
+  260 +   public static void _sInit()
+inet SocketAddr.ir DIFF
+  26 -   void _iInit()
+  26 +   public void _iInit()
+inet TcpServerSocket.ir DIFF
+  23 -   void _iInit()
+  23 +   public void _iInit()
+inet TcpSocket.ir DIFF
+  31 -   void _iInit()
+  31 +   public void _iInit()
+inet test/TcpSocketTest.ir DIFF
+  384 -   void _iInit()
+  384 +   public void _iInit()
+  392 -   static void _sInit()
+  392 +   public static void _sInit()
+inet UdpDatagram.ir DIFF
+  45 -   void _iInit()
+  45 +   public void _iInit()
+inet UdpSocket.ir DIFF
+  40 -   void _iInit()
+  40 +   public void _iInit()
+inet test/UdpSocketTest.ir DIFF
+  344 -   void _iInit()
+  344 +   public void _iInit()
+  352 -   static void _sInit()
+  352 +   public static void _sInit()
+logManager LogCfg.ir DIFF
+  53 -   void _iInit()
+  53 +   public void _iInit()
+logManager LogMgr.ir DIFF
+  201 -   void _iInit()
+  201 +   public void _iInit()
+logic ADemux2.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+logic test/ADemux2Test.ir DIFF
+  72 -   void _iInit()
+  72 +   public void _iInit()
+  80 -   static void _sInit()
+  80 +   public static void _sInit()
+logic ASW.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+logic ASW4.ir DIFF
+  68 -   void _iInit()
+  68 +   public void _iInit()
+logic And2.ir DIFF
+  52 -   void _iInit()
+  52 +   public void _iInit()
+logic test/And2Test.ir DIFF
+  77 -   void _iInit()
+  77 +   public void _iInit()
+  85 -   static void _sInit()
+  85 +   public static void _sInit()
+logic And4.ir DIFF
+  70 -   void _iInit()
+  70 +   public void _iInit()
+logic test/And4Test.ir DIFF
+  189 -   void _iInit()
+  189 +   public void _iInit()
+  197 -   static void _sInit()
+  197 +   public static void _sInit()
+logic B2P.ir DIFF
+  42 -   void _iInit()
+  42 +   public void _iInit()
+logic test/B2PTest.ir DIFF
+  66 -   void _iInit()
+  66 +   public void _iInit()
+  74 -   static void _sInit()
+  74 +   public static void _sInit()
+logic BSW.ir DIFF
+  39 -   void _iInit()
+  39 +   public void _iInit()
+logic test/BSWTest.ir DIFF
+  187 -   void _iInit()
+  187 +   public void _iInit()
+  195 -   static void _sInit()
+  195 +   public static void _sInit()
+logic DemuxI2B4.ir DIFF
+  77 -   void _iInit()
+  77 +   public void _iInit()
+logic test/DemuxI2B4Test.ir DIFF
+  101 -   void _iInit()
+  101 +   public void _iInit()
+  109 -   static void _sInit()
+  109 +   public static void _sInit()
+logic ISW.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+logic test/LogicTest.ir DIFF
+  512 -   void _iInit()
+  512 +   public void _iInit()
+  520 -   static void _sInit()
+  520 +   public static void _sInit()
+logic Not.ir DIFF
+  30 -   void _iInit()
+  30 +   public void _iInit()
+logic test/NotTest.ir DIFF
+  44 -   void _iInit()
+  44 +   public void _iInit()
+  52 -   static void _sInit()
+  52 +   public static void _sInit()
+logic Or2.ir DIFF
+  52 -   void _iInit()
+  52 +   public void _iInit()
+logic test/Or2Test.ir DIFF
+  79 -   void _iInit()
+  79 +   public void _iInit()
+  87 -   static void _sInit()
+  87 +   public static void _sInit()
+logic Or4.ir DIFF
+  70 -   void _iInit()
+  70 +   public void _iInit()
+logic test/Or4Test.ir DIFF
+  182 -   void _iInit()
+  182 +   public void _iInit()
+  190 -   static void _sInit()
+  190 +   public static void _sInit()
+logic test/SwTest.ir DIFF
+  319 -   void _iInit()
+  319 +   public void _iInit()
+  327 -   static void _sInit()
+  327 +   public static void _sInit()
+logic Xor.ir DIFF
+  38 -   void _iInit()
+  38 +   public void _iInit()
+math Add2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+math Add4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+math Avg10.ir DIFF
+  179 -   void _iInit()
+  179 +   public void _iInit()
+math AvgN.ir DIFF
+  110 -   void _iInit()
+  110 +   public void _iInit()
+math test/AvgNTest.ir DIFF
+  182 -   void _iInit()
+  182 +   public void _iInit()
+  190 -   static void _sInit()
+  190 +   public static void _sInit()
+math Div2.ir DIFF
+  43 -   void _iInit()
+  43 +   public void _iInit()
+math FloatOffset.ir DIFF
+  26 -   void _iInit()
+  26 +   public void _iInit()
+math test/SSTest.ir DIFF
+  33 -   void _iInit()
+  33 +   public void _iInit()
+  41 -   static void _sInit()
+  41 +   public static void _sInit()
+math test/MathTest.ir DIFF
+  623 -   void _iInit()
+  623 +   public void _iInit()
+  631 -   static void _sInit()
+  631 +   public static void _sInit()
+math Max.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+math Min.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+math MinMax.ir DIFF
+  92 -   void _iInit()
+  92 +   public void _iInit()
+math Mul2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+math Mul4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+math Neg.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+math Round.ir DIFF
+  123 -   void _iInit()
+  123 +   public void _iInit()
+math Sub2.ir DIFF
+  25 -   void _iInit()
+  25 +   public void _iInit()
+math Sub4.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+math TimeAvg.ir DIFF
+  117 -   void _iInit()
+  117 +   public void _iInit()
+math test/TimeAvgTest.ir DIFF
+  79 -   void _iInit()
+  79 +   public void _iInit()
+  87 -   static void _sInit()
+  87 +   public static void _sInit()
+platUnix UnixPlatformService.ir DIFF
+  4 -   void _iInit()
+  4 +   public void _iInit()
+platUnix UnixProvDbFileStore.ir DIFF
+  126 -   static void _sInit()
+  126 +   public static void _sInit()
+platWin32 PlatformManifestServer.ir OK
+platWin32 Win32PlatformService.ir DIFF
+  6 -   void _iInit()
+  6 +   public void _iInit()
+platWin32 Win32HibPlatformService.ir DIFF
+  12 -   void _iInit()
+  12 +   public void _iInit()
+platWin32 Win32ProvDbFileStore.ir DIFF
+  126 -   static void _sInit()
+  126 +   public static void _sInit()
+platWin32 Win32WdftPlatformService.ir DIFF
+  18 -   void _iInit()
+  18 +   public void _iInit()
+platWin32 Win32YieldPlatformService.ir DIFF
+  19 -   void _iInit()
+  19 +   public void _iInit()
+pricomp test/PrioBoolTest.ir DIFF
+  267 -   void _iInit()
+  267 +   public void _iInit()
+  275 -   static void _sInit()
+  275 +   public static void _sInit()
+pricomp test/PrioFloatTest.ir DIFF
+  254 -   void _iInit()
+  254 +   public void _iInit()
+  262 -   static void _sInit()
+  262 +   public static void _sInit()
+pricomp test/PrioIntTest.ir DIFF
+  246 -   void _iInit()
+  246 +   public void _iInit()
+  254 -   static void _sInit()
+  254 +   public static void _sInit()
+pricomp Prioritized.ir DIFF
+  60 -   void _iInit()
+  60 +   public void _iInit()
+pricomp PrioritizedBool.ir DIFF
+  451 -   void _iInit()
+  451 +   public void _iInit()
+pricomp PrioritizedFloat.ir DIFF
+  331 -   void _iInit()
+  331 +   public void _iInit()
+pricomp PrioritizedInt.ir DIFF
+  314 -   void _iInit()
+  314 +   public void _iInit()
+pstore PstoreFile.ir DIFF
+  360 -   void _iInit()
+  360 +   public void _iInit()
+pstore PstoreService.ir DIFF
+  101 -   void _iInit()
+  101 +   public void _iInit()
+pstore TestPstoreFile.ir DIFF
+  107 -   void _iInit()
+  107 +   public void _iInit()
+serial SerialInStream.ir DIFF
+  31 -   void _iInit()
+  31 +   public void _iInit()
+serial SerialOutStream.ir DIFF
+  35 -   void _iInit()
+  35 +   public void _iInit()
+serial SerialPortGeneric.ir DIFF
+  107 -   void _iInit()
+  107 +   public void _iInit()
+serial SerialPortNative.ir DIFF
+  77 -   void _iInit()
+  77 +   public void _iInit()
+serial SerialPortEmu.ir DIFF
+  201 -   void _iInit()
+  201 +   public void _iInit()
+  209 -   static void _sInit()
+  209 +   public static void _sInit()
+serial SerialPort.ir OK
+serial test/SerialTest.ir DIFF
+  492 -   void _iInit()
+  492 +   public void _iInit()
+  500 -   static void _sInit()
+  500 +   public static void _sInit()
+sox Dasp.ir DIFF
+  84 -   void _iInit()
+  84 +   public void _iInit()
+  89 -   static void _sInit()
+  89 +   public static void _sInit()
+sox FileTransfer.ir DIFF
+  140 -   void _iInit()
+  140 +   public void _iInit()
+sox ReceiveWindow.ir DIFF
+  215 -   void _iInit()
+  215 +   public void _iInit()
+sox SendPacket.ir DIFF
+  29 -   void _iInit()
+  29 +   public void _iInit()
+sox SendWindow.ir DIFF
+  328 -   void _iInit()
+  328 +   public void _iInit()
+sox SoxCert.ir DIFF
+  79 -   void _iInit()
+  79 +   public void _iInit()
+sox SoxCommands.ir DIFF
+  2068 -   void _iInit()
+  2068 +   public void _iInit()
+sox SoxService.ir DIFF
+  791 -   void _iInit()
+  791 +   public void _iInit()
+sox SoxSession.ir DIFF
+  654 -   void _iInit()
+  654 +   public void _iInit()
+  673 -   static void _sInit()
+  673 +   public static void _sInit()
+sox SoxTest.ir DIFF
+  438 -   void _iInit()
+  438 +   public void _iInit()
+soxcert CertComp.ir DIFF
+  8 -   void _iInit()
+  8 +   public void _iInit()
+sys Obj.ir DIFF
+  4 -   void _iInit()
+  4 +   public void _iInit()
+sys Virtual.ir DIFF
+  6 -   void _iInit()
+  6 +   public void _iInit()
+sys Component.ir DIFF
+  749 -   void _iInit()
+  749 +   public void _iInit()
+sys AbstractBase.ir DIFF
+  102 -   void _iInit()
+  102 +   public void _iInit()
+sys AbstractTestComp.ir DIFF
+  29 -   void _iInit()
+  29 +   public void _iInit()
+sys test/Test.ir DIFF
+  34 -   void _iInit()
+  34 +   public void _iInit()
+sys test/ActionTest.ir DIFF
+  736 -   void _iInit()
+  736 +   public void _iInit()
+  744 -   static void _sInit()
+  744 +   public static void _sInit()
+sys App.ir DIFF
+  2137 -   void _iInit()
+  2137 +   public void _iInit()
+sys AppDbg.ir DIFF
+  693 -   void _iInit()
+  693 +   public void _iInit()
+sys test/AppTest.ir DIFF
+  1134 -   void _iInit()
+  1134 +   public void _iInit()
+  1142 -   static void _sInit()
+  1142 +   public static void _sInit()
+sys test/ArrayTest.ir DIFF
+  1117 -   void _iInit()
+  1117 +   public void _iInit()
+  1125 -   static void _sInit()
+  1125 +   public static void _sInit()
+sys FooAction.ir DIFF
+  16 -   void _iInit()
+  16 +   public void _iInit()
+sys BarAction.ir DIFF
+  61 -   void _iInit()
+  61 +   public void _iInit()
+sys BazAction.ir DIFF
+  72 -   void _iInit()
+  72 +   public void _iInit()
+sys test/BoolTest.ir DIFF
+  456 -   void _iInit()
+  456 +   public void _iInit()
+sys Buf.ir OK
+sys InStream.ir DIFF
+  186 -   void _iInit()
+  186 +   public void _iInit()
+sys BufInStream.ir OK
+sys OutStream.ir DIFF
+  322 -   void _iInit()
+  322 +   public void _iInit()
+sys BufOutStream.ir OK
+sys test/BufTest.ir DIFF
+  1355 -   void _iInit()
+  1355 +   public void _iInit()
+  1363 -   static void _sInit()
+  1363 +   public static void _sInit()
+sys test/CompTest.ir DIFF
+  1801 -   void _iInit()
+  1801 +   public void _iInit()
+  1809 -   static void _sInit()
+  1809 +   public static void _sInit()
+sys test/DoubleTest.ir DIFF
+  405 -   void _iInit()
+  405 +   public void _iInit()
+sys Err.ir DIFF
+  44 -   void _iInit()
+  44 +   public void _iInit()
+sys test/ExprTest.ir DIFF
+  319 -   void _iInit()
+  319 +   public void _iInit()
+sys test/FieldTest.ir DIFF
+  726 -   void _iInit()
+  726 +   public void _iInit()
+  734 -   static void _sInit()
+  734 +   public static void _sInit()
+sys File.ir OK
+sys FileInStream.ir DIFF
+  36 -   void _iInit()
+  36 +   public void _iInit()
+sys FileOutStream.ir DIFF
+  115 -   void _iInit()
+  115 +   public void _iInit()
+sys FileStore.ir DIFF
+  198 -   void _iInit()
+  198 +   public void _iInit()
+  209 -   static void _sInit()
+  209 +   public static void _sInit()
+sys test/FloatTest.ir DIFF
+  405 -   void _iInit()
+  405 +   public void _iInit()
+sys Folder.ir DIFF
+  5 -   void _iInit()
+  5 +   public void _iInit()
+sys test/InheritTest.ir DIFF
+  179 -   void _iInit()
+  179 +   public void _iInit()
+  187 -   static void _sInit()
+  187 +   public static void _sInit()
+sys test/IntTest.ir DIFF
+  718 -   void _iInit()
+  718 +   public void _iInit()
+sys Kit.ir DIFF
+  57 -   void _iInit()
+  57 +   public void _iInit()
+sys Link.ir DIFF
+  168 -   void _iInit()
+  168 +   public void _iInit()
+sys Log.ir DIFF
+  156 -   void _iInit()
+  156 +   public void _iInit()
+sys test/LongTest.ir DIFF
+  687 -   void _iInit()
+  687 +   public void _iInit()
+sys MemoryFile.ir DIFF
+  40 -   void _iInit()
+  40 +   public void _iInit()
+sys MemoryFileStore.ir DIFF
+  267 -   void _iInit()
+  267 +   public void _iInit()
+sys NullInStream.ir DIFF
+  16 -   void _iInit()
+  16 +   public void _iInit()
+sys NullOutStream.ir DIFF
+  16 -   void _iInit()
+  16 +   public void _iInit()
+sys test/OptimizeTest.ir DIFF
+  640 -   void _iInit()
+  640 +   public void _iInit()
+sys Service.ir DIFF
+  29 -   void _iInit()
+  29 +   public void _iInit()
+sys PlatformService.ir DIFF
+  157 -   void _iInit()
+  157 +   public void _iInit()
+sys RateFolder.ir DIFF
+  41 -   void _iInit()
+  41 +   public void _iInit()
+sys Slot.ir DIFF
+  142 -   void _iInit()
+  142 +   public void _iInit()
+sys StdOutStream.ir DIFF
+  32 -   void _iInit()
+  32 +   public void _iInit()
+sys test/StmtTest.ir DIFF
+  1077 -   void _iInit()
+  1077 +   public void _iInit()
+sys Str.ir DIFF
+  345 -   static void _sInit()
+  345 +   public static void _sInit()
+sys test/StrTest.ir DIFF
+  503 -   void _iInit()
+  503 +   public void _iInit()
+  511 -   static void _sInit()
+  511 +   public static void _sInit()
+sys TestComp.ir DIFF
+  354 -   void _iInit()
+  354 +   public void _iInit()
+sys SubTestComp.ir DIFF
+  69 -   void _iInit()
+  69 +   public void _iInit()
+sys Sys.ir DIFF
+  149 -   public static inline byte[sys::Sys.logsLen] logLevels
+  149 +   public static inline byte[5] logLevels
+  467 -   void _iInit()
+  467 +   public void _iInit()
+  472 -   static void _sInit()
+  472 +   public static void _sInit()
+sys test/SysTest.ir DIFF
+  285 -   void _iInit()
+  285 +   public void _iInit()
+sys TestBar.ir DIFF
+  58 -   void _iInit()
+  58 +   public void _iInit()
+sys TestFoo.ir DIFF
+  183 -   void _iInit()
+  183 +   public void _iInit()
+sys TestService.ir DIFF
+  5 -   void _iInit()
+  5 +   public void _iInit()
+sys TestSubFoo.ir DIFF
+  61 -   void _iInit()
+  61 +   public void _iInit()
+sys Type.ir DIFF
+  122 -   void _iInit()
+  122 +   public void _iInit()
+sys Units.ir DIFF
+  516 -   void _iInit()
+  516 +   public void _iInit()
+sys User.ir DIFF
+  153 -   void _iInit()
+  153 +   public void _iInit()
+sys UserService.ir DIFF
+  5 -   void _iInit()
+  5 +   public void _iInit()
+sys test/UserTest.ir DIFF
+  166 -   void _iInit()
+  166 +   public void _iInit()
+  174 -   static void _sInit()
+  174 +   public static void _sInit()
+sys Watch.ir DIFF
+  109 -   void _iInit()
+  109 +   public void _iInit()
+timing DlyOff.ir DIFF
+  104 -   void _iInit()
+  104 +   public void _iInit()
+timing DlyOn.ir DIFF
+  104 -   void _iInit()
+  104 +   public void _iInit()
+timing test/DlyOnOffTest.ir DIFF
+  91 -   void _iInit()
+  91 +   public void _iInit()
+  99 -   static void _sInit()
+  99 +   public static void _sInit()
+timing OneShot.ir DIFF
+  88 -   void _iInit()
+  88 +   public void _iInit()
+timing test/OneShotTest.ir DIFF
+  190 -   void _iInit()
+  190 +   public void _iInit()
+  198 -   static void _sInit()
+  198 +   public static void _sInit()
+timing Timer.ir DIFF
+  165 -   void _iInit()
+  165 +   public void _iInit()
+timing test/TimerTest.ir DIFF
+  220 -   void _iInit()
+  220 +   public void _iInit()
+  228 -   static void _sInit()
+  228 +   public static void _sInit()
+types B2F.ir DIFF
+  93 -   void _iInit()
+  93 +   public void _iInit()
+types ConstBool.ir DIFF
+  36 -   void _iInit()
+  36 +   public void _iInit()
+types ConstFloat.ir DIFF
+  27 -   void _iInit()
+  27 +   public void _iInit()
+types ConstInt.ir DIFF
+  18 -   void _iInit()
+  18 +   public void _iInit()
+types test/ConstTest.ir DIFF
+  124 -   void _iInit()
+  124 +   public void _iInit()
+  132 -   static void _sInit()
+  132 +   public static void _sInit()
+types F2B.ir DIFF
+  100 -   void _iInit()
+  100 +   public void _iInit()
+types test/F2B_B2FTest.ir DIFF
+  125 -   void _iInit()
+  125 +   public void _iInit()
+  133 -   static void _sInit()
+  133 +   public static void _sInit()
+types F2I.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+types test/F2I_I2FTest.ir DIFF
+  93 -   void _iInit()
+  93 +   public void _iInit()
+  101 -   static void _sInit()
+  101 +   public static void _sInit()
+types I2F.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+types L2F.ir DIFF
+  21 -   void _iInit()
+  21 +   public void _iInit()
+types WriteBool.ir DIFF
+  50 -   void _iInit()
+  50 +   public void _iInit()
+types WriteFloat.ir DIFF
+  41 -   void _iInit()
+  41 +   public void _iInit()
+types WriteInt.ir DIFF
+  32 -   void _iInit()
+  32 +   public void _iInit()
+types test/WriteTest.ir DIFF
+  252 -   void _iInit()
+  252 +   public void _iInit()
+  260 -   static void _sInit()
+  260 +   public static void _sInit()
+web Base64.ir DIFF
+  270 -   void _iInit()
+  270 +   public void _iInit()
+web Handler.ir DIFF
+  468 -   void _iInit()
+  468 +   public void _iInit()
+web HttpCode.ir DIFF
+  80 -   void _iInit()
+  80 +   public void _iInit()
+web Path.ir DIFF
+  33 -   void _iInit()
+  33 +   public void _iInit()
+web Weblet.ir DIFF
+  198 -   void _iInit()
+  198 +   public void _iInit()
+web SpyRESTWeblet.ir DIFF
+  2196 -   void _iInit()
+  2196 +   public void _iInit()
+web SpyWeblet.ir DIFF
+  1892 -   void _iInit()
+  1892 +   public void _iInit()
+web WebParams.ir DIFF
+  45 -   void _iInit()
+  45 +   public void _iInit()
+web WebReq.ir DIFF
+  86 -   void _iInit()
+  86 +   public void _iInit()
+web WebRes.ir DIFF
+  630 -   void _iInit()
+  630 +   public void _iInit()
+web WebService.ir DIFF
+  159 -   void _iInit()
+  159 +   public void _iInit()

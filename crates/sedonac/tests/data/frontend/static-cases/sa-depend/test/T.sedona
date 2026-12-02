@@ -1,0 +1,12 @@
+class TBase {}
+class TItem
+{
+  int v
+  static void sm() {}
+  Rt rt
+  void use() { Rt r = rt }
+}
+class MyTest extends Test
+{
+  static void testA() { assert(true) }
+}

@@ -1,0 +1,10 @@
+<sedonaKit
+   name = "longname"
+   vendor = "Tridium"
+   description = "WriteDoc / WriteMd: a type name too long for a file name"
+   includeSource = "false"
+   doc = "true"
+>
+  <depend on="sys 1.2" />
+  <source dir="." />
+</sedonaKit>

@@ -1,0 +1,17 @@
+  TableOfContents [$HOME/docs/links -> $OUT]
+    $HOME/docs/links/alpha.html
+    $HOME/docs/links/beta.html
+    $HOME/docs/links/api.html
+    Copy [$HOME/docs/links/style.css -> $OUT/style.css]
+    Copy [$HOME/docs/links/logo.png -> $OUT/logo.png]
+  CheckHtmlLinks [$HOME/docs/links]
+    Parse [$HOME/docs/links/alpha.html]
+    Parse [$HOME/docs/links/beta.html]
+[WARNING] $HOME/docs/links/alpha.html:10: Cannot resolve relateive href target '../up.html'
+$HOME/docs/links/alpha.html:13: Duplicate id 'one' (line 7)
+$HOME/docs/links/alpha.html:9: Unknown href target 'beta.html#nope'
+$HOME/docs/links/alpha.html:9: Unknown href target '#zzz'
+$HOME/docs/links/alpha.html:10: Unknown href target 'nothere.html'
+$HOME/docs/links/alpha.html:11: Invalid case for href target 'Style.css'
+*** FAILED with 5 error(s) and 1 warning(s) ***
+exit=1

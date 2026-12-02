@@ -1,0 +1,6 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-facets/A.sedona:1:7: Duplicate facet name 'a'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-facets/A.sedona:1:7: Duplicate facet name 'a'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-facets/A.sedona:2:2: Facet value must be a literal
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-facets/A.sedona:6:12: Duplicate facet name 'c'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-facets/A.sedona:8:4: Facet value must be a literal

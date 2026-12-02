@@ -1,0 +1,15 @@
+  ReadKits [2 kits]
+FAILED Unresolvable type inet::TcpSocket used by web::Handler.socket
+error Unresolvable type inet::TcpSocket used by web::Handler.socket
+error Unresolvable type inet::TcpServerSocket used by web::WebService.serverSocket
+error Unresolvable slot inet::TcpSocket.isClosed in web::Handler.isFree
+error Unresolvable slot inet::TcpSocket.close in web::Handler.stop
+error Unresolvable slot inet::TcpSocket.read in web::Handler.work
+error Unresolvable slot inet::TcpSocket._iInit in web::Handler._iInit
+error Unresolvable type sox::SoxService used by web::SpyRESTWeblet.sox
+error Unresolvable slot inet::TcpSocket.write in web::WebRes.writeBytes
+error Unresolvable slot inet::TcpServerSocket.bind in web::WebService.start
+error Unresolvable slot inet::TcpServerSocket.accept in web::WebService.work
+error Unresolvable slot inet::TcpServerSocket.close in web::WebService.stop
+error Unresolvable slot inet::TcpServerSocket._iInit in web::WebService._iInit
+image endian=76 blockSize=4 refSize=4 main=sys::Sys.main resume=sys::Sys.resume debug=true test=false armDouble=false

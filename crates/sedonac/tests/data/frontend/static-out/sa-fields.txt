@@ -1,0 +1,41 @@
+  Parse [1 files]
+WARNING: missing instance init: int
+FAILED $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:1:1: Class 'Fld' must be abstract since it contains abstract methods
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:1:1: Class 'Fld' must be abstract since it contains abstract methods
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:3:3: Cannot use 'abstract' modifier on field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:4:3: Cannot use 'virtual' modifier on field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:5:3: Cannot use 'native' modifier on field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:6:3: Cannot use 'virtual' modifier on field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:6:3: Cannot use 'action' modifier on field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:7:3: Cannot use 'inline' modifier on define
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:8:3: Cannot use 'static' modifier on property
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:9:3: Cannot use 'const' modifier on property
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:9:3: Only sys types may use 'const' modifier
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:10:3: Properties must be public
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:11:3: Only sys types may use 'const' modifier
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:12:3: Cannot use 'inline' modifier on 'int' field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:13:3: Cannot inline fields whose type is abstract
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:14:3: Cannot use 'inline' modifier with const type 'sa2::Cst'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:15:3: Cannot use '{...}' initializer on non-inline field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:16:3: Cannot use '{...}' initializer on non-array type field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:17:3: Cannot use '{...}' initializer on 'int[3]' field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:18:22: Invalid literal value 2L for const int[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:19:24: Invalid literal value 2 for const long[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:20:25: Invalid literal value 2.0D for const float[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:21:26: Invalid literal value 2 for const double[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:22:23: Invalid literal value 2 for const sys::Str[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:24:25: Invalid literal value "x" for const short[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:25:3: Define 'sa2::Fld.f19' missing value definition
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:27:3: Unsupported type 'sa2::Fld' for define field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:28:24: Invalid literal value true for const bool[] array literal
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:28:3: Unsupported type 'const bool[]' for define field
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:29:3: Define field 'f22' has type 'int', but is initialized with expression of type 'float'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:32:3: Define field 'f22d' has type 'long', but is initialized with expression of type 'int'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:33:3: Field 'f23' is marked @config, but is not a property
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:34:3: Field 'f24' is marked @asStr, but is not a property
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:35:3: Unsupported type 'sys::Str' for property 'sa2::Fld.f25'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:38:3: Cannot use constructor on non-inline field 'nb'
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:39:22: Buf is too small to hold initial value: inline sys::Buf(2) bb = 0x[010203]
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:40:22: Buf is too small to hold initial value: inline sys::Buf(3) bs = "abc"
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:35:3: Invalid args for Str(int), not ()
+error $ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-fields/A.sedona:7:3: Invalid args for Str(int), not ()

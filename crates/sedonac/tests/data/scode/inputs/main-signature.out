@@ -1,0 +1,4 @@
+  ReadKits [1 kits]
+Invalid signature for main, method must be (Str[], int): sys::Sys.ticks
+*** FAILED with 1 error(s) and 0 warning(s) ***
+exit=1

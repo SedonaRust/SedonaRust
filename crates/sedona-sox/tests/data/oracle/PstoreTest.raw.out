@@ -1,0 +1,25 @@
+-- sedonac.test.PstoreTest.test-- Compile <home>/test/kits.xml  ReadKits [4 kits]
+  WriteImage [<home>/test/kits.scode] (69692 bytes)
+  +----------------------------------
+  |  Data:      5.4kb (5540 bytes)
+  |  Code:     68.1kb (69692 bytes)
+  |  Total:    73.5kb (75232 bytes)
+  +----------------------------------
+###### svm kits.scode app.sab ######
+[s] 
+[s] Sedona VM 1.2.29
+[s] buildDate: Dec  1 2026 14:06:42
+[s] endian:    little
+[s] blockSize: 4
+[s] refSize:   4
+[s] 
+[s] -- MESSAGE [sys::App] starting
+[s] -- MESSAGE [sox::SoxService] started port=1876
+[s] -- MESSAGE [sox::SoxService] DASP Discovery enabled
+[s] -- MESSAGE [sys::App] running
+[s] -- MESSAGE [sox::SoxService] opened 6700
+Connected to pstore VM
+[s] -- MESSAGE [sox::SoxService] closed 6700 (Recd cmd)
+ [101 verifies]
+
+ALL TESTS PASSED 101 total verifies [9499ms]

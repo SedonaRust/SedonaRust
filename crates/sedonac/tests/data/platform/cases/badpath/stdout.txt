@@ -1,0 +1,5 @@
+  InitStagePlatform [badpath.xml]
+Paths must start with / and be relative to sedona home: src/native/vm
+Paths must start with / and be relative to sedona home: src/native/vm
+*** FAILED with 2 error(s) and 0 warning(s) ***
+exit=1

@@ -1,0 +1,3 @@
+  Parse [1 files]
+FAILED $ROOT/crates/sedonac/tests/data/frontend/cases/err-mount/A.sedona:9:1: Duplicate type name 'Foo'
+error $ROOT/crates/sedonac/tests/data/frontend/cases/err-mount/A.sedona:9:1: Duplicate type name 'Foo'

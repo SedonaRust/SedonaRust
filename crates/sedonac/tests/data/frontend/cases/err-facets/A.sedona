@@ -1,0 +1,11 @@
+@a=1 @a=2
+@b=Foo.x
+class Foo
+{
+  int x
+  @c=true @c=false
+  void m() {}
+  @d=x @e="s" @f=Foo.D
+  int y
+  define int D = 7
+}

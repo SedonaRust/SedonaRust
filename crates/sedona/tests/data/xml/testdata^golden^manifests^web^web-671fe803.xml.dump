@@ -1,0 +1,67 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	5
+S	<kitManifest name='web' checksum='671fe803' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Web service and servlet engine' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.502-05:00'>
+A	name	~null~	~null~	web
+A	checksum	~null~	~null~	671fe803
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Web service and servlet engine
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.502-05:00
+E	1	depends	depends	~null~	~null~	15	0	3
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	2	depend	depend	~null~	~null~	17	1	0
+S	<depend on='inet 1.2+'>
+A	on	~null~	~null~	inet 1.2+
+E	2	depend	depend	~null~	~null~	18	1	0
+S	<depend on='sox 1.2+'>
+A	on	~null~	~null~	sox 1.2+
+E	1	type	type	~null~	~null~	22	5	0
+S	<type id='0' name='Weblet' sizeof='40' flags='a' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	Weblet
+A	sizeof	~null~	~null~	40
+A	flags	~null~	~null~	a
+A	base	~null~	~null~	sys::Component
+E	1	type	type	~null~	~null~	26	4	0
+S	<type id='1' name='SpyRESTWeblet' sizeof='40' base='web::Weblet'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	SpyRESTWeblet
+A	sizeof	~null~	~null~	40
+A	base	~null~	~null~	web::Weblet
+E	1	type	type	~null~	~null~	30	4	0
+S	<type id='2' name='SpyWeblet' sizeof='40' base='web::Weblet'>
+A	id	~null~	~null~	2
+A	name	~null~	~null~	SpyWeblet
+A	sizeof	~null~	~null~	40
+A	base	~null~	~null~	web::Weblet
+E	1	type	type	~null~	~null~	34	4	2
+S	<type id='3' name='WebService' sizeof='12084' base='sys::Service'>
+A	id	~null~	~null~	3
+A	name	~null~	~null~	WebService
+A	sizeof	~null~	~null~	12084
+A	base	~null~	~null~	sys::Service
+E	2	facets	facets	~null~	~null~	35	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	36	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/web.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/web.png
+E	2	slot	slot	~null~	~null~	38	5	1
+S	<slot id='0' name='port' type='short' flags='c' default='80'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	port
+A	type	~null~	~null~	short
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	80
+E	3	facets	facets	~null~	~null~	39	0	1
+S	<facets>
+E	4	bool	bool	~null~	~null~	40	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true

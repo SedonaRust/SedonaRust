@@ -1,0 +1,2266 @@
+== case ok_basic doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 117 test:1:11 null extends
+tok 1 test:1:19 SBar Bar
+tok 40 test:2:1 null {
+tok 111 test:3:3 null define
+tok 127 test:3:10 null int
+tok 1 test:3:14 SX X
+tok 46 test:3:16 null =
+tok 3 test:3:18 I3 3
+tok 140 test:4:3 null static
+tok 127 test:4:10 null int
+tok 42 test:4:13 null [
+tok 43 test:4:14 null ]
+tok 1 test:4:16 Sa a
+tok 46 test:4:18 null =
+tok 132 test:4:20 null null
+tok 28 test:5:3 null @
+tok 1 test:5:4 Sreadonly readonly
+tok 135 test:5:13 null property
+tok 127 test:5:22 null int
+tok 1 test:5:26 Sp p
+tok 59 test:5:28 null :=
+tok 3 test:5:31 I5 5
+tok 1 test:6:3 SFoo Foo
+tok 44 test:6:6 null (
+tok 127 test:6:7 null int
+tok 1 test:6:11 Sx x
+tok 45 test:6:12 null )
+tok 40 test:6:14 null {
+tok 143 test:6:16 null this
+tok 10 test:6:20 null .
+tok 1 test:6:21 Sx x
+tok 46 test:6:23 null =
+tok 1 test:6:25 Sx x
+tok 41 test:6:27 null }
+tok 127 test:7:3 null int
+tok 1 test:7:7 Sx x
+tok 146 test:8:3 null void
+tok 1 test:8:8 Srun run
+tok 44 test:8:11 null (
+tok 45 test:8:12 null )
+tok 40 test:8:14 null {
+tok 1 test:8:16 Sx x
+tok 37 test:8:17 null ++
+tok 12 test:8:19 null ;
+tok 38 test:8:21 null --
+tok 1 test:8:23 Sx x
+tok 12 test:8:24 null ;
+tok 138 test:8:26 null return
+tok 41 test:8:33 null }
+tok 41 test:9:1 null }
+tok 0 test:9:2 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=U:Bar@test:1:19 id=-1 doc=null
+  field test:3:3 flags=110c name=X qname=test::Foo.X doc=null
+    toString static int X = 3
+    type=P:int ctorLengthParam=-1
+    init
+      expr 3 Expr$Literal test:3:18 type=P:int leave=true maxStack=1 str=3
+        value I3
+    ctorArgs null
+  field test:4:3 flags=1100 name=a qname=test::Foo.a doc=null
+    toString static int[] a = null
+    type=A[P:int;null;false@test:4:14] ctorLengthParam=-1
+    init
+      expr 8 Expr$Literal test:4:20 type=A[P:int;null;false@test:4:14] leave=true maxStack=1 str=null
+        value null
+    ctorArgs null
+  field test:5:3 flags=500 name=p qname=test::Foo.p doc=null
+    facet test:5:4 readonly
+      expr 1 Expr$Literal test:5:4 type=P:bool leave=true maxStack=1 str=true
+        value Ztrue
+    toString int p = 5
+    type=P:int ctorLengthParam=-1
+    init
+      expr 3 Expr$Literal test:5:31 type=P:int leave=true maxStack=1 str=5
+        value I5
+    ctorArgs null
+  method test:6:3 flags=100 name=_iInit qname=test::Foo._iInit doc=null
+    toString void _iInit(int x)
+    ret=P:void
+    param test:6:7 index=1 type=P:int name=x
+    block test:6:14 n=1 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:6:16 label=null
+        expr 45 Expr$Binary test:6:21 type=null leave=true maxStack=!java.lang.NullPointerException str=(this.x = x)
+          op 46 test:6:23 null =
+          expr 58 Expr$Name test:6:21 type=null leave=true maxStack=1 str=this.x
+            name x safeNav=false
+            expr 61 Expr$This test:6:16 type=null leave=true maxStack=1 str=this
+          expr 58 Expr$Name test:6:25 type=null leave=true maxStack=0 str=x
+            name x safeNav=false
+            expr null
+  field test:7:3 flags=100 name=x qname=test::Foo.x doc=null
+    toString int x
+    type=P:int ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+  method test:8:3 flags=100 name=run qname=test::Foo.run doc=null
+    toString void run()
+    ret=P:void
+    block test:8:14 n=3 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:8:16 label=null
+        expr 25 Expr$Unary test:8:17 type=null leave=true maxStack=!java.lang.NullPointerException str=x++
+          op 37 test:8:17 null ++
+          expr 58 Expr$Name test:8:16 type=null leave=true maxStack=0 str=x
+            name x safeNav=false
+            expr null
+      stmt 1 Stmt$ExprStmt test:8:21 label=null
+        expr 24 Expr$Unary test:8:21 type=null leave=true maxStack=!java.lang.NullPointerException str=--x
+          op 38 test:8:21 null --
+          expr 58 Expr$Name test:8:23 type=null leave=true maxStack=0 str=x
+            name x safeNav=false
+            expr null
+      stmt 3 Stmt$Return test:8:26 label=null
+        expr null
+w class test::Foo
+w {
+w   static int X = 3
+w 
+w   static int[] a = null
+w 
+w   int p = 5
+w 
+w   void _iInit(int x)
+w   {
+w     (this.x = x)
+w   }
+w 
+w   int x
+w 
+w   void run()
+w   {
+w     x++
+w     --x
+w     return 
+w   }
+w }
+== case unexpected_token doc false
+tokens thrown CompilerException test:1:21 Unexpected token '#'
+err test:1:21 Unexpected token '#'
+parse thrown CompilerException test:1:21 Unexpected token '#'
+err test:1:21 Unexpected token '#'
+== case unterminated_string doc false
+tokens thrown CompilerException test:2:0 Unexpected end of string literal
+err test:2:0 Unexpected end of string literal
+parse thrown CompilerException test:2:0 Unexpected end of string literal
+err test:2:0 Unexpected end of string literal
+== case bad_escape doc false
+tokens thrown CompilerException test:1:24 Invalid escape sequence q
+err test:1:24 Invalid escape sequence q
+parse thrown CompilerException test:1:24 Invalid escape sequence q
+err test:1:24 Invalid escape sequence q
+== case bad_char_literal doc false
+tokens thrown CompilerException test:1:23 Invalid character literal 98
+err test:1:23 Invalid character literal 98
+parse thrown CompilerException test:1:23 Invalid character literal 98
+err test:1:23 Invalid character literal 98
+== case char_literal_eof doc false
+tokens thrown CompilerException test:1:22 Unexpected end of file
+err test:1:22 Unexpected end of file
+parse thrown CompilerException test:1:22 Unexpected end of file
+err test:1:22 Unexpected end of file
+== case invalid_hex doc false
+tokens thrown CompilerException test:1:23 Invalid hex literal
+err test:1:23 Invalid hex literal
+parse thrown CompilerException test:1:23 Invalid hex literal
+err test:1:23 Invalid hex literal
+== case hex_dot doc false
+tokens thrown CompilerException test:1:24 Invalid hex literal
+err test:1:24 Invalid hex literal
+parse thrown CompilerException test:1:24 Invalid hex literal
+err test:1:24 Invalid hex literal
+== case int_range doc false
+tokens thrown CompilerException test:1:31 Invalid range for int: 2147483649
+err test:1:31 Invalid range for int: 2147483649
+parse thrown CompilerException test:1:31 Invalid range for int: 2147483649
+err test:1:31 Invalid range for int: 2147483649
+== case int_min doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 1 test:1:17 Sx x
+tok 46 test:1:19 null =
+tok 3 test:1:21 I-2147483648 -2147483648
+tok 12 test:1:31 null ;
+tok 127 test:1:33 null int
+tok 1 test:1:37 Sy y
+tok 46 test:1:39 null =
+tok 15 test:1:41 null -
+tok 3 test:1:42 I-2147483648 -2147483648
+tok 41 test:1:53 null }
+tok 0 test:1:54 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=100 name=x qname=test::Foo.x doc=null
+    toString int x = -2147483648
+    type=P:int ctorLengthParam=-1
+    init
+      expr 3 Expr$Literal test:1:21 type=P:int leave=true maxStack=1 str=-2147483648
+        value I-2147483648
+    ctorArgs null
+  field test:1:33 flags=100 name=y qname=test::Foo.y doc=null
+    toString int y = --2147483648
+    type=P:int ctorLengthParam=-1
+    init
+      expr 20 Expr$Unary test:1:41 type=null leave=true maxStack=1 str=--2147483648
+        op 15 test:1:41 null -
+        expr 3 Expr$Literal test:1:42 type=P:int leave=true maxStack=1 str=-2147483648
+          value I-2147483648
+    ctorArgs null
+w class test::Foo
+w {
+w   int x = -2147483648
+w 
+w   int y = --2147483648
+w }
+== case hex_range_int doc false
+tokens thrown CompilerException test:1:32 Invalid range for int/long: 0x1ffffffff
+err test:1:32 Invalid range for int/long: 0x1ffffffff
+parse thrown CompilerException test:1:32 Invalid range for int/long: 0x1ffffffff
+err test:1:32 Invalid range for int/long: 0x1ffffffff
+== case hex_range_long doc false
+tokens thrown CompilerException test:1:42 Invalid range for int/long: 0x1ffffffffffffffff
+err test:1:42 Invalid range for int/long: 0x1ffffffffffffffff
+parse thrown CompilerException test:1:42 Invalid range for int/long: 0x1ffffffffffffffff
+err test:1:42 Invalid range for int/long: 0x1ffffffffffffffff
+== case long_overflow doc false
+tokens thrown CompilerException test:1:43 Invalid number: 99999999999999999999
+err test:1:43 Invalid number: 99999999999999999999
+parse thrown CompilerException test:1:43 Invalid number: 99999999999999999999
+err test:1:43 Invalid number: 99999999999999999999
+== case float_long doc false
+tokens thrown CompilerException test:1:26 Type mismatch. Cannot convert from floating point number to long: 1.5L
+err test:1:26 Type mismatch. Cannot convert from floating point number to long: 1.5L
+parse thrown CompilerException test:1:26 Type mismatch. Cannot convert from floating point number to long: 1.5L
+err test:1:26 Type mismatch. Cannot convert from floating point number to long: 1.5L
+== case bad_exponent doc false
+tokens thrown CompilerException test:1:25 Invalid number: 1e
+err test:1:25 Invalid number: 1e
+parse thrown CompilerException test:1:25 Invalid number: 1e
+err test:1:25 Invalid number: 1e
+== case time_sec doc false
+tokens thrown CompilerException test:1:25 Expected 'sec' in Time literal
+err test:1:25 Expected 'sec' in Time literal
+parse thrown CompilerException test:1:25 Expected 'sec' in Time literal
+err test:1:25 Expected 'sec' in Time literal
+== case time_min doc false
+tokens thrown CompilerException test:1:25 Expected 'min' in Time literal
+err test:1:25 Expected 'min' in Time literal
+parse thrown CompilerException test:1:25 Expected 'min' in Time literal
+err test:1:25 Expected 'min' in Time literal
+== case time_days doc false
+tokens thrown CompilerException test:1:25 Expected 'days' in Time literal
+err test:1:25 Expected 'days' in Time literal
+parse thrown CompilerException test:1:25 Expected 'days' in Time literal
+err test:1:25 Expected 'days' in Time literal
+== case time_float doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 129 test:1:13 null long
+tok 1 test:1:18 St t
+tok 46 test:1:20 null =
+tok 8 test:1:22 J1500000000 1500000000ns
+tok 12 test:1:28 null ;
+tok 129 test:1:30 null long
+tok 1 test:1:35 Su u
+tok 46 test:1:37 null =
+tok 8 test:1:39 J216000000000000 216000000000000ns
+tok 12 test:1:46 null ;
+tok 129 test:1:48 null long
+tok 1 test:1:53 Sv v
+tok 46 test:1:55 null =
+tok 8 test:1:57 J3000000 3000000ns
+tok 41 test:1:62 null }
+tok 0 test:1:63 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=100 name=t qname=test::Foo.t doc=null
+    toString long t = 1500000000ns
+    type=P:long ctorLengthParam=-1
+    init
+      expr 7 Expr$Literal test:1:22 type=P:long leave=true maxStack=2 str=1500000000ns
+        value J1500000000
+    ctorArgs null
+  field test:1:30 flags=100 name=u qname=test::Foo.u doc=null
+    toString long u = 216000000000000ns
+    type=P:long ctorLengthParam=-1
+    init
+      expr 7 Expr$Literal test:1:39 type=P:long leave=true maxStack=2 str=216000000000000ns
+        value J216000000000000
+    ctorArgs null
+  field test:1:48 flags=100 name=v qname=test::Foo.v doc=null
+    toString long v = 3000000ns
+    type=P:long ctorLengthParam=-1
+    init
+      expr 7 Expr$Literal test:1:57 type=P:long leave=true maxStack=2 str=3000000ns
+        value J3000000
+    ctorArgs null
+w class test::Foo
+w {
+w   long t = 1500000000ns
+w 
+w   long u = 216000000000000ns
+w 
+w   long v = 3000000ns
+w }
+== case block_comment_eof doc false
+tokens thrown CompilerException test:1:28 Unexpected end of file
+err test:1:28 Unexpected end of file
+parse thrown CompilerException test:1:28 Unexpected end of file
+err test:1:28 Unexpected end of file
+== case nested_block_comment doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:31 null int
+tok 1 test:1:35 Sx x
+tok 41 test:1:37 null }
+tok 0 test:1:38 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:31 flags=100 name=x qname=test::Foo.x doc=null
+    toString int x
+    type=P:int ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+w class test::Foo
+w {
+w   int x
+w }
+== case line_comment_eof doc false
+tokens thrown CompilerException test:1:28 Unexpected end of file
+err test:1:28 Unexpected end of file
+parse thrown CompilerException test:1:28 Unexpected end of file
+err test:1:28 Unexpected end of file
+== case buf_literal doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 111 test:1:13 null define
+tok 1 test:1:20 SBuf Buf
+tok 1 test:1:24 Sb b
+tok 46 test:1:26 null =
+tok 9 test:1:28 B0x[cafebabe01] 0x[cafebabe01]
+tok 41 test:3:7 null }
+tok 0 test:3:8 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=110c name=b qname=test::Foo.b doc=null
+    toString static Buf b = 0x[cafebabe01]
+    type=U:Buf@test:1:20 ctorLengthParam=-1
+    init
+      expr 10 Expr$Literal test:1:28 type=?sedonac.namespace.StubType:sys::Buf leave=true maxStack=1 str=0x[cafebabe01]
+        value B0x[cafebabe01]
+    ctorArgs null
+w class test::Foo
+w {
+w   static Buf b = 0x[cafebabe01]
+w }
+== case buf_bad doc false
+tokens thrown CompilerException test:1:36 Expected hex digit
+err test:1:36 Expected hex digit
+parse thrown CompilerException test:1:36 Expected hex digit
+err test:1:36 Expected hex digit
+== case interp_ok doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sx x
+tok 44 test:1:25 null (
+tok 44 test:1:29 null (
+tok 7 test:1:26 Sa  "a "
+tok 14 test:1:30 null +
+tok 1 test:1:30 Sb b
+tok 14 test:1:31 null +
+tok 7 test:1:31 S c  " c "
+tok 14 test:1:35 null +
+tok 44 test:1:35 null (
+tok 1 test:1:36 Sd d
+tok 14 test:1:38 null +
+tok 3 test:1:40 I1 1
+tok 45 test:1:42 null )
+tok 14 test:1:42 null +
+tok 7 test:1:42 S e " e"
+tok 14 test:1:45 null +
+tok 1 test:1:45 Sf f
+tok 10 test:1:46 null .
+tok 1 test:1:47 Sg g
+tok 45 test:1:49 null )
+tok 45 test:1:49 null )
+tok 41 test:1:51 null }
+tok 41 test:1:53 null }
+tok 0 test:1:54 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=100 name=f qname=test::Foo.f doc=null
+    toString void f()
+    ret=P:void
+    block test:1:22 n=1 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:1:24 label=null
+        expr 65 Expr$Call test:1:24 type=null leave=true maxStack=!java.lang.NullPointerException str=x(((((("a " + b) + " c ") + (d + 1)) + " e") + f.g))
+          name x safeNav=false
+          expr null
+          args 1
+          expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=4 str=((((("a " + b) + " c ") + (d + 1)) + " e") + f.g)
+            op 14 test:1:45 null +
+            expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=4 str=(((("a " + b) + " c ") + (d + 1)) + " e")
+              op 14 test:1:42 null +
+              expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=3 str=((("a " + b) + " c ") + (d + 1))
+                op 14 test:1:35 null +
+                expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=2 str=(("a " + b) + " c ")
+                  op 14 test:1:31 null +
+                  expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str=("a " + b)
+                    op 14 test:1:30 null +
+                    expr 9 Expr$Literal test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str="a "
+                      value Sa 
+                    expr 58 Expr$Name test:1:30 type=null leave=true maxStack=0 str=b
+                      name b safeNav=false
+                      expr null
+                  expr 9 Expr$Literal test:1:31 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str=" c "
+                    value S c 
+                expr 43 Expr$Binary test:1:36 type=null leave=true maxStack=1 str=(d + 1)
+                  op 14 test:1:38 null +
+                  expr 58 Expr$Name test:1:36 type=null leave=true maxStack=0 str=d
+                    name d safeNav=false
+                    expr null
+                  expr 3 Expr$Literal test:1:40 type=P:int leave=true maxStack=1 str=1
+                    value I1
+              expr 9 Expr$Literal test:1:42 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str=" e"
+                value S e
+            expr 58 Expr$Name test:1:47 type=null leave=true maxStack=0 str=f.g
+              name g safeNav=false
+              expr 58 Expr$Name test:1:45 type=null leave=true maxStack=0 str=f
+                name f safeNav=false
+                expr null
+w class test::Foo
+w {
+w   void f()
+w   {
+w     x(((((("a " + b) + " c ") + (d + 1)) + " e") + f.g))
+w   }
+w }
+== case interp_nested_string doc false
+tokens thrown java.lang.NullPointerException
+parse thrown java.lang.NullPointerException
+== case interp_missing_brace doc false
+tokens thrown CompilerException test:1:32 Unexpected end of string, missing }
+err test:1:32 Unexpected end of string, missing }
+parse thrown CompilerException test:1:32 Unexpected end of string, missing }
+err test:1:32 Unexpected end of string, missing }
+== case interp_not_id doc false
+tokens thrown CompilerException test:1:31 Expected identifier after $
+err test:1:31 Expected identifier after $
+parse thrown CompilerException test:1:31 Expected identifier after $
+err test:1:31 Expected identifier after $
+== case interp_dot_not_id doc false
+tokens thrown CompilerException test:1:33 Expected identifier
+err test:1:33 Expected identifier
+parse thrown CompilerException test:1:33 Expected identifier
+err test:1:33 Expected identifier
+== case interp_end doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sx x
+tok 44 test:1:25 null (
+tok 44 test:1:27 null (
+tok 7 test:1:26 S ""
+tok 14 test:1:28 null +
+tok 1 test:1:28 Sb b
+tok 45 test:1:30 null )
+tok 45 test:1:30 null )
+tok 41 test:1:32 null }
+tok 41 test:1:34 null }
+tok 0 test:1:35 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=100 name=f qname=test::Foo.f doc=null
+    toString void f()
+    ret=P:void
+    block test:1:22 n=1 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:1:24 label=null
+        expr 65 Expr$Call test:1:24 type=null leave=true maxStack=!java.lang.NullPointerException str=x(("" + b))
+          name x safeNav=false
+          expr null
+          args 1
+          expr 43 Expr$Binary test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str=("" + b)
+            op 14 test:1:28 null +
+            expr 9 Expr$Literal test:1:26 type=?sedonac.namespace.StubType:sys::Str leave=true maxStack=1 str=""
+              value S
+            expr 58 Expr$Name test:1:28 type=null leave=true maxStack=0 str=b
+              name b safeNav=false
+              expr null
+w class test::Foo
+w {
+w   void f()
+w   {
+w     x(("" + b))
+w   }
+w }
+== case end_of_stmt doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 127 test:1:24 null int
+tok 1 test:1:28 Sx x
+tok 46 test:1:30 null =
+tok 3 test:1:32 I3 3
+tok 127 test:1:34 null int
+tok 1 test:1:38 Sy y
+tok 41 test:1:40 null }
+tok 41 test:1:42 null }
+tok 0 test:1:43 null EOF
+tokens ok
+parse thrown CompilerException test:1:34 Expected end of statement, not int
+err test:1:34 Expected end of statement, not int
+== case extends_missing doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 117 test:1:11 null extends
+tok 40 test:1:19 null {
+tok 41 test:1:21 null }
+tok 0 test:1:22 null EOF
+tokens ok
+parse ok
+err test:1:19 'extends' missing base class identifier
+type test:1:1 flags=10 name=Foo qname=test::Foo base=null id=-1 doc=null
+w class test::Foo
+w {
+w }
+== case dup_slot doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 1 test:1:17 Sx x
+tok 12 test:1:18 null ;
+tok 127 test:1:20 null int
+tok 1 test:1:24 Sx x
+tok 12 test:1:25 null ;
+tok 146 test:1:27 null void
+tok 1 test:1:32 Sx x
+tok 44 test:1:33 null (
+tok 45 test:1:34 null )
+tok 40 test:1:36 null {
+tok 41 test:1:37 null }
+tok 41 test:1:39 null }
+tok 0 test:1:40 null EOF
+tokens ok
+parse ok
+err test:1:20 Duplicate slot name 'x'
+err test:1:27 Duplicate slot name 'x'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=100 name=x qname=test::Foo.x doc=null
+    toString int x
+    type=P:int ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+w class test::Foo
+w {
+w   int x
+w }
+== case flags_abstract_virtual doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 100 test:1:13 null abstract
+tok 145 test:1:22 null virtual
+tok 146 test:1:30 null void
+tok 1 test:1:35 Sf f
+tok 44 test:1:36 null (
+tok 45 test:1:37 null )
+tok 41 test:1:39 null }
+tok 0 test:1:40 null EOF
+tokens ok
+parse ok
+err test:1:13 The 'virtual' modifier is implied by 'abstract'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=2101 name=f qname=test::Foo.f doc=null
+    toString void f()
+    ret=P:void
+    block null
+w class test::Foo
+w {
+w   void f()
+w }
+== case flags_define_static doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 140 test:1:13 null static
+tok 111 test:1:20 null define
+tok 127 test:1:27 null int
+tok 1 test:1:31 SX X
+tok 46 test:1:33 null =
+tok 3 test:1:35 I3 3
+tok 41 test:1:37 null }
+tok 0 test:1:38 null EOF
+tokens ok
+parse ok
+err test:1:13 The 'static' modifier is implied by 'define'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=110c name=X qname=test::Foo.X doc=null
+    toString static int X = 3
+    type=P:int ctorLengthParam=-1
+    init
+      expr 3 Expr$Literal test:1:35 type=P:int leave=true maxStack=1 str=3
+        value I3
+    ctorArgs null
+w class test::Foo
+w {
+w   static int X = 3
+w }
+== case flags_action doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 145 test:1:13 null virtual
+tok 101 test:1:21 null action
+tok 146 test:1:28 null void
+tok 1 test:1:33 Sa a
+tok 44 test:1:34 null (
+tok 45 test:1:35 null )
+tok 40 test:1:37 null {
+tok 41 test:1:38 null }
+tok 137 test:1:40 null public
+tok 101 test:1:47 null action
+tok 146 test:1:54 null void
+tok 1 test:1:59 Sb b
+tok 44 test:1:60 null (
+tok 45 test:1:61 null )
+tok 40 test:1:63 null {
+tok 41 test:1:64 null }
+tok 100 test:1:66 null abstract
+tok 145 test:1:75 null virtual
+tok 101 test:1:83 null action
+tok 146 test:1:90 null void
+tok 1 test:1:95 Sc c
+tok 44 test:1:96 null (
+tok 45 test:1:97 null )
+tok 41 test:1:99 null }
+tok 0 test:1:100 null EOF
+tokens ok
+parse ok
+err test:1:13 The 'virtual' modifier is implied by 'action'
+err test:1:40 The 'public' modifier is implied by 'action'
+err test:1:66 The 'virtual' modifier is implied by 'abstract'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=2102 name=a qname=test::Foo.a doc=null
+    toString void a()
+    ret=P:void
+    block test:1:37 n=0 maxStack=0
+  method test:1:40 flags=2102 name=b qname=test::Foo.b doc=null
+    toString void b()
+    ret=P:void
+    block test:1:63 n=0 maxStack=0
+  method test:1:66 flags=2103 name=c qname=test::Foo.c doc=null
+    toString void c()
+    ret=P:void
+    block null
+w class test::Foo
+w {
+w   void a()
+w   {
+w   }
+w 
+w   void b()
+w   {
+w   }
+w 
+w   void c()
+w }
+== case flags_property doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 137 test:1:13 null public
+tok 135 test:1:20 null property
+tok 127 test:1:29 null int
+tok 1 test:1:33 Sa a
+tok 12 test:1:34 null ;
+tok 126 test:1:36 null inline
+tok 135 test:1:43 null property
+tok 1 test:1:52 SFoo Foo
+tok 1 test:1:56 Sb b
+tok 41 test:1:58 null }
+tok 0 test:1:59 null EOF
+tokens ok
+parse ok
+err test:1:13 The 'public' modifier is implied by 'property'
+err test:1:36 The 'inline' modifier is implied by 'property'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=500 name=a qname=test::Foo.a doc=null
+    toString int a
+    type=P:int ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+  field test:1:36 flags=510 name=b qname=test::Foo.b doc=null
+    toString inline Foo b
+    type=U:Foo@test:1:52 ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+w class test::Foo
+w {
+w   int a
+w 
+w   inline Foo b
+w }
+== case define_const doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 108 test:1:13 null const
+tok 111 test:1:19 null define
+tok 127 test:1:26 null int
+tok 1 test:1:30 SX X
+tok 46 test:1:32 null =
+tok 3 test:1:34 I3 3
+tok 41 test:1:36 null }
+tok 0 test:1:37 null EOF
+tokens ok
+parse ok
+err test:1:13 Cannot use 'const' modifier on define
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=110c name=X qname=test::Foo.X doc=null
+    toString static int X = 3
+    type=P:int ctorLengthParam=-1
+    init
+      expr 3 Expr$Literal test:1:34 type=P:int leave=true maxStack=1 str=3
+        value I3
+    ctorArgs null
+w class test::Foo
+w {
+w   static int X = 3
+w }
+== case array_literal_not_define doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 140 test:1:13 null static
+tok 127 test:1:20 null int
+tok 42 test:1:23 null [
+tok 43 test:1:24 null ]
+tok 1 test:1:26 Sa a
+tok 46 test:1:28 null =
+tok 40 test:1:30 null {
+tok 3 test:1:31 I1 1
+tok 11 test:1:32 null ,
+tok 3 test:1:34 I2 2
+tok 41 test:1:35 null }
+tok 41 test:1:37 null }
+tok 0 test:1:38 null EOF
+tokens ok
+parse thrown CompilerException test:1:30 Array literals only supported on define fields
+err test:1:30 Array literals only supported on define fields
+== case array_literal_not_array doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 111 test:1:13 null define
+tok 127 test:1:20 null int
+tok 1 test:1:24 Sa a
+tok 46 test:1:26 null =
+tok 40 test:1:28 null {
+tok 3 test:1:29 I1 1
+tok 11 test:1:30 null ,
+tok 3 test:1:32 I2 2
+tok 41 test:1:33 null }
+tok 41 test:1:35 null }
+tok 0 test:1:36 null EOF
+tokens ok
+parse thrown CompilerException test:1:28 Cannot use array literal with non-array field
+err test:1:28 Cannot use array literal with non-array field
+== case array_literal_ok doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 111 test:1:13 null define
+tok 127 test:1:20 null int
+tok 42 test:1:23 null [
+tok 43 test:1:24 null ]
+tok 1 test:1:26 Sa a
+tok 46 test:1:28 null =
+tok 40 test:1:30 null {
+tok 3 test:1:31 I1 1
+tok 11 test:1:32 null ,
+tok 15 test:1:34 null -
+tok 3 test:1:35 I2 2
+tok 11 test:1:36 null ,
+tok 3 test:1:38 I3 3
+tok 41 test:1:39 null }
+tok 12 test:1:40 null ;
+tok 111 test:1:42 null define
+tok 1 test:1:49 SStr Str
+tok 42 test:1:52 null [
+tok 43 test:1:53 null ]
+tok 1 test:1:55 Ss s
+tok 46 test:1:57 null =
+tok 40 test:1:59 null {
+tok 7 test:1:60 Sa "a"
+tok 11 test:1:63 null ,
+tok 7 test:1:65 Sb "b"
+tok 41 test:1:68 null }
+tok 12 test:1:69 null ;
+tok 111 test:1:71 null define
+tok 120 test:1:78 null float
+tok 42 test:1:83 null [
+tok 43 test:1:84 null ]
+tok 1 test:1:86 Se e
+tok 46 test:1:88 null =
+tok 40 test:1:90 null {
+tok 11 test:1:91 null ,
+tok 41 test:1:92 null }
+tok 12 test:1:93 null ;
+tok 111 test:1:95 null define
+tok 129 test:1:102 null long
+tok 42 test:1:106 null [
+tok 43 test:1:107 null ]
+tok 1 test:1:109 Sl l
+tok 46 test:1:111 null =
+tok 40 test:1:113 null {
+tok 15 test:1:114 null -
+tok 4 test:1:115 J5 5L
+tok 11 test:1:117 null ,
+tok 4 test:1:119 J16 16L
+tok 41 test:1:124 null }
+tok 12 test:1:125 null ;
+tok 111 test:1:127 null define
+tok 129 test:1:134 null long
+tok 42 test:1:138 null [
+tok 43 test:1:139 null ]
+tok 1 test:1:141 St t
+tok 46 test:1:143 null =
+tok 40 test:1:145 null {
+tok 15 test:1:146 null -
+tok 8 test:1:147 J1000000000 1000000000ns
+tok 11 test:1:151 null ,
+tok 8 test:1:153 J2000000 2000000ns
+tok 41 test:1:156 null }
+tok 41 test:1:158 null }
+tok 0 test:1:159 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=110c name=a qname=test::Foo.a doc=null
+    toString static int[] a = {1,-2,3}
+    type=A[P:int;null;false@test:1:24] ctorLengthParam=-1
+    init
+      expr 13 Expr$Literal test:1:30 type=A[P:int;null;false@test:1:24] leave=true maxStack=1 str={1,-2,3}
+        value [I1,I-2,I3]
+    ctorArgs null
+  field test:1:42 flags=110c name=s qname=test::Foo.s doc=null
+    toString static Str[] s = {"a","b"}
+    type=A[U:Str@test:1:49;null;false@test:1:53] ctorLengthParam=-1
+    init
+      expr 13 Expr$Literal test:1:59 type=A[U:Str@test:1:49;null;false@test:1:53] leave=true maxStack=1 str={"a","b"}
+        value [Sa,Sb]
+    ctorArgs null
+  field test:1:71 flags=110c name=e qname=test::Foo.e doc=null
+    toString static float[] e = {,}
+    type=A[P:float;null;false@test:1:84] ctorLengthParam=-1
+    init
+      expr 13 Expr$Literal test:1:90 type=A[P:float;null;false@test:1:84] leave=true maxStack=1 str={,}
+        value []
+    ctorArgs null
+  field test:1:95 flags=110c name=l qname=test::Foo.l doc=null
+    toString static long[] l = {-5L,16L}
+    type=A[P:long;null;false@test:1:107] ctorLengthParam=-1
+    init
+      expr 13 Expr$Literal test:1:113 type=A[P:long;null;false@test:1:107] leave=true maxStack=1 str={-5L,16L}
+        value [J-5,J16]
+    ctorArgs null
+  field test:1:127 flags=110c name=t qname=test::Foo.t doc=null
+    toString static long[] t = {-1000000000L,2000000L}
+    type=A[P:long;null;false@test:1:139] ctorLengthParam=-1
+    init
+      expr 13 Expr$Literal test:1:145 type=A[P:long;null;false@test:1:139] leave=true maxStack=1 str={-1000000000L,2000000L}
+        value [J-1000000000,J2000000]
+    ctorArgs null
+w class test::Foo
+w {
+w   static int[] a = {1,-2,3}
+w 
+w   static Str[] s = {"a","b"}
+w 
+w   static float[] e = {,}
+w 
+w   static long[] l = {-5L,16L}
+w 
+w   static long[] t = {-1000000000L,2000000L}
+w }
+== case array_literal_bad doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 111 test:1:13 null define
+tok 127 test:1:20 null int
+tok 42 test:1:23 null [
+tok 43 test:1:24 null ]
+tok 1 test:1:26 Sa a
+tok 46 test:1:28 null =
+tok 40 test:1:30 null {
+tok 3 test:1:31 I1 1
+tok 11 test:1:32 null ,
+tok 1 test:1:34 Sx x
+tok 41 test:1:35 null }
+tok 41 test:1:37 null }
+tok 0 test:1:38 null EOF
+tokens ok
+parse thrown CompilerException test:1:34 Expected literal, not 'x'
+err test:1:34 Expected literal, not 'x'
+== case array_initializer doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 126 test:1:13 null inline
+tok 1 test:1:20 SObj Obj
+tok 42 test:1:23 null [
+tok 3 test:1:24 I4 4
+tok 43 test:1:25 null ]
+tok 1 test:1:27 Sa a
+tok 46 test:1:29 null =
+tok 40 test:1:31 null {
+tok 10 test:1:32 null .
+tok 10 test:1:33 null .
+tok 10 test:1:34 null .
+tok 41 test:1:35 null }
+tok 12 test:1:36 null ;
+tok 126 test:1:38 null inline
+tok 1 test:1:45 SObj Obj
+tok 42 test:1:48 null [
+tok 3 test:1:49 I4 4
+tok 43 test:1:50 null ]
+tok 1 test:1:52 Sb b
+tok 59 test:1:54 null :=
+tok 40 test:1:57 null {
+tok 10 test:1:58 null .
+tok 10 test:1:59 null .
+tok 41 test:1:60 null }
+tok 41 test:1:62 null }
+tok 0 test:1:63 null EOF
+tokens ok
+parse thrown CompilerException test:1:60 Expected object array initializer '{...}'
+err test:1:60 Expected object array initializer '{...}'
+== case ctor_on_array doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 126 test:1:13 null inline
+tok 1 test:1:20 SBar Bar
+tok 42 test:1:23 null [
+tok 3 test:1:24 I4 4
+tok 43 test:1:25 null ]
+tok 44 test:1:26 null (
+tok 3 test:1:27 I3 3
+tok 45 test:1:28 null )
+tok 1 test:1:30 Sx x
+tok 41 test:1:32 null }
+tok 0 test:1:33 null EOF
+tokens ok
+parse ok
+err test:1:26 Cannot call constructor on an array field
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=110 name=x qname=test::Foo.x doc=null
+    toString inline Bar[4](3) x
+    type=A[U:Bar@test:1:20;L4;false@test:1:24] ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs 1
+      expr 3 Expr$Literal test:1:27 type=P:int leave=true maxStack=1 str=3
+        value I3
+w class test::Foo
+w {
+w   inline Bar[4](3) x
+w }
+== case abstract_body doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 100 test:1:13 null abstract
+tok 146 test:1:22 null void
+tok 1 test:1:27 Sf f
+tok 44 test:1:28 null (
+tok 45 test:1:29 null )
+tok 40 test:1:31 null {
+tok 41 test:1:32 null }
+tok 41 test:1:34 null }
+tok 0 test:1:35 null EOF
+tokens ok
+parse thrown CompilerException test:1:31 Abstract and native methods cannot have method bodies
+err test:1:31 Abstract and native methods cannot have method bodies
+== case native_no_body doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 130 test:1:13 null native
+tok 127 test:1:20 null int
+tok 1 test:1:24 Sf f
+tok 44 test:1:25 null (
+tok 127 test:1:26 null int
+tok 1 test:1:30 Sa a
+tok 11 test:1:31 null ,
+tok 129 test:1:33 null long
+tok 1 test:1:38 Sb b
+tok 11 test:1:39 null ,
+tok 113 test:1:41 null double
+tok 1 test:1:48 Sc c
+tok 11 test:1:49 null ,
+tok 120 test:1:51 null float
+tok 1 test:1:57 Sd d
+tok 45 test:1:58 null )
+tok 12 test:1:59 null ;
+tok 41 test:1:61 null }
+tok 0 test:1:62 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=140 name=f qname=test::Foo.f doc=null
+    toString int f(int a, long b, double c, float d)
+    ret=P:int
+    param test:1:26 index=1 type=P:int name=a
+    param test:1:33 index=2 type=P:long name=b
+    param test:1:41 index=4 type=P:double name=c
+    param test:1:51 index=6 type=P:float name=d
+    block null
+w class test::Foo
+w {
+w   int f(int a, long b, double c, float d)
+w }
+== case missing_body doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 41 test:1:22 null }
+tok 0 test:1:23 null EOF
+tokens ok
+parse thrown CompilerException test:1:22 Expected method body
+err test:1:22 Expected method body
+== case expected_type_name doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 3 test:1:20 I3 3
+tok 45 test:1:21 null )
+tok 40 test:1:23 null {
+tok 41 test:1:24 null }
+tok 41 test:1:26 null }
+tok 0 test:1:27 null EOF
+tokens ok
+parse thrown CompilerException test:1:20 Expected type name
+err test:1:20 Expected type name
+== case multi_dim doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 42 test:1:16 null [
+tok 3 test:1:17 I3 3
+tok 43 test:1:18 null ]
+tok 42 test:1:19 null [
+tok 3 test:1:20 I4 4
+tok 43 test:1:21 null ]
+tok 1 test:1:23 Sx x
+tok 41 test:1:25 null }
+tok 0 test:1:26 null EOF
+tokens ok
+parse thrown CompilerException test:1:19 Expected field or method definition, invalid type signature
+err test:1:19 Expected field or method definition, invalid type signature
+== case array_len_bad doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 42 test:1:16 null [
+tok 5 test:1:17 F40400000/3.0 3.0F
+tok 43 test:1:20 null ]
+tok 1 test:1:22 Sx x
+tok 41 test:1:24 null }
+tok 0 test:1:25 null EOF
+tokens ok
+parse thrown CompilerException test:1:17 Expected field or method definition, invalid type signature
+err test:1:17 Expected field or method definition, invalid type signature
+== case array_len_unclosed doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 42 test:1:16 null [
+tok 1 test:1:17 Sx x
+tok 1 test:1:19 Sy y
+tok 41 test:1:21 null }
+tok 0 test:1:22 null EOF
+tokens ok
+parse thrown CompilerException test:1:19 Expected field or method definition, invalid type signature
+err test:1:19 Expected field or method definition, invalid type signature
+== case array_len_define doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:1:13 null int
+tok 42 test:1:16 null [
+tok 1 test:1:17 Ssys sys
+tok 23 test:1:20 null ::
+tok 1 test:1:22 SFoo Foo
+tok 10 test:1:25 null .
+tok 1 test:1:26 Smax max
+tok 43 test:1:29 null ]
+tok 1 test:1:31 Sx x
+tok 12 test:1:32 null ;
+tok 127 test:1:34 null int
+tok 42 test:1:37 null [
+tok 1 test:1:38 SFoo Foo
+tok 10 test:1:41 null .
+tok 1 test:1:42 Smax max
+tok 43 test:1:45 null ]
+tok 1 test:1:47 Sy y
+tok 12 test:1:48 null ;
+tok 127 test:1:50 null int
+tok 42 test:1:53 null [
+tok 1 test:1:54 Smax max
+tok 43 test:1:57 null ]
+tok 1 test:1:59 Sz z
+tok 41 test:1:61 null }
+tok 0 test:1:62 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  field test:1:13 flags=100 name=x qname=test::Foo.x doc=null
+    toString int[sys::Foo.max] x
+    type=A[P:int;Usys::Foo.max;false@test:1:17] ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+  field test:1:34 flags=100 name=y qname=test::Foo.y doc=null
+    toString int[Foo.max] y
+    type=A[P:int;UFoo.max;false@test:1:38] ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+  field test:1:50 flags=100 name=z qname=test::Foo.z doc=null
+    toString int[max] z
+    type=A[P:int;Umax;false@test:1:54] ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+w class test::Foo
+w {
+w   int[sys::Foo.max] x
+w 
+w   int[Foo.max] y
+w 
+w   int[max] z
+w }
+== case local_array doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sx x
+tok 42 test:1:25 null [
+tok 43 test:1:26 null ]
+tok 41 test:1:28 null }
+tok 41 test:1:30 null }
+tok 0 test:1:31 null EOF
+tokens ok
+parse thrown CompilerException test:1:26 Local variable array types not supported yet
+err test:1:26 Local variable array types not supported yet
+== case expected_expr doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sx x
+tok 46 test:1:26 null =
+tok 12 test:1:28 null ;
+tok 41 test:1:30 null }
+tok 41 test:1:32 null }
+tok 0 test:1:33 null EOF
+tokens ok
+parse thrown CompilerException test:1:28 Expected expression, not ';'
+err test:1:28 Expected expression, not ';'
+== case type_literal doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sa a
+tok 46 test:1:26 null =
+tok 127 test:1:28 null int
+tok 10 test:1:31 null .
+tok 1 test:1:32 Stype type
+tok 12 test:1:36 null ;
+tok 1 test:1:38 Sb b
+tok 46 test:1:40 null =
+tok 120 test:1:42 null float
+tok 10 test:1:47 null .
+tok 1 test:1:48 Ssizeof sizeof
+tok 12 test:1:54 null ;
+tok 1 test:1:56 Sc c
+tok 46 test:1:58 null =
+tok 103 test:1:60 null bool
+tok 10 test:1:64 null .
+tok 1 test:1:65 Sfoo foo
+tok 41 test:1:69 null }
+tok 41 test:1:71 null }
+tok 0 test:1:72 null EOF
+tokens ok
+parse thrown CompilerException test:1:69 Expected type literal expression, not '}'
+err test:1:69 Expected type literal expression, not '}'
+== case literal_minus doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 111 test:1:13 null define
+tok 127 test:1:20 null int
+tok 42 test:1:23 null [
+tok 43 test:1:24 null ]
+tok 1 test:1:26 Sa a
+tok 46 test:1:28 null =
+tok 40 test:1:30 null {
+tok 15 test:1:31 null -
+tok 1 test:1:32 Sx x
+tok 41 test:1:33 null }
+tok 41 test:1:35 null }
+tok 0 test:1:36 null EOF
+tokens ok
+parse thrown CompilerException test:1:32 Expected int, long, float, double, or time literal, not 'x'
+err test:1:32 Expected int, long, float, double, or time literal, not 'x'
+== case invalid_type_sig doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 3 test:1:13 I5 5
+tok 41 test:1:15 null }
+tok 0 test:1:16 null EOF
+tokens ok
+parse thrown CompilerException test:1:13 Expected field or method definition, invalid type signature
+err test:1:13 Expected field or method definition, invalid type signature
+== case statements doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:2:1 null {
+tok 127 test:3:3 null int
+tok 1 test:3:7 Sf f
+tok 44 test:3:8 null (
+tok 127 test:3:9 null int
+tok 1 test:3:13 Sa a
+tok 45 test:3:14 null )
+tok 40 test:4:3 null {
+tok 125 test:5:5 null if
+tok 44 test:5:8 null (
+tok 1 test:5:9 Sa a
+tok 33 test:5:11 null >
+tok 3 test:5:13 I0 0
+tok 45 test:5:14 null )
+tok 138 test:5:16 null return
+tok 3 test:5:23 I1 1
+tok 115 test:6:5 null else
+tok 125 test:6:10 null if
+tok 44 test:6:13 null (
+tok 1 test:6:14 Sa a
+tok 35 test:6:16 null <
+tok 3 test:6:18 I0 0
+tok 45 test:6:19 null )
+tok 40 test:6:21 null {
+tok 138 test:6:23 null return
+tok 15 test:6:30 null -
+tok 3 test:6:31 I1 1
+tok 41 test:6:33 null }
+tok 121 test:7:5 null for
+tok 44 test:7:9 null (
+tok 127 test:7:10 null int
+tok 1 test:7:14 Si i
+tok 46 test:7:16 null =
+tok 3 test:7:18 I0 0
+tok 12 test:7:19 null ;
+tok 1 test:7:21 Si i
+tok 35 test:7:23 null <
+tok 3 test:7:25 I10 10
+tok 12 test:7:27 null ;
+tok 37 test:7:29 null ++
+tok 1 test:7:31 Si i
+tok 45 test:7:32 null )
+tok 1 test:7:34 Sa a
+tok 47 test:7:36 null +=
+tok 1 test:7:39 Si i
+tok 121 test:8:5 null for
+tok 44 test:8:9 null (
+tok 12 test:8:10 null ;
+tok 12 test:8:11 null ;
+tok 45 test:8:12 null )
+tok 12 test:8:13 null ;
+tok 121 test:9:5 null for
+tok 44 test:9:9 null (
+tok 1 test:9:10 Si i
+tok 46 test:9:12 null =
+tok 3 test:9:14 I0 0
+tok 12 test:9:15 null ;
+tok 1 test:9:17 Si i
+tok 35 test:9:19 null <
+tok 3 test:9:21 I3 3
+tok 12 test:9:22 null ;
+tok 1 test:9:24 Si i
+tok 37 test:9:25 null ++
+tok 45 test:9:27 null )
+tok 40 test:9:29 null {
+tok 41 test:9:30 null }
+tok 122 test:10:5 null foreach
+tok 44 test:10:13 null (
+tok 1 test:10:14 SObj Obj
+tok 1 test:10:18 So o
+tok 13 test:10:20 null :
+tok 1 test:10:22 Slist list
+tok 11 test:10:26 null ,
+tok 3 test:10:28 I3 3
+tok 45 test:10:29 null )
+tok 1 test:10:31 So o
+tok 10 test:10:32 null .
+tok 1 test:10:33 Srun run
+tok 44 test:10:36 null (
+tok 45 test:10:37 null )
+tok 147 test:11:5 null while
+tok 44 test:11:11 null (
+tok 144 test:11:12 null true
+tok 45 test:11:16 null )
+tok 12 test:11:17 null ;
+tok 147 test:12:5 null while
+tok 44 test:12:11 null (
+tok 1 test:12:12 Sa a
+tok 33 test:12:14 null >
+tok 3 test:12:16 I0 0
+tok 45 test:12:17 null )
+tok 1 test:12:19 Sa a
+tok 38 test:12:20 null --
+tok 114 test:13:5 null do
+tok 40 test:13:8 null {
+tok 1 test:13:10 Sa a
+tok 37 test:13:11 null ++
+tok 41 test:13:14 null }
+tok 147 test:13:16 null while
+tok 44 test:13:22 null (
+tok 1 test:13:23 Sa a
+tok 35 test:13:25 null <
+tok 3 test:13:27 I5 5
+tok 45 test:13:28 null )
+tok 1 test:14:5 Slabel1 label1
+tok 13 test:14:11 null :
+tok 1 test:14:13 Sa a
+tok 46 test:14:15 null =
+tok 3 test:14:17 I3 3
+tok 124 test:15:5 null goto
+tok 1 test:15:10 Slabel1 label1
+tok 102 test:16:5 null assert
+tok 44 test:16:11 null (
+tok 1 test:16:12 Sa a
+tok 31 test:16:14 null ==
+tok 3 test:16:17 I3 3
+tok 45 test:16:18 null )
+tok 142 test:17:5 null switch
+tok 44 test:17:12 null (
+tok 1 test:17:13 Sa a
+tok 45 test:17:14 null )
+tok 40 test:18:5 null {
+tok 106 test:19:7 null case
+tok 3 test:19:12 I1 1
+tok 13 test:19:13 null :
+tok 106 test:20:7 null case
+tok 3 test:20:12 I2 2
+tok 13 test:20:13 null :
+tok 1 test:20:15 Sa a
+tok 46 test:20:17 null =
+tok 3 test:20:19 I4 4
+tok 12 test:20:20 null ;
+tok 104 test:20:22 null break
+tok 110 test:21:7 null default
+tok 13 test:21:14 null :
+tok 1 test:21:16 Sa a
+tok 46 test:21:18 null =
+tok 3 test:21:20 I5 5
+tok 41 test:22:5 null }
+tok 142 test:23:5 null switch
+tok 44 test:23:12 null (
+tok 1 test:23:13 Sa a
+tok 45 test:23:14 null )
+tok 40 test:23:16 null {
+tok 106 test:23:18 null case
+tok 3 test:23:23 I1 1
+tok 13 test:23:24 null :
+tok 138 test:23:26 null return
+tok 3 test:23:33 I3 3
+tok 41 test:23:35 null }
+tok 104 test:24:5 null break
+tok 109 test:25:5 null continue
+tok 1 test:26:5 Sx x
+tok 46 test:26:7 null =
+tok 1 test:26:9 Sa a
+tok 25 test:26:11 null ?
+tok 1 test:26:13 Sb b
+tok 13 test:26:15 null :
+tok 1 test:26:17 Sc c
+tok 1 test:27:5 Sy y
+tok 46 test:27:7 null =
+tok 1 test:27:9 Sa a
+tok 58 test:27:11 null ?:
+tok 1 test:27:14 Sb b
+tok 1 test:28:5 Sz z
+tok 46 test:28:7 null =
+tok 1 test:28:9 Sp p
+tok 57 test:28:10 null ?.
+tok 1 test:28:12 Sq q
+tok 57 test:28:13 null ?.
+tok 1 test:28:15 Sr r
+tok 44 test:28:16 null (
+tok 45 test:28:17 null )
+tok 1 test:29:5 Sw w
+tok 46 test:29:7 null =
+tok 44 test:29:9 null (
+tok 127 test:29:10 null int
+tok 45 test:29:13 null )
+tok 1 test:29:14 Sx x
+tok 14 test:29:16 null +
+tok 44 test:29:18 null (
+tok 1 test:29:19 SFoo Foo
+tok 45 test:29:22 null )
+tok 44 test:29:23 null (
+tok 1 test:29:24 Sy y
+tok 45 test:29:25 null )
+tok 14 test:29:27 null +
+tok 44 test:29:29 null (
+tok 1 test:29:30 Sx x
+tok 45 test:29:31 null )
+tok 15 test:29:33 null -
+tok 1 test:29:35 Sy y
+tok 14 test:29:37 null +
+tok 44 test:29:39 null (
+tok 1 test:29:40 Skit kit
+tok 23 test:29:43 null ::
+tok 1 test:29:45 SFoo Foo
+tok 45 test:29:48 null )
+tok 1 test:29:49 Sz z
+tok 14 test:29:51 null +
+tok 44 test:29:53 null (
+tok 127 test:29:54 null int
+tok 42 test:29:57 null [
+tok 43 test:29:58 null ]
+tok 45 test:29:59 null )
+tok 1 test:29:60 Sq q
+tok 1 test:30:5 Sv v
+tok 46 test:30:7 null =
+tok 131 test:30:9 null new
+tok 1 test:30:13 SFoo Foo
+tok 44 test:30:16 null (
+tok 45 test:30:17 null )
+tok 12 test:30:18 null ;
+tok 1 test:30:20 Su u
+tok 46 test:30:22 null =
+tok 131 test:30:24 null new
+tok 1 test:30:28 SFoo Foo
+tok 42 test:30:31 null [
+tok 3 test:30:32 I10 10
+tok 43 test:30:34 null ]
+tok 12 test:30:35 null ;
+tok 112 test:30:37 null delete
+tok 1 test:30:44 Sv v
+tok 1 test:31:5 Ss s
+tok 46 test:31:7 null =
+tok 143 test:31:9 null this
+tok 10 test:31:13 null .
+tok 1 test:31:14 Sx x
+tok 14 test:31:16 null +
+tok 141 test:31:18 null super
+tok 10 test:31:23 null .
+tok 1 test:31:24 Sy y
+tok 14 test:31:26 null +
+tok 1 test:31:28 Skit kit
+tok 23 test:31:31 null ::
+tok 1 test:31:33 SType Type
+tok 10 test:31:37 null .
+tok 1 test:31:38 Sz z
+tok 1 test:32:5 St t
+tok 46 test:32:7 null =
+tok 1 test:32:9 Sa a
+tok 29 test:32:11 null <<
+tok 3 test:32:14 I2 2
+tok 30 test:32:16 null >>
+tok 3 test:32:19 I3 3
+tok 19 test:32:21 null &
+tok 3 test:32:23 I4 4
+tok 20 test:32:25 null |
+tok 3 test:32:27 I5 5
+tok 24 test:32:29 null ^
+tok 3 test:32:31 I6 6
+tok 18 test:32:33 null %
+tok 3 test:32:35 I7 7
+tok 1 test:33:5 Sa a
+tok 59 test:33:7 null :=
+tok 1 test:33:10 Sb b
+tok 138 test:34:5 null return
+tok 1 test:34:12 Sa a
+tok 41 test:35:3 null }
+tok 140 test:36:3 null static
+tok 146 test:36:10 null void
+tok 1 test:36:15 Sg g
+tok 44 test:36:16 null (
+tok 45 test:36:17 null )
+tok 40 test:36:19 null {
+tok 1 test:36:21 Sx x
+tok 44 test:36:22 null (
+tok 15 test:36:23 null -
+tok 3 test:36:24 I3 3
+tok 11 test:36:25 null ,
+tok 14 test:36:27 null +
+tok 3 test:36:28 I4 4
+tok 11 test:36:29 null ,
+tok 27 test:36:31 null ~
+tok 3 test:36:32 I5 5
+tok 11 test:36:33 null ,
+tok 26 test:36:35 null !
+tok 144 test:36:36 null true
+tok 11 test:36:40 null ,
+tok 5 test:36:42 F3fc00000/1.5 1.5F
+tok 11 test:36:46 null ,
+tok 6 test:36:48 D4004000000000000/2.5 2.5D
+tok 11 test:36:52 null ,
+tok 8 test:36:54 J5 5ns
+tok 11 test:36:57 null ,
+tok 132 test:36:59 null null
+tok 11 test:36:63 null ,
+tok 9 test:36:65 B0x[01] 0x[01]
+tok 45 test:36:71 null )
+tok 41 test:36:73 null }
+tok 41 test:37:1 null }
+tok 0 test:37:2 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:3:3 flags=100 name=f qname=test::Foo.f doc=null
+    toString int f(int a)
+    ret=P:int
+    param test:3:9 index=1 type=P:int name=a
+    block test:4:3 n=26 maxStack=!java.lang.NullPointerException
+      stmt 4 Stmt$If test:5:5 label=null
+        expr 31 Expr$Binary test:5:9 type=null leave=true maxStack=1 str=(a > 0)
+          op 33 test:5:11 null >
+          expr 58 Expr$Name test:5:9 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 3 Expr$Literal test:5:13 type=P:int leave=true maxStack=1 str=0
+            value I0
+        block test:5:16 n=1 maxStack=1
+          stmt 3 Stmt$Return test:5:16 label=null
+            expr 3 Expr$Literal test:5:23 type=P:int leave=true maxStack=1 str=1
+              value I1
+        block test:6:10 n=1 maxStack=1
+          stmt 4 Stmt$If test:6:10 label=null
+            expr 33 Expr$Binary test:6:14 type=null leave=true maxStack=1 str=(a < 0)
+              op 35 test:6:16 null <
+              expr 58 Expr$Name test:6:14 type=null leave=true maxStack=0 str=a
+                name a safeNav=false
+                expr null
+              expr 3 Expr$Literal test:6:18 type=P:int leave=true maxStack=1 str=0
+                value I0
+            block test:6:21 n=1 maxStack=1
+              stmt 3 Stmt$Return test:6:23 label=null
+                expr 20 Expr$Unary test:6:30 type=null leave=true maxStack=1 str=-1
+                  op 15 test:6:30 null -
+                  expr 3 Expr$Literal test:6:31 type=P:int leave=true maxStack=1 str=1
+                    value I1
+            block null
+      stmt 5 Stmt$For test:7:5 label=null
+        stmt 2 Stmt$LocalDef test:7:14 label=null
+          local type=P:int name=i
+          expr 3 Expr$Literal test:7:18 type=P:int leave=true maxStack=1 str=0
+            value I0
+        expr 33 Expr$Binary test:7:21 type=null leave=true maxStack=1 str=(i < 10)
+          op 35 test:7:23 null <
+          expr 58 Expr$Name test:7:21 type=null leave=true maxStack=0 str=i
+            name i safeNav=false
+            expr null
+          expr 3 Expr$Literal test:7:25 type=P:int leave=true maxStack=1 str=10
+            value I10
+        expr 23 Expr$Unary test:7:29 type=null leave=true maxStack=!java.lang.NullPointerException str=++i
+          op 37 test:7:29 null ++
+          expr 58 Expr$Name test:7:31 type=null leave=true maxStack=0 str=i
+            name i safeNav=false
+            expr null
+        block test:7:34 n=1 maxStack=!java.lang.NullPointerException
+          stmt 1 Stmt$ExprStmt test:7:34 label=null
+            expr 46 Expr$Binary test:7:34 type=null leave=true maxStack=!java.lang.NullPointerException str=(a += i)
+              op 47 test:7:36 null +=
+              expr 58 Expr$Name test:7:34 type=null leave=true maxStack=0 str=a
+                name a safeNav=false
+                expr null
+              expr 58 Expr$Name test:7:39 type=null leave=true maxStack=0 str=i
+                name i safeNav=false
+                expr null
+      stmt 5 Stmt$For test:8:5 label=null
+        stmt null
+        expr null
+        expr null
+        block test:8:13 n=0 maxStack=0
+      stmt 5 Stmt$For test:9:5 label=null
+        stmt 1 Stmt$ExprStmt test:9:10 label=null
+          expr 45 Expr$Binary test:9:10 type=null leave=true maxStack=!java.lang.NullPointerException str=(i = 0)
+            op 46 test:9:12 null =
+            expr 58 Expr$Name test:9:10 type=null leave=true maxStack=0 str=i
+              name i safeNav=false
+              expr null
+            expr 3 Expr$Literal test:9:14 type=P:int leave=true maxStack=1 str=0
+              value I0
+        expr 33 Expr$Binary test:9:17 type=null leave=true maxStack=1 str=(i < 3)
+          op 35 test:9:19 null <
+          expr 58 Expr$Name test:9:17 type=null leave=true maxStack=0 str=i
+            name i safeNav=false
+            expr null
+          expr 3 Expr$Literal test:9:21 type=P:int leave=true maxStack=1 str=3
+            value I3
+        expr 25 Expr$Unary test:9:25 type=null leave=true maxStack=!java.lang.NullPointerException str=i++
+          op 37 test:9:25 null ++
+          expr 58 Expr$Name test:9:24 type=null leave=true maxStack=0 str=i
+            name i safeNav=false
+            expr null
+        block test:9:29 n=0 maxStack=0
+      stmt 6 Stmt$Foreach test:10:5 label=null
+        stmt 2 Stmt$LocalDef test:10:14 label=null
+          local type=U:Obj@test:10:14 name=o
+          expr null
+        expr 58 Expr$Name test:10:22 type=null leave=true maxStack=0 str=list
+          name list safeNav=false
+          expr null
+        expr 3 Expr$Literal test:10:28 type=P:int leave=true maxStack=1 str=3
+          value I3
+        block test:10:31 n=1 maxStack=!java.lang.NullPointerException
+          stmt 1 Stmt$ExprStmt test:10:31 label=null
+            expr 65 Expr$Call test:10:33 type=null leave=true maxStack=!java.lang.NullPointerException str=o.run()
+              name run safeNav=false
+              expr 58 Expr$Name test:10:31 type=null leave=true maxStack=0 str=o
+                name o safeNav=false
+                expr null
+              args 0
+      stmt 7 Stmt$While test:11:5 label=null
+        expr 1 Expr$Literal test:11:12 type=P:bool leave=true maxStack=1 str=true
+          value Ztrue
+        block test:11:17 n=0 maxStack=0
+      stmt 7 Stmt$While test:12:5 label=null
+        expr 31 Expr$Binary test:12:12 type=null leave=true maxStack=1 str=(a > 0)
+          op 33 test:12:14 null >
+          expr 58 Expr$Name test:12:12 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 3 Expr$Literal test:12:16 type=P:int leave=true maxStack=1 str=0
+            value I0
+        block test:12:19 n=1 maxStack=!java.lang.NullPointerException
+          stmt 1 Stmt$ExprStmt test:12:19 label=null
+            expr 26 Expr$Unary test:12:20 type=null leave=true maxStack=!java.lang.NullPointerException str=a--
+              op 38 test:12:20 null --
+              expr 58 Expr$Name test:12:19 type=null leave=true maxStack=0 str=a
+                name a safeNav=false
+                expr null
+      stmt 8 Stmt$DoWhile test:13:5 label=null
+        expr 33 Expr$Binary test:13:23 type=null leave=true maxStack=1 str=(a < 5)
+          op 35 test:13:25 null <
+          expr 58 Expr$Name test:13:23 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 3 Expr$Literal test:13:27 type=P:int leave=true maxStack=1 str=5
+            value I5
+        block test:13:8 n=1 maxStack=!java.lang.NullPointerException
+          stmt 1 Stmt$ExprStmt test:13:10 label=null
+            expr 25 Expr$Unary test:13:11 type=null leave=true maxStack=!java.lang.NullPointerException str=a++
+              op 37 test:13:11 null ++
+              expr 58 Expr$Name test:13:10 type=null leave=true maxStack=0 str=a
+                name a safeNav=false
+                expr null
+      stmt 1 Stmt$ExprStmt test:14:13 label="label1"
+        expr 45 Expr$Binary test:14:13 type=null leave=true maxStack=!java.lang.NullPointerException str=(a = 3)
+          op 46 test:14:15 null =
+          expr 58 Expr$Name test:14:13 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 3 Expr$Literal test:14:17 type=P:int leave=true maxStack=1 str=3
+            value I3
+      stmt 12 Stmt$Goto test:15:5 label=null
+        dest=label1
+      stmt 11 Stmt$Assert test:16:5 label=null
+        expr 29 Expr$Binary test:16:12 type=null leave=true maxStack=1 str=(a == 3)
+          op 31 test:16:14 null ==
+          expr 58 Expr$Name test:16:12 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 3 Expr$Literal test:16:17 type=P:int leave=true maxStack=1 str=3
+            value I3
+      stmt 13 Stmt$Switch test:17:5 label=null
+        expr 58 Expr$Name test:17:13 type=null leave=true maxStack=0 str=a
+          name a safeNav=false
+          expr null
+        case test:19:7
+          expr 3 Expr$Literal test:19:12 type=P:int leave=true maxStack=1 str=1
+            value I1
+          block null
+        case test:20:7
+          expr 3 Expr$Literal test:20:12 type=P:int leave=true maxStack=1 str=2
+            value I2
+          block test:20:15 n=2 maxStack=!java.lang.NullPointerException
+            stmt 1 Stmt$ExprStmt test:20:15 label=null
+              expr 45 Expr$Binary test:20:15 type=null leave=true maxStack=!java.lang.NullPointerException str=(a = 4)
+                op 46 test:20:17 null =
+                expr 58 Expr$Name test:20:15 type=null leave=true maxStack=0 str=a
+                  name a safeNav=false
+                  expr null
+                expr 3 Expr$Literal test:20:19 type=P:int leave=true maxStack=1 str=4
+                  value I4
+            stmt 9 Stmt$Break test:20:22 label=null
+        default
+          block test:21:16 n=1 maxStack=!java.lang.NullPointerException
+            stmt 1 Stmt$ExprStmt test:21:16 label=null
+              expr 45 Expr$Binary test:21:16 type=null leave=true maxStack=!java.lang.NullPointerException str=(a = 5)
+                op 46 test:21:18 null =
+                expr 58 Expr$Name test:21:16 type=null leave=true maxStack=0 str=a
+                  name a safeNav=false
+                  expr null
+                expr 3 Expr$Literal test:21:20 type=P:int leave=true maxStack=1 str=5
+                  value I5
+      stmt 13 Stmt$Switch test:23:5 label=null
+        expr 58 Expr$Name test:23:13 type=null leave=true maxStack=0 str=a
+          name a safeNav=false
+          expr null
+        case test:23:18
+          expr 3 Expr$Literal test:23:23 type=P:int leave=true maxStack=1 str=1
+            value I1
+          block test:23:26 n=1 maxStack=1
+            stmt 3 Stmt$Return test:23:26 label=null
+              expr 3 Expr$Literal test:23:33 type=P:int leave=true maxStack=1 str=3
+                value I3
+        default
+          block null
+      stmt 9 Stmt$Break test:24:5 label=null
+      stmt 10 Stmt$Continue test:25:5 label=null
+      stmt 1 Stmt$ExprStmt test:26:5 label=null
+        expr 45 Expr$Binary test:26:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(x = (a ? b : c))
+          op 46 test:26:7 null =
+          expr 58 Expr$Name test:26:5 type=null leave=true maxStack=0 str=x
+            name x safeNav=false
+            expr null
+          expr 57 Expr$Ternary test:26:9 type=null leave=true maxStack=0 str=(a ? b : c)
+            expr 58 Expr$Name test:26:9 type=null leave=true maxStack=0 str=a
+              name a safeNav=false
+              expr null
+            expr 58 Expr$Name test:26:13 type=null leave=true maxStack=0 str=b
+              name b safeNav=false
+              expr null
+            expr 58 Expr$Name test:26:17 type=null leave=true maxStack=0 str=c
+              name c safeNav=false
+              expr null
+      stmt 1 Stmt$ExprStmt test:27:5 label=null
+        expr 45 Expr$Binary test:27:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(y = (a ?: b))
+          op 46 test:27:7 null =
+          expr 58 Expr$Name test:27:5 type=null leave=true maxStack=0 str=y
+            name y safeNav=false
+            expr null
+          expr 56 Expr$Binary test:27:9 type=null leave=true maxStack=0 str=(a ?: b)
+            op 58 test:27:11 null ?:
+            expr 58 Expr$Name test:27:9 type=null leave=true maxStack=0 str=a
+              name a safeNav=false
+              expr null
+            expr 58 Expr$Name test:27:14 type=null leave=true maxStack=0 str=b
+              name b safeNav=false
+              expr null
+      stmt 1 Stmt$ExprStmt test:28:5 label=null
+        expr 45 Expr$Binary test:28:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(z = p?.q?.r())
+          op 46 test:28:7 null =
+          expr 58 Expr$Name test:28:5 type=null leave=true maxStack=0 str=z
+            name z safeNav=false
+            expr null
+          expr 65 Expr$Call test:28:15 type=null leave=true maxStack=!java.lang.NullPointerException str=p?.q?.r()
+            name r safeNav=true
+            expr 58 Expr$Name test:28:12 type=null leave=true maxStack=1 str=p?.q
+              name q safeNav=true
+              expr 58 Expr$Name test:28:9 type=null leave=true maxStack=0 str=p
+                name p safeNav=false
+                expr null
+            args 0
+      stmt 1 Stmt$ExprStmt test:29:5 label=null
+        expr 45 Expr$Binary test:29:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(w = ((((((int)x + (Foo)y) + x) - y) + (kit::Foo)z) + (int[])q))
+          op 46 test:29:7 null =
+          expr 58 Expr$Name test:29:5 type=null leave=true maxStack=0 str=w
+            name w safeNav=false
+            expr null
+          expr 43 Expr$Binary test:29:9 type=P:int leave=true maxStack=0 str=((((((int)x + (Foo)y) + x) - y) + (kit::Foo)z) + (int[])q)
+            op 14 test:29:51 null +
+            expr 43 Expr$Binary test:29:9 type=P:int leave=true maxStack=0 str=(((((int)x + (Foo)y) + x) - y) + (kit::Foo)z)
+              op 14 test:29:37 null +
+              expr 44 Expr$Binary test:29:9 type=P:int leave=true maxStack=0 str=((((int)x + (Foo)y) + x) - y)
+                op 15 test:29:33 null -
+                expr 43 Expr$Binary test:29:9 type=P:int leave=true maxStack=0 str=(((int)x + (Foo)y) + x)
+                  op 14 test:29:27 null +
+                  expr 43 Expr$Binary test:29:9 type=P:int leave=true maxStack=0 str=((int)x + (Foo)y)
+                    op 14 test:29:16 null +
+                    expr 66 Expr$Cast test:29:9 type=P:int leave=true maxStack=0 str=(int)x
+                      expr 58 Expr$Name test:29:14 type=null leave=true maxStack=0 str=x
+                        name x safeNav=false
+                        expr null
+                    expr 66 Expr$Cast test:29:18 type=U:Foo@test:29:19 leave=true maxStack=0 str=(Foo)y
+                      expr 58 Expr$Name test:29:24 type=null leave=true maxStack=0 str=y
+                        name y safeNav=false
+                        expr null
+                  expr 58 Expr$Name test:29:30 type=null leave=true maxStack=0 str=x
+                    name x safeNav=false
+                    expr null
+                expr 58 Expr$Name test:29:35 type=null leave=true maxStack=0 str=y
+                  name y safeNav=false
+                  expr null
+              expr 66 Expr$Cast test:29:39 type=U:kit::Foo@test:29:40 leave=true maxStack=0 str=(kit::Foo)z
+                expr 58 Expr$Name test:29:49 type=null leave=true maxStack=0 str=z
+                  name z safeNav=false
+                  expr null
+            expr 66 Expr$Cast test:29:53 type=A[P:int;null;false@test:29:58] leave=true maxStack=0 str=(int[])q
+              expr 58 Expr$Name test:29:60 type=null leave=true maxStack=0 str=q
+                name q safeNav=false
+                expr null
+      stmt 1 Stmt$ExprStmt test:30:5 label=null
+        expr 45 Expr$Binary test:30:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(v = new Foo())
+          op 46 test:30:7 null =
+          expr 58 Expr$Name test:30:5 type=null leave=true maxStack=0 str=v
+            name v safeNav=false
+            expr null
+          expr 73 Expr$New test:30:9 type=null leave=true maxStack=2 str=new Foo()
+            of U:Foo@test:30:13
+            expr null
+      stmt 1 Stmt$ExprStmt test:30:20 label=null
+        expr 45 Expr$Binary test:30:20 type=null leave=true maxStack=!java.lang.NullPointerException str=(u = new Foo[10])
+          op 46 test:30:22 null =
+          expr 58 Expr$Name test:30:20 type=null leave=true maxStack=0 str=u
+            name u safeNav=false
+            expr null
+          expr 73 Expr$New test:30:24 type=null leave=true maxStack=2 str=new Foo[10]
+            of U:Foo@test:30:28
+            expr 3 Expr$Literal test:30:32 type=P:int leave=true maxStack=1 str=10
+              value I10
+      stmt 1 Stmt$ExprStmt test:30:37 label=null
+        expr 74 Expr$Delete test:30:37 type=null leave=true maxStack=0 str=delete v
+          expr 58 Expr$Name test:30:44 type=null leave=true maxStack=0 str=v
+            name v safeNav=false
+            expr null
+      stmt 1 Stmt$ExprStmt test:31:5 label=null
+        expr 45 Expr$Binary test:31:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(s = ((this.x + super.y) + kit::Type.z))
+          op 46 test:31:7 null =
+          expr 58 Expr$Name test:31:5 type=null leave=true maxStack=0 str=s
+            name s safeNav=false
+            expr null
+          expr 43 Expr$Binary test:31:14 type=null leave=true maxStack=2 str=((this.x + super.y) + kit::Type.z)
+            op 14 test:31:26 null +
+            expr 43 Expr$Binary test:31:14 type=null leave=true maxStack=2 str=(this.x + super.y)
+              op 14 test:31:16 null +
+              expr 58 Expr$Name test:31:14 type=null leave=true maxStack=1 str=this.x
+                name x safeNav=false
+                expr 61 Expr$This test:31:9 type=null leave=true maxStack=1 str=this
+              expr 58 Expr$Name test:31:24 type=null leave=true maxStack=1 str=super.y
+                name y safeNav=false
+                expr 62 Expr$Super test:31:18 type=null leave=true maxStack=1 str=super
+            expr 58 Expr$Name test:31:38 type=null leave=true maxStack=0 str=kit::Type.z
+              name z safeNav=false
+              expr 58 Expr$Name test:31:28 type=null leave=true maxStack=0 str=kit::Type
+                name kit::Type safeNav=false
+                expr null
+      stmt 1 Stmt$ExprStmt test:32:5 label=null
+        expr 45 Expr$Binary test:32:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(t = ((((a << 2) >> 3) & 4) | (5 ^ (6 % 7))))
+          op 46 test:32:7 null =
+          expr 58 Expr$Name test:32:5 type=null leave=true maxStack=0 str=t
+            name t safeNav=false
+            expr null
+          expr 35 Expr$Binary test:32:9 type=null leave=true maxStack=6 str=((((a << 2) >> 3) & 4) | (5 ^ (6 % 7)))
+            op 20 test:32:25 null |
+            expr 37 Expr$Binary test:32:9 type=null leave=true maxStack=3 str=(((a << 2) >> 3) & 4)
+              op 19 test:32:21 null &
+              expr 39 Expr$Binary test:32:9 type=null leave=true maxStack=2 str=((a << 2) >> 3)
+                op 30 test:32:16 null >>
+                expr 38 Expr$Binary test:32:9 type=null leave=true maxStack=1 str=(a << 2)
+                  op 29 test:32:11 null <<
+                  expr 58 Expr$Name test:32:9 type=null leave=true maxStack=0 str=a
+                    name a safeNav=false
+                    expr null
+                  expr 3 Expr$Literal test:32:14 type=P:int leave=true maxStack=1 str=2
+                    value I2
+                expr 3 Expr$Literal test:32:19 type=P:int leave=true maxStack=1 str=3
+                  value I3
+              expr 3 Expr$Literal test:32:23 type=P:int leave=true maxStack=1 str=4
+                value I4
+            expr 36 Expr$Binary test:32:27 type=P:int leave=true maxStack=3 str=(5 ^ (6 % 7))
+              op 24 test:32:29 null ^
+              expr 3 Expr$Literal test:32:27 type=P:int leave=true maxStack=1 str=5
+                value I5
+              expr 42 Expr$Binary test:32:31 type=P:int leave=true maxStack=2 str=(6 % 7)
+                op 18 test:32:33 null %
+                expr 3 Expr$Literal test:32:31 type=P:int leave=true maxStack=1 str=6
+                  value I6
+                expr 3 Expr$Literal test:32:35 type=P:int leave=true maxStack=1 str=7
+                  value I7
+      stmt 1 Stmt$ExprStmt test:33:5 label=null
+        expr 75 Expr$Binary test:33:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(a := b)
+          op 59 test:33:7 null :=
+          expr 58 Expr$Name test:33:5 type=null leave=true maxStack=0 str=a
+            name a safeNav=false
+            expr null
+          expr 58 Expr$Name test:33:10 type=null leave=true maxStack=0 str=b
+            name b safeNav=false
+            expr null
+      stmt 3 Stmt$Return test:34:5 label=null
+        expr 58 Expr$Name test:34:12 type=null leave=true maxStack=0 str=a
+          name a safeNav=false
+          expr null
+  method test:36:3 flags=1100 name=g qname=test::Foo.g doc=null
+    toString static void g()
+    ret=P:void
+    block test:36:19 n=1 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:36:21 label=null
+        expr 65 Expr$Call test:36:21 type=null leave=true maxStack=!java.lang.NullPointerException str=x(-3, 4, ~5, !true, 1.5F, 2.5D, 5ns, null, 0x[01])
+          name x safeNav=false
+          expr null
+          args 9
+          expr 20 Expr$Unary test:36:23 type=null leave=true maxStack=1 str=-3
+            op 15 test:36:23 null -
+            expr 3 Expr$Literal test:36:24 type=P:int leave=true maxStack=1 str=3
+              value I3
+          expr 3 Expr$Literal test:36:28 type=P:int leave=true maxStack=1 str=4
+            value I4
+          expr 22 Expr$Unary test:36:31 type=null leave=true maxStack=1 str=~5
+            op 27 test:36:31 null ~
+            expr 3 Expr$Literal test:36:32 type=P:int leave=true maxStack=1 str=5
+              value I5
+          expr 21 Expr$Unary test:36:35 type=null leave=true maxStack=2 str=!true
+            op 26 test:36:35 null !
+            expr 1 Expr$Literal test:36:36 type=P:bool leave=true maxStack=1 str=true
+              value Ztrue
+          expr 5 Expr$Literal test:36:42 type=P:float leave=true maxStack=1 str=1.5F
+            value F3fc00000/1.5
+          expr 6 Expr$Literal test:36:48 type=P:double leave=true maxStack=2 str=2.5D
+            value D4004000000000000/2.5
+          expr 7 Expr$Literal test:36:54 type=P:long leave=true maxStack=2 str=5ns
+            value J5
+          expr 8 Expr$Literal test:36:59 type=?sedonac.namespace.StubType:sys::Obj leave=true maxStack=1 str=null
+            value null
+          expr 10 Expr$Literal test:36:65 type=?sedonac.namespace.StubType:sys::Buf leave=true maxStack=1 str=0x[01]
+            value B0x[01]
+w class test::Foo
+w {
+w   int f(int a)
+w   {
+w     if ((a > 0))
+w     {
+w       return 1
+w     }
+w     else
+w     {
+w       if ((a < 0))
+w       {
+w         return -1
+w       }
+w     }
+w     for (int i; (i < 10); ++i)
+w     {
+w       (a += i)
+w     }
+w     for (; ; )
+w     {
+w     }
+w     for (sedonac.ast.Stmt$ExprStmt@?; (i < 3); i++)
+w     {
+w     }
+w     foreach (Obj o : list, 3)
+w     {
+w       o.run()
+w     }
+w     while (true)
+w     {
+w     }
+w     while ((a > 0))
+w     {
+w       a--
+w     }
+w     do
+w     {
+w       a++
+w     }
+w     while ((a < 5))
+w     label1: 
+w     (a = 3)
+w     goto label1
+w     assert ((a == 3))
+w     switch (a)
+w     {
+w       case:1
+w       case:2
+w         (a = 4)
+w         break
+w       default:
+w         (a = 5)
+w     }
+w     switch (a)
+w     {
+w       case:1
+w         return 3
+w     }
+w     break
+w     continue
+w     (x = (a ? b : c))
+w     (y = (a ?: b))
+w     (z = p?.q?.r())
+w     (w = ((((((int)x + (Foo)y) + x) - y) + (kit::Foo)z) + (int[])q))
+w     (v = new Foo())
+w     (u = new Foo[10])
+w     delete v
+w     (s = ((this.x + super.y) + kit::Type.z))
+w     (t = ((((a << 2) >> 3) & 4) | (5 ^ (6 % 7))))
+w     (a := b)
+w     return a
+w   }
+w 
+w   static void g()
+w   {
+w     x(-3, 4, ~5, !true, 1.5F, 2.5D, 5ns, null, 0x[01])
+w   }
+w }
+== case doc_comments doc true
+tok 2 test:1:1 Stype doc\n  second line DocComment
+tok 107 test:3:1 null class
+tok 1 test:3:7 SFoo Foo
+tok 40 test:4:1 null {
+tok 2 test:5:3 Sfield doc DocComment
+tok 127 test:6:3 null int
+tok 1 test:6:7 Sx x
+tok 2 test:8:3 Smethod doc\ntwo DocComment
+tok 146 test:10:3 null void
+tok 1 test:10:8 Sf f
+tok 44 test:10:9 null (
+tok 45 test:10:10 null )
+tok 40 test:10:12 null {
+tok 41 test:10:14 null }
+tok 41 test:11:1 null }
+tok 0 test:11:2 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc="type doc\n  second line"
+  field test:6:3 flags=100 name=x qname=test::Foo.x doc="field doc"
+    toString int x
+    type=P:int ctorLengthParam=-1
+    init
+      expr null
+    ctorArgs null
+  method test:10:3 flags=100 name=f qname=test::Foo.f doc="method doc\ntwo"
+    toString void f()
+    ret=P:void
+    block test:10:12 n=0 maxStack=0
+w class test::Foo
+w {
+w   int x
+w 
+w   void f()
+w   {
+w   }
+w }
+== case doc_in_body doc true
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:2:1 null {
+tok 146 test:3:3 null void
+tok 1 test:3:8 Sf f
+tok 44 test:3:9 null (
+tok 45 test:3:10 null )
+tok 40 test:4:3 null {
+tok 2 test:5:5 Snot allowed here DocComment
+tok 1 test:6:5 Sx x
+tok 46 test:6:7 null =
+tok 3 test:6:9 I1 1
+tok 41 test:7:3 null }
+tok 41 test:8:1 null }
+tok 0 test:8:2 null EOF
+tokens ok
+parse thrown CompilerException test:5:5 Expected expression, not 'DocComment'
+err test:5:5 Expected expression, not 'DocComment'
+== case doc_in_body_nodoc doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:2:1 null {
+tok 146 test:3:3 null void
+tok 1 test:3:8 Sf f
+tok 44 test:3:9 null (
+tok 45 test:3:10 null )
+tok 40 test:4:3 null {
+tok 1 test:6:5 Sx x
+tok 46 test:6:7 null =
+tok 3 test:6:9 I1 1
+tok 41 test:7:3 null }
+tok 41 test:8:1 null }
+tok 0 test:8:2 null EOF
+tokens ok
+parse ok
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:3:3 flags=100 name=f qname=test::Foo.f doc=null
+    toString void f()
+    ret=P:void
+    block test:4:3 n=1 maxStack=!java.lang.NullPointerException
+      stmt 1 Stmt$ExprStmt test:6:5 label=null
+        expr 45 Expr$Binary test:6:5 type=null leave=true maxStack=!java.lang.NullPointerException str=(x = 1)
+          op 46 test:6:7 null =
+          expr 58 Expr$Name test:6:5 type=null leave=true maxStack=0 str=x
+            name x safeNav=false
+            expr null
+          expr 3 Expr$Literal test:6:9 type=P:int leave=true maxStack=1 str=1
+            value I1
+w class test::Foo
+w {
+w   void f()
+w   {
+w     (x = 1)
+w   }
+w }
+== case eof_in_class doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 127 test:2:3 null int
+tok 1 test:2:7 Sx x
+tok 0 test:2:8 null EOF
+tokens ok
+parse thrown CompilerException test:2:8 Expected end of statement, not EOF
+err test:2:8 Expected end of statement, not EOF
+== case empty doc false
+tok 0 test:1:1 null EOF
+tokens ok
+parse ok
+== case no_class doc false
+tok 127 test:1:1 null int
+tok 1 test:1:5 Sx x
+tok 0 test:1:6 null EOF
+tokens ok
+parse thrown CompilerException test:1:1 Expected 'class', not 'int'
+err test:1:1 Expected 'class', not 'int'
+== case ctor_like_method doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 1 test:1:13 SFoo Foo
+tok 1 test:1:17 Sfoo foo
+tok 44 test:1:20 null (
+tok 45 test:1:21 null )
+tok 40 test:1:23 null {
+tok 138 test:1:25 null return
+tok 132 test:1:32 null null
+tok 41 test:1:37 null }
+tok 1 test:1:39 SFoo Foo
+tok 44 test:1:42 null (
+tok 1 test:1:43 SFoo Foo
+tok 1 test:1:47 Sf f
+tok 45 test:1:48 null )
+tok 40 test:1:50 null {
+tok 41 test:1:51 null }
+tok 1 test:1:53 SFoo Foo
+tok 44 test:1:56 null (
+tok 45 test:1:57 null )
+tok 40 test:1:59 null {
+tok 41 test:1:60 null }
+tok 41 test:1:62 null }
+tok 0 test:1:63 null EOF
+tokens ok
+parse ok
+err test:1:53 Duplicate slot name '_iInit'
+type test:1:1 flags=10 name=Foo qname=test::Foo base=?sedonac.namespace.StubType:sys::Obj id=-1 doc=null
+  method test:1:13 flags=100 name=foo qname=test::Foo.foo doc=null
+    toString Foo foo()
+    ret=U:Foo@test:1:13
+    block test:1:23 n=1 maxStack=1
+      stmt 3 Stmt$Return test:1:25 label=null
+        expr 8 Expr$Literal test:1:32 type=?sedonac.namespace.StubType:sys::Obj leave=true maxStack=1 str=null
+          value null
+  method test:1:39 flags=100 name=_iInit qname=test::Foo._iInit doc=null
+    toString void _iInit(Foo f)
+    ret=P:void
+    param test:1:43 index=1 type=U:Foo@test:1:43 name=f
+    block test:1:50 n=0 maxStack=0
+w class test::Foo
+w {
+w   Foo foo()
+w   {
+w     return null
+w   }
+w 
+w   void _iInit(Foo f)
+w   {
+w   }
+w }
+== case control_char_string doc false
+tok 107 test:1:1 null class
+tok 1 test:1:7 SFoo Foo
+tok 40 test:1:11 null {
+tok 146 test:1:13 null void
+tok 1 test:1:18 Sf f
+tok 44 test:1:19 null (
+tok 45 test:1:20 null )
+tok 40 test:1:22 null {
+tok 1 test:1:24 Sx x
+tok 44 test:1:25 null (
+tok 7 test:1:26 Sa\u0001b !java.lang.IllegalStateException
+tok 1 test:1:32 Sy y
+tok 45 test:1:33 null )
+tok 41 test:1:35 null }
+tok 41 test:1:37 null }
+tok 0 test:1:38 null EOF
+tokens ok
+parse thrown CompilerException test:1:32 Expected ',', not 'y'
+err test:1:32 Expected ',', not 'y'
+== case unicode doc false
+tokens thrown CompilerException test:1:37 Unexpected token '\u00fc'
+err test:1:37 Unexpected token '\u00fc'
+parse thrown CompilerException test:1:37 Unexpected token '\u00fc'
+err test:1:37 Unexpected token '\u00fc'

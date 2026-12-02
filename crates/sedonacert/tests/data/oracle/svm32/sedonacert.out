@@ -1,0 +1,105 @@
+[21:24:50 01-Dec-26 EST] [info] [cert] Connecting to localhost:1876 as admin:...
+[21:24:50 01-Dec-26 EST] [info] [cert] Connected.
+[21:24:50 01-Dec-26 EST] [info] [cert] ---sox---
+[21:24:50 01-Dec-26 EST] [info] [cert] sox.login ...
+[21:24:50 01-Dec-26 EST] [info] [cert] sox.login: pass [2 verifies]
+[21:24:50 01-Dec-26 EST] [info] [cert] sox.add ...
+[21:24:51 01-Dec-26 EST] [info] [cert] sox.add: pass [13 verifies]
+[21:24:51 01-Dec-26 EST] [info] [cert] sox.read-write ...
+[21:24:51 01-Dec-26 EST] [info] [cert] sox.read-write: pass [18 verifies]
+[21:24:52 01-Dec-26 EST] [info] [cert] sox.invoke ...
+[21:24:52 01-Dec-26 EST] [info] [cert] sox.invoke: pass [4 verifies]
+[21:24:52 01-Dec-26 EST] [info] [cert] sox.links ...
+[21:24:53 01-Dec-26 EST] [info] [cert] sox.links: pass [7 verifies]
+[21:24:53 01-Dec-26 EST] [info] [cert] sox.update ...
+[21:24:54 01-Dec-26 EST] [info] [cert] sox.update: pass [23 verifies]
+[21:24:54 01-Dec-26 EST] [info] [cert] sox.subscribe ...
+[21:24:56 01-Dec-26 EST] [info] [cert] sox.subscribe: pass [19 verifies]
+[21:24:56 01-Dec-26 EST] [info] [cert] sox.rename ...
+[21:24:57 01-Dec-26 EST] [info] [cert] sox.rename: pass [2 verifies]
+[21:24:57 01-Dec-26 EST] [info] [cert] sox.reorder ...
+[21:24:57 01-Dec-26 EST] [info] [cert] sox.reorder: pass [10 verifies]
+[21:24:57 01-Dec-26 EST] [info] [cert] sox.delete ...
+[21:24:58 01-Dec-26 EST] [info] [cert] sox.delete: pass [17 verifies]
+[21:24:58 01-Dec-26 EST] [info] [cert] sox.query ...
+[21:24:58 01-Dec-26 EST] [info] [cert] sox.query: pass [8 verifies]
+[21:24:58 01-Dec-26 EST] [info] [cert] ---prov---
+[21:24:58 01-Dec-26 EST] [info] [cert] prov.init ...
+[21:25:02 01-Dec-26 EST] [info] [cert] prov.init: pass [1 verifies]
+[21:25:02 01-Dec-26 EST] [info] [cert] prov.addKit ...
+  ConvertAppFile [<work>/run/sedona-cert/provInit.sab -> <work>/run/sedona-cert/provInit.sax]
+  +----------------------------------
+  |  RAM:     16.3kb (16728 bytes)
+  |  FLASH:    0.6kb (566 bytes)
+  +----------------------------------
+[WARNING] sedona-cert/addKit.xml:1: 'name' attribute is deprecated and will be ignored.
+  ReadKits [16 kits]
+  WriteImage [<work>/run/sedona-cert/addKit.scode] (134972 bytes)
+  +----------------------------------
+  |  Data:     11.1kb (11380 bytes)
+  |  Code:    131.8kb (134972 bytes)
+  |  Total:   142.9kb (146352 bytes)
+  +----------------------------------
+[21:25:08 01-Dec-26 EST] [info] [cert] restart
+[21:25:08 01-Dec-26 EST] [info] [cert] Disconnected.
+[21:25:08 01-Dec-26 EST] [info] [cert] Connecting to localhost:1876 as admin:...
+[21:25:12 01-Dec-26 EST] [info] [cert] Connected.
+[21:25:15 01-Dec-26 EST] [info] [cert] prov.addKit: pass [4 verifies]
+[21:25:15 01-Dec-26 EST] [info] [cert] prov.restore ...
+[21:25:21 01-Dec-26 EST] [info] [cert] restart
+[21:25:22 01-Dec-26 EST] [info] [cert] Disconnected.
+[21:25:22 01-Dec-26 EST] [info] [cert] Connecting to localhost:1876 as admin:...
+[21:25:22 01-Dec-26 EST] [info] [cert] Connected.
+[21:25:22 01-Dec-26 EST] [info] [cert] prov.restore: pass [3 verifies]
+[21:25:22 01-Dec-26 EST] [info] [cert] Disconnected.
+
+===Setup===
+date:           21:25:22 01-Dec-26 EST
+platformId:     tridium-generic-unix-1.2.29
+scodeFlags:     0x3
+sedona.version: 1.2.29
+java.version:   21.0.10
+
+===Kits Installed===
+sys              1.2.29   0xd3984c51
+basicSchedule    1.2.29   0x7fdca638
+datetime         1.2.29   0x3a280dce
+datetimeStd      1.2.29   0xfc5628d7
+func             1.2.29   0x821b7396
+hvac             1.2.29   0x7264c67c
+inet             1.2.29   0x25648ba7
+logic            1.2.29   0x9fe95ce1
+math             1.2.29   0xc22b255c
+platUnix         1.2.29   0x751711ab
+pstore           1.2.29   0x7ea2cb06
+sox              1.2.29   0x397a84dd
+timing           1.2.29   0xaeaac82a
+types            1.2.29   0x10936551
+web              1.2.29   0x671fe803
+
+===Results===
+---sox---
+sox.login: pass [2 verifies]
+sox.add: pass [13 verifies]
+sox.read-write: pass [18 verifies]
+sox.invoke: pass [4 verifies]
+sox.links: pass [7 verifies]
+sox.update: pass [23 verifies]
+sox.subscribe: pass [19 verifies]
+sox.rename: pass [2 verifies]
+sox.reorder: pass [10 verifies]
+sox.delete: pass [17 verifies]
+sox.query: pass [8 verifies]
+---prov---
+prov.init: pass [1 verifies]
+prov.addKit: pass [4 verifies]
+prov.restore: pass [3 verifies]
+
+===Summary===
+Total Not-Run: 0
+Total Passes:  14
+Total Fail:    0
+
+**
+** Certification Passed!
+**

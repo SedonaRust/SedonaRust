@@ -1,0 +1,9 @@
+<kitManifest name="platWin32" checksum="3746c8c1" hasNatives="true" doc="true" version="1.2.29" vendor="Tridium" description="Platform support for Windows based devices" buildHost="Umuts-MacBook-Pro.local" buildTime="2026-12-01T08:43:09.847-05:00">
+ <depends>
+  <depend on="sys 1.0+"/>
+ </depends>
+ <type id="0" name="Win32PlatformService" sizeof="212" base="sys::PlatformService"/>
+ <type id="1" name="Win32HibPlatformService" sizeof="212" base="platWin32::Win32PlatformService"/>
+ <type id="2" name="Win32WdftPlatformService" sizeof="212" base="platWin32::Win32PlatformService"/>
+ <type id="3" name="Win32YieldPlatformService" sizeof="212" base="platWin32::Win32PlatformService"/>
+</kitManifest>

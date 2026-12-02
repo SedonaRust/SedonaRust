@@ -1,0 +1,253 @@
+### 
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+usage:
+  bin/svm32 [options] <scode file> [<sab file>] [<Sedona main args>]
+  bin/svm32 [options] --plat
+options:
+  --?       dump usage
+  --ver     dump version
+  --home=d  set current working directory
+  --plat    run in platform mode. 'kits.scode[.stage]' and 'app.sab[.stage]'
+            must be present in the working directory
+main args:
+  -ver      list the kits | versions in the image
+  -test     run all tests
+  -utest    run unit tests. next argument can be a kit, type or a specific test
+exit=4
+### --ver
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+exit=0
+### --?
+usage:
+  bin/svm32 [options] <scode file> [<sab file>] [<Sedona main args>]
+  bin/svm32 [options] --plat
+options:
+  --?       dump usage
+  --ver     dump version
+  --home=d  set current working directory
+  --plat    run in platform mode. 'kits.scode[.stage]' and 'app.sab[.stage]'
+            must be present in the working directory
+main args:
+  -ver      list the kits | versions in the image
+  -test     run all tests
+  -utest    run unit tests. next argument can be a kit, type or a specific test
+exit=0
+### nosuch.scode
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot load input file (4): nosuch.scode
+exit=4
+### --home=/nonexistent scode/x86-test.scode
+usage:
+  bin/svm32 [options] <scode file> [<sab file>] [<Sedona main args>]
+  bin/svm32 [options] --plat
+options:
+  --?       dump usage
+  --ver     dump version
+  --home=d  set current working directory
+  --plat    run in platform mode. 'kits.scode[.stage]' and 'app.sab[.stage]'
+            must be present in the working directory
+main args:
+  -ver      list the kits | versions in the image
+  -test     run all tests
+  -utest    run unit tests. next argument can be a kit, type or a specific test
+exit=0
+### --home=
+usage:
+  bin/svm32 [options] <scode file> [<sab file>] [<Sedona main args>]
+  bin/svm32 [options] --plat
+options:
+  --?       dump usage
+  --ver     dump version
+  --home=d  set current working directory
+  --plat    run in platform mode. 'kits.scode[.stage]' and 'app.sab[.stage]'
+            must be present in the working directory
+main args:
+  -ver      list the kits | versions in the image
+  -test     run all tests
+  -utest    run unit tests. next argument can be a kit, type or a specific test
+exit=0
+### --home=scode x86-test.scode -ver
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+sys           1.2.29  0xd3984c51
+basicSchedule  1.2.29  0x7fdca638
+datetime      1.2.29  0x3a280dce
+datetimeStd   1.2.29  0xfc5628d7
+driver        1.2.29  0xb4cc82ce
+func          1.2.29  0x821b7396
+hvac          1.2.29  0x7264c67c
+inet          1.2.29  0x25648ba7
+logManager    1.2.29  0xda7714f6
+logic         1.2.29  0x9fe95ce1
+math          1.2.29  0xc22b255c
+pricomp       1.2.29  0xb5cd6698
+pstore        1.2.29  0x7ea2cb06
+sox           1.2.29  0x397a84dd
+soxcert       1.2.29  0x69ef332c
+timing        1.2.29  0xaeaac82a
+types         1.2.29  0x10936551
+web           1.2.29  0x671fe803
+Cannot run VM (1)
+exit=1
+### scode/x86-test.scode -ver
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+sys           1.2.29  0xd3984c51
+basicSchedule  1.2.29  0x7fdca638
+datetime      1.2.29  0x3a280dce
+datetimeStd   1.2.29  0xfc5628d7
+driver        1.2.29  0xb4cc82ce
+func          1.2.29  0x821b7396
+hvac          1.2.29  0x7264c67c
+inet          1.2.29  0x25648ba7
+logManager    1.2.29  0xda7714f6
+logic         1.2.29  0x9fe95ce1
+math          1.2.29  0xc22b255c
+pricomp       1.2.29  0xb5cd6698
+pstore        1.2.29  0x7ea2cb06
+sox           1.2.29  0x397a84dd
+soxcert       1.2.29  0x69ef332c
+timing        1.2.29  0xaeaac82a
+types         1.2.29  0x10936551
+web           1.2.29  0x671fe803
+Cannot run VM (1)
+exit=1
+### scode/x86-test.scode -bogus
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+fopen('-bogus', 'rb') failed, errno=2 (No such file or directory)
+-- ERROR [sys::App] Failed to load -bogus: 42
+fopen('app.sab.bak', 'rb') failed, errno=2 (No such file or directory)
+-- ERROR [sys::App] Failed to load backup app.sab.bak: 42
+ERROR: Cannot load app err=42
+Cannot run VM (42)
+exit=42
+### scode/x86-test.scode
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (40)
+exit=40
+### scode/x86-test.scode -utest sys::StrTest
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Running svm test: sys::StrTest
+-- svm test sys::StrTest.testEquals [6 verifies]
+-- svm test sys::StrTest.testEqualsRegion [9 verifies]
+-- svm test sys::StrTest.testStartsWith [6 verifies]
+-- svm test sys::StrTest.testIndex [3 verifies]
+-- svm test sys::StrTest.testSet [6 verifies]
+-- svm test sys::StrTest.testLength [3 verifies]
+-- svm test sys::StrTest.testTrim [7 verifies]
+-- svm test sys::StrTest.testSuffix [4 verifies]
+-- svm test sys::StrTest.testParseInt [9 verifies]
+-- svm test sys::StrTest.testInterpolation [4 verifies]
+
+VM Completed
+Total Time       = 10 ms
+Assert Successes = 57
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### scode/x86-test.scode -utest nosuch::Test
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+-- Running svm test: nosuch::Test
+
+VM Completed
+Total Time       = 0 ms
+Assert Successes = 0
+Assert Failures  = 0
+
+--
+-- All svm tests passed
+--
+exit=0
+### bin/svm32
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+Cannot run VM (6)
+exit=6
+### -x scode/x86-test.scode -ver
+
+Sedona VM 1.2.29
+buildDate: Dec  1 2026 13:45:07
+endian:    little
+blockSize: 4
+refSize:   4
+
+sys           1.2.29  0xd3984c51
+basicSchedule  1.2.29  0x7fdca638
+datetime      1.2.29  0x3a280dce
+datetimeStd   1.2.29  0xfc5628d7
+driver        1.2.29  0xb4cc82ce
+func          1.2.29  0x821b7396
+hvac          1.2.29  0x7264c67c
+inet          1.2.29  0x25648ba7
+logManager    1.2.29  0xda7714f6
+logic         1.2.29  0x9fe95ce1
+math          1.2.29  0xc22b255c
+pricomp       1.2.29  0xb5cd6698
+pstore        1.2.29  0x7ea2cb06
+sox           1.2.29  0x397a84dd
+soxcert       1.2.29  0x69ef332c
+timing        1.2.29  0xaeaac82a
+types         1.2.29  0x10936551
+web           1.2.29  0x671fe803
+Cannot run VM (1)
+exit=1

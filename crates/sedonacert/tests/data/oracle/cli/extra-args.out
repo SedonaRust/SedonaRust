@@ -1,0 +1,12 @@
+[21:23:47 01-Dec-26 EST] [info] [cert] Connecting to localhost:1876 as admin:...
+[21:23:57 01-Dec-26 EST] [error] [cert] Cannot connect via sox
+sedona.dasp.DaspException: No response from hello
+	at sedona.dasp.DaspSession.hello(DaspSession.java:357)
+	at sedona.dasp.DaspSession.connect(DaspSession.java:299)
+	at sedona.dasp.DaspSocket.connect(DaspSocket.java:274)
+	at sedona.sox.SoxExchange.connect(SoxExchange.java:146)
+	at sedona.sox.SoxClient.connect(SoxClient.java:69)
+	at sedonacert.Runner.connect(Runner.java:153)
+	at sedonacert.Runner.run(Runner.java:95)
+	at sedonacert.Main.doMain(Main.java:101)
+	at sedonacert.Main.main(Main.java:115)

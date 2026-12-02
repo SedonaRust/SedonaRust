@@ -1,0 +1,6 @@
+<sedonaDir>
+  <!-- test.sax and platUnix.sax are copies of apps/*.sax (made by the test) -->
+  <target name="test.sax" />
+  <target name="sub" />
+  <target name="platUnix.sax" />
+</sedonaDir>

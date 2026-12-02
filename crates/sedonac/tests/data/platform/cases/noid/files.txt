@@ -1,0 +1,7 @@
+.par/platformManifest.xml generated
+nativetable.c generated
+sys_Component.c 11865 b3da08af
+sys_Str.c 395 b1492772
+sys_Sys.c 4506 dae1456d
+sys_Test.c 1401 1e69e3d5
+sys_Type.c 677 a75218ea

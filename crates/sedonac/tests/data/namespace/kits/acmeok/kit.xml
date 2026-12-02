@@ -1,0 +1,7 @@
+<sedonaKit name="acmeOk" vendor="Acme" description="x" version="${sedona.env.buildVersion}" includeSource="true" doc="true">
+  <depend on="sys 1.2" />
+  <depend on="inet 1.2+" />
+  <native qname="acmeOk::Foo.bar" id="9::3" />
+  <source dir="src" />
+  <source dir="test" testonly="true" />
+</sedonaKit>

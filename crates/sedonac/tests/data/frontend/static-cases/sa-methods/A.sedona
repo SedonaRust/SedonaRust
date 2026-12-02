@@ -1,0 +1,49 @@
+class MB extends Component
+{
+  virtual void m6() {}
+  virtual void m11() {}
+  virtual void m12() {}
+}
+class M extends MB
+{
+  inline void m1() {}
+  const void m2() {}
+  property void m3() {}
+  native abstract void m4()
+  native virtual void m5()
+  native override void m6()
+  static action void m7() {}
+  private action void m8() {}
+  static abstract void m9()
+  static virtual void m10() {}
+  static override void m11() {}
+  abstract override void m12()
+  byte m13() { return 0 }
+  void m14(short s, byte b) {}
+  action int m15() { return 0 }
+  action void m16(Str s) {}
+  action void m17(int a, int b) {}
+  action void m18(byte b) {}
+  public protected void p1() {}
+  public private void p2() {}
+  public internal void p3() {}
+  protected private void p4() {}
+  protected internal void p5() {}
+  private internal void p6() {}
+  private abstract void p7()
+  private virtual void p8() {}
+  public protected int pf1
+  private internal int pf2
+}
+class NV
+{
+  virtual void v() {}
+}
+class NotFinal
+{
+  NotFinal() {}
+}
+final class CompCtor extends Component
+{
+  CompCtor(int x) {}
+}

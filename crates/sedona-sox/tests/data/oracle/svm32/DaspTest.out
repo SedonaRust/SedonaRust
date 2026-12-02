@@ -1,0 +1,32 @@
+-- sedonac.test.DaspTest.test
+  SendWindow Success: 152 verifies [<ms>]
+  ReceiveWindow Success: 5600001 verifies [<ms>]
+
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING +0 m 115
+  DROPPING +3 m 115
+  DROPPING +6 m 115
+  DROPPING +9 m 115
+  DROPPING +12 m 115
+  DROPPING +15 m 115
+  DROPPING +18 m 115
+  DROPPING +21 m 115
+[>] Close...
+[>] Connect with bad username...
+[>] Connect with bad password...
+[>] Connect...
+  DROPPING +0 m 115
+  DROPPING +3 m 115
+  DROPPING +6 m 115
+  DROPPING +9 m 115
+  DROPPING +12 m 115
+  DROPPING +15 m 115
+  DROPPING +18 m 115
+  DROPPING +21 m 115
+[>] Close...
+ [289 verifies]
+
+ALL TESTS PASSED 289 total verifies [<ms>]
+#normalize: 0 x '  DROPPING msgType=5 ' removed

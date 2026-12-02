@@ -1,0 +1,8 @@
+class N extends Component
+{
+  @asStr property Buf(8) bp
+  void m(Buf b)
+  {
+    bp := b
+  }
+}

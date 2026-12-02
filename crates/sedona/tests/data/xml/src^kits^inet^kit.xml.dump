@@ -1,0 +1,86 @@
+P	UTF-8	false
+E	0	sedonaKit	sedonaKit	~null~	~null~	8	5	20
+S	<sedonaKit name='inet' vendor='Tridium' description='IP and UDP/TCP Socket APIs' includeSource='true' doc='true'>
+A	name	~null~	~null~	inet
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	IP and UDP/TCP Socket APIs
+A	includeSource	~null~	~null~	true
+A	doc	~null~	~null~	true
+E	1	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	source	source	~null~	~null~	19	1	0
+S	<source dir='.'>
+A	dir	~null~	~null~	.
+E	1	source	source	~null~	~null~	20	2	0
+S	<source dir='test' testonly='true'>
+A	dir	~null~	~null~	test
+A	testonly	~null~	~null~	true
+E	1	native	native	~null~	~null~	23	2	0
+S	<native qname='inet::TcpSocket.connect' id='2::0'>
+A	qname	~null~	~null~	inet::TcpSocket.connect
+A	id	~null~	~null~	2::0
+E	1	native	native	~null~	~null~	24	2	0
+S	<native qname='inet::TcpSocket.finishConnect' id='2::1'>
+A	qname	~null~	~null~	inet::TcpSocket.finishConnect
+A	id	~null~	~null~	2::1
+E	1	native	native	~null~	~null~	25	2	0
+S	<native qname='inet::TcpSocket.write' id='2::2'>
+A	qname	~null~	~null~	inet::TcpSocket.write
+A	id	~null~	~null~	2::2
+E	1	native	native	~null~	~null~	26	2	0
+S	<native qname='inet::TcpSocket.read' id='2::3'>
+A	qname	~null~	~null~	inet::TcpSocket.read
+A	id	~null~	~null~	2::3
+E	1	native	native	~null~	~null~	27	2	0
+S	<native qname='inet::TcpSocket.close' id='2::4'>
+A	qname	~null~	~null~	inet::TcpSocket.close
+A	id	~null~	~null~	2::4
+E	1	native	native	~null~	~null~	29	2	0
+S	<native qname='inet::TcpServerSocket.bind' id='2::5'>
+A	qname	~null~	~null~	inet::TcpServerSocket.bind
+A	id	~null~	~null~	2::5
+E	1	native	native	~null~	~null~	30	2	0
+S	<native qname='inet::TcpServerSocket.accept' id='2::6'>
+A	qname	~null~	~null~	inet::TcpServerSocket.accept
+A	id	~null~	~null~	2::6
+E	1	native	native	~null~	~null~	31	2	0
+S	<native qname='inet::TcpServerSocket.close' id='2::7'>
+A	qname	~null~	~null~	inet::TcpServerSocket.close
+A	id	~null~	~null~	2::7
+E	1	native	native	~null~	~null~	33	2	0
+S	<native qname='inet::UdpSocket.open' id='2::8'>
+A	qname	~null~	~null~	inet::UdpSocket.open
+A	id	~null~	~null~	2::8
+E	1	native	native	~null~	~null~	34	2	0
+S	<native qname='inet::UdpSocket.bind' id='2::9'>
+A	qname	~null~	~null~	inet::UdpSocket.bind
+A	id	~null~	~null~	2::9
+E	1	native	native	~null~	~null~	35	2	0
+S	<native qname='inet::UdpSocket.send' id='2::10'>
+A	qname	~null~	~null~	inet::UdpSocket.send
+A	id	~null~	~null~	2::10
+E	1	native	native	~null~	~null~	36	2	0
+S	<native qname='inet::UdpSocket.receive' id='2::11'>
+A	qname	~null~	~null~	inet::UdpSocket.receive
+A	id	~null~	~null~	2::11
+E	1	native	native	~null~	~null~	37	2	0
+S	<native qname='inet::UdpSocket.close' id='2::12'>
+A	qname	~null~	~null~	inet::UdpSocket.close
+A	id	~null~	~null~	2::12
+E	1	native	native	~null~	~null~	38	2	0
+S	<native qname='inet::UdpSocket.maxPacketSize' id='2::13'>
+A	qname	~null~	~null~	inet::UdpSocket.maxPacketSize
+A	id	~null~	~null~	2::13
+E	1	native	native	~null~	~null~	39	2	0
+S	<native qname='inet::UdpSocket.idealPacketSize' id='2::14'>
+A	qname	~null~	~null~	inet::UdpSocket.idealPacketSize
+A	id	~null~	~null~	2::14
+E	1	native	native	~null~	~null~	41	2	0
+S	<native qname='inet::Crypto.sha1' id='2::15'>
+A	qname	~null~	~null~	inet::Crypto.sha1
+A	id	~null~	~null~	2::15
+E	1	native	native	~null~	~null~	43	2	0
+S	<native qname='inet::UdpSocket.join' id='2::16'>
+A	qname	~null~	~null~	inet::UdpSocket.join
+A	id	~null~	~null~	2::16

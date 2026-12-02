@@ -1,0 +1,82 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	3
+S	<kitManifest name='logManager' checksum='da7714f6' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Support for managing logs' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.831-05:00'>
+A	name	~null~	~null~	logManager
+A	checksum	~null~	~null~	da7714f6
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Support for managing logs
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.831-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.2+'>
+A	on	~null~	~null~	sys 1.2+
+E	1	type	type	~null~	~null~	20	4	3
+S	<type id='0' name='LogCfg' sizeof='108' base='sys::Component'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	LogCfg
+A	sizeof	~null~	~null~	108
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	21	0	1
+S	<facets>
+E	3	bool	bool	~null~	~null~	22	2	0
+S	<bool name='palette' val='false'>
+A	name	~null~	~null~	palette
+A	val	~null~	~null~	false
+E	2	slot	slot	~null~	~null~	24	4	1
+S	<slot id='0' name='logName' type='sys::Buf' flags='cs'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	logName
+A	type	~null~	~null~	sys::Buf
+A	flags	~null~	~null~	cs
+E	3	facets	facets	~null~	~null~	25	0	4
+S	<facets>
+E	4	bool	bool	~null~	~null~	26	2	0
+S	<bool name='asStr' val='true'>
+A	name	~null~	~null~	asStr
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	27	2	0
+S	<bool name='readonly' val='true'>
+A	name	~null~	~null~	readonly
+A	val	~null~	~null~	true
+E	4	bool	bool	~null~	~null~	28	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	4	int	int	~null~	~null~	29	2	0
+S	<int name='max' val='64'>
+A	name	~null~	~null~	max
+A	val	~null~	~null~	64
+E	2	slot	slot	~null~	~null~	32	5	1
+S	<slot id='1' name='logLevel' type='int' flags='c' default='3'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	logLevel
+A	type	~null~	~null~	int
+A	flags	~null~	~null~	c
+A	default	~null~	~null~	3
+E	3	facets	facets	~null~	~null~	33	0	2
+S	<facets>
+E	4	str	str	~null~	~null~	34	2	0
+S	<str name='range' val='none, error, warning, message, trace'>
+A	name	~null~	~null~	range
+A	val	~null~	~null~	none, error, warning, message, trace
+E	4	bool	bool	~null~	~null~	35	2	0
+S	<bool name='config' val='true'>
+A	name	~null~	~null~	config
+A	val	~null~	~null~	true
+E	1	type	type	~null~	~null~	41	4	1
+S	<type id='1' name='LogMgr' sizeof='48' base='sys::Component'>
+A	id	~null~	~null~	1
+A	name	~null~	~null~	LogMgr
+A	sizeof	~null~	~null~	48
+A	base	~null~	~null~	sys::Component
+E	2	facets	facets	~null~	~null~	42	0	1
+S	<facets>
+E	3	str	str	~null~	~null~	43	2	0
+S	<str name='niagaraIcon' val='module://icons/x16/wrench.png'>
+A	name	~null~	~null~	niagaraIcon
+A	val	~null~	~null~	module://icons/x16/wrench.png

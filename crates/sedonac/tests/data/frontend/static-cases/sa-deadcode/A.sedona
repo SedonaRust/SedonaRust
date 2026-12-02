@@ -1,0 +1,46 @@
+class D
+{
+  int x
+  void a()
+  {
+    return
+    x = 1
+  }
+  void b()
+  {
+    while (true) {}
+    x = 2
+  }
+  void c(int v)
+  {
+    if (v > 0) return
+    else return
+    x = 3
+    x = 4
+  }
+  void d()
+  {
+    for (;;) { x++ }
+  }
+  void e()
+  {
+    goto L
+    x = 5
+    x = 6
+    L: x = 7
+  }
+  void f()
+  {
+    do { break; x = 8 } while (x < 9)
+    switch (x) { case 1: return; default: return }
+    x = 10
+  }
+  void g()
+  {
+    foreach (int i : arr, 3) { continue; x = i }
+  }
+  int[3] arr
+}
+class D2 extends D
+{
+}

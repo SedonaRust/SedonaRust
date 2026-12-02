@@ -1,0 +1,5 @@
+<sedonaKit name='sa22' vendor='sa' description=''>
+  <depend on='sys 1.0+' />
+  <source dir='.' />
+  <native qname='sa22::A.meta' id='9::0' />
+</sedonaKit>

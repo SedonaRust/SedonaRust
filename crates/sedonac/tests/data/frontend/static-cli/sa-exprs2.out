@@ -1,0 +1,16 @@
+  Parse [1 files]
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:10:5: Cannot access 'this' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:11:8: Cannot call instance method 'sa20::E2.im' in static context
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:15:15: Cannot apply '+' operator to 'int[]' and 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:16:15: Cannot apply '-' operator to 'int[]' and 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:17:15: Cannot apply '*' operator to 'int[4]' and 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:18:5: Cannot apply '+=' operator to 'int[]' and 'int'
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:19:18: Internal field 'sys::App.running' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:20:29: Internal method 'sys::Component.propagateLinksTo' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:21:9: Must use delete operator instead of Sys.free
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:21:9: Internal method 'sys::Sys.free' not accessible
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:23:14: Expr type byte[] cannot be cast as sys::Obj
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:43:17: Type mismatch: sys::Str == sa20::Item
+$ROOT/crates/sedonac/tests/data/frontend/static-cases/sa-exprs2/A.sedona:49:20: Private method 'sa20::E2.pm' not accessible
+*** FAILED with 13 error(s) and 0 warning(s) ***
+exit=1

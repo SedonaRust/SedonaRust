@@ -1,0 +1,10 @@
+  TableOfContents [$HOME/docs/links -> $OUT]
+  CheckHtmlLinks [$HOME/docs/links]
+[WARNING] $HOME/docs/links/alpha.html:10: Cannot resolve relateive href target '../up.html'
+$HOME/docs/links/alpha.html:13: Duplicate id 'one' (line 7)
+$HOME/docs/links/alpha.html:9: Unknown href target 'beta.html#nope'
+$HOME/docs/links/alpha.html:9: Unknown href target '#zzz'
+$HOME/docs/links/alpha.html:10: Unknown href target 'nothere.html'
+$HOME/docs/links/alpha.html:11: Invalid case for href target 'Style.css'
+*** FAILED with 5 error(s) and 1 warning(s) ***
+exit=1

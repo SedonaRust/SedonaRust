@@ -1,0 +1,29 @@
+Decoding method in file $DATA/x86-test.scode at bix 1a0
+
+Parsing header fields....
+
+Parsing method at bix = 0x1a0
+680     0x3a   : Num params               58
+681     0x0b   : Num locals               11
+682     0x5e   : LongShiftR               
+683     0x33   : StoreLocal4              
+684     0x44   : IntOr                    
+685     0x0b   : LoadL1                   
+686     0x46   : IntAnd                   
+687     0x0b   : LoadL1                   
+688     0x48   : IntNeg                   
+689     0x0b   : LoadL1                   
+68a     0x4a   : IntShiftR                
+68b     0x0b   : LoadL1                   
+68c     0x34   : StoreLocal5              
+68d     0x33   : StoreLocal4              
+68e     0x38   : StoreLocalWide           0x33
+690     0x3c   : IntGtEq                  
+691     0x33   : StoreLocal4              
+692     0x40   : IntDiv                   
+693     0x33   : StoreLocal4              
+694     0x4c   : IntDec                   
+695     0x33   : StoreLocal4              
+696     0x58   : LongOr                   
+697     0x33   : StoreLocal4              
+698     0x15   : LoadFloat                

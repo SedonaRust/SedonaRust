@@ -1,0 +1,6 @@
+<sedonaKit name="hvac" vendor="Tridium" description="HVAC function block library" includeSource="true" doc="true">
+ <depend on="sys   1.2+"/>
+ <depend on="types 1.2+"/>
+ <source dir="."/>
+ <source dir="test" testonly="true"/>
+</sedonaKit>

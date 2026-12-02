@@ -1,0 +1,23 @@
+P	UTF-8	false
+E	0	kitManifest	kitManifest	~null~	~null~	3	9	2
+S	<kitManifest name='platUnix' checksum='751711ab' hasNatives='false' doc='true' version='1.2.29' vendor='Tridium' description='Platform support for Unix based devices' buildHost='Umuts-MacBook-Pro.local' buildTime='2026-12-01T08:43:09.862-05:00'>
+A	name	~null~	~null~	platUnix
+A	checksum	~null~	~null~	751711ab
+A	hasNatives	~null~	~null~	false
+A	doc	~null~	~null~	true
+A	version	~null~	~null~	1.2.29
+A	vendor	~null~	~null~	Tridium
+A	description	~null~	~null~	Platform support for Unix based devices
+A	buildHost	~null~	~null~	Umuts-MacBook-Pro.local
+A	buildTime	~null~	~null~	2026-12-01T08:43:09.862-05:00
+E	1	depends	depends	~null~	~null~	15	0	1
+S	<depends>
+E	2	depend	depend	~null~	~null~	16	1	0
+S	<depend on='sys 1.0+'>
+A	on	~null~	~null~	sys 1.0+
+E	1	type	type	~null~	~null~	20	4	0
+S	<type id='0' name='UnixPlatformService' sizeof='204' base='sys::PlatformService'>
+A	id	~null~	~null~	0
+A	name	~null~	~null~	UnixPlatformService
+A	sizeof	~null~	~null~	204
+A	base	~null~	~null~	sys::PlatformService

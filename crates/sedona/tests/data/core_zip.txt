@@ -1,0 +1,15 @@
+Z	sys-d3984c51	=sys-d3984c51/26
+Z	sox-397a84dd	=sox-397a84dd/3
+Z	inet-25648ba7,sys-d3984c51	=inet-25648ba7/0,sys-d3984c51/26
+Z	sys-d3984c51,nope-12345678,sox-397a84dd	=sys-d3984c51/26,~null~,sox-397a84dd/3
+Z	nope-12345678	=sys-d3984c51/26
+Z	sys-d3984c51,sys-d3984c51	=sys-d3984c51/26,~null~
+Z	web-671fe803	=web-671fe803/4
+Z	bad-11111111,web-671fe803	=~null~,~null~
+Z	sys-d3984c51,bad-11111111,web-671fe803	=sys-d3984c51/26,~null~,~null~
+Z	bad-11111111	=~null~
+Z		=
+P	sys-d3984c51	=sys-d3984c51/26
+P	other-12345678	=sys-d3984c51/26
+P	sys-d3984c51,sox-397a84dd	=~null~,~null~
+G	sys-d3984c51	=~null~

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="t d">
+  <title id="t">The original is the oracle</title>
+  <desc id="d">The original Java tools and 32-bit C VM and the Rust port get the same inputs and their outputs are compared. Results: 22 of 22 kits identical, 4 of 4 scode images and apps byte-identical, 66,710 VM test assertions with 0 failures, 1,679 SOX and DASP verifies passing, 14 of 14 certification tests passing, 423 Rust tests passing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151b2f"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8b93a8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="600" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="600" rx="22" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="40" y="56" font-size="15" font-weight="700" letter-spacing="2.5" fill="#8b93a8">THE ORIGINAL IS THE ORACLE</text>
+
+    <!-- inputs / two implementations / compare -->
+    <rect x="40" y="96" width="250" height="132" rx="14" fill="#1b2238" stroke="#3a4566"/>
+    <text x="64" y="136" font-size="19" font-weight="700" fill="#e7ebf5">Same inputs</text>
+    <text x="64" y="166" font-size="15" fill="#8b93a8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">kits · images · apps</text>
+    <text x="64" y="192" font-size="15" fill="#8b93a8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tests · SOX sessions</text>
+
+    <g fill="none" stroke="#8b93a8" stroke-width="2.5">
+      <path d="M290 140 C 330 140, 330 118, 366 118" marker-end="url(#a)"/>
+      <path d="M290 186 C 330 186, 330 206, 366 206" marker-end="url(#a)"/>
+      <path d="M786 118 C 830 118, 830 150, 872 158" marker-end="url(#a)"/>
+      <path d="M786 206 C 830 206, 830 174, 872 166" marker-end="url(#a)"/>
+    </g>
+
+    <rect x="370" y="88" width="416" height="60" rx="12" fill="#1b2238" stroke="#3a4566"/>
+    <text x="392" y="115" font-size="17" font-weight="700" fill="#e7ebf5">Original Sedona</text>
+    <text x="392" y="137" font-size="16" fill="#8b93a8">Java tools + 32-bit C VM · commit 406b11f</text>
+
+    <rect x="370" y="176" width="416" height="60" rx="12" fill="#2a1a14" stroke="#ff7a3d"/>
+    <text x="392" y="203" font-size="17" font-weight="700" fill="#ffd2bd">SedonaRust</text>
+    <text x="392" y="225" font-size="14" fill="#c99c86">the Rust port, on a 64-bit host</text>
+
+    <circle cx="912" cy="162" r="38" fill="#12302d" stroke="#3fc1b0" stroke-width="2"/>
+    <text x="912" y="175" font-size="36" font-weight="800" fill="#7ff0de" text-anchor="middle">=</text>
+    <text x="972" y="152" font-size="21" font-weight="700" fill="#bff3ea">byte-identical</text>
+    <text x="972" y="180" font-size="15" fill="#8b93a8">files, transcripts and test counts</text>
+
+    <!-- stat tiles -->
+    <g>
+      <rect x="40" y="276" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="64" y="336" font-size="44" font-weight="800" fill="#f5f7fb">22 / 22</text>
+      <text x="64" y="368" font-size="19" fill="#c3c9d9">kits identical</text>
+      <text x="64" y="396" font-size="16" fill="#8b93a8">every zip entry and every manifest</text>
+
+      <rect x="448" y="276" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="472" y="336" font-size="44" font-weight="800" fill="#f5f7fb">4 / 4</text>
+      <text x="472" y="368" font-size="19" fill="#c3c9d9">images and apps byte-identical</text>
+      <text x="472" y="396" font-size="16" fill="#8b93a8">.scode and .sax → .sab</text>
+
+      <rect x="856" y="276" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="880" y="336" font-size="44" font-weight="800" fill="#f5f7fb">66,710</text>
+      <text x="880" y="368" font-size="19" fill="#c3c9d9">VM test assertions · 0 failures</text>
+      <text x="880" y="396" font-size="16" fill="#8b93a8">same lines as the original C VM</text>
+
+      <rect x="40" y="428" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="64" y="488" font-size="44" font-weight="800" fill="#f5f7fb">1,679</text>
+      <text x="64" y="520" font-size="19" fill="#c3c9d9">SOX / DASP verifies pass</text>
+      <text x="64" y="548" font-size="16" fill="#8b93a8">original Java tests against the Rust VM</text>
+
+      <rect x="448" y="428" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="472" y="488" font-size="44" font-weight="800" fill="#f5f7fb">14 / 14</text>
+      <text x="472" y="520" font-size="19" fill="#c3c9d9">certification tests pass</text>
+      <text x="472" y="548" font-size="16" fill="#8b93a8">original sedonacert against the Rust VM</text>
+
+      <rect x="856" y="428" width="384" height="136" rx="14" fill="#141c30" stroke="#2c3757"/>
+      <text x="880" y="488" font-size="44" font-weight="800" fill="#f5f7fb">423</text>
+      <text x="880" y="520" font-size="19" fill="#c3c9d9">Rust tests · 0 failures</text>
+      <text x="880" y="548" font-size="16" fill="#8b93a8">differential, fuzz and regression</text>
+
+      <g fill="#3fc1b0">
+        <circle cx="400" cy="300" r="7"/><circle cx="808" cy="300" r="7"/><circle cx="1216" cy="300" r="7"/>
+        <circle cx="400" cy="452" r="7"/><circle cx="808" cy="452" r="7"/><circle cx="1216" cy="452" r="7"/>
+      </g>
+    </g>
+  </g>
+</svg>
