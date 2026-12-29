@@ -1,0 +1,44 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** ASW: analog (float) switch.
+**
+**   out = s1 ? in2 : in1
+**
+** Inputs: in1, in2 (float), s1 (bool, selector).  Output: out.
+**
+** Unlike the upstream control kit, out is computed in changed(), whenever
+** any slot other than out changes, not in execute().  If s1 is null, out
+** keeps its last value.  The selected input is copied as is, so a null or
+** NaN input passes through.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class ASW
+  extends Component
+{
+  @readonly property float out
+  property float in1
+  property float in2
+  @allowNull=false property bool s1
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      if (s1 != null)
+        out = s1 ? in2 : in1
+    }
+  }
+
+}

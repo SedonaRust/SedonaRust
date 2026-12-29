@@ -1,0 +1,133 @@
+//
+// Rewrite of fbControl::DiscTotalizer (original fbControl
+// 2.0.0.61.24), see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** DiscTotalizer: run-time totalizer for a boolean (discrete) input.
+**
+** While in is true, each execute that sees a new whole second of
+** Sys.ticks adds one second to both counters:
+**   durRuntime / runtime                   the current run, in seconds /
+**                                          minutes; cleared while in is false
+**   durCumulatedRuntime / cumulatedRuntime the total, in seconds / minutes
+**
+** A rising edge of reset (or the resetAll action) clears all four.
+**
+** Edge cases, all as in the original:
+**   - The counters count scans that see a new second, not elapsed time:
+**     with a scan period above one second, seconds are lost.
+**   - The first scan with in true counts at once if its second differs
+**     from the one counted last, so a run of less than a second may
+**     count as one.
+**   - start() only clears runtime; durRuntime keeps its value until the
+**     first scan with in false (a saved app restores it).
+**   - A null reset counts as true, and a change between true and null
+**     is a new edge (the edge test compares the bytes).
+**
+class DiscTotalizer
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Seconds of the current run.
+  @readonly @config @summary property int durRuntime
+
+  ** Total seconds.
+  @readonly @config @summary property int durCumulatedRuntime
+
+  ** Minutes of the current run (durRuntime / 60).
+  @readonly @config @summary property float runtime
+
+  ** Total minutes (durCumulatedRuntime / 60).
+  @readonly @config @summary property float cumulatedRuntime
+
+  ** The input whose true time is counted.
+  @config @summary property bool in
+
+  ** A rising edge clears all counters.
+  @config @summary property bool reset
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    runtime = 0.00F;
+  }
+
+  ** Does nothing (original had an app save here, now removed).
+  virtual override void stop()
+  {
+  }
+
+  virtual override void execute()
+  {
+    now = Sys.ticks();
+    if (in)
+    {
+      // whole seconds since boot
+      notEqual = now / 1sec;
+
+      if (current != notEqual)
+      {
+        current = notEqual;
+
+        durRuntime++;
+        runtime = (float)durRuntime / 60F;
+
+        durCumulatedRuntime++;
+        cumulatedRuntime = (float)durCumulatedRuntime / 60F;
+      }
+    }
+    else
+    {
+      durRuntime = 0;
+      runtime = 0.00F;
+    }
+
+    // rising edge of reset
+    if (reset)
+    {
+      if (notReset != reset)
+      {
+        durRuntime = 0;
+        runtime = 0.00F;
+        durCumulatedRuntime = 0;
+        cumulatedRuntime = 0.00F;
+        notReset = reset;
+      }
+    }
+    else
+    {
+      notReset = false;
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Actions
+  ////////////////////////////////////////////////////////////////
+
+  ** Clear all counters.
+  action void resetAll()
+  {
+    durRuntime = 0;
+    runtime = 0.00F;
+
+    durCumulatedRuntime = 0;
+    cumulatedRuntime = 0.00F;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long now          // Sys.ticks of this scan
+  private long notEqual     // whole seconds of now
+  private long current      // the second counted last
+  private bool notReset     // reset of the last scan, for the edge
+}

@@ -1,0 +1,105 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** RateLimit: ramps out towards in at a limited rate.
+**
+** When in changes, the ramp rate (cov, units per nanosecond) is set to
+** (in - out) / (rate * 1sec), with rateUp when rising and rateDown when
+** falling: out reaches the new in after rate seconds, whatever the
+** step.  A rate of 0 makes out jump to in at once.  Then on each
+** execute out moves by cov times the ticks elapsed, and stops at in.
+** While disable is true, out holds and in is tracked without ramping.
+**
+** Note: as in the original, a change of in made while disabled is not
+** seen as a change once re-enabled: out then moves with the cov of the
+** previous ramp.  If that cov points towards in, out ramps there; if it
+** points away, the overshoot test is true at once and out jumps to in;
+** if cov is 0, out stays where it is until in changes again.
+**
+** Note: as in the original, a NaN in is not handled: it differs from
+** last and from out at every execute, but its diff is neither > 0 nor
+** < 0, so cov keeps its previous value, out keeps moving by that cov
+** without bound (the stop-at-in tests compare against NaN and are
+** false), and out never becomes NaN.  A negative rateUp or rateDown
+** gives a cov of the wrong sign, so out jumps to in at the same
+** execute.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class RateLimit
+  extends Component
+{
+  ** The rate limited value.
+  @readonly property float out
+  ** The target value.
+  property float in
+  ** True holds out and tracks in.
+  property bool disable = false
+
+  ** Seconds out takes to reach in after a rise, whatever its size;
+  ** 0 = out jumps to in.
+  @summary=false @config property long rateUp = 0L
+  ** Seconds out takes to reach in after a fall, whatever its size;
+  ** 0 = out jumps to in.
+  @summary=false @config property long rateDown = 0L
+
+  virtual override void execute()
+  {
+    if (disable)
+    {
+      lastTime = Sys.ticks()
+      last = in
+      return
+    }
+
+    if (in != last)
+    {
+      last = in
+      float diff = in - out
+      lastTime = Sys.ticks()
+      if (diff > 0.0)
+      {
+        if (rateUp == 0L)
+        {
+          out := in
+        }
+        else
+        {
+          cov = diff / (float)(rateUp * 1sec)
+        }
+      }
+      else if (diff < 0.0)
+      {
+        if (rateDown == 0L)
+        {
+          out := in
+        }
+        else
+        {
+          cov = diff / (float)(rateDown * 1sec)
+        }
+      }
+    }
+    if (in != out)
+    {
+      out := out + ((float)(Sys.ticks() - lastTime) * cov)
+      lastTime = Sys.ticks()
+      if ((cov > 0.0) && (out > in))
+      {
+        out := in
+      }
+      else if ((cov < 0.0) && (out < in))
+      {
+        out := in
+      }
+    }
+  }
+
+  ** in at the previous execute.
+  private float last = 0.0
+  ** Ticks of the last ramp step.
+  private long lastTime = 0L
+  ** Ramp rate in units per nanosecond.
+  private float cov = 0.0
+}

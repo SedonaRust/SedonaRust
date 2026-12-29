@@ -1,0 +1,85 @@
+//
+// fbFTConversion::MinMaxAvg, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** MinMaxAvg gives the minimum, maximum, sum and average of the first count
+** of its 8 inputs.
+**
+** Inputs:  in1..in8; count (config, default 4).
+** Outputs: min, max, sum, avg over in1..in<count>.
+**
+** On every execute min and max start at in1 and sum and avg at 0; with
+** count <= 0 they stay so (min = max = in1, sum = avg = 0).
+**
+** Note: as in the original, a count above 8 still divides by count, though
+** only in1..in8 are summed (the loop still runs count times, so a huge
+** count makes a long scan); min and max start at in1 even when count is 0;
+** sel(0) sets min := in1 a second time; and NaN inputs never win a compare,
+** so a NaN in1 stays as min and max while a later NaN only makes sum and
+** avg NaN.  min, max and sum are reset and rebuilt through their setters on
+** every execute, so they may fire several changed events per scan.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class MinMaxAvg extends Component
+{
+  ** Smallest input.
+  @readonly property float min
+  ** Largest input.
+  @readonly property float max
+  ** Average of the inputs (sum / count).
+  @readonly property float avg
+  ** Sum of the inputs.
+  @readonly property float sum
+
+  property float in1
+  property float in2
+  property float in3
+  property float in4
+  property float in5
+  property float in6
+  property float in7
+  property float in8
+
+  ** Number of inputs used, from in1.
+  @summary @config property int count = 4
+
+  virtual override void execute()
+  {
+    min := in1
+    max := in1
+    sum := 0.0f
+    avg := 0.0f
+    if (count > 0)
+    {
+      for (int i = 0; i < count; i++)
+        sel(i)
+      avg := sum / (float)count
+    }
+  }
+
+  ** Fold input index i (0 = in1) into min, max and sum.  Indexes above 7
+  ** do nothing.
+  void sel(int i)
+  {
+    switch (i)
+    {
+      case 0: min := in1; calc(in1); break
+      case 1: calc(in2); break
+      case 2: calc(in3); break
+      case 3: calc(in4); break
+      case 4: calc(in5); break
+      case 5: calc(in6); break
+      case 6: calc(in7); break
+      case 7: calc(in8); break
+    }
+  }
+
+  ** Fold the value v into min, max and sum.
+  void calc(float v)
+  {
+    if (v < min) min := v
+    if (v > max) max := v
+    sum := sum + v
+  }
+}

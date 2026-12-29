@@ -1,0 +1,120 @@
+//
+// Rewrite of fbFTControl::PushButton (original fbFTControl 1.0.45.16.1),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+// History of the type in the original:
+//   1.0.45.38.11  07 Jan 2015  lastIn = in on start and on every change of
+//                              in (pushing did not work after a restart
+//                              with in = true)
+//
+
+**
+** PushButton: a timed push button (a toggling one-shot).
+**
+** A rising edge of in, or the trigger action, toggles the button: if it
+** was off it turns on for triggerPeriod seconds (out true until Sys.ticks
+** passes the timeout, then off); if it was on, it turns off at the next
+** execute.
+**
+** Inputs: in, triggerPeriod (seconds, default 60).  Output: out.
+**
+** Edge cases, all as in the original:
+**   - start() takes in as the last input, so an in that is already true
+**     at start does not trigger.
+**   - Pressing again while on cancels: the trigger toggles, it does not
+**     restart the period.
+**   - out is set by execute only, so it follows a trigger one scan later.
+**   - A null in counts as true.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+@niagaraIcon="module://icons/x16/control/booleanPoint.png"
+class PushButton extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** true while the button is on.
+  @summary @config @readonly property bool out
+
+  ** A rising edge toggles the button.
+  @summary @config property bool in
+
+  ** Seconds the button stays on.
+  @summary=false @unit=Units.second @config property int triggerPeriod = 60
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    lastIn = in;
+  }
+
+  // (declared here, between the methods, as in the original: the slot
+  // order is part of the IR)
+  private bool lastIn = false   // in before the last change
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "in")
+    {
+      if (!lastIn && in)
+      {
+        trigger();
+      }
+      lastIn = in;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (triggerOn)
+    {
+      if (Sys.ticks() <= triggerTimeout)
+      {
+        out = true;
+      }
+      else
+      {
+        out = false;
+        triggerOn = false;
+      }
+    }
+    else
+    {
+      out = false;
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Actions
+  ////////////////////////////////////////////////////////////////
+
+  ** Toggle the button; turning on starts the period.
+  action void trigger()
+  {
+    triggerOn = !triggerOn;
+    if (triggerOn) setTriggerPeriod();
+  }
+
+  ** Set the timeout triggerPeriod seconds from now.
+  void setTriggerPeriod()
+  {
+    triggerTimeout = Sys.ticks() + ( (long)triggerPeriod * 1sec );
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long triggerTimeout = 0L   // Sys.ticks the button turns off
+  private bool triggerOn = false     // the button is on
+}

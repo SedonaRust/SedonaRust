@@ -1,0 +1,116 @@
+//
+// Copyright (c) 2012 SystemHouse, B.V.
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Oct 12  Creation
+//   17 May 18  1.0.45.48.22: out is false for period <= 0
+//
+// Rewrite of fbFTControl::PWM (original fbFTControl 1.0.45.16.1), see
+// ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** PWM: pulse width modulation.
+**
+** While enable is true and period > 0, out is true for the first
+** dutyCycle percent of each period (milliseconds of Sys.ticks), counted
+** from the rising edge of enable:
+**   out = (ms - startTime) % period < period * dutyCycle / 100
+** Otherwise out is false.
+**
+** Inputs: enable, dutyCycle (percent, default 50), period (ms, default
+** 1000).  Output: out.
+**
+** Edge cases, all as in the original:
+**   - The on time is truncated to whole milliseconds; it is recomputed
+**     on changes of dutyCycle and period, and on a rising edge of enable.
+**   - dutyCycle is not clamped (the 0..100 facets only affect tools):
+**     above 100 out is always true, below 0 always false.
+**   - start() clears lastEnable, but an enable that is already true
+**     gives no new rising edge: the period counts from startTime 0
+**     (boot), with the on time of the last change of enable, dutyCycle
+**     or period (0, so out stays false, if there was none).
+**   - A null enable counts as true.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+@niagaraIcon="module://icons/x16/control/util/sine.png"
+class PWM
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Output enabled; a rising edge restarts the period.
+  property bool enable = false
+
+  ** The pulse output.
+  @readonly property bool out
+
+  ** Part of the period out is true, in percent.
+  @unit=Units.percent @config @min=0.0 @max=100.0 property float dutyCycle = 50.0
+
+  ** Period, in milliseconds.
+  @unit=Units.millisecond @config property int period = 1000
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    lastEnable = false;
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "enable")
+    {
+      // rising edge: restart the period
+      if (!lastEnable && enable)
+      {
+        startTime = getTicks();
+        onTime = (long)((dutyCycle / 100.0) * (float)period);
+      }
+      lastEnable = enable;
+    }
+
+    if (slot.name == "dutyCycle" || slot.name == "period")
+    {
+      onTime = (long)((dutyCycle / 100.0) * (float)period);
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (enable && period > 0)
+    {
+      out = (getTicks() - startTime) % (long)period < onTime;
+    }
+    else
+    {
+      out = false;
+    }
+  }
+
+  ** Sys.ticks in milliseconds.
+  long getTicks()
+  {
+    return Sys.ticks()/1000000L;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long startTime = 0L       // ms of the last rising edge of enable
+  private long onTime = 0L          // ms out is true in each period
+  private bool lastEnable = false   // enable before the last change
+}

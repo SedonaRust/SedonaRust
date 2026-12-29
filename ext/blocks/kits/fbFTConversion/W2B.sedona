@@ -1,0 +1,53 @@
+//
+// fbFTConversion::W2B, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** W2B decodes a word into 16 bools.
+**
+** Inputs:  in.
+** Outputs: out<n> = bit n-1 of in (out1 is the LSB); ovrf = in > 65535.
+**
+** Bits 16..31 of in are ignored except for ovrf; a negative in sets no ovrf
+** (the compare is signed) but still decodes its low 16 bits.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class W2B extends Component
+{
+  ** Word in.
+  property int in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  ** in is above 65535.
+  @readonly property bool ovrf
+
+  virtual override void execute()
+  {
+    int mask = 1
+    ovrf := in > 65535
+
+    // reflective loop from out1 to out16
+    // (the (Slot) casts keep sedonac from folding X.slot.id into a constant:
+    // the original reads Slot.id at run time)
+    for (int i = ((Slot)W2B.out1).id; i <= ((Slot)W2B.out16).id; i++)
+    {
+      setBool(type.slots[i], (in & mask) != 0)
+      mask = mask << 1
+    }
+  }
+}

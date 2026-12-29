@@ -1,0 +1,104 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// Rewritten from the IR of fbLib 2.0.0.61.0 (no source shipped).
+//
+
+**
+** Thermostat: on/off control with separate cut-in and cut-out offsets.
+**
+** Inputs:  enable, setPoint, processValue, cutInOffset (default 1),
+**          cutOutOffset (default -1).
+** Output:  out.
+**
+** When enable is false, out is false.  Otherwise out starts from its
+** current value and:
+**  - turns on when processValue >= setPoint + cutInOffset if cutInOffset
+**    is >= 0, or when processValue <= setPoint + cutInOffset if it is
+**    negative;
+**  - then turns off when processValue >= setPoint + cutOutOffset if
+**    cutOutOffset is >= 0, or when processValue <= setPoint +
+**    cutOutOffset if it is negative.  The off test comes last, so it
+**    wins when both hold.
+** Between the two thresholds out keeps its value (hysteresis).
+**
+** The output is recomputed in start() and whenever one of the inputs
+** changes; there is no execute().  out is not a config property, so
+** after a restart it starts false and start() keeps it false while
+** processValue is between the two thresholds.
+**
+** Edge cases:
+**  - NaN in processValue, setPoint or an offset makes the comparisons
+**    false, so out keeps its value (a NaN offset takes the negative
+**    branch, whose test is false too).
+**  - Note: as in the original, changed() matches the slot by comparing
+**    slot.name with a string literal by reference (==), not by content.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Thermostat
+  extends Component
+{
+  ** thermostat output
+  @falseText="Off" @precision=2 @trueText="On" @readonly @allowNull=false property bool out
+
+  ** false forces out to false
+  @summary @config @allowNull=false property bool enable
+
+  ** set point
+  @summary @config @precision=2 property float setPoint
+
+  ** measured value
+  @summary @config @precision=2 property float processValue
+
+  ** offset from setPoint at which out turns on
+  @config property float cutInOffset = 1.0f
+
+  ** offset from setPoint at which out turns off
+  @config property float cutOutOffset = (float)(-1)
+
+  ** Compute out.
+  internal void perform()
+  {
+    if (!enable)
+    {
+      out = false
+      return
+    }
+
+    bool state = out
+    if (cutInOffset >= 0.0f)
+    {
+      if (processValue >= setPoint + cutInOffset) state = true
+    }
+    else
+    {
+      if (processValue <= setPoint + cutInOffset) state = true
+    }
+
+    if (cutOutOffset >= 0.0f)
+    {
+      if (processValue >= setPoint + cutOutOffset) state = false
+    }
+    else
+    {
+      if (processValue <= setPoint + cutOutOffset) state = false
+    }
+
+    if (state == true)
+      out = true
+    else
+      out = false
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "enable" || slot.name == "setPoint" || slot.name == "processValue" ||
+        slot.name == "cutInOffset" || slot.name == "cutOutOffset")
+      perform()
+  }
+
+  virtual override void start()
+  {
+    perform()
+  }
+}

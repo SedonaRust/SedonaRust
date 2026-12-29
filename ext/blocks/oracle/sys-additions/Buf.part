@@ -1,0 +1,17 @@
+
+  ** The vendor addition (oracle only): append the characters of s to this buffer,
+  ** which holds a null terminated string, and keep the terminator.  The
+  ** copy stops one byte short of bytesLen.  Translated from the IR of the
+  ** The vendor's sys 2.0.0.21; see also ext/blocks/kits/fbSys/FbSys.sedona.
+  Buf concat(Str s)
+  {
+    if (size > 0) size--
+    for (int i = 0; i < s.length(); ++i)
+    {
+      if (size >= bytesLen - 1) break
+      bytes[size++] = s.get(i)
+    }
+    bytes[size++] = 0
+    return this
+  }
+

@@ -1,0 +1,125 @@
+//
+// fbSub::Timer, rewritten from the IR of fbSub 2.0.0.61.1.
+// Derived from Tridium's control::Timer (Academic Free License 3.0).
+//
+
+**
+** One-shot timer: out goes true for "time" seconds when run becomes true.
+**
+** Inputs: run (fires the timer on false-to-true; while false the timer is
+** stopped), time (pulse length in seconds).
+** Outputs: out (the pulse), left (seconds left, 0 when not running).
+**
+** While run is true: on the first execute after run went true (or after
+** startTimer) the deadline is set to now + time, out := true and
+** left := time.  Later executes set left to the whole seconds left (rounded
+** down, 0 once past the deadline) and clear out once now > deadline; out then
+** stays false until run goes false and true again.  While run is false,
+** out and left are 0.
+**
+** The pulse length is taken from "time" in start() and whenever time
+** changes; a change does not move a deadline already set.  A time of 0 or a
+** negative time still sets out true on the first execute; it is cleared on
+** the next execute whose now is past the deadline (strictly greater, so with
+** time 0 and no tick in between out stays true one more scan).  A negative
+** time also shows as a negative "left" on that first execute.  time is
+** multiplied in 64 bits, so large values do not overflow.
+**
+** A false-true-false toggle of run between two executes is not seen.  The
+** edge detector (lastRun) is a private field, so out stays false after the
+** pulse until run goes false and true again, or startTimer is called.
+**
+** startTimer sets run := true and rearms the timer, so a running timer
+** restarts; resetTimer clears out, run and left.
+**
+@niagaraIcon="module://icons/x16/clock.png"
+class Timer
+  extends Component
+{
+  ** The timed output pulse (readonly)
+  @summary @readonly property bool out
+
+  ** Fires the timer on false-to-true; false stops it
+  @falseText="stop" @trueText="run" property bool run
+
+  ** Pulse length, in seconds
+  @summary @config @unit=Units.second property int time
+
+  ** Seconds left while running, else 0 (readonly)
+  @summary @unit=Units.second @readonly property int left
+
+  **
+  ** Stops the timer: clears out, run and left.
+  **
+  action void resetTimer()
+  {
+    out := false
+    lastRun = false
+    run := false
+    left := 0
+  }
+
+  **
+  ** Sets run and (re)starts the timer on the next execute.
+  **
+  action void startTimer()
+  {
+    run := true
+    lastRun = false
+  }
+
+  **
+  ** Computes the pulse length in ticks.
+  **
+  virtual override void start()
+  {
+    timems = (long)time * 1sec
+  }
+
+  **
+  ** Recomputes the pulse length when time changes.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot == (Slot)Timer.time)
+      timems = (long)time * 1sec
+  }
+
+  **
+  ** Runs the timer (see the class comment).
+  **
+  virtual override void execute()
+  {
+    if (run)
+    {
+      long now = Sys.ticks()
+      if (!lastRun)
+      {
+        deadline = now + timems
+        out := true
+        lastRun = run
+        left := time
+      }
+      else
+      {
+        left := (deadline - now > 0L) ? (int)((deadline - now) / 1sec) : 0
+        if (now > deadline)
+        {
+          out := false
+        }
+      }
+    }
+    else
+    {
+      out := false
+      lastRun = false
+      left := 0
+    }
+  }
+
+  private bool lastRun  = false
+  private long deadline = 0L
+  ** pulse length in ticks (named timems in the original, but it is ns)
+  private long timems
+}

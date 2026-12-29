@@ -1,0 +1,144 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Aug 09  Clif Turman    Creation
+//   19 Jan 18  original   skip the calculation if in or out is invalid (1.0.45.9)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Linearize: maps in through a table of 10 points (x0,y0)..(x9,y9), by
+** linear interpolation between neighbouring points.
+**
+**   in < x1          -> segment x0..x1 (extrapolated below x0)
+**   xK <= in < xK+1  -> segment xK..xK+1        for K = 1..7
+**   in >= x8         -> segment x8..x9 (extrapolated above x9)
+**   out = m * in + b, m and b of the segment
+**
+** changed(): a change of any slot other than out and in recomputes the 9
+** slopes and offsets; then a change of any slot other than out maps in.
+** The x values must be ascending for the segments to make sense.
+**
+** Edge cases, as in the original:
+**   - if in is not FbSys.isFloatValid (null, NaN, infinity), out keeps
+**     its last value;
+**   - if the computed value is not valid either (for instance from two
+**     equal x values, which give an infinite slope), out keeps its value;
+**   - the slopes live only in memory and there is no start(): they are
+**     computed by changes of the table slots, and are 0 (out = 0 for a
+**     valid in) until one of them changes.
+**
+@niagaraIcon="module://icons/x16/control/util/xy.png"
+class Linearize
+  extends Component
+{
+  @readonly property float out
+  property float in
+  @config property float x0
+  @config property float y0
+  @config property float x1
+  @config property float y1
+  @config property float x2
+  @config property float y2
+  @config property float x3
+  @config property float y3
+  @config property float x4
+  @config property float y4
+  @config property float x5
+  @config property float y5
+  @config property float x6
+  @config property float y6
+  @config property float x7
+  @config property float y7
+  @config property float x8
+  @config property float y8
+  @config property float x9
+  @config property float y9
+
+  **
+  ** Recompute the segments on a table change, and map in.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out" && slot.name != "in")
+    {
+      m01 = (y1 - y0) /( x1 - x0)
+      m12 = (y2 - y1) /( x2 - x1)
+      m23 = (y3 - y2) / (x3 - x2)
+      m34 = (y4 - y3) / (x4 - x3)
+      m45 = (y5 - y4) / (x5 - x4)
+      m56 = (y6 - y5) / (x6 - x5)
+      m67 = (y7 - y6) / (x7 - x6)
+      m78 = (y8 - y7) / (x8 - x7)
+      m89 = (y9 - y8) / (x9 - x8)
+      b01 = y0 - (m01 * x0)
+      b12 = y1 - (m12 * x1)
+      b23 = y2 - (m23 * x2)
+      b34 = y3 - (m34 * x3)
+      b45 = y4 - (m45 * x4)
+      b56 = y5 - (m56 * x5)
+      b67 = y6 - (m67 * x6)
+      b78 = y7 - (m78 * x7)
+      b89 = y8 - (m89 * x8)
+    }
+
+    if (slot.name != "out")
+    {
+      if (!FbSys.isFloatValid(in))
+        return;
+      else if (in < x1)
+        convert(m01,b01)
+      else if (in < x2)
+        convert(m12,b12)
+      else if (in < x3)
+        convert(m23,b23)
+      else if (in < x4)
+        convert(m34,b34)
+      else if (in < x5)
+        convert(m45,b45)
+      else if (in < x6)
+        convert(m56,b56)
+      else if (in < x7)
+        convert(m67,b67)
+      else if (in < x8)
+        convert(m78,b78)
+      else if (in >= x8)
+        convert(m89,b89)
+    }
+  }
+
+  **
+  ** Set out = m * in + b, if that is a valid float.
+  **
+  virtual void convert(float m, float b)
+  {
+    float temp = (m * in) + b;
+    if (FbSys.isFloatValid(temp)) out = temp;
+  }
+
+  // slope (m) and offset (b) of each segment
+  float m01
+  float m12
+  float m23
+  float m34
+  float m45
+  float m56
+  float m67
+  float m78
+  float m89
+  float b01
+  float b12
+  float b23
+  float b34
+  float b45
+  float b56
+  float b67
+  float b78
+  float b89
+
+}

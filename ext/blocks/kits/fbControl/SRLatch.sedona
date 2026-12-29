@@ -1,0 +1,83 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   18 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//
+// Rewrite of fbControl::SRLatch (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** SRLatch: set/reset "latch", as changed by the vendor.
+**
+** Note: as in the original, this is not a latch.  The vendor replaced
+** Tridium's edge-triggered execute (out true on a rising edge of s,
+** false on a rising edge of r) with a plain truth table:
+**
+**   s      r      out
+**   false  false  false
+**   false  true   false
+**   true   false  true
+**   true   true   false
+**
+** so out = s && !r on every scan, and it does not hold its state.
+** start() still records lastSet and lastReset, which nothing reads.
+** A null input counts as true (so s null, r false gives true).
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class SRLatch
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** s && !r.
+  @readonly property bool out
+
+  ** Set input.
+  property bool s
+
+  ** Reset input; wins over s.
+  property bool r
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Callback when component is first started in an app.
+  virtual override void start()
+  {
+    lastSet   = s
+    lastReset = r
+  }
+
+  ** Execute is called once every scan: out = s && !r (see the type
+  ** doc).  The last else cannot be reached.
+  virtual override void execute()
+  {
+    if (!s && !r)
+      out = false;
+    else if (!s && r)
+      out = false;
+    else if (s && !r)
+      out = true;
+    else if (s && r)
+      out = false;
+    else
+      out = false;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  bool lastSet     // s at start; unused
+  bool lastReset   // r at start; unused
+
+}

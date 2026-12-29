@@ -1,0 +1,78 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Freq: frequency of a pulse input.
+**
+**   pps = pulses per second = 1 s / time between the last two rising edges
+**   ppm = pulses per minute = pps * 60
+**
+** Computed in changed(), when in changes: on a rising edge (in true,
+** lastIn false) the time since the previous rising edge gives pps and
+** ppm.  Between edges the outputs hold their value; they never decay to 0
+** when the pulses stop.  start() takes the initial lastIn from in.
+**
+** Note: as in the original, the first edge is measured from Sys.ticks()
+** == 0 (lastEdge starts at 0), so its pps is meaningless; two edges at the
+** same tick leave the outputs unchanged.  A null in counts as true.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class Freq
+  extends Component
+{
+  @readonly property float pps
+  @readonly property float ppm
+  property bool in
+
+  **
+  ** Initialize lastIn from in.
+  **
+  virtual override void start()
+  {
+    lastIn = in
+  }
+
+  **
+  ** On a rising edge of in, compute the frequency from the last period.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name == "in")
+    {
+      long now = Sys.ticks()
+
+      if (in && !lastIn)  // rising edge detected
+      {
+        float period = (float)(now - lastEdge)
+
+        if (period != 0.0f)
+        {
+          pps = float1sec / period
+          ppm = pps * 60.0
+        }
+
+        lastEdge = now
+      }
+
+      lastIn = in
+    }
+  }
+
+  private bool lastIn
+  private long lastEdge = 0L
+
+  // const float version of 1sec long
+  private define float float1sec = (float)1sec
+
+}

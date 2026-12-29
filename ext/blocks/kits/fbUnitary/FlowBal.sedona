@@ -1,0 +1,366 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// This is the source shipped in fbUnitary 2.0.0.9 itself, with doc
+// comments added; it compiles to the original's IR.
+//
+//
+//This object provides a scaled linear output based one two or four DP and CFM inputs
+//
+//Using only two DP inputs results in a two point K Factor calibration
+//
+//Using four points results in a extreamly accurate four point calibration
+//
+//
+// When only two points are used, the output value scales linearly
+// between ZeroCfm and Kfactor.
+//
+//When four points are used, the output value scales linearly
+// between ZeroCfm and MinFlow and then from MinFlow to MaxFlow and then from MaxFlow to Kfactor.
+//
+//
+// The output value is trapped between ZeroCfm and Kfactor.
+//
+//
+
+
+/*
+  version 1.0.45.1
+//  Edited 15Sept2017
+//  added option for DpMax imperial and metric option
+  version 1.0.45.3
+//  Edited 08May2018
+//  updated CfmOut calculation conditions
+  version 1.0.45.4
+//  Edited 09July2018
+//  added delay to skip the minFLow and maxFlow wrong initialize
+  version 1.0.45.99
+//  Edited 09July2018
+//  corrected outInRatio linear formula
+	version 1.0.45.17.7
+//	Edited 05Aug2020
+//	Updated DpMax to be writable
+  version 2.0.0.8
+//  Edited 30Aug2021
+//  added property balancingMode to control user operations for calibrations
+//  rearrange property sequence
+
+  version 2.0.0.9
+
+//  Edited 07Sep2021
+
+// updated to call Sys.save() when balMode changed to auto
+*/
+
+**
+** FlowBal: flow (CFM) from a differential pressure, with two or four
+** point calibration.
+**
+** Inputs:  DpIn, DpMax (default 1.0), DpMaxUnit (0 imperial, 1 metric),
+**          balMode (default 1), ZroDp, ZroCfm, MinFlw, DpMinF, MaxFlw,
+**          DpMaxF, Kfact (default 1200).
+** Outputs: CfmOut, balModeStatus.
+**
+** For 3 seconds after start() execute() does nothing; the first
+** execute() after that only recomputes the ratios, and from the next one
+** on every execute() sets CfmOut:
+**   DpIn <= ZroDp:             ZroCfm
+**   DpIn >= DpMax:             Kfact
+**   MaxFlw == 0 && MinFlw == 0: linear from (ZroDp, ZroCfm) to
+**                              (DpMax, Kfact)
+**   DpIn <= DpMinF:            MinFlw - ratioL * (DpMinF - DpIn)
+**   DpIn < DpMaxF:             linear from (DpMinF, MinFlw) to
+**                              (DpMaxF, MaxFlw)
+**   otherwise:                 MaxFlw + ratioH * (DpIn - DpMaxF)
+**
+** changed():
+**  - MaxFlw: after the startup delay and in balModeStatus 3, 4 or 5,
+**    DpMaxF is set to the current DpIn; the ratios are recomputed.
+**    MinFlw likewise sets DpMinF in balModeStatus 2, 4 or 5.
+**  - balMode: balModeStatus = (int)balMode (truncated, so -0.5 gives 0),
+**    or 0 outside 0..5; status 1 (Auto) saves the app (Sys.app.save()),
+**    on every change of balMode that lands in [1, 2), not only on a
+**    change from another mode.
+**  - ZroDp, Kfact, DpMinF, DpMaxF, ZroCfm, DpMax: ratios recomputed.
+**  - DpMaxUnit: DpMax set to 1.0 (0) or 250.0 (1); other values ignored.
+** The writes to DpMaxF, DpMinF and DpMax go through the setters, so when
+** the value changes they call changed() again and the ratios are
+** recomputed twice for MaxFlw and MinFlw (once by the nested call).
+**
+** Edge cases:
+**  - Note: as in the original, every recompute of the ratios prints four
+**    debug lines ("outInRatioH = ...") to Sys.out.
+**  - Equal calibration points (DpMinF == ZroDp, DpMax == DpMaxF, ...)
+**    give infinite or NaN ratios, and so infinite or NaN outputs in the
+**    segments that use them.  Only outInMaxRatio (DpMax == ZroDp) and
+**    outInRatio (DpMaxF == DpMinF) are guarded, and set to 0.
+**  - With DpMaxF == 0, the high segment ratio is computed from MinFlw and
+**    DpMinF instead: (Kfact - MinFlw) / (DpMax - DpMinF).
+**  - A NaN DpIn fails every comparison, so CfmOut keeps its value, except
+**    with MaxFlw and MinFlw both 0, where it becomes NaN.
+**  - The startup delay compares Sys.ticks() with the time of start().
+**
+@niagaraIcon="module://icons/x16/control/math/reset.png"
+class FlowBal
+  extends Component
+{
+
+  ///input and output
+  
+  ** re-scaled output
+  @summary @readonly property float CfmOut
+
+  ** input
+  @summary property float DpIn
+  
+  // ----- Modified 15Sept2017 -----
+  ** scaling constant inMax
+  // @readonly @config property float DpMax = 1.0
+  // ----- Modified 05Aug2020 -----
+  // @summary @readonly @config property float DpMax = 1.0
+  @summary @config property float DpMax = 1.0
+  // ----- Modified 05Aug2020 End -----
+  // ----- Modified 15Sept2017 End -----
+  
+  // ----- Added 15Sept2017 -----
+  define Str dpMaxRange = "Imperial (inch WC),Metric (Pascal)";
+  @summary @config @range=dpMaxRange property int DpMaxUnit= 0;
+  // ----- Added 15Sept2017 End -----
+  
+  
+  define Str balModeRange = "Unknown,Auto,MinFlow,MaxFlow,FullClose,FullOpen";
+  @summary @config @precision=6 property float balMode = 1.0;
+  @summary @range=balModeRange @readonly property int balModeStatus = 1;
+  
+ ///low inputs
+ 
+  ** scaling constant inMin
+  @summary @config property float ZroDp 
+  
+  ** scaling constant outMin
+  @readonly @config property float ZroCfm = 0.0
+  
+  ** scaling constant InLowFlow
+  @summary @config property float MinFlw 
+  
+  ** scaling constant DpLowCfm
+  @config property float DpMinF 
+
+  
+
+ ////high inputs
+  ** scaling constant inMaxFlow
+  @summary @config property float MaxFlw 
+  
+  ** scaling constant DpMaxCfm
+  @config property float DpMaxF 
+  
+  
+  ** scaling constant outMax
+  @summary @config property float Kfact = 1200.0
+  
+  
+
+  **
+  ** Callback when component is first started in an app.
+  **
+  virtual override void start()
+  {
+    updateRatio()
+    // ----- Added 26Dec2017 -----
+    startupDelayTimer = Sys.ticks();
+    // ----- Added 26Dec2017 End -----
+  }
+
+
+  **
+  ** Execute is called once every scan.
+  **
+  virtual override void execute()
+  {
+    // ----- Added 26Dec2017 -----
+    if(startup){
+      if(Sys.ticks() - startupDelayTimer >= startupDelay){
+        updateRatio();
+        startup = false;
+      }
+      return;
+    }
+    
+    // ----- Added 26Dec2017 End -----
+    // ----- Added 08May2018 -----
+      
+    if (DpIn <=ZroDp)
+      CfmOut = ZroCfm
+    
+    else if (DpIn >= DpMax)
+      CfmOut = Kfact
+    
+    ///if high and low flows are zero
+    else if ( MaxFlw == 0.0 && MinFlw == 0.0 )
+      // ----- Modified 09July2018 -----
+      // CfmOut = outInRatio * (DpIn-ZroDp) + ZroCfm
+      CfmOut = outInMaxRatio * (DpIn-ZroDp) + ZroCfm
+      // ----- Modified 09July2018 End -----
+      
+    // ----- Modified 09July2018 -----
+    ///at or below min flow
+    // else if ( ( MaxFlw > 0.0 || MinFlw > 0.0 )  && DpIn == DpMinF )
+    // else if ( ( MaxFlw > 0.0 || MinFlw > 0.0 )  && DpIn == DpMinF )
+      // CfmOut = MinFlw
+      
+    else if ( DpIn <= DpMinF )
+      CfmOut = MinFlw - ( outInRatioL * (DpMinF-DpIn) )
+    
+    ///if inbetween high and low flows 
+    // else if ( ( MaxFlw > 0.0 || MinFlw > 0.0 )  && DpIn > DpMinF && DpIn < DpMaxF )
+    else if ( DpIn < DpMaxF )
+      CfmOut = outInRatio * (DpIn-DpMinF) + MinFlw
+
+    ///at or above max flow
+    // else if ( ( MaxFlw > 0.0 || MinFlw > 0.0  )  && DpIn == DpMaxF )
+      // CfmOut = MaxFlw
+      
+    else if ( DpIn >= DpMaxF ) // also when DpMax == 0
+      CfmOut = outInRatioH * (DpIn-DpMaxF) + MaxFlw
+    // ----- Added 08May2018 End -----
+    // ----- Modified 09July2018 End -----
+  }
+
+
+  **
+  ** Behavior to execute when a property is changed externally
+  ** 
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+
+    // Modified 15Sept2017 -----
+    if ( slot.name == "MaxFlw" )
+    {
+        // ----- Modified 09July2018 -----
+        // DpMaxF = DpIn
+        // ----- Modified 30Aug2021 -----
+        //if(!startup) DpMaxF = DpIn
+        if(!startup && allowMaxFlow()) DpMaxF = DpIn
+        // ----- Modified 30Aug2021 End -----
+        // ----- Modified 09July2018 End -----
+        updateRatio()
+    }
+    else
+    if ( slot.name == "MinFlw" )
+    {
+        // ----- Modified 09July2018 -----
+        // DpMinF = DpIn
+        // ----- Modified 30Aug2021 -----
+        //if(!startup) DpMinF = DpIn
+        if(!startup && allowMinFlow()) DpMinF = DpIn
+          // ----- Modified 30Aug2021 End -----
+        // ----- Modified 09July2018 End -----
+        updateRatio()
+    }    
+    // ----- Added 30Aug2021 -----
+    if(slot.name == "balMode"){
+      int temp = (int)balMode;
+      
+      if(temp < 0 || temp > 5) balModeStatus = 0;
+      else balModeStatus = temp;
+
+        
+
+      // ----- Added 07Sep2021 -----
+
+      if(balModeStatus == 1) Sys.app.save();
+
+      // ----- Added 07Sep2021 End -----
+    }
+    // ----- Added 30Aug2021 End -----
+    else  
+    // ----- Modified 09July2018 -----
+    // if ( slot.name == "ZroDp" )
+    // {
+        // updateRatio()
+    // }
+    // else
+    // if ( slot.name == "Kfact" )
+    // {
+        // updateRatio()
+    // }  
+    if ( slot.name == "ZroDp" || slot.name == "Kfact" || slot.name == "DpMinF" || slot.name == "DpMaxF" || slot.name == "ZroCfm")
+    {
+      updateRatio();
+    }
+    // ----- Modified 09July2018 End -----
+    else
+    if(slot.name == "DpMaxUnit"){
+      if(DpMaxUnit == 0){
+        DpMax = 1.0;
+      }
+      else if(DpMaxUnit == 1){
+        DpMax = 250.0;
+      }
+    }
+    // Modified 15Sept2017 End -----
+    // ----- Added 26Dec2017 -----
+    else if(slot.name == "DpMax")    {
+      updateRatio();
+    }
+    // ----- Added 26Dec2017 End -----
+    
+  }
+  
+  
+  // ----- Added 30Aug2021 -----
+  bool allowMinFlow(){
+    return (balModeStatus == 2 || balModeStatus == 4 || balModeStatus == 5);
+  }
+  
+  bool allowMaxFlow(){
+    return (balModeStatus == 3 || balModeStatus == 4 || balModeStatus == 5);
+  }
+  // ----- Added 30Aug2021 End -----
+
+
+
+  private void updateRatio()
+  {
+    // ----- Modified 09July2018 -----
+    // outInRatioH = (Kfact - MaxFlw) / (DpMax - DpMaxF)
+    if(DpMaxF == 0.0) outInRatioH = (Kfact - MinFlw) / (DpMax - DpMinF);
+    else outInRatioH = (Kfact - MaxFlw) / (DpMax - DpMaxF);
+    // ----- Modified 09July2018 End -----
+    Sys.out.print("outInRatioH = $outInRatioH").nl();
+    
+    outInRatioL = (MinFlw - ZroCfm) / (DpMinF - ZroDp)     
+    Sys.out.print("outInRatioL = $outInRatioL").nl();
+    
+    // ----- Modified 09July2018 -----
+    // if (DpMax==ZroDp)
+      // outInRatio = 0.0
+    // else
+      // outInRatio = (Kfact - ZroCfm) / (DpMax - ZroDp)
+    if (DpMax==ZroDp) outInMaxRatio = 0.0
+    else outInMaxRatio = (Kfact - ZroCfm) / (DpMax - ZroDp);
+    Sys.out.print("outInMaxRatio = $outInMaxRatio").nl();
+    
+    if(DpMaxF == DpMinF) outInRatio = 0.0
+    else outInRatio = (MaxFlw - MinFlw) / (DpMaxF - DpMinF);
+    // ----- Added 09July2018 -----
+    Sys.out.print("outInRatio = $outInRatio").nl();
+  }
+
+
+  private float outInRatio
+  
+  private float outInRatioH
+  
+  private float outInRatioL
+  
+  // ----- Added 26Dec2017 -----
+  private bool startup = true;
+  private long startupDelay = 3sec;
+  private long startupDelayTimer = 0L;
+  // ----- Added 26Dec2017 End -----
+  // ----- Added 09July2018 -----
+  private float outInMaxRatio;
+  // ----- Added 09July2018 End -----
+ }

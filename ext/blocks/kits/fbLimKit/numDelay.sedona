@@ -1,0 +1,88 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** numDelay: moves out towards in by at most maxCov per update.
+**
+** Every updateInterval seconds (strictly more than, measured with
+** Sys.ticks from start or the last update) out steps towards in by
+** maxCov; when in is within maxCov of out, out takes in.  With
+** updateInterval = 0, out follows in at every execute.  Changing
+** updateInterval restarts the interval.
+**
+** Note: as in the original, a NaN in never equals out, so out becomes
+** NaN at the next update (NaN > maxCov is false, so out := in).  A
+** negative maxCov is not checked: every step then moves out away from
+** in by |maxCov|.  Once out is NaN, the next update sets it to in
+** again (its diff is NaN, so out := in).  A negative updateInterval is
+** not checked either: the interval test is then true at every execute,
+** and out steps by maxCov each time (only 0 makes out jump to in).
+**
+class numDelay
+  extends Component
+{
+  ** The delayed value.
+  @summary @readonly property float out
+  ** Seconds between two steps (default 1).
+  @unit=Units.second @config property int updateInterval = 1
+  ** Largest step per update (default 0.5).
+  @config property float maxCov = 0.5
+  ** The target value.
+  @summary property float in
+
+  virtual override void start()
+  {
+    setUpdateTimer()
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot == (Slot)numDelay.updateInterval)
+      setUpdateTimer()
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks() - updateTimer > (long)updateInterval * 1sec)
+    {
+      runNumDelay()
+      setUpdateTimer()
+    }
+  }
+
+  ** One update step.
+  void runNumDelay()
+  {
+    if (in != out)
+    {
+      if (updateInterval == 0)
+        out := in
+      else
+      {
+        float diff = in - out
+        if (diff < 0.0)
+          diff = diff * -1.0
+        if (diff > maxCov)
+        {
+          if (in > out)
+            out := out + maxCov
+          else
+            out := out - maxCov
+        }
+        else
+          out := in
+      }
+    }
+  }
+
+  ** Restart the update interval.
+  void setUpdateTimer()
+  {
+    updateTimer = Sys.ticks()
+  }
+
+  ** Ticks of the last update.
+  private long updateTimer = 0L
+}

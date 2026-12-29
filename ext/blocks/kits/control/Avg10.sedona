@@ -1,0 +1,129 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Avg10: running average of the last 10 samples of in.
+**
+**   out = (sum of the last 10 samples) / 10
+**
+** Inputs: in (float), maxTime (config, ms, default 0).  Output: out.
+**
+** execute() takes a sample when in differs from the last sample, or, if
+** maxTime > 0, when maxTime ms have passed since the last sample (so a
+** steady input is still sampled).  Until ten samples are taken it divides
+** by the number of samples taken so far.
+**
+** Edge cases, as in the original (and upstream):
+**   - start() sets the running total to in, but the sample buffer to
+**     zeros, so the start value of in stays in the total for good: it is
+**     never subtracted when samples roll over.
+**   - before the first sample, out = total / 0: an infinity, or NaN if in
+**     was 0 at start.
+**   - a NaN sample makes the total NaN for good.
+**   - maxTime changes are applied by changed(), through maxSampleTime.
+**
+** Note: the facet order of maxTime in the original IR is config, unit; the
+** upstream sedonac writes unit, config.
+** The original was compiled by a sedonac whose facet map iterates in Java 7
+** HashMap order; the upstream sedonac (and its port) iterates in Java 8
+** order, which no source order can turn into this one.  The code is
+** identical; the facets are written here in the original's order.
+**
+@niagaraIcon="module://icons/x16/control/math/average.png"
+class Avg10
+  extends Component
+{
+  @readonly property float out
+  property float in
+  @config @unit=Units.millisecond property int maxTime = 0
+
+  **
+  ** Clear the samples and take the current in as the starting total.
+  **
+  virtual override void start()
+  {
+    // Initialize all samples to 0 (so first 10 samples average properly)
+    for (int i = 0; i < 10; i++) samples[i] = 0.0f
+
+    total = in
+    index = 0
+    firstTen = true
+    maxSampleTime = (long)maxTime * 1ms
+    lastValue = in
+  }
+
+  **
+  ** Sample in if it changed (or maxTime expired) and update out.
+  **
+  virtual override void execute()
+  {
+    float cv = in
+    bool forceSample = false
+    long now = Sys.ticks()
+
+    // If max sample time is exceeded, process new sample even if input is unchanged
+    if (maxTime > 0)
+    {
+      forceSample = (now - lastSampleTime) >= maxSampleTime
+    }
+
+    if ((cv != lastValue) || forceSample)
+    {
+      // Add current sample to total and remove oldest sample
+      total = total - samples[index] + cv
+      samples[index] = cv
+
+      // Move to next oldest sample
+      if (++index >= 10)
+      {
+        if (firstTen) firstTen = false
+        index = 0
+      }
+
+      lastValue = cv
+      lastSampleTime = now
+    }
+
+    // For first ten samples, average only the # samples read so far
+    if (firstTen)
+      out = total / (float)index
+    else
+      out = total / 10.0f
+  }
+
+  **
+  ** Keep the cached maxSampleTime in step with maxTime.
+  **
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+
+    // Cast: compare the slot objects, as the original compiler does,
+    // instead of their ids (which the upstream sedonac would emit).
+    if (slot == (Slot)Avg10.maxTime)
+    {
+      maxSampleTime = (long)maxTime * 1ms
+    }
+  }
+
+  private float  total = 0.0
+  private float  lastValue
+  private int    index = -1
+  private long   lastSampleTime = 0L
+  private long   maxSampleTime  = 0L
+  private inline float[10] samples
+
+  // True for first 10 samples
+  private bool   firstTen
+
+}

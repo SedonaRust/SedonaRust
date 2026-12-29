@@ -1,0 +1,95 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders      Creation
+//   27 Apr 07  Brian Frank        Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney Simplified logic
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** DlyOff: delay off, delays the true to false transition of in.
+**
+** Every execute():
+**   - if in is null, nothing happens;
+**   - on a falling edge of in, a delay of delayTime seconds starts;
+**   - while in is true, out is true and no delay runs;
+**   - while in is false, out stays true until the delay expires, then
+**     becomes false;
+**   - hold is the time left of the delay (0 when none runs).
+**
+** start() takes the initial lastIn from in, so a false in at start gives
+** no edge and out goes false at once.
+**
+** Note: as in the original,
+**   - delayTime is truncated to whole seconds ((long)delayTime * 1sec),
+**     so 0.5 gives no delay at all and 1.9 gives one second;
+**   - hold is documented as ms but holds Sys.ticks units (nanoseconds),
+**     cast to int: it overflows for delays above about 2.1 seconds.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class DlyOff
+  extends Component
+{
+  @readonly property bool out
+  property bool in
+  @config @summary property float delayTime  // specified hold time in sec
+  @readonly property int hold                // remaining hold time (ticks, see above)
+
+  **
+  ** Initialize lastIn from in.
+  **
+  virtual override void start()
+  {
+    // Must initialize lastIn before first call to execute()
+    lastIn = in
+  }
+
+  **
+  ** Run the off delay.
+  **
+  virtual override void execute()
+  {
+    if (in == null) return; // ignore when input is null
+
+    long now = Sys.ticks()
+
+    // On negative edge transition, start delay
+    if (!in && lastIn)
+    {
+      delayEnd = now + (long)delayTime * 1sec
+    }
+
+    // If input is true, cancel any delay and set output true
+    if (in)
+    {
+      delayEnd = 0L
+      out = true
+    }
+    // If input is false, output is true if delay not expired;
+    // o/w output is false and delay timer is reset
+    else
+    {
+      out = delayEnd > now
+
+      // If out is false, delay has expired
+      if (!out) delayEnd = 0L
+    }
+
+    // Update hold property to reflect delay time remaining
+    if (delayEnd == 0L)
+      hold = 0
+    else
+      hold = (int)(delayEnd - now)
+
+    lastIn = in
+  }
+
+  private long delayEnd = 0L
+  private bool lastIn
+
+}

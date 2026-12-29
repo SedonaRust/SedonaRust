@@ -1,0 +1,30 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** enumToInt: copies an enum ordinal to an int.
+**
+** fromEnum (0 to 15) is copied to toInt whenever any slot changes, so
+** toInt follows fromEnum without needing execute.  The range facet is
+** empty, so the enum names come from the tool.  Nothing clamps a value
+** outside 0..15 written to fromEnum.
+**
+class enumToInt
+  extends Component
+{
+  ** The (empty) range of fromEnum.
+  define Str enumstr = ""
+
+  ** The enum ordinal.
+  @min=0 @max=15 @range=enumstr @summary property int fromEnum = 0
+
+  ** A copy of fromEnum.
+  @summary @readonly property int toInt = 0
+
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+    toInt := fromEnum
+  }
+}

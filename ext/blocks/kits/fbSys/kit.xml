@@ -1,0 +1,20 @@
+<!--
+  -  fbSys: the vendor's sys additions, for the rewritten the vendor kits
+  -  Part of the rewrite of the original kits, see ext/blocks/README.md
+  -->
+
+<sedonaKit
+ name = "fbSys"
+ vendor = "Community"
+ description = "Null values, valid checks and string concat for the fb kits, on the upstream sys"
+ includeSource = "true"
+ doc = "false"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2+" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

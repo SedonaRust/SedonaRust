@@ -1,0 +1,90 @@
+//
+// fbSub::Count, rewritten from the IR of fbSub 2.0.0.61.1.
+// Derived from Tridium's control::Count (Academic Free License 3.0).
+//
+
+**
+** Pulse counter: counts the false-to-true transitions of "in".
+**
+** Inputs: in (the pulse input), enable, dir (true = count up, false =
+** count down), r (reset to preset), preset.
+** Output: out, the count.
+**
+** Each execute, when enable is true: on a rising edge of "in" out is
+** incremented (dir true) or decremented (dir false), and clamped to 0 if it
+** went negative.  Then, if r is true, out is set to preset.  When enable is
+** false nothing happens at all: out holds and the edge detector is not
+** updated, so a rising edge that happened while disabled is seen on the first
+** execute after enable comes back if "in" is still true then.
+**
+** Limits: counting down stops at 0.  Counting up past the int maximum wraps
+** to a negative value (Sedona ints wrap), which the "< 0" clamp then turns
+** into 0, so the count restarts from 0.  preset is not checked (@min=0 is
+** only a facet): a negative preset set through r or reset() stays in out
+** (r is applied after the clamp) until a counted edge with r false clamps
+** it to 0.
+**
+** Note: as in the original, start() does nothing (upstream calls reset()), so
+** the edge detector starts with lastIn = false and out starts at its saved
+** value; and out is written with ':=' twice per execute when r is true and an
+** edge was counted (the edge result first, then preset), each write firing a
+** changed event if it changes the value.
+**
+@niagaraIcon="module://icons/x16/control/util/step.png"
+class Count
+  extends Component
+{
+  ** Number of rising edges of "in" counted (readonly)
+  @summary @config @readonly property int out
+
+  ** Pulse input: every false-to-true transition counts once
+  @summary @config property bool in
+
+  ** Value out is set to by r and by the reset action
+  @min=0 @config @defaultOnClone property int preset = 0
+
+  ** Count direction: true = up, false = down (stops at 0)
+  @config @falseText="down" @defaultOnClone @trueText="up" property bool dir = true
+
+  ** Counting enable; false freezes the block
+  @summary @config property bool enable
+
+  ** While true, out is forced to preset each execute (only when enabled)
+  property bool r
+
+  **
+  ** Sets out to preset and rearms the edge detector with the current "in".
+  **
+  action void reset()
+  {
+    out := preset
+    lastIn = in
+  }
+
+  **
+  ** Does nothing (see the class note).
+  **
+  virtual override void start()
+  {
+  }
+
+  **
+  ** Counts a rising edge of "in" if enabled, then applies r.
+  **
+  virtual override void execute()
+  {
+    if (!enable) return
+
+    if (!lastIn & in)
+    {
+      if (dir) out := out + 1
+      else     out := out - 1
+      if (out < 0) out := 0
+    }
+    if (r) out := preset
+
+    lastIn = in
+  }
+
+  private bool lastIn
+}

@@ -1,0 +1,163 @@
+//
+// fbFTConversion::Time2S, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** Time2S parses a "SSSS-EEEE" string into a start and a stop time.
+**
+** Inputs:  in, a Buf shown as a string (max 12 bytes, default "0000-0000").
+** Outputs: outStart = SSSS, outStop = EEEE as numbers (e.g. "0830-1715" gives
+**          830 and 1715); both 65535 when in is not 4 digits, "-", 4 digits.
+**
+** The outputs follow in on a change of in only, so they are 0 until the
+** first change.  Each execute pulls the value of the Buf property linked to
+** in, when its content differs, and fires in's changed event: links do not
+** carry Buf values by themselves.
+**
+** Note: as in the original, the 9 characters are read without a length
+** check (a shorter string fails at its 0 terminator, so it is rejected);
+** characters after the ninth are ignored; only the first link to in whose
+** source component exists is looked at; and the slot name is compared with
+** == (a reference compare), which works because the image's constant pool
+** stores each string once.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Time2S extends Component
+{
+  ** Start time, or 65535 when in is malformed.
+  @summary @readonly property short outStart
+
+  ** Stop time, or 65535 when in is malformed.
+  @summary @readonly property short outStop
+
+  ** "SSSS-EEEE".
+  @summary @asStr @max=12 property Buf(12) in = "0000-0000"
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in")
+    {
+      Str str = in.toStr()
+      if (checkTimeFormat(str))
+      {
+        outStart := getStart(str)
+        outStop := getStop(str)
+      }
+      else
+      {
+        outStart := 65535
+        outStop := 65535
+      }
+    }
+  }
+
+  virtual override void execute()
+  {
+    updateFromLinkSource()
+  }
+
+  ** The number in characters 0..3 of str.
+  int getStart(Str str)
+  {
+    return getNum4(subStr(str, 0, 3))
+  }
+
+  ** The number in characters 5..8 of str.
+  int getStop(Str str)
+  {
+    return getNum4(subStr(str, 5, 8))
+  }
+
+  ** Scratch for subStr.
+  private inline Buf(20) strBuf
+
+  ** Characters start..end (inclusive) of str, in strBuf.  No bounds check.
+  private Str subStr(Str str, int start, int end)
+  {
+    clearbuff(strBuf)
+    strBuf.clear()
+    strBuf.copyFromBytes(str.toBytes(), start, end - start + 1)
+    strBuf.bytes[strBuf.size++] = 0
+    return strBuf.toStr()
+  }
+
+  // (byte[])str below reads the Str's bytes directly, as the original does.
+
+  ** The 4 digit decimal number at the start of str (not checked).
+  private int getNum4(Str str)
+  {
+    int result = 0
+    int weight = 1000
+    for (int i = 0; i < 4; i++)
+    {
+      result = result + (((byte[])str)[i] - '0') * weight
+      weight = weight / 10
+    }
+    return result
+  }
+
+  ** True if characters 0..8 of str are 4 digits, '-', 4 digits.
+  private bool checkTimeFormat(Str str)
+  {
+    for (int i = 0; i < 9; i++)
+    {
+      if (i == 4)
+      {
+        if (((byte[])str)[i] != '-')
+          return false
+      }
+      else
+      {
+        if (!isNum(((byte[])str)[i]))
+          return false
+      }
+    }
+    return true
+  }
+
+  ** Zero the used bytes of buf (size is kept).
+  private void clearbuff(Buf buf)
+  {
+    int size = buf.size
+    for (int i = 0; i < size; i++)
+      buf.bytes[i] = 0
+  }
+
+  ** True if ch is an ASCII digit.
+  private bool isNum(int ch)
+  {
+    int digit = ch - '0'
+    if (digit < 0 || digit > 9)
+      return false
+    return true
+  }
+
+  ** Copy the Buf slot of the first link to in whose source component
+  ** exists, when its content differs, and fire in's changed event.
+  private void updateFromLinkSource()
+  {
+    for (Link link = linksTo; link != null; link = link.nextTo)
+    {
+      Slot toSlot = type.slot(link.toSlot)
+      if (toSlot.name.equals("in"))
+      {
+        Component source = Sys.app.lookup(link.fromComp)
+        if (source != null)
+        {
+          Slot fromSlot = source.type.slot(link.fromSlot)
+          Buf sourceBuf = source.getBuf(fromSlot)
+          if (!in.toStr().equals(sourceBuf.toStr()))
+          {
+            in.copyFromBuf(sourceBuf)
+            changed(Time2S.in)
+          }
+          return
+        }
+      }
+    }
+  }
+
+  ** Unused scratch Buf.
+  inline Buf(8) tempBuf
+}

@@ -1,0 +1,100 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// Rewritten from the IR of fbLib 2.0.0.61.0 (no source shipped).
+//
+
+**
+** DigitalState: latches and counts the edges of a boolean input.
+**
+** Input:   in.
+** Outputs: onLatch is set and onCounter incremented on every change of
+**          in to true; offLatch is set and offCounter incremented on
+**          every change of in to false.  The latches stay set until
+**          their reset action; the counters until theirs (resetOnLatch,
+**          resetOffLatch, resetOnCounter, resetOffCounter).
+**
+** Edges are detected in changed(), against the last value seen there
+** (initially false), so setting in to false first counts nothing, and
+** the first set to true counts an on edge.  There is no start() or
+** execute().
+**
+** Edge cases:
+**  - Note: as in the original, prevState starts false and is not taken
+**    from in at start.  Loading the app sets in without calling
+**    changed() (the app is not running yet), so an in saved as true
+**    leaves prevState false: its first change after the restart (to
+**    false) is not counted, and nor is the off latch set.
+**  - The latches and counters are not config properties: a restart
+**    clears them.
+**  - The counters are ints and wrap from 2147483647 to -2147483648.
+**  - Note: as in the original, changed() matches the slot by comparing
+**    slot.name with a string literal by reference (==), not by content.
+**
+@niagaraIcon="module://icons/x16/control/booleanPoint.png"
+class DigitalState
+  extends Component
+{
+  ** set on a false-to-true change of in
+  @readonly @allowNull=false property bool onLatch
+
+  ** set on a true-to-false change of in
+  @readonly @allowNull=false property bool offLatch
+
+  ** number of false-to-true changes of in
+  @readonly property int onCounter
+
+  ** number of true-to-false changes of in
+  @readonly property int offCounter
+
+  ** monitored input
+  @summary @falseText="Off" @config @trueText="On" @allowNull=false property bool in
+
+  ** Clear onLatch.
+  action void resetOnLatch()
+  {
+    onLatch = false
+  }
+
+  ** Clear offLatch.
+  action void resetOffLatch()
+  {
+    offLatch = false
+  }
+
+  ** Set onCounter to 0.
+  action void resetOnCounter()
+  {
+    onCounter = 0
+  }
+
+  ** Set offCounter to 0.
+  action void resetOffCounter()
+  {
+    offCounter = 0
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in")
+    {
+      if (in != prevState)
+      {
+        if (in)
+        {
+          onLatch = true
+          onCounter = onCounter + 1
+        }
+        else
+        {
+          offLatch = true
+          offCounter = offCounter + 1
+        }
+        prevState = in
+      }
+    }
+  }
+
+  ** the value of in at the last change
+  private bool prevState = false
+}

@@ -1,0 +1,77 @@
+//
+// fbFTConversion::IntDecoder, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** IntDecoder is a 1-of-16 decoder.
+**
+** Inputs:  in.
+** Outputs: out<in> = true, every other output false.  For in outside 1..16
+**          every output is false.
+**
+** On every execute all outputs are first set false, then the selected one
+** true, so it fires two changed events per scan when in is 1..16.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class IntDecoder extends Component
+{
+  ** Selector, 1..16.
+  property int in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+
+  virtual override void execute()
+  {
+    out1 := false
+    out2 := false
+    out3 := false
+    out4 := false
+    out5 := false
+    out6 := false
+    out7 := false
+    out8 := false
+    out9 := false
+    out10 := false
+    out11 := false
+    out12 := false
+    out13 := false
+    out14 := false
+    out15 := false
+    out16 := false
+
+    switch (in)
+    {
+      case 1: out1 := true; break
+      case 2: out2 := true; break
+      case 3: out3 := true; break
+      case 4: out4 := true; break
+      case 5: out5 := true; break
+      case 6: out6 := true; break
+      case 7: out7 := true; break
+      case 8: out8 := true; break
+      case 9: out9 := true; break
+      case 10: out10 := true; break
+      case 11: out11 := true; break
+      case 12: out12 := true; break
+      case 13: out13 := true; break
+      case 14: out14 := true; break
+      case 15: out15 := true; break
+      case 16: out16 := true; break
+    }
+  }
+}

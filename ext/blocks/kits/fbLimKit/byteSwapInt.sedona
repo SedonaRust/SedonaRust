@@ -1,0 +1,69 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** byteSwapInt: the byte and word swapped forms of an int.
+**
+** When in changes: byteSwapOut is in with its 4 bytes reversed,
+** wordSwapOut with its two words swapped, and wordByteSwapOut with the
+** bytes of each word swapped.  Each value is also shown in hex with its
+** byte order ("0x11223344 (3210)") in the matching ...Hex property.
+** Everything happens in changed(); start, stop and execute do nothing,
+** so until in is first written the outputs are 0 and the texts empty.
+** The texts are at most 17 characters, which fits the 18 byte Bufs.
+**
+class byteSwapInt
+  extends Component
+{
+  ** in with its bytes reversed (order 0123).
+  @summary @readonly property int byteSwapOut
+  ** byteSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) byteSwapHex
+  ** in with its words swapped (order 1032).
+  @summary @readonly property int wordSwapOut
+  ** wordSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) wordSwapHex
+  ** in with the bytes of each word swapped (order 2301).
+  @summary @readonly property int wordByteSwapOut
+  ** wordByteSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) wordByteSwapHex
+  ** The value to convert (order 3210).
+  property int in
+  ** in in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) inHex
+
+  virtual override void start()
+  {
+  }
+
+  virtual override void stop()
+  {
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot == (Slot)byteSwapInt.in)
+    {
+      inHex.copyFromStr(ByteSwapUtil.getHexStr(in, "3210"))
+      changed(byteSwapInt.inHex)
+
+      byteSwapOut := ByteSwapUtil.reverseBytes(in)
+      byteSwapHex.copyFromStr(ByteSwapUtil.getHexStr(byteSwapOut, "0123"))
+      changed(byteSwapInt.byteSwapHex)
+
+      wordSwapOut := ByteSwapUtil.reverseWords(in)
+      wordSwapHex.copyFromStr(ByteSwapUtil.getHexStr(wordSwapOut, "1032"))
+      changed(byteSwapInt.wordSwapHex)
+
+      wordByteSwapOut := ByteSwapUtil.reverseWordBytes(in)
+      wordByteSwapHex.copyFromStr(ByteSwapUtil.getHexStr(wordByteSwapOut, "2301"))
+      changed(byteSwapInt.wordByteSwapHex)
+    }
+  }
+
+  virtual override void execute()
+  {
+  }
+}

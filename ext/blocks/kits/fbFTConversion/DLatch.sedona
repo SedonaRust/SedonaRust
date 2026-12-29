@@ -1,0 +1,41 @@
+//
+// fbFTConversion::DLatch, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** DLatch is a D flip-flop clocked on the rising edge of c.
+**
+** Inputs:  d (data), c (clock).
+** Outputs: out = d as sampled at the last rising edge of c.
+**
+** start() takes the current c as the previous clock, so a c that is already
+** true at start is not an edge.  Edges are detected per execute: a pulse of c
+** shorter than a scan is missed.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class DLatch extends Component
+{
+  ** Latched value.
+  @readonly property bool out
+
+  ** Data in.
+  property bool d
+
+  ** Clock in, sampled on its rising edge.
+  property bool c
+
+  virtual override void start()
+  {
+    lastClock = c
+  }
+
+  virtual override void execute()
+  {
+    if (c && !lastClock)
+      out := d
+    lastClock = c
+  }
+
+  ** c at the previous execute.
+  bool lastClock
+}

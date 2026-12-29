@@ -1,0 +1,71 @@
+//
+// Rewrite of fbControl::SaveApp (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** SaveApp: saves the app periodically.
+**
+** Each execute that sees a new whole second of Sys.ticks counts one
+** second; after saveFrequency * 60 of them the counter restarts and
+** Sys.app.save() is called.
+**
+** Input: saveFrequency (minutes, default 6, @min=6).
+**
+** Edge cases, all as in the original:
+**   - Seconds are counted per scan that sees a new second, so with a scan
+**     period above one second the saves come later than configured.
+**   - saveFrequency is not clamped (the facet only affects tools): 0 or
+**     less saves on every new second.
+**   - The first scan after start counts at once.
+**
+class SaveApp
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Minutes between saves.
+  @unit=Units.minute
+  @min=6
+  @config property int saveFrequency = 6
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    saveCounter = 0;
+  }
+
+  virtual override void execute()
+  {
+    now = Sys.ticks();
+    // whole seconds since boot
+    notEqual = now / 1sec;
+
+    if (current != notEqual)
+    {
+      current = notEqual;
+      saveCounter++;
+      if (saveCounter >= (saveFrequency * 60))
+      {
+        saveCounter = 0;
+        Sys.app.save();
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long now               // Sys.ticks of this scan
+  private long notEqual          // whole seconds of now
+  private long current           // the second counted last
+
+  private int saveCounter = 0    // seconds since the last save
+}

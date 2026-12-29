@@ -1,0 +1,21 @@
+<!--
+  -  fbFTConversion: rewrite of the original kit fbFTConversion 1.0.45.16.0
+  -  (see ext/blocks/README.md)
+  -->
+
+<sedonaKit
+ name = "fbFTConversion"
+ vendor = "Community"
+ description = "Conversions between bool, byte, word, long, string and time; latches"
+ version = "1.0.45.16.0"
+ includeSource = "true"
+ doc = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

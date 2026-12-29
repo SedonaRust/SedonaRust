@@ -1,0 +1,76 @@
+//
+// fbSub::MinMax, rewritten from the IR of fbSub 2.0.0.61.1.
+// Derived from Tridium's control::MinMax (Academic Free License 3.0).
+//
+
+**
+** Tracks the minimum and maximum of "in" since the last reset.
+**
+** Input: in; r (while true, restarts tracking every execute).
+** Outputs: minOut, maxOut.
+**
+** The first execute after start(), the reset action, or any execute with r
+** true sets both outputs to in.  After that each execute keeps
+** minOut = (in < minOut) ? in : minOut and maxOut = (in > maxOut) ? in : maxOut.
+**
+** NaN: comparisons with NaN are false, so a NaN "in" after the first sample
+** leaves the outputs unchanged; but if the first sample is NaN, both outputs
+** become NaN and stay NaN (every later comparison is false) until reset.
+**
+** Note: as in the original, execute does not wait for the app's steady state
+** (upstream does), so it tracks from the very first scan.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class MinMax
+  extends Component
+{
+  ** Minimum of "in" since the last reset (readonly)
+  @summary @readonly property float minOut
+
+  ** Maximum of "in" since the last reset (readonly)
+  @summary @readonly property float maxOut
+
+  ** Value to track
+  property float in
+
+  ** While true, minOut and maxOut are forced to "in"
+  property bool r
+
+  **
+  ** Restarts tracking: the next execute sets both outputs to "in".
+  **
+  action void reset()
+  {
+    first = true
+  }
+
+  **
+  ** Restarts tracking.
+  **
+  virtual override void start()
+  {
+    reset()
+  }
+
+  **
+  ** Updates minOut and maxOut from "in".
+  **
+  virtual override void execute()
+  {
+    if (r)
+      first = true
+    if (first)
+    {
+      minOut := in
+      maxOut := in
+      first = false
+    }
+    else
+    {
+      minOut := in < minOut ? in : minOut
+      maxOut := in > maxOut ? in : maxOut
+    }
+  }
+
+  private bool first
+}

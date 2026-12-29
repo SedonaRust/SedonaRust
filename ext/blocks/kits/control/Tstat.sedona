@@ -1,0 +1,87 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   30 Nov 07  Andy Saunders  Creation
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Tstat: on/off or floating thermostat control.
+**
+** raise and lower work independently of isHeating:
+**   lower becomes true if cv > sp + diff/2 and stays true until cv < sp;
+**   raise becomes true if cv < sp - diff/2 and stays true until cv > sp.
+** out follows the mode: out = raise if isHeating, else out = lower.
+**
+** Computed in changed(), whenever a slot other than out, raise and lower
+** changes.  The tests are an if / else if chain, in the order above, so
+** a single change updates at most one of the two latches (a change past
+** a threshold also clears the other one).
+**
+** Edge cases: a NaN (or null) cv or sp makes every test false, so raise
+** and lower keep their value (out is still re-selected from them, so a
+** change of isHeating takes effect).  A NaN diff makes both thresholds
+** NaN: raise and lower can then only be released (cv < sp / cv > sp),
+** never set.  A negative diff swaps the two thresholds.
+** A null isHeating is non-zero, so it counts as heating.
+**
+** Note: the original IR orders the facets of isHeating summary, config,
+** allowNull; the upstream sedonac writes summary, allowNull, config.
+** The original was compiled by a sedonac whose facet map iterates in Java 7
+** HashMap order; the upstream sedonac (and its port) iterates in Java 8
+** order, which no source order can turn into this one.  The code is
+** identical; the facets are written here in the original's order.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Tstat
+  extends Component
+{
+  @summary @config property float diff = 0.0f
+  @summary @config @allowNull=false property bool  isHeating = false
+  @summary @config property float sp
+  property float cv
+  @readonly property bool out
+  @readonly property bool raise
+  @readonly property bool lower
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out" && slot.name != "raise" && slot.name != "lower")
+    {
+      float delta   = diff/2.0f
+      float hiValue = sp + delta
+      float loValue = sp - delta
+
+      if (cv > hiValue)
+      {
+        lower = true
+        raise = false
+      }
+      else if ( cv < loValue )
+      {
+        lower = false
+        raise = true
+      }
+      else if ( lower && cv < sp )
+      {
+        lower = false
+      }
+      else if ( raise && cv > sp )
+      {
+        raise = false
+      }
+
+      if (isHeating)
+        out = raise
+      else
+        out = lower
+    }
+  }
+
+}

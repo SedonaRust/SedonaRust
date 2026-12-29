@@ -1,0 +1,60 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// Rewritten from the IR of fbLib 2.0.0.61.0 (no source shipped).
+//
+
+**
+** HighLowSelect: the highest and the lowest of three inputs.
+**
+** Inputs:  in1, in2, in3.
+** Outputs: high = the largest input, low = the smallest.
+**
+** The outputs are recomputed only when in1, in2 or in3 changes; there is
+** no start() or execute().  Note: as in the original, high and low are
+** not config properties and loading the app sets the inputs without
+** calling changed() (the app is not running yet), so after a restart
+** both outputs are 0 until an input changes to a new value.
+**
+** Edge cases:
+**  - NaN: comparisons with NaN are false.  A NaN in2 or in3 is ignored;
+**    a NaN in1 is the starting value, nothing compares greater or less
+**    than it, so both outputs become NaN.
+**  - Equal inputs: ties keep the earlier input (strict comparisons).
+**  - Note: as in the original, changed() matches the slot by comparing
+**    slot.name with a string literal by reference (==), not by content.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class HighLowSelect
+  extends Component
+{
+  ** largest input
+  @precision=2 @readonly property float high
+
+  ** smallest input
+  @precision=2 @readonly property float low
+
+  ** input 1
+  @summary @config @precision=2 property float in1
+
+  ** input 2
+  @summary @config @precision=2 property float in2
+
+  ** input 3
+  @summary @config @precision=2 property float in3
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in1" || slot.name == "in2" || slot.name == "in3")
+    {
+      float highest = in1
+      float lowest = in1
+      if (in2 > highest) highest = in2
+      if (in3 > highest) highest = in3
+      if (in2 < lowest) lowest = in2
+      if (in3 < lowest) lowest = in3
+      high = highest
+      low = lowest
+    }
+  }
+}

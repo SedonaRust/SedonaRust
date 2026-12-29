@@ -1,0 +1,36 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   31 Aug 07  Andy Saunders    Creation
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** FloatOffset: adds a configured offset to in.
+**
+**   out = in + offset
+**
+** Computed in changed(), whenever a slot other than out changes.  Plain
+** float arithmetic: a NaN (or null) in or offset gives a NaN out.
+** (The original's doc comment was a copy of ConstFloat's.)
+**
+@niagaraIcon="module://icons/x16/control/math/add.png"
+class FloatOffset
+  extends Component
+{
+  @readonly property float out
+  property float in
+  @config property float offset
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+      out = in + offset
+  }
+
+}

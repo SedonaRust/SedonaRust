@@ -1,0 +1,121 @@
+//
+// Copyright (c) 2010-2011 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   12 Feb 2010  Clif Turman    Creation
+//   04 Aug 2011  Clif Turman    Add comments
+//   16 Aug 2011  Clif Turman    Fix issue 20487: Default should be to count up
+//   17 Aug 2011  Clif Turman    Added @min=0 facet to preset property
+//   18 Dec 2013  original   out and in are summary; start() no longer resets
+//   09 Nov 2021  original   startupDelay; lastIn is a config property, to
+//                               solve the initial lastIn mismatch (2.0.0.17)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Count: pulse counter, counts the transitions of in from false to true.
+**
+** Every execute():
+**   - if enable is false, nothing happens (out keeps its value);
+**   - if in is null, nothing happens;
+**   - for the first startupDelay seconds after start(), nothing happens;
+**   - on a rising edge of in (lastIn false, in true), out is incremented
+**     if dir is true ("up") or decremented if dir is false ("down"), then
+**     clamped to 0 if negative;
+**   - if r is true, out is set to preset (every scan while r stays true);
+**   - lastIn is set to in.
+**
+** The reset action sets out to preset and lastIn to in.
+**
+** out and lastIn are config properties, so the count and the last input
+** state survive a restart: start() does not reset the counter.  Note: as
+** in the original,
+**   - the clamp also catches int overflow when counting up: past
+**     2147483647 out wraps negative and is set to 0;
+**   - lastIn is not updated during the startup delay, so an edge that
+**     happened then is counted when the delay ends;
+**   - lastIn is written every scan with its setter, so it fires changed
+**     every time in changes;
+**   - the upstream doc said out is forced to preset when enable is false;
+**     in this kit a disabled counter just holds its value.
+**
+** Note: the original IR orders the facets of out, dir, startupDelay and
+** lastIn in a way the upstream sedonac cannot reproduce.
+** The original was compiled by a sedonac whose facet map iterates in Java 7
+** HashMap order; the upstream sedonac (and its port) iterates in Java 8
+** order, which no source order can turn into this one.  The code is
+** identical; the facets are written here in the original's order.
+**
+@niagaraIcon="module://icons/x16/control/util/step.png"
+class Count
+  extends Component
+{
+  ** Number of rising edges counted (config: kept across restarts).
+  @summary @config @readonly property int out
+
+  ** Counted input: each transition from false to true counts one.
+  @summary @config property bool in
+
+  ** Value out is set to by reset and while r is true.
+  @min = 0 @config @defaultOnClone property int preset = 0
+
+  ** Direction: true = "up", false = "down".
+  @config @falseText = "down" @defaultOnClone @trueText = "up" property bool dir = true
+
+  ** Counting happens only while enable is true.
+  @summary @config property bool enable
+
+  ** While r is true, out = preset.
+  property bool r
+
+  ** Seconds after start() before counting begins.
+  @min=1 @unit=Units.second @config property int startupDelay = 3;
+
+  ** State of in at the last counting scan (config: kept across restarts).
+  @config @hidden property bool lastIn
+
+  **
+  ** Reset the counter to preset.
+  **
+  action void reset()
+  {
+    out = preset
+    lastIn = in
+  }
+
+  **
+  ** Note the start time for the startup delay.
+  **
+  virtual override void start()
+  {
+    tick = Sys.ticks();
+  }
+
+  **
+  ** Count the rising edge of in, if enabled and past the startup delay.
+  **
+  virtual override void execute()
+  {
+    if (!enable) return
+    if (in == null) return;
+
+    if (Sys.ticks() - tick < (long)startupDelay*1sec) return;
+
+    if (!lastIn & in)
+    {
+      if (dir) out++
+      else    out--
+      if (out < 0) out = 0
+    }
+    if (r) out = preset
+
+    lastIn = in
+  }
+
+  // Sys.ticks() at start()
+  private long tick = 0L;
+
+}

@@ -1,0 +1,72 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** B2L: packs 32 boolean inputs into a long.
+**
+** On every execute, in1 is bit 0 of out, in2 bit 1, ... in32 bit 31.
+** count is the number of inputs that are true.  The inputs are read
+** reflectively, walking the slot ids from in1 to in32, so they must stay
+** consecutive slots.  The upper 32 bits of out are always 0.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class B2L
+  extends Component
+{
+  ** The packed bits.
+  @readonly property long out
+  ** How many inputs are true.
+  @readonly property int count
+
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  property bool in9
+  property bool in10
+  property bool in11
+  property bool in12
+  property bool in13
+  property bool in14
+  property bool in15
+  property bool in16
+  property bool in17
+  property bool in18
+  property bool in19
+  property bool in20
+  property bool in21
+  property bool in22
+  property bool in23
+  property bool in24
+  property bool in25
+  property bool in26
+  property bool in27
+  property bool in28
+  property bool in29
+  property bool in30
+  property bool in31
+  property bool in32
+
+  virtual override void execute()
+  {
+    long bits = 0L
+    int trueCount = 0
+    long mask = 1L
+    for (int id = ((Slot)B2L.in1).id; id <= ((Slot)B2L.in32).id; id++)
+    {
+      if (getBool(type.slots[id]))
+      {
+        bits = bits | mask
+        trueCount++
+      }
+      mask = mask << 1
+    }
+    out := bits
+    count := trueCount
+  }
+}

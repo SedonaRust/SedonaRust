@@ -1,0 +1,37 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   31 Aug 07  Andy Saunders    Creation
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** ConstBool: boolean constant.
+**
+** out is a config property: it is saved with the app and only changes when
+** it is written or by the actions setTrue and setFalse.  out should never
+** be a link destination.
+**
+@niagaraIcon="module://icons/x16/control/booleanPoint.png"
+class ConstBool
+  extends Component
+{
+  @config @summary property bool out
+
+  ** Set out to true.
+  action void setTrue()
+  {
+    out = true
+  }
+
+  ** Set out to false.
+  action void setFalse()
+  {
+    out = false
+  }
+
+}

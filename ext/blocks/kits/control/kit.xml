@@ -1,0 +1,22 @@
+<!--
+  -  control: rewrite of the original kit control 2.0.0.17, the vendor's fork of
+  -  Tridium's control kit (see ext/blocks/README.md)
+  -->
+
+<sedonaKit
+ name = "control"
+ vendor = "Tridium"
+ description = "Basic function block library - fixed count object initial lastIn mismatch issue"
+ version = "2.0.0.17"
+ includeSource = "true"
+ doc = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+  <depend on="fbSys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

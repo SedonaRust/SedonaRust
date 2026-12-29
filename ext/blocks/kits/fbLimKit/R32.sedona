@@ -1,0 +1,101 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** R32: saturation temperature of refrigerant R32 from its pressure, by
+** linear interpolation in a 21 point table (-40 to 40 deg C).
+**
+** Recomputed in changed(), when in, inUnit or outUnit changes.  in is
+** in barA, barg or psig (inUnit 0, 1, 2; any other value is taken as
+** psig); out is in deg F (outUnit 0, or any value but 1) or deg C
+** (outUnit 1).  The first table segment whose upper pressure is >= in is
+** used, so a pressure below the table extrapolates the first segment.
+**
+** Note: as in the original, a pressure above the table (or NaN) matches
+** no segment and leaves out unchanged.  The range facet of outUnit
+** spells "celcius".  Slots are found by comparing slot.name with
+** string literals by reference (==, not equals); this works because the
+** image keeps one copy of each string constant.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class R32
+  extends Component
+{
+  ** Range of outUnit.
+  define Str tempRange = "fahrenheit,celcius"
+  ** Temperature unit of out: 0 = deg F, 1 = deg C.
+  @summary @config @range=tempRange property int outUnit = 0
+  ** Saturation temperature.
+  @summary @precision=2 @readonly property float out
+  ** Range of inUnit.
+  define Str pressRange = "barA,barg,psig"
+  ** Pressure unit of in: 0 = barA, 1 = barg, 2 = psig (default).
+  @summary @config @range=pressRange property int inUnit = 2
+  ** Pressure.
+  @summary property float in
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in" || slot.name == "outUnit" || slot.name == "inUnit")
+    {
+      for (int i = 0; i <= tempSize - 2; i++)
+      {
+        float result = 0.5
+        float tempHigh = 0.0
+        float tempLow = 0.0
+        float pressHigh = psig[i + 1]
+        float pressLow = psig[i]
+        switch (inUnit)
+        {
+          case 0:
+            pressHigh = barA[i + 1]
+            pressLow = barA[i]
+            break
+          case 1:
+            pressHigh = barg[i + 1]
+            pressLow = barg[i]
+            break
+          case 2:
+            pressHigh = psig[i + 1]
+            pressLow = psig[i]
+            break
+          default:
+            pressHigh = psig[i + 1]
+            pressLow = psig[i]
+            break
+        }
+        if (pressHigh >= in)
+        {
+          if (outUnit == 1)
+          {
+            tempHigh = temp_C[i + 1]
+            tempLow = temp_C[i]
+          }
+          else
+          {
+            tempHigh = temp_F[i + 1]
+            tempLow = temp_F[i]
+          }
+          result = (tempHigh - tempLow) * (in - pressLow) / (pressHigh - pressLow) + tempLow
+          out := result
+          break
+        }
+      }
+    }
+  }
+
+  ** Number of points in the tables.
+  define int tempSize = 21
+  ** Saturation temperatures, deg F.
+  define float[] temp_F = {-40.0, -32.8, -25.6, -18.4, -11.2, -4.0, 3.2, 10.4, 17.6, 24.8, 32.0, 39.2, 46.4, 53.6, 60.8, 68.0, 75.2, 82.4, 89.6, 96.8, 104.0}
+  ** Saturation temperatures, deg C.
+  define float[] temp_C = {-40.0, -36.0, -32.0, -28.0, -24.0, -20.0, -16.0, -12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 40.0}
+  ** Saturation pressures, bar absolute.
+  define float[] barA = {1.77, 2.12, 2.52, 2.97, 3.48, 4.06, 4.71, 5.43, 6.24, 7.14, 8.13, 9.22, 10.43, 11.74, 13.18, 14.75, 16.45, 18.3, 20.29, 22.45, 24.78}
+  ** Saturation pressures, bar gauge.
+  define float[] barg = {0.76, 1.11, 1.5, 1.95, 2.47, 3.04, 3.69, 4.42, 5.23, 6.13, 7.12, 8.21, 9.41, 10.73, 12.17, 13.73, 15.44, 17.28, 19.28, 21.44, 23.77}
+  ** Saturation pressures, psig.
+  define float[] psig = {11.04, 16.05, 21.79, 28.34, 35.77, 44.15, 53.56, 64.09, 75.81, 88.82, 103.21, 119.07, 136.49, 155.57, 176.41, 199.13, 223.81, 250.59, 279.57, 310.89, 344.67}
+}

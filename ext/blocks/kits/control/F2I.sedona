@@ -1,0 +1,42 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   05 May 09  Brian Frank    Creation
+//   03 Nov 21  original   null int output for an invalid input (2.0.0.15)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** F2I: float to int converter.
+**
+**   out = (int)in              if in is valid
+**   out = FbSys.nullInt       otherwise
+**
+** Computed in changed(), whenever a slot other than out changes.  "Valid"
+** is FbSys.isFloatValid: not one of the null / NaN bit patterns the vendor
+** uses and not an infinity.  The fraction is truncated toward zero.
+** Note: as in the original, a valid value outside the int range converts
+** to whatever the VM's float to int conversion gives; other NaN patterns
+** than the ones the vendor knows are "valid" too.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class F2I
+  extends Component
+{
+  property float in
+  @readonly property int out
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      if (FbSys.isFloatValid(in)) out = (int)in
+      else out = FbSys.nullInt
+    }
+  }
+}

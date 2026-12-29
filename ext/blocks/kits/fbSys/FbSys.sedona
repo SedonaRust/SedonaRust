@@ -1,0 +1,103 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+//
+// The members that the vendor's fork of sys (sys-95406bbd-2.0.0.21) adds to
+// sys::Sys, sys::Buf and sys::Str, which the original kits call.  The upstream
+// sys has none of them, so the rewritten kits call these instead:
+//
+//   sys::Sys.nullInt          -> FbSys.nullInt
+//   sys::Sys.isIntValid(v)    -> FbSys.isIntValid(v)
+//   sys::Sys.isFloatValid(f)  -> FbSys.isFloatValid(f)
+//   sys::Sys.isDoubleValid(d) -> FbSys.isDoubleValid(d)
+//   buf.concat(s)             -> FbSys.bufConcat(buf, s)
+//   str.concat(s)             -> FbSys.strConcat(str, s)
+//
+// Translated from the IR, behaviour included: isDoubleValid(0.0) is false,
+// because the fork's DOUBLE_FGNAN is 0.  The oracle sys used by the tests gets
+// the same code inside sys (ext/blocks/oracle/sys-additions).
+//
+
+**
+** FbSys: vendor sys fork additions.
+**
+class FbSys
+{
+
+  ** The value the vendor uses for a null int.
+  define int nullInt = -1883242496
+
+  ** Return false if v is the null int.
+  static bool isIntValid(int v)
+  {
+    return v != nullInt
+  }
+
+  ** Return false if f has one of the bit patterns the vendor treats as
+  ** null or NaN, or is an infinity.
+  static bool isFloatValid(float f)
+  {
+    int b = Sys.floatToBits(f)
+    if (b == FLOAT_NULL || b == FLOAT_WINSNAN || b == FLOAT_30PNAN ||
+        b == FLOAT_30PnNAN || b == FLOAT_FGNAN || b == FLOAT_FWNAN)
+      return false
+    if (b == FLOAT_INF || b == FLOAT_nINF)
+      return false
+    return true
+  }
+
+  ** Double counterpart of isFloatValid.  Note: 0.0 is not valid
+  ** (the fork's DOUBLE_FGNAN is 0).
+  static bool isDoubleValid(double d)
+  {
+    long b = Sys.doubleToBits(d)
+    if (b == DOUBLE_NULL || b == DOUBLE_WINSNAN || b == DOUBLE_30PNAN ||
+        b == DOUBLE_FGNAN || b == DOUBLE_FWNAN)
+      return false
+    if (b == DOUBLE_INF || b == DOUBLE_nINF)
+      return false
+    return true
+  }
+
+  ** sys::Buf.concat of the fork: append the characters of s to buf,
+  ** which holds a null terminated string, keeping the terminator.  The
+  ** copy stops one byte short of bytesLen.  Returns buf.
+  static Buf bufConcat(Buf buf, Str s)
+  {
+    if (buf.size > 0) buf.size--
+    for (int i = 0; i < s.length(); ++i)
+    {
+      if (buf.size >= buf.bytesLen - 1) break
+      buf.bytes[buf.size++] = s.get(i)
+    }
+    buf.bytes[buf.size++] = 0
+    return buf
+  }
+
+  ** sys::Str.concat of the fork: append s to str in place, with no
+  ** bounds check.  Returns str.
+  static Str strConcat(Str str, Str s)
+  {
+    int len = str.length()
+    for (int i = 0; i < s.length(); ++i)
+      str.set(len + i, s.get(i))
+    str.set(len + s.length(), 0)
+    return str
+  }
+
+  private static int FLOAT_NULL     = 2143289344
+  private static int FLOAT_WINSNAN  = -4194304
+  private static int FLOAT_30PNAN   = -1
+  private static int FLOAT_30PnNAN  = 2147483647
+  private static int FLOAT_FGNAN    = -1
+  private static int FLOAT_FWNAN    = 2143289343
+  private static int FLOAT_INF      = 2139095040
+  private static int FLOAT_nINF     = -8388608
+  private static long DOUBLE_NULL    = 9221120237041090560L
+  private static long DOUBLE_WINSNAN = -2251799813685248L
+  private static long DOUBLE_30PNAN  = -4294967296L
+  private static long DOUBLE_FGNAN   = 0L
+  private static long DOUBLE_FWNAN   = 9221120237041090559L
+  private static long DOUBLE_INF     = 9218868437227405312L
+  private static long DOUBLE_nINF    = -4503599627370496L
+
+}

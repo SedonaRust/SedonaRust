@@ -21,7 +21,9 @@ pub fn sys_sys_platform_type(vm: &mut SedonaVm, _params: usize) -> NativeResult 
 // static void Sys.sleep(Time t)
 pub fn sys_sys_sleep(vm: &mut SedonaVm, params: usize) -> NativeResult {
     let ns = vm.param_wide(params, 0);
-    sleep(ns);
+    if !vm.sys.ticks.advance_virtual(ns) {
+        sleep(ns);
+    }
     NULL_CELL
 }
 
@@ -54,18 +56,33 @@ pub fn sleep(ns: i64) {
 /// behaviour, but reads the host's monotonic clock: the first reading is
 /// the machine's uptime where that is available (what `times()` returns on
 /// Linux) and an arbitrary constant elsewhere.
+///
+/// Not in the original: when the environment variable `SVM_VIRTUAL_CLOCK` is
+/// set (to anything) when the VM starts, the clock is virtual instead, for
+/// deterministic tests of time-dependent Sedona code.  `Sys.ticks` then starts
+/// at [`VIRTUAL_START`] and only moves when Sedona code calls `Sys.sleep`,
+/// which advances it by the requested time and returns at once.  The sleeps of
+/// main.c's yield and hibernate loops are not affected.  Without the variable
+/// nothing changes.
 pub struct Ticks {
     start: Option<Instant>,
     /// clock ticks at `start` (the first `times()` reading)
     first_cycles: u64,
+    /// the virtual clock in nanoseconds, if `SVM_VIRTUAL_CLOCK` is set
+    virtual_ns: Option<i64>,
 }
+
+/// The first `Sys.ticks` value of the virtual clock: 1000 s, a multiple of the
+/// real clock's 10ms resolution.
+pub const VIRTUAL_START: i64 = 1_000_000_000_000;
 
 /// `sysconf(_SC_CLK_TCK)`
 const CYCLES_PER_SEC: u64 = 100;
 
 impl Default for Ticks {
     fn default() -> Ticks {
-        Ticks { start: None, first_cycles: 0 }
+        let virtual_ns = std::env::var_os("SVM_VIRTUAL_CLOCK").map(|_| VIRTUAL_START);
+        Ticks { start: None, first_cycles: 0, virtual_ns }
     }
 }
 
@@ -98,7 +115,29 @@ impl Ticks {
     }
 
     pub fn ticks(&mut self) -> i64 {
+        if let Some(ns) = self.virtual_ns {
+            return ns;
+        }
         ticks_of_cycles(self.cycles_total())
+    }
+
+    /// A virtual clock with this start value (see [`Ticks`]).
+    pub fn new_virtual(start: i64) -> Ticks {
+        Ticks { start: None, first_cycles: 0, virtual_ns: Some(start) }
+    }
+
+    /// With a virtual clock: advance it by `ns` (if positive) and return true.
+    /// With the real clock: return false (the caller sleeps).
+    pub fn advance_virtual(&mut self, ns: i64) -> bool {
+        match self.virtual_ns.as_mut() {
+            Some(t) => {
+                if ns > 0 {
+                    *t = t.wrapping_add(ns);
+                }
+                true
+            }
+            None => false,
+        }
     }
 }
 
@@ -147,8 +186,25 @@ mod tests {
     }
 
     #[test]
+    fn virtual_clock_moves_only_on_sleep() {
+        let mut t = Ticks::new_virtual(VIRTUAL_START);
+        assert_eq!(t.ticks(), VIRTUAL_START);
+        std::thread::sleep(Duration::from_millis(15));
+        assert_eq!(t.ticks(), VIRTUAL_START);
+        let w = Instant::now();
+        assert!(t.advance_virtual(3_600_000_000_000));
+        assert!(w.elapsed() < Duration::from_millis(5));
+        assert_eq!(t.ticks(), VIRTUAL_START + 3_600_000_000_000);
+        assert!(t.advance_virtual(-7));
+        assert!(t.advance_virtual(0));
+        assert_eq!(t.ticks(), VIRTUAL_START + 3_600_000_000_000);
+        let mut real = Ticks { start: None, first_cycles: 0, virtual_ns: None };
+        assert!(!real.advance_virtual(1));
+    }
+
+    #[test]
     fn ticks_are_monotonic_non_zero_and_in_10ms_steps() {
-        let mut t = Ticks::default();
+        let mut t = Ticks { start: None, first_cycles: 0, virtual_ns: None };
         let a = t.ticks();
         assert!(a > 0);
         assert_eq!(a % 10_000_000, 0);

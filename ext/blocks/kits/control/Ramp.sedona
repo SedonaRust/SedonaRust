@@ -1,0 +1,56 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   26 Oct 07  Brian Frank    Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Ramp: triangle wave between min and max.
+**
+** Every execute() moves out by delta: up while rising, down while falling.
+** When out goes below min it is set to min and starts rising; above max it
+** is set to max and starts falling.  out starts at 0, rising.
+**
+** Note: as in the original,
+**   - the "not more than 4x per second" check never takes effect after
+**     the first 250 ms of uptime: lastUpdate is never set, so out steps
+**     once every scan;
+**   - with min > max both clamps fire every scan and out stays at max;
+**   - a NaN delta, min or max makes out NaN, or leaves it stuck.
+**
+@niagaraIcon="module://icons/x16/control/util/sine.png"
+class Ramp
+  extends Component
+{
+  @readonly property float out
+  @config property float min   = 0.0
+  @config property float max   = 100.0
+  @config property float delta = 1.0
+
+  **
+  ** Step out by delta and turn around at the limits.
+  **
+  virtual override void execute()
+  {
+    // Don't update more than 4x/sec (see the note: lastUpdate stays 0)
+    long now = Sys.ticks()
+    if (now - lastUpdate < 250ms) return
+
+    if (firstHalf)
+      out = out + delta
+    else
+      out = out - delta
+
+    if (out < min) { out = min; firstHalf = true }
+    if (out > max) { out = max; firstHalf = false }
+  }
+
+  private bool firstHalf = true
+  private long lastUpdate
+}

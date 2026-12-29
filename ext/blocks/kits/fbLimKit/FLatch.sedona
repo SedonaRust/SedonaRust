@@ -1,0 +1,47 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** FLatch: float latch.
+**
+** When latch goes from false to true, out takes the value of in.  At
+** other times (latch held true, or false) out keeps its value.  out is
+** a config property, so the latched value is saved with the app.  The
+** previous latch value starts false, so a latch that is already true at
+** the first execute latches in.  A NaN in is latched as NaN.
+**
+** Note: as in the original, changed() only calls the base changed (an
+** older version saved the app from there).
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class FLatch
+  extends Component
+{
+  ** The latched value.
+  @summary @config @readonly property float out
+  ** The value to latch.
+  property float in
+  ** in is latched on the rising edge of latch.
+  property bool latch
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+  }
+
+  virtual override void execute()
+  {
+    if (latch != last)
+    {
+      if (latch)
+      {
+        out := in
+      }
+      last = latch
+    }
+  }
+
+  ** The value of latch seen at the previous execute.
+  bool last = false
+}

@@ -1,0 +1,87 @@
+//
+// Rewrite of fbControl::minOnOff (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** minOnOff: minimum on and off times for a boolean.
+**
+** out follows in, but each change of out holds it for at least
+** minOnTime seconds (after turning true) or minOffTime seconds (after
+** turning false).  While held, timer shows the whole seconds left; once
+** the hold has passed, out = in on every scan and timer is 0.
+**
+** Inputs: in, minOnTime, minOffTime (seconds, default 0).  Outputs: out,
+** timer.
+**
+** Edge cases, all as in the original:
+**   - Nothing is held at start: out takes in on the first scan.
+**   - The hold time is taken when out changes; changing minOnTime or
+**     minOffTime does not affect a running hold.
+**   - timer is truncated, so it shows 0 during the last partial second.
+**   - A null in is copied to out (and counts as true, giving the
+**     minOnTime hold).
+**   - lastIn is never used.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class minOnOff extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** in, held for the minimum times.
+  @readonly @allowNull=false property bool out
+
+  ** Input.
+  @allowNull=false property bool in
+
+  ** Seconds left of the running hold.
+  @readonly @unit=Units.second property int timer = 0
+
+  ** Minimum seconds out stays true.
+  @config @unit=Units.second property int minOnTime = 0
+
+  ** Minimum seconds out stays false.
+  @config @unit=Units.second property int minOffTime = 0
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Start a hold when out changes.
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "out")
+    {
+      if (out) counter = Sys.ticks() + (long)minOnTime*1sec;
+      else counter = Sys.ticks() + (long)minOffTime*1sec;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks() >= counter)
+    {
+      out = in;
+      timer = 0;
+    }
+    else
+    {
+      timer = (int)((counter - Sys.ticks())/1sec);
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long counter = 0L   // Sys.ticks the running hold ends
+  private bool lastIn         // unused
+}

@@ -1,0 +1,156 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** Time2S: parses a time range text "hhmm-hhmm" into two shorts.
+**
+** When in changes, its text is checked: it must start with 4 digits,
+** "-", 4 digits.  If it does, outStart is the first number and outStop
+** the second (0830-1730 gives 830 and 1730); the numbers are not
+** checked as times.  Otherwise both outputs are 65535.  The outputs are
+** only computed in changed(), so they stay 0 until in is first written
+** (the default text "0000-0000" is not parsed at start).
+**
+** On every execute, in is pulled from the first Buf property linked to
+** it, if the text differs (with a changed event), since links do not
+** carry Buf properties.
+**
+** Note: as in the original, only the first 9 characters are checked,
+** so "0830-1730xyz" is accepted.  Only the first link into in whose
+** source component exists is used, and the source slot is not checked
+** to be a Buf property.  slot.name is compared with "in" by reference
+** (==, not equals); this works because the image keeps one copy of each
+** string constant.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Time2S
+  extends Component
+{
+  ** The start time, as hhmm (65535 when in is not valid).
+  @summary @readonly property short outStart
+  ** The stop time, as hhmm (65535 when in is not valid).
+  @summary @readonly property short outStop
+  ** The text to parse (default "0000-0000").
+  @summary @asStr @max=12 property Buf(12) in = "0000-0000"
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in")
+    {
+      Str s = in.toStr()
+      if (checkTimeFormat(s))
+      {
+        outStart := getStart(s)
+        outStop := getStop(s)
+      }
+      else
+      {
+        outStart := 65535
+        outStop := 65535
+      }
+    }
+  }
+
+  virtual override void execute()
+  {
+    updateFromLinkSource()
+  }
+
+  ** The number in characters 0 to 3 of s.
+  int getStart(Str s)
+  {
+    return getNum4(subStr(s, 0, 3))
+  }
+
+  ** The number in characters 5 to 8 of s.
+  int getStop(Str s)
+  {
+    return getNum4(subStr(s, 5, 8))
+  }
+
+  ** Scratch buffer of subStr.
+  private inline Buf(20) strBuf
+
+  ** Characters from to to (both included) of s, in strBuf.
+  private Str subStr(Str s, int from, int to)
+  {
+    clearbuff(strBuf)
+    strBuf.clear()
+    strBuf.copyFromBytes(s.toBytes(), from, to - from + 1)
+    strBuf.bytes[strBuf.size++] = 0
+    return strBuf.toStr()
+  }
+
+  ** The 4 digit decimal number at the start of s (not checked).
+  private int getNum4(Str s)
+  {
+    int num = 0
+    int mult = 1000
+    for (int i = 0; i < 4; i++)
+    {
+      num = num + (s.get(i) - '0') * mult
+      mult = mult / 10
+    }
+    return num
+  }
+
+  ** True if s starts with 4 digits, "-" and 4 digits.
+  private bool checkTimeFormat(Str s)
+  {
+    for (int i = 0; i < 9; i++)
+    {
+      if (i == 4)
+      {
+        if (s.get(i) != '-') return false
+      }
+      else if (!isNum(s.get(i)))
+        return false
+    }
+    return true
+  }
+
+  ** Zero the first buf.size bytes of buf.
+  private void clearbuff(Buf buf)
+  {
+    int size = buf.size
+    for (int i = 0; i < size; i++)
+      buf.bytes[i] = 0
+  }
+
+  ** True if c is an ASCII digit.
+  private bool isNum(int c)
+  {
+    int digit = c - '0'
+    if (digit < 0 || digit > 9) return false
+    return true
+  }
+
+  ** Copy the first Buf property linked to in into in, if it differs.
+  private void updateFromLinkSource()
+  {
+    for (Link link = linksTo; link != null; link = link.nextTo)
+    {
+      Slot slot = type.slot(link.toSlot)
+      if (slot.name.equals("in"))
+      {
+        Component source = Sys.app.lookup(link.fromComp)
+        if (source != null)
+        {
+          Slot fromSlot = source.type.slot(link.fromSlot)
+          Buf sourceBuf = source.getBuf(fromSlot)
+          if (!in.toStr().equals(sourceBuf.toStr()))
+          {
+            in.copyFromBuf(sourceBuf)
+            changed(Time2S.in)
+          }
+          return
+        }
+      }
+    }
+  }
+
+  ** Not used.
+  inline Buf(8) tempBuf
+}

@@ -1,0 +1,77 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** R410A: saturation temperature of refrigerant R410A from its pressure
+** (psig), by linear interpolation in a 39 point table (-40 to 150 deg F).
+**
+** Recomputed in changed(), when in or outUnit changes.  out is in deg F
+** (outUnit 0, or any value but 1) or deg C (outUnit 1).  The first table
+** segment whose upper pressure is >= in is used; a pressure below the
+** table extrapolates the first segment, and one above it (or NaN) the
+** last segment.  inUnit is a read only label, always "psig".
+**
+** Note: as in the original, the deg C table is not an exact conversion
+** of the deg F one (for example -35 F is listed as -37.5 C), and the
+** range facet of outUnit spells "celcius".  A NaN in reaches the
+** last segment and gives NaN.  Slots are found by comparing slot.name
+** with string literals by reference (==, not equals); this works
+** because the image keeps one copy of each string constant.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class R410A
+  extends Component
+{
+  ** Range of outUnit.
+  define Str tempRange = "fahrenheit,celcius"
+  ** Temperature unit of out: 0 = deg F, 1 = deg C.
+  @summary @config @range=tempRange property int outUnit = 0
+  ** Saturation temperature.
+  @summary @precision=2 @readonly property float out
+  ** Pressure unit label.
+  @summary @asStr @max=16 @readonly property Buf(16) inUnit = "psig"
+  ** Pressure, psig.
+  @summary property float in
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in" || slot.name == "outUnit")
+    {
+      for (int i = 0; i <= tempSize - 2; i++)
+      {
+        float result = 0.5
+        float tempHigh = 0.0
+        float tempLow = 0.0
+        float pressHigh = psig[i + 1]
+        float pressLow = psig[i]
+        if (pressHigh >= in || i >= tempSize - 2)
+        {
+          if (outUnit == 1)
+          {
+            tempHigh = temp_C[i + 1]
+            tempLow = temp_C[i]
+          }
+          else
+          {
+            tempHigh = temp_F[i + 1]
+            tempLow = temp_F[i]
+          }
+          result = (tempHigh - tempLow) * (in - pressLow) / (pressHigh - pressLow) + tempLow
+          out := result
+          break
+        }
+      }
+    }
+  }
+
+  ** Number of points in the tables.
+  define int tempSize = 39
+  ** Saturation temperatures, deg F.
+  define float[] temp_F = {-40.0, -35.0, -30.0, -25.0, -20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0}
+  ** Saturation temperatures, deg C.
+  define float[] temp_C = {-40.0, -37.5, -34.0, -31.5, -29.0, -26.5, -23.0, -20.5, -18.0, -14.5, -12.0, -9.5, -7.0, -3.5, -1.0, 1.5, 4.0, 7.5, 10.0, 12.5, 16.0, 18.5, 21.0, 23.5, 27.0, 29.5, 32.0, 34.5, 38.0, 40.5, 43.0, 46.5, 49.0, 51.5, 54.0, 57.5, 60.0, 62.5, 66.0}
+  ** Saturation pressures, psig.
+  define float[] psig = {10.8, 14.1, 17.8, 21.85, 26.3, 31.2, 36.5, 42.2, 48.4, 55.2, 62.4, 70.25, 78.7, 87.7, 97.4, 107.75, 118.8, 130.6, 143.2, 156.55, 170.7, 185.8, 201.8, 218.7, 236.5, 255.45, 275.4, 296.4, 318.5, 341.9, 366.4, 392.3, 419.4, 447.95, 477.9, 509.45, 542.5, 577.35, 613.88}
+}

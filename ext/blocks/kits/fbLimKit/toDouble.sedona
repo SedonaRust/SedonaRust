@@ -1,0 +1,38 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** toDouble: builds a double from the bits of two floats.
+**
+** The bits of inHigh are the upper 32 bits and the bits of inLow the
+** lower 32 bits of out (for example two Modbus registers pairs read as
+** floats).  Recomputed in changed(), whenever a slot other than out
+** changes.
+**
+** Note: as in the original, inLow's bits are widened with sign
+** extension before the or, so when inLow's sign bit is set the upper
+** 32 bits of out are all ones whatever inHigh is.  slot.name is
+** compared with "out" by reference (!=, not equals); this works because
+** the image keeps one copy of each string constant.
+**
+class toDouble
+  extends Component
+{
+  ** The double made from the two halves.
+  @summary @readonly property double out
+  ** The float whose bits are the upper half.
+  @summary property float inHigh
+  ** The float whose bits are the lower half.
+  @summary property float inLow
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name != "out")
+    {
+      long bits = ((long)Sys.floatToBits(inHigh) << 32) | (long)Sys.floatToBits(inLow)
+      out := Sys.bitsToDouble(bits)
+    }
+  }
+}

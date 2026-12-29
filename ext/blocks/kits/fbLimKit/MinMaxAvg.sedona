@@ -1,0 +1,79 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** MinMaxAvg: minimum, maximum, sum and average of the first count inputs.
+**
+** On every execute, min and max start at in1 and sum and avg at 0; then
+** the inputs in1 .. in<count> are folded in.  avg is sum / count.  With
+** count <= 0, min = max = in1 and sum = avg = 0.  A count above 8 adds
+** nothing for the extra inputs, but still divides by count.
+**
+** Note: as in the original, min, max and sum are properties written
+** while computing, so they fire changed at every step.  A NaN in1 makes
+** min and max NaN; a NaN in a later input is skipped by the min and max
+** comparisons.  Any NaN input makes sum and avg NaN.  sel sets min to
+** in1 a second time for the first input, which changes nothing.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class MinMaxAvg
+  extends Component
+{
+  ** The smallest input.
+  @readonly property float min
+  ** The largest input.
+  @readonly property float max
+  ** sum / count.
+  @readonly property float avg
+  ** The sum of the inputs.
+  @readonly property float sum
+  property float in1
+  property float in2
+  property float in3
+  property float in4
+  property float in5
+  property float in6
+  property float in7
+  property float in8
+  ** How many inputs to use, from in1 (default 4).
+  @summary @config property int count = 4
+
+  virtual override void execute()
+  {
+    min := in1
+    max := in1
+    sum := 0.0
+    avg := 0.0
+    if (count > 0)
+    {
+      for (int i = 0; i < count; i++)
+        sel(i)
+      avg := sum / (float)count
+    }
+  }
+
+  ** Fold input i + 1 into min, max and sum.
+  void sel(int i)
+  {
+    switch (i)
+    {
+      case 0: min := in1; calc(in1); break
+      case 1: calc(in2); break
+      case 2: calc(in3); break
+      case 3: calc(in4); break
+      case 4: calc(in5); break
+      case 5: calc(in6); break
+      case 6: calc(in7); break
+      case 7: calc(in8); break
+    }
+  }
+
+  ** Fold the value v into min, max and sum.
+  void calc(float v)
+  {
+    if (v < min) min := v
+    if (v > max) max := v
+    sum := sum + v
+  }
+}

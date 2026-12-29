@@ -1,0 +1,58 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// From the source shipped in an earlier build of fbLim2 2.0.0.1
+// (original/ref/fbLim2), which has the same IR.
+//
+// Original history:
+//   version 1.0.45.38.15, edited 10Dec2014: removed auto-save
+//
+
+**
+** FLatch: float latch, copies in to out on each rising edge of latch.
+**
+** Inputs:  in, latch.
+** Output:  out = in at the last false-to-true change of latch, seen by
+**          execute(); otherwise out keeps its value.  out is a config
+**          property, so it is saved with the app and survives a restart.
+**
+** The last latch value starts false (it is not taken from latch at
+** start), so a latch that is true at the first execute() is an edge.
+** A NaN in is copied like any value.
+**
+** Note: as in the original, changed() is overridden only to call
+** super.changed(); it is what is left of a removed auto-save.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class FLatch
+  extends Component
+{
+  ** latched value (config: saved with the app; @config, added 22Oct2013)
+  @summary @config @readonly property float out
+
+  ** value to latch
+  property float in
+
+  ** latch control: a false-to-true change copies in to out
+  property bool latch
+
+  //, added 22Oct2013; its auto-save code was removed 10Dec2014
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+  }
+
+  virtual override void execute()
+  {
+    if (latch != last)
+    {
+      if (latch)
+      {
+        out = in
+      }
+      last = latch
+    }
+  }
+
+  ** latch at the last execute()
+  bool last = false
+}

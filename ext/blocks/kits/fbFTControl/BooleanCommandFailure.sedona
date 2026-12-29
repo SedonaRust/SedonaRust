@@ -1,0 +1,116 @@
+//
+// Rewrite of fbFTControl::BooleanCommandFailure (the vendor
+// fbFTControl 1.0.45.16.1), see ext/blocks/README.md.  The IR equals
+// the original's.
+//
+// History of the type in the original:
+//   1.0.45.8      08 Apr 2014  @config on enabled, delayCmprTime, command
+//   1.0.45.33.9   09 Jul 2014  out defaults to false
+//   1.0.45.45.20  19 Jul 2016  delayCmprTime minimum 0
+// (fbControl 1.0.45.51.23 later ends the countdown at <= 0; this FT
+// version still tests == 0, see below.)
+//
+
+**
+** BooleanCommandFailure: raises an alarm when a boolean feedback does
+** not follow its command within a delay.
+**
+** While enabled, every change of feedback, command or enabled (re)starts
+** a comparison: delayCountDown is set to delayCmprTime and counts down
+** in whole seconds of Sys.ticks.  On the first execute after it has
+** reached exactly 0, out is set to feedback ^ command (true = "Command
+** Failure": feedback differs from command) and the comparison ends.
+** out keeps that value until the next comparison finishes.
+**
+** Inputs: enabled, feedback, command, delayCmprTime (seconds, min 0).
+** Outputs: out, delayCountDown (seconds left).
+**
+** Edge cases, all as in the original:
+**   - While disabled, execute does nothing: out and delayCountDown are
+**     frozen.  Enabling starts a new comparison.
+**   - A feedback or command that keeps changing keeps restarting the
+**     delay, so out is only updated once both are stable.
+**   - Changing delayCmprTime does not restart a running comparison.
+**   - The countdown is updated after the test, so out is set on the scan
+**     after the one that brought delayCountDown to 0.
+**   - Note: as in the original, the test is delayCountDown == 0.  If no
+**     scan sees the countdown at exactly 0 (a scan period above one
+**     second, or a jump of Sys.ticks), it goes negative and the
+**     comparison never ends: out is not updated until the next change
+**     restarts it.  A negative delayCmprTime (not rejected) never ends
+**     either.
+**   - Note: the booleans are xor'ed as bytes, so a null (2) feedback or
+**     command gives out 2 or 3, not true or false (the @allowNull=false
+**     facets only affect tools).
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class BooleanCommandFailure extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Comparison enabled.
+  @config @summary @allowNull=false property bool enabled
+
+  ** true ("Command Failure") when feedback differed from command at the
+  ** end of the last comparison.
+  @summary @trueText="Command Failure" @falseText="Command Success" @allowNull=false @readonly property bool out = false
+
+  ** Feedback of the commanded equipment.
+  @summary @allowNull=false property bool feedback
+
+  ** The command.
+  @config @summary @allowNull=false property bool command
+
+  ** Seconds feedback and command must be stable before they are compared.
+  @config @unit=Units.second @min=0 @summary=false property int delayCmprTime
+
+  ** Seconds left before the running comparison ends.
+  @unit=Units.second @summary=false @readonly property int delayCountDown = 0
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Restart the comparison when feedback, command or enabled change
+  ** (slots compared by name) while enabled.
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if ((slot.name == "feedback" || slot.name == "command" || slot.name == "enabled") && enabled)
+    {
+      cmprActive = true;
+      cmprTime = (int)(Sys.ticks()/1sec) + delayCmprTime;
+      delayCountDown = delayCmprTime;
+    }
+  }
+
+  override void execute()
+  {
+    if (!enabled) return;
+    if (cmprActive)
+    {
+      // Note: as in the original, == 0 (see the type doc)
+      if (delayCountDown == 0)
+      {
+        cmprActive = false;
+        out = feedback ^ command;
+        return;
+      }
+      delayCountDown = cmprTime - (int)(Sys.ticks()/1sec);
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private int cmprTime = 0          // second (since boot) the comparison ends
+  private bool cmprActive = false   // a comparison is running
+}

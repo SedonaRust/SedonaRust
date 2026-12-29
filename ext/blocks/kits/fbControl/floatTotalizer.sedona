@@ -1,0 +1,132 @@
+//
+// Rewrite of fbControl::FloatTotalizer (original fbControl
+// 2.0.0.61.24), see ext/blocks/README.md.  The IR equals the original's.
+//
+// History of the type in the original:
+//   22 Oct 2013               totalOut is @config (saved with the app)
+//   1.0.45.38.10  10 Dec 2014  the auto-save every minute removed
+//   1.0.45.38.14  05 May 2015  null inputs are skipped
+//   1.0.45.53.24  27 Oct 2020  totalOut adds the time actually elapsed
+//                              instead of one second per step
+//
+
+**
+** FloatTotalizer: integrates a rate over time (a flow totalizer).
+**
+** in is a rate per second, minute or hour (timebase 0, 1, 2).  At most
+** once a second (on the first execute at least one second of Sys.ticks
+** after the last step) totalOut grows by rate-per-second * elapsed
+** seconds, with the elapsed time counted in whole milliseconds.  A rising edge of
+** reset sets totalOut to 0.
+**
+** Inputs: in, timebase, reset.  Output: totalOut (@config: kept across
+** restarts when the app is saved).
+**
+** Edge cases, all as in the original:
+**   - Invalid inputs (FbSys.isFloatValid: the vendor's null and NaN
+**     patterns, infinities) add nothing; the per-second rate is only
+**     recomputed while in is valid, so changing timebase while in is
+**     invalid keeps the old rate until in changes.
+**   - start() recomputes the rate even from an invalid in.
+**   - A timebase outside 0..2 gives a rate of 0.
+**   - The step reads Sys.ticks three times (test, elapsed time, new
+**     secCounter), so the sub-millisecond rest and the time between the
+**     reads are never counted.  A step with an invalid input still
+**     restarts secCounter, so that time is lost too.
+**   - totalOut is a float: once it is large, small increments are
+**     rounded away.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class FloatTotalizer extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** The total.
+  @summary @config @readonly property float totalOut
+
+  ** The rate, per timebase.
+  property float in
+
+  define Str timebaseRange = "second,minute,hour"
+
+  ** Unit of in: 0 per second, 1 per minute, 2 per hour.
+  @range=timebaseRange @config @min=0 @max=2 property int timebase = 0
+
+  ** A rising edge clears totalOut.
+  @allowNull=false property bool reset = false
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    updateRate();
+    secCounter = Sys.ticks();
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "timebase" || slot.name == "in")
+    {
+      if (FbSys.isFloatValid(in)) updateRate();
+    }
+    else if (slot.name == "reset")
+    {
+      if (!lastReset && reset)
+      {
+        totalOut = 0.0;
+      }
+      lastReset = reset;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks()-secCounter >= 1sec)
+    {
+      if (FbSys.isFloatValid(valPerSecond) && FbSys.isFloatValid(in))
+      {
+        // elapsed ms * rate per second / 1000
+        float diff = (float)((Sys.ticks()-secCounter)/1000000L)*valPerSecond/1000.0;
+        totalOut += diff;
+      }
+      secCounter = Sys.ticks();
+    }
+  }
+
+  ** Set the rate per second from in and timebase.
+  private void updateRate()
+  {
+    switch (timebase)
+    {
+      case 0:
+        valPerSecond = in;
+        break;
+      case 1:
+        valPerSecond = in/60.0;
+        break;
+      case 2:
+        valPerSecond = in/3600.0;
+        break;
+      default:
+        valPerSecond = 0.0;
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  float valPerSecond = 0.0    // in converted to a rate per second
+  long secCounter = 0L        // Sys.ticks of the last step
+  bool lastReset = false      // reset before its last change
+}

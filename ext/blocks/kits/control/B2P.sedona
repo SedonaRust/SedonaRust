@@ -1,0 +1,58 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** B2P: boolean to pulse, true on a rising edge of in.
+**
+**   out = in && !lastIn
+**
+** Unlike the upstream B2P (a one scan cycle pulse, in execute()), this one
+** works in changed(): on every change of a slot other than out, out is
+** set to whether in rose since the previous change.  Note: as in the
+** original, the pulse is not cleared on the next scan but on the next
+** change of in, which is its falling edge; so after start out simply
+** follows the changes of in (in = true -> out = true, in = false ->
+** out = false).  start() takes the initial lastIn from in.  A null in is
+** non-zero, so it counts as true for the edge test.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class B2P
+  extends Component
+{
+  @readonly property bool out
+  property bool in
+
+  **
+  ** Initialize lastIn from in.
+  **
+  virtual override void start()
+  {
+    lastIn = in    // Initialize lastIn before first call to execute()
+  }
+
+  **
+  ** Set out on the rising edge of in, clear it on any other change.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      // Output is true immediately on rising edge of input;
+      // set false again on the next change
+      out = (in && !lastIn)
+      lastIn = in
+    }
+  }
+
+  private bool lastIn
+}

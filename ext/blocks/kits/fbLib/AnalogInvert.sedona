@@ -1,0 +1,70 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// Rewritten from the IR of fbLib 2.0.0.61.0 (no source shipped).
+//
+
+**
+** AnalogInvert: mirrors the input inside the range [min, max].
+**
+** Inputs:  in, min, max (config properties, max defaults to 100).
+** Output:  out = max + min - in, clamped: in < min gives max, in > max
+**          gives min.
+**
+** The output is recomputed in start() and whenever in, min or max
+** changes; there is no execute(), so out never changes otherwise.
+**
+** Edge cases:
+**  - NaN in: both comparisons are false, so out = max + min - NaN = NaN.
+**  - min > max: the formula is never reached; any in below min gives
+**    max, and any other in (min or above, so above max) gives min.
+**  - out is not a config property, so it is not saved; start()
+**    recomputes it.
+**  - Note: as in the original, changed() matches the slot by comparing
+**    slot.name with a string literal by reference (==), not by content.
+**    It works because the image keeps one copy of each string (the
+**    test harness sees out follow in on both the Rust and the C VM).
+**
+@niagaraIcon="module://icons/x16/control/logic/not.png"
+class AnalogInvert
+  extends Component
+{
+  ** inverted output
+  @precision=2 @readonly property float out
+
+  ** input value
+  @summary @config @precision=2 property float in
+
+  ** lower end of the range
+  @config property float min
+
+  ** upper end of the range
+  @config property float max = (float)100
+
+  ** Compute out from in, min and max.
+  internal void perform()
+  {
+    if (in < min)
+    {
+      out = max
+      return
+    }
+    if (in > max)
+    {
+      out = min
+      return
+    }
+    out = max + min - in
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in" || slot.name == "min" || slot.name == "max")
+      perform()
+  }
+
+  virtual override void start()
+  {
+    perform()
+  }
+}

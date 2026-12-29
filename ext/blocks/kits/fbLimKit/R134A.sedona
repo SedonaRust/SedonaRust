@@ -1,0 +1,75 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** R134A: saturation temperature of refrigerant R134a from its pressure.
+**
+** When in (pressure, psig, -22 to 380) changes, out (temperature, deg F)
+** is computed from the polynomial
+**
+**   out = -4e-13 p^6 + 6e-10 p^5 - 3e-7 p^4 + 9e-5 p^3 - 1.58e-2 p^2
+**         + 1.89 p - 10.94
+**
+** evaluated Horner style on the stored powers of p, in float:
+** ((((-4 p^6 / 1000 + 6 p^5) / 1000 - 3 p^4) / 100 + 9 p^3) / 1000
+** - 1.58 p^2) / 100 + 1.89 p - 10.94.  The in range is a facet only:
+** nothing clamps in.  NaN gives NaN; very large pressures (above about
+** 2.6e6) overflow the powers, giving an infinity or NaN.  out is only
+** computed in changed(), so it stays 0 until in is first written.
+**
+** Note: as in the original, the slot is found by comparing slot.name
+** with "in" by reference (==, not equals); this works because the image
+** keeps one copy of each string constant.
+**
+** Note: as in the original, the intermediate values are public fields
+** of the component (A2 = p, P2..P6 = its powers, A3 = the result), so
+** they are kept between calls.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class R134A
+  extends Component
+{
+  ** Saturation temperature, deg F.
+  @unit=Units.fahrenheit @precision=3 @readonly property float out
+  ** Pressure, psig.
+  @min=-22.0 @unit=Units.pounds_per_square_inch @precision=3 @max=380.0 property float in
+
+  ** The pressure.
+  float A2
+  ** The result being built.
+  float A3
+  ** Powers 2 to 6 of the pressure.
+  float P2
+  float P3
+  float P4
+  float P5
+  float P6
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in")
+    {
+      A2 = in
+      P2 = A2 * A2
+      P3 = P2 * A2
+      P4 = P3 * A2
+      P5 = P4 * A2
+      P6 = P5 * A2
+      A3 = -4.0 * P6
+      A3 /= 1000.0
+      A3 += 6.0 * P5
+      A3 /= 1000.0
+      A3 += -3.0 * P4
+      A3 /= 100.0
+      A3 += 9.0 * P3
+      A3 /= 1000.0
+      A3 += -1.58 * P2
+      A3 /= 100.0
+      A3 += 1.89 * A2
+      A3 += -10.94
+      out := A3
+    }
+  }
+}

@@ -1,0 +1,80 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** BSD: boolean sequential delay (staged start).
+**
+** Each output outN follows its input inN, but only once N stages have
+** elapsed: one stage is added every delay seconds (strictly more than,
+** measured with Sys.ticks) from start or the restart action, up to 8.
+** Before its stage is reached an output keeps its value (false after
+** restart).  restart clears all outputs and starts over.  With
+** delay <= 0 a stage is added at nearly every execute.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class BSD
+  extends Component
+{
+  ** Seconds between two stages.
+  @config property int delay
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+
+  virtual override void start()
+  {
+    lastTime = Sys.ticks()
+  }
+
+  ** Clear the outputs and start the stages over.
+  action void restart()
+  {
+    lastTime = Sys.ticks()
+    state = 0
+    out1 := false
+    out2 := false
+    out3 := false
+    out4 := false
+    out5 := false
+    out6 := false
+    out7 := false
+    out8 := false
+  }
+
+  virtual override void execute()
+  {
+    if (state < 8 && Sys.ticks() - lastTime > (long)delay * 1sec)
+    {
+      state++
+      lastTime = Sys.ticks()
+    }
+
+    if (state > 0) out1 := in1
+    if (state > 1) out2 := in2
+    if (state > 2) out3 := in3
+    if (state > 3) out4 := in4
+    if (state > 4) out5 := in5
+    if (state > 5) out6 := in6
+    if (state > 6) out7 := in7
+    if (state > 7) out8 := in8
+  }
+
+  ** Ticks of the last stage.
+  private long lastTime
+  ** How many stages have elapsed, 0 to 8.
+  private int state = 0
+}

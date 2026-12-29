@@ -1,0 +1,59 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// From the source shipped in an earlier build of fbLim2 2.0.0.1
+// (original/ref/fbLim2), which has the same IR.
+//
+
+**
+** PFSelect: priority float select.
+**
+** Inputs:  in1..in4 with their enables en1..en4, and in1Default.
+** Output:  out = the input of the first enabled one in priority order
+**          en1, en2, en3, en4; if none is enabled, in1 when in1Default
+**          is true, else 0.0.  Computed in every execute().
+**
+** NaN inputs pass through unchanged.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class PFSelect
+  extends Component
+{
+  ** selected value
+  @readonly property float out
+
+  ** input 1 (highest priority)
+  property float in1
+  ** input 2
+  property float in2
+  ** input 3
+  property float in3
+  ** input 4 (lowest priority)
+  property float in4
+  ** enables in1
+  property bool en1
+  ** enables in2
+  property bool en2
+  ** enables in3
+  property bool en3
+  ** enables in4
+  property bool en4
+
+  ** with no input enabled: true selects in1, false gives 0.0
+  @summary=false @config property bool in1Default
+
+  virtual override void execute()
+  {
+    if (en1)
+      out = in1
+    else if (en2)
+      out = in2
+    else if (en3)
+      out = in3
+    else if (en4)
+      out = in4
+    else if (in1Default)
+      out = in1
+    else
+      out = 0.0
+  }
+}

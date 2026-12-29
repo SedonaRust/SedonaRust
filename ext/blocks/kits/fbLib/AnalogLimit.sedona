@@ -1,0 +1,68 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// Rewritten from the IR of fbLib 2.0.0.61.0 (no source shipped).
+//
+
+**
+** AnalogLimit: clamps the input to [lowLimit, highLimit].
+**
+** Inputs:  in, lowLimit, highLimit (config properties, highLimit
+**          defaults to 100).
+** Output:  out = highLimit if in > highLimit, else lowLimit if
+**          in < lowLimit, else in.
+**
+** The output is recomputed in start() and whenever in, lowLimit or
+** highLimit changes; there is no execute().
+**
+** Edge cases:
+**  - NaN in: both comparisons are false, so out = NaN.
+**  - lowLimit > highLimit: the high limit is tested first, so any in
+**    above highLimit gives highLimit, even when it is below lowLimit,
+**    and any other in below lowLimit gives lowLimit.
+**  - Note: as in the original, changed() matches the slot by comparing
+**    slot.name with a string literal by reference (==), not by content.
+**
+@niagaraIcon="module://icons/x16/control/numericPoint.png"
+class AnalogLimit
+  extends Component
+{
+  ** limited output
+  @precision=2 @readonly property float out
+
+  ** input value
+  @summary @config @precision=2 property float in
+
+  ** lower limit
+  @config property float lowLimit
+
+  ** upper limit
+  @config property float highLimit = (float)100
+
+  ** Compute out from in and the limits.
+  internal void perform()
+  {
+    if (in > highLimit)
+    {
+      out = highLimit
+      return
+    }
+    if (in < lowLimit)
+    {
+      out = lowLimit
+      return
+    }
+    out = in
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "in" || slot.name == "lowLimit" || slot.name == "highLimit")
+      perform()
+  }
+
+  virtual override void start()
+  {
+    perform()
+  }
+}

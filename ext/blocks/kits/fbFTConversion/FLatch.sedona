@@ -1,0 +1,44 @@
+//
+// fbFTConversion::FLatch, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** FLatch latches a float on the rising edge of latch.
+**
+** Inputs:  in (value), latch (trigger).
+** Outputs: out = in as sampled when latch last went from false to true.
+**
+** out is a config property, so the latched value is saved with the app.  The
+** edge is detected per execute; last starts false, so a latch that is true at
+** the first execute counts as an edge.  NaN is latched like any other value.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class FLatch extends Component
+{
+  ** Latched value.
+  @summary @readonly @config property float out
+
+  ** Value in.
+  property float in
+
+  ** Trigger: in is copied to out when this goes true.
+  property bool latch
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+  }
+
+  virtual override void execute()
+  {
+    if (latch != last)
+    {
+      if (latch)
+        out := in
+      last = latch
+    }
+  }
+
+  ** latch at the previous execute.
+  bool last = false
+}

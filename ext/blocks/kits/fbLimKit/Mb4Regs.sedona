@@ -1,0 +1,54 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** Mb4Regs: builds a 64 bit long from two 32 bit ints (for example four
+** Modbus registers read as two pairs).
+**
+** Recomputed in changed(), when a slot whose name starts with "in"
+** changes (inHigh, inLow, inBigEndian).  With inBigEndian false
+** (byte3210), out64 is inHigh in the upper 32 bits and inLow in the
+** lower 32 bits.  With inBigEndian true (byte0123), inHigh still gives
+** the upper half and inLow the lower half, but the 4 bytes of each are
+** reversed: 0x11223344 / 0x55667788 gives 0x4433221188776655.
+**
+** Note: as in the original, out64 is a config property, so the value
+** is saved with the app.  out64 is only recomputed in changed(), never
+** in execute, so a value written to out64 directly stays until one of
+** the inputs changes.
+**
+class Mb4Regs
+  extends Component
+{
+  ** The 64 bit result.
+  @config property long out64
+  ** Byte order: false = byte3210, true = byte0123.
+  @config @falseText="byte3210" @trueText="byte0123" property bool inBigEndian
+  ** The upper 32 bits (byte3210 order).
+  property int inHigh
+  ** The lower 32 bits (byte3210 order).
+  property int inLow
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name.startsWith("in"))
+    {
+      long high3 = (long)((inHigh >> 24) & 0xff)
+      long high2 = (long)((inHigh >> 16) & 0xff)
+      long high1 = (long)((inHigh >> 8) & 0xff)
+      long high0 = (long)(inHigh & 0xff)
+      long low3 = (long)((inLow >> 24) & 0xff)
+      long low2 = (long)((inLow >> 16) & 0xff)
+      long low1 = (long)((inLow >> 8) & 0xff)
+      long low0 = (long)(inLow & 0xff)
+      if (inBigEndian)
+        out64 := ((high0 & 0xffL) << 56) | ((high1 & 0xffL) << 48) | ((high2 & 0xffL) << 40) | ((high3 & 0xffL) << 32) |
+                 ((low0 & 0xffL) << 24) | ((low1 & 0xffL) << 16) | ((low2 & 0xffL) << 8) | (low3 & 0xffL)
+      else
+        out64 := ((high3 & 0xffL) << 56) | ((high2 & 0xffL) << 48) | ((high1 & 0xffL) << 40) | ((high0 & 0xffL) << 32) |
+                 ((low3 & 0xffL) << 24) | ((low2 & 0xffL) << 16) | ((low1 & 0xffL) << 8) | (low0 & 0xffL)
+    }
+  }
+}

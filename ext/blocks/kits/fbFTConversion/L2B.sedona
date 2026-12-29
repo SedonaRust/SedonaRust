@@ -1,0 +1,65 @@
+//
+// fbFTConversion::L2B, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** L2B decodes a long into 32 bools.
+**
+** Inputs:  in.
+** Outputs: out<n> = bit n-1 of in (out1 is the LSB).
+**
+** Bits 32..63 of in are ignored; there is no overflow output.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class L2B extends Component
+{
+  ** Long in.
+  property long in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  @readonly property bool out17
+  @readonly property bool out18
+  @readonly property bool out19
+  @readonly property bool out20
+  @readonly property bool out21
+  @readonly property bool out22
+  @readonly property bool out23
+  @readonly property bool out24
+  @readonly property bool out25
+  @readonly property bool out26
+  @readonly property bool out27
+  @readonly property bool out28
+  @readonly property bool out29
+  @readonly property bool out30
+  @readonly property bool out31
+  @readonly property bool out32
+
+  virtual override void execute()
+  {
+    long mask = 1L
+
+    // reflective loop from out1 to out32
+    // (the (Slot) casts keep sedonac from folding X.slot.id into a constant:
+    // the original reads Slot.id at run time)
+    for (int i = ((Slot)L2B.out1).id; i <= ((Slot)L2B.out32).id; i++)
+    {
+      setBool(type.slots[i], (in & mask) != 0L)
+      mask = mask << 1
+    }
+  }
+}

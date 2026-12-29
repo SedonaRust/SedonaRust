@@ -1,0 +1,39 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Not: logical NOT.
+**
+**   out = !in
+**
+** out is computed in changed(), whenever any slot other than out changes.
+** If in is null, out keeps its last value.
+**
+@niagaraIcon="module://icons/x16/control/logic/not.png"
+class Not
+  extends Component
+{
+  @readonly property bool out
+  property bool in
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out")
+    {
+      if (in != null)
+        out = !in
+    }
+  }
+
+}

@@ -1,0 +1,24 @@
+# The original kits this directory rewrites, as shipped in the vendor's programming
+# tool (version 3.2.4).  scripts/blocks-import.sh finds each one in the tool's
+# SedonaDataFolders by its sha256 and copies it to ext/blocks/original/<name>/ as
+# <name>-<checksum>-<version>.kit (the original kit name inside the file is not
+# changed; the tests read it from the manifest).
+#
+# name (of the rewrite) checksum-version sha256 [ref]
+control f7e834d-2.0.0.17 0f88c4f79345b4fa008a648841db142cd6327b5fd00e31c4ee63048c1dd28e87
+fbControl 1759a63d-2.0.0.61.24 64212fb9ef43a824622c8dffd51170266e95c422bbd95239426a4326613f3e59
+fbLimKit 33912eaa-2.0.0.61.25 0fe571a5871b1efa72ff67aec4c6ad986bc28828b0f0795ea11495df86d2d71f
+fbLib aa3d707e-2.0.0.61.0 797832a09a98a93f63fbcdb3014587b551bbdfa18e086e5ec860b851ff315ac2
+fbSub b3f408b0-2.0.0.61.1 6890a8a317d3006aec430b8d9f7f9a18def6b6d6231b857b4b95494f5b0e5f99
+fbLastWrite 1202e8b6-2.0.0.61.1 34b7fdbfc2b000f9d35345e7ad5f940e940a0281efad74057eb20ce73a3f3e6e
+fbLim2 75c8270d-2.0.0.1 cd17c198b3da69ec7db1fa5cf9bfc05246108bc5b385c41006654fda9155aa3e
+fbUnitary 5eff522-2.0.0.9 bb1a90bf5f2e85d2f47496ce9a77a3cdadc3269c6780ec0cdaefa0bcda8f07c5
+fbSchedule 3f9f7379-2.0.0.61.6 489a2fb1c31dae3e89ab8961a36abbb9ad142829917d8ac1be01416decde5f5a
+fbFTControl 5f09b380-1.0.45.16.1 4200c5259383b0c66ccd0c98484318c34d198528710f21f74476cef8d52a098d
+fbFTConversion 3fd9d38a-1.0.45.16.0 cb0d567d1a5788277acb4ba8bdeb34e3649066b24df470d292bfd585f51e0e1a
+
+# Older builds that carry Sedona source; copied to ext/blocks/original/ref/<name>/
+# as references for the rewrite (not used by the tests).  The fbLim2 one has the
+# same IR as fbLim2 above; control 1.0.45.17 is an older line of control 2.0.0.17.
+fbLim2 c9d60502-2.0.0.1 2b412181449e09d14340314c1b94327c25a2c87b5e419340c9a68e8c20152fcb ref
+control e31337b5-1.0.45.17 a13d28f3e045ab0feb529ebf3dc40f24a00be579bc7a00e925756860f7193311 ref

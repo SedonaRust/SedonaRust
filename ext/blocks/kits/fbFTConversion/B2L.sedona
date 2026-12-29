@@ -1,0 +1,77 @@
+//
+// fbFTConversion::B2L, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** B2L encodes 32 bools into a long.
+**
+** Inputs:  in1..in32 (in1 is the LSB, in32 bit 31).
+** Outputs: out = the encoded value (0..2^32-1, never negative: bits 32..63
+**          stay 0); count = how many inputs are true.
+**
+** Computed on every execute.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class B2L extends Component
+{
+  ** Encoded value.
+  @readonly property long out
+  ** Number of true inputs.
+  @readonly property int count
+
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  property bool in9
+  property bool in10
+  property bool in11
+  property bool in12
+  property bool in13
+  property bool in14
+  property bool in15
+  property bool in16
+  property bool in17
+  property bool in18
+  property bool in19
+  property bool in20
+  property bool in21
+  property bool in22
+  property bool in23
+  property bool in24
+  property bool in25
+  property bool in26
+  property bool in27
+  property bool in28
+  property bool in29
+  property bool in30
+  property bool in31
+  property bool in32
+
+  virtual override void execute()
+  {
+    long value = 0L
+    int trueCount = 0
+    long mask = 1L
+
+    // reflective loop from in1 to in32
+    // (the (Slot) casts keep sedonac from folding X.slot.id into a constant:
+    // the original reads Slot.id at run time)
+    for (int i = ((Slot)B2L.in1).id; i <= ((Slot)B2L.in32).id; i++)
+    {
+      if (getBool(type.slots[i]))
+      {
+        value = value | mask
+        trueCount++
+      }
+      mask = mask << 1
+    }
+
+    out := value
+    count := trueCount
+  }
+}

@@ -1,0 +1,75 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** B2F: 16 bit binary to float encoder.
+**
+**   out   = sum of 2^(n-1) over the inputs inN that are true
+**           (in1 is the LSB, in16 the MSB), 0 to 65535
+**   count = number of inputs that are true, 0 to 16
+**
+** Both are computed in changed(), whenever a slot other than out and count
+** changes.  The inputs are read reflectively, from slot in1 to slot in16
+** (their slot ids are consecutive).  A null input counts as true (getBool
+** returns the raw byte, and null is non-zero).
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+public class B2F
+  extends Component
+{
+  @readonly property float out
+  @readonly property float count
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  property bool in9
+  property bool in10
+  property bool in11
+  property bool in12
+  property bool in13
+  property bool in14
+  property bool in15
+  property bool in16
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out" && slot.name != "count")
+    {
+      int value = 0
+      int icount = 0
+      int mask = 1
+
+      // Reflective loop from in1 to in16.  The casts make sedonac load the
+      // slots and read their id fields, as the original compiler did,
+      // instead of emitting slot id constants.
+      for (int i = ((Slot)B2F.in1).id; i <= ((Slot)B2F.in16).id; i++)
+      {
+        if (getBool(type.slots[i]))
+        {
+          value = value | mask
+          icount++
+        }
+
+        mask = mask << 1
+      }
+
+      out   = (float)value
+      count = (float)icount
+    }
+  }
+}

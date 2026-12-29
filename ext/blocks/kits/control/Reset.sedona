@@ -1,0 +1,88 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Reset: scales in from [inMin, inMax] to [outMin, outMax].
+**
+** "Reset" is an HVAC term for scaling a number between two limits.
+**
+**   in <= inMin  -> out = outMin
+**   in >= inMax  -> out = outMax
+**   otherwise    -> out = (outMax - outMin) / (inMax - inMin) * (in - inMin) + outMin
+**
+** out is computed in changed(), whenever a slot other than out changes,
+** and once at start().  The ratio is cached, and recomputed at start()
+** and when one of the four limits changes; it is 0 if inMax == inMin.
+**
+** Edge cases: a NaN (or null) in fails both limit tests and gives a NaN
+** out.  With inMax < inMin, the first test wins: in <= inMin gives
+** outMin, in >= inMax gives outMax, and nothing is interpolated.
+**
+@niagaraIcon="module://icons/x16/control/math/reset.png"
+class Reset
+  extends Component
+{
+
+  @readonly property float out
+  property float in
+
+  @config property float inMin = 0.0
+  @config property float inMax = 4095.0
+  @config property float outMin = 0.0
+  @config property float outMax = 100.0
+
+  **
+  ** Compute the ratio and out.
+  **
+  virtual override void start()
+  {
+    updateRatio()
+    changed(Reset.in);
+  }
+
+  **
+  ** Recompute the ratio on a limit change, and out.
+  **
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    // The casts make sedonac compare the slot objects, as the original
+    // compiler did, instead of their ids.
+    if ((slot == (Slot)Reset.inMin)  || (slot == (Slot)Reset.inMax) ||
+        (slot == (Slot)Reset.outMin) || (slot == (Slot)Reset.outMax))
+    {
+      updateRatio();
+    }
+
+    if (slot.name != "out")
+    {
+      if (in <= inMin)
+        out = outMin;
+      else if (in >= inMax)
+        out = outMax;
+      else
+        out = outInRatio * (in-inMin) + outMin;
+    }
+  }
+
+  private void updateRatio()
+  {
+    if (inMax==inMin)
+      outInRatio = 0.0
+    else
+      outInRatio = (outMax - outMin) / (inMax - inMin)
+  }
+
+  private float outInRatio
+}

@@ -1,0 +1,20 @@
+<!--
+  -  fbSub: rewrite of the original kit fbSub 2.0.0.61.1
+  -  (see ext/blocks/README.md)
+  -->
+
+<sedonaKit
+ name = "fbSub"
+ vendor = "Community"
+ description = "Count, low pass, min/max, time average, timer"
+ version = "2.0.0.61.1"
+ includeSource = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

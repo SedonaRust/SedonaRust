@@ -1,0 +1,45 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Div2: two input division.
+**
+**   div0 = (in2 == 0.0)
+**   out  = div0 ? 0.0 : in1 / in2
+**
+** Both are computed in changed(), whenever a slot other than out and div0
+** changes.  A zero divisor (0.0 or -0.0) gives out = 0 and div0 = true.
+** A NaN (or null) input is not caught: div0 is false and out is NaN.
+**
+@niagaraIcon="module://icons/x16/control/math/divide.png"
+public class Div2
+  extends Component
+{
+  @readonly property float out
+  property float in1
+  property float in2
+  @readonly property bool div0
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out" && slot.name != "div0")
+    {
+      div0 = (in2 == 0.0f)
+
+      if (div0)
+        out = 0.0
+      else
+        out = in1 / in2
+    }
+  }
+}

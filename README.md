@@ -140,6 +140,14 @@ when its holder dies.
 Additions that go beyond the original live under `ext/`, separate from the faithful port. They
 are written in Sedona, need no new natives, and run on both the Rust VM and the original C VM.
 
+- **[Function block kits](ext/blocks/README.md):** 11 device-independent control and math kits
+  from a controller vendor's programming tool (`control` 2.0.0.17, `fbControl`, `fbLimKit`,
+  `fbFTConversion`, …; 145 component types), rewritten as Sedona source from their compiled IR
+  under neutral `fb` names. Each compiles to the original's IR, and a generated harness gives
+  the same output as the originals on the VM (`scripts/blocks-test.sh`). The original kits are
+  not in the repository: `scripts/blocks-import.sh` copies them from the tool's install for the
+  test.
+
 - **[`webApi`](ext/kits/webApi/README.md):** an HTTP JSON API on the app's own web server. It
   reads components and slot values (one at a time or in bulk), writes properties and invokes
   actions, with the same users and permissions as SOX. Components are addressed by their path
@@ -180,7 +188,7 @@ platforms/ lib/    platform definitions and sedona.properties
 doc/               the original Sedona documentation
 testdata/golden/   outputs of the original tools: the ground truth for the gates
 scripts/           reference setup, gates and the VM lock
-ext/               extensions beyond the original (the webApi kit, its demo image and app)
+ext/               extensions beyond the original (the webApi kit, the function block kits)
 ```
 
 `kits/`, `manifests/`, `scode/*.scode` and `apps/*.sab` are build outputs, ignored by git.

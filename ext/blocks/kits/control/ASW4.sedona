@@ -1,0 +1,58 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Jul 09  Clif Turman    Creation
+//   07 Aug 09  Clif Turman    Added checks for sel <> acceptable range
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** ASW4: selects one of four float inputs to route to out, by sel.
+**
+**   sel <= startsAt      -> out = in1
+**   sel == startsAt + 1  -> out = in2
+**   sel == startsAt + 2  -> out = in3
+**   anything else        -> out = in4  (sel > startsAt + 2)
+**
+** Inputs: in1..in4 (float), sel (int), startsAt (config int, default 0).
+** Output: out.
+**
+** out is computed in changed(), whenever any slot other than out changes.
+** A sel below the range selects in1 and one above it selects in4; a null
+** int sel is just a very negative number, so it selects in1.  Note: as in
+** the original, startsAt + 1 and startsAt + 2 wrap like any Sedona int.
+**
+@niagaraIcon="module://icons/x16/control/util/select.png"
+class ASW4
+  extends Component
+{
+  @readonly property float out
+  property float in1
+  property float in2
+  property float in3
+  property float in4
+  @config property int startsAt = 0
+  property int sel
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      if (sel < startsAt)
+        out = in1
+      else if (sel == startsAt)
+        out = in1
+      else if (sel == startsAt + 1)
+        out = in2
+      else if (sel == startsAt + 2)
+        out = in3
+      else
+        out = in4
+    }
+  }
+}

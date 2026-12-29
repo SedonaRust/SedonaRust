@@ -1,0 +1,104 @@
+//
+// fbLastWrite::lastwriteInt, rewritten from the IR of fbLastWrite 2.0.0.61.1.
+//
+
+**
+** Last write wins, int: out follows whichever of in1, in2, in3 changed last,
+** and a change of out is written back to the inputs' sources (see
+** lastwrite for the startup delay and the srcInN properties).
+**
+** Inputs: in1..in3, srcIn1..srcIn3.  Output: out.
+**
+** changed():
+**   - a slot whose name starts with "in" (in1..in3): ignored during the
+**     startup delay; otherwise out := that input, and it becomes lastSlot.
+**     While out is being written back, only a change of lastSlot is copied
+**     to out (the echo of the write-back through other inputs is ignored).
+**   - srcInN: writes out to the newly selected source of inN.
+**   - out (after the startup delay): writes out back to every input source
+**     whose input differs from out.
+**
+** Note: as in the original, the slot names are compared with ==
+** (reference equality of the Str), not equals(); this works because the
+** image interns its string constants, so a slot's name and the same literal
+** are one Str.  Any slot whose name starts with "in" counts as an input.
+**
+class lastwriteInt
+  extends lastwrite
+{
+  ** Last written input value (readonly)
+  @summary @config @readonly property int out
+
+  ** Input 1
+  @summary @config property int in1
+
+  ** Slot of the component linked into in1 that out is written back to
+  @config @range=inSrcRange property int srcIn1 = 0
+
+  ** Input 2
+  @summary @config property int in2
+
+  ** Slot of the component linked into in2 that out is written back to
+  @config @range=inSrcRange property int srcIn2 = 0
+
+  ** Input 3
+  @summary @config property int in3
+
+  ** Slot of the component linked into in3 that out is written back to
+  @config @range=inSrcRange property int srcIn3 = 0
+
+  **
+  ** Applies an input change to out, a srcInN change to its source, and an
+  ** out change to all sources (see the class comment).
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name.startsWith("in"))
+    {
+      if (!onStart)
+      {
+        if (!updatingSrc)
+        {
+          out := getInt(slot)
+          lastSlot = slot
+        }
+        else if (slot == lastSlot)
+          out := getInt(slot)
+      }
+    }
+    else if (slot.name == "srcIn1")
+      writeLinkSrc("in1", getSrcStr(srcIn1), lastwriteInt.in1)
+    else if (slot.name == "srcIn2")
+      writeLinkSrc("in2", getSrcStr(srcIn2), lastwriteInt.in2)
+    else if (slot.name == "srcIn3")
+      writeLinkSrc("in3", getSrcStr(srcIn3), lastwriteInt.in3)
+    else if (slot.name == "out")
+    {
+      if (!onStart)
+      {
+        updatingSrc = true
+        UpdateLinkSrc()
+        updatingSrc = false
+      }
+    }
+  }
+
+  **
+  ** Sets slot of comp to out.
+  **
+  virtual override void writeSrcSlot(Component comp, Slot slot)
+  {
+    comp.setInt(slot, out)
+  }
+
+  **
+  ** Writes out to the source of each input that differs from it.
+  **
+  virtual override void UpdateLinkSrc()
+  {
+    if (in1 != out) writeLinkSrc("in1", getSrcStr(srcIn1), lastwriteInt.in1)
+    if (in2 != out) writeLinkSrc("in2", getSrcStr(srcIn2), lastwriteInt.in2)
+    if (in3 != out) writeLinkSrc("in3", getSrcStr(srcIn3), lastwriteInt.in3)
+  }
+}

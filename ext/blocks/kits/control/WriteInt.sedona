@@ -1,0 +1,44 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   31 Aug 07  Andy Saunders    Creation
+//   07 Feb 17  original     call super.changed(): fix slots not updating (1.0.45.6)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** WriteInt: writable int point.
+**
+**   out = in
+**
+** in is a config property (saved with the app), set by writing it or by
+** the action set(x).  out follows in: it is copied in changed(), whenever a
+** slot other than out changes.  The value is copied as is, null included.
+** (The original's doc comment was a copy of ConstFloat's.)
+**
+@niagaraIcon="module://icons/x16/control/enumPointWr.png"
+class WriteInt
+  extends Component
+{
+  @summary @config property int in
+
+  @summary @readonly property int out
+
+  ** Set in to x.
+  action void set(int x)
+  {
+    in = x
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+      out = in
+  }
+
+}

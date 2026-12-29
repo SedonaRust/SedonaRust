@@ -1,0 +1,40 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** DLatch: D (data) latch, clocked on the rising edge of c.
+**
+** When c goes from false to true, out takes the value of d.  At other
+** times out keeps its value.  The clock state is taken at start, so a
+** c that is already true when the app starts does not latch.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class DLatch
+  extends Component
+{
+  ** The latched value.
+  @readonly property bool out
+
+  ** Data input.
+  property bool d
+
+  ** Clock input: d is latched on its rising edge.
+  property bool c
+
+  virtual override void start()
+  {
+    lastClock = c
+  }
+
+  virtual override void execute()
+  {
+    if (c && !lastClock)
+      out := d
+
+    lastClock = c
+  }
+
+  ** The value of c seen at the previous execute.
+  bool lastClock
+}

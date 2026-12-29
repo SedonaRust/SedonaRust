@@ -1,0 +1,120 @@
+//
+// Rewrite of fbControl::upDnCnt (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** upDnCnt: up/down counter driven by two boolean inputs, for example
+** raise/lower buttons.
+**
+** Each execute more than one second (Sys.ticks) after the last step
+** makes a step: out += rateUp if upIn, out -= rateDown if downIn, then
+** out is clamped to min (first) and max.  A change of upIn or downIn
+** that leaves one of them true restarts the second, so the first step
+** comes a second after the press.  resetCount turning true sets out to resetValue.
+**
+** Inputs: upIn, downIn, rateUp, rateDown (per step, default 1.0), min
+** (default 0.0), max (default 100.0), resetValue (default 0.0),
+** resetCount.  Output: out.
+**
+** Edge cases, all as in the original:
+**   - A step needs more than one second, and the timer restarts at the
+**     scan that makes it, so the real rate is a little below one step per
+**     second.
+**   - upIn and downIn both true step by rateUp - rateDown.
+**   - The step and the clamping run every second even with both inputs
+**     false, so a change of min or max moves out within a second.
+**   - With min > max, out ends at max.  A NaN out (from a NaN rate or
+**     resetValue) is not clamped and stays NaN until the next reset.
+**   - Note: lastResetCount is never updated, so every change of
+**     resetCount to a non-false value (true or null) resets.  resetValue is not
+**     clamped.  upTimer and downTimer are set but never read.
+**   - The slots are compared as objects (the casts keep sedonac from
+**     turning the tests into slot id compares, which the original's
+**     compiler did not do).
+**
+class upDnCnt extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** The count.
+  @readonly property float out
+
+  ** Added per step while upIn is true.
+  @unit=Units.per_second @config property float rateUp = 1.0
+
+  ** Subtracted per step while downIn is true.
+  @unit=Units.per_second @config property float rateDown = 1.0
+
+  ** Upper limit of out.
+  @config property float max = 100.0
+
+  ** Lower limit of out.
+  @config property float min = 0.0
+
+  ** Value out takes on a reset.
+  @config property float resetValue = 0.0
+
+  ** Turning true sets out to resetValue.
+  @allowNull=false property bool resetCount = false
+
+  ** Count up.
+  @allowNull=false property bool upIn
+
+  ** Count down.
+  @allowNull=false property bool downIn
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot == (Slot)upDnCnt.upIn || slot == (Slot)upDnCnt.downIn)
+    {
+      if (upIn || downIn) countTimer = Sys.ticks();
+    }
+    else if (slot == (Slot)upDnCnt.resetCount)
+    {
+      // Note: as in the original, lastResetCount is always false
+      if (!lastResetCount && resetCount)
+      {
+        upTimer = Sys.ticks();
+        downTimer = Sys.ticks();
+        out = resetValue;
+      }
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks() - countTimer > 1sec)
+    {
+      if (upIn) out += rateUp;
+      if (downIn) out -= rateDown;
+
+      if (out < min) out = min;
+      if (out > max) out = max;
+      countTimer = Sys.ticks();
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long countTimer = 0L          // Sys.ticks of the last step
+  private long upTimer = 0L             // unused
+  private long downTimer = 0L           // unused
+
+  private bool lastResetCount = false   // never updated
+}

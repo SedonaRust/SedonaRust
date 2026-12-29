@@ -1,0 +1,34 @@
+//
+// fbFTConversion::E2I, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** E2I copies an enum ordinal to an int.
+**
+** Inputs:  fromEnum, the ordinal (0..15 as a facet hint, not enforced).
+** Outputs: toInt = fromEnum.
+**
+** toInt follows fromEnum only on a changed event: on any slot change
+** (including toInt itself) toInt is set to fromEnum.  execute does nothing.
+**
+** Note: as in the original, the range facet is an empty string (the define
+** enumstr is empty too, and unused), so the ordinal carries no tag names;
+** and changed is declared override without virtual.
+**
+class E2I extends Component
+{
+  ** Empty and unused (the range facet below is a literal "").
+  define Str enumstr = ""
+
+  ** Enum ordinal in.
+  @summary @range="" @min=0 @max=15 property int fromEnum = 0
+
+  ** Copy of fromEnum.
+  @summary @readonly property int toInt = 0
+
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+    toInt := fromEnum
+  }
+}

@@ -1,0 +1,697 @@
+//
+// fbSchedule::HolidayCalendar, rewritten from the IR of fbSchedule 2.0.0.61.6.
+//
+
+**
+** Holiday calendar: out is true on the days listed in Date1..Date16.
+**
+** Each DateN is empty (unused), a single date "dd/mm/yy" (8 characters)
+** or a date range "dd/mm/yy-dd/mm/yy" (17 characters); with DateFormat
+** false the dates read "mm/dd/yy".  "**" is a wild card: in a single date
+** for any field, in a range for mm and yy only (and then on both ends).
+** A range is compared as the number yymmdd (with wild-carded fields left
+** out), so it does not wrap over the end of a year.
+**
+** The date comes from the app's datetimeStd::DateTimeServiceStd; without one,
+** Status says so and out is false.  Every execute that sees a new date, and
+** every change of a DateN, DateFormat, nullOn or undefinedNull, validates all
+** dates (Status gets "Ok" or the first error) and recomputes out:
+**   - invalid input, or no date service: handled as "no holiday", so
+**     out := false, or null if nullOn = 1 (undefinedNull is not applied);
+**   - no DateN set at all: out := null if undefinedNull, else false;
+**   - today matches a date: out := true (null if nullOn = 2, "true"),
+**     and OutSource names the first matching slot ("Date3");
+**   - otherwise: out := false (null if nullOn = 1, "false").
+** Each execute without a date service also sets Status to the "Module
+** missing" error and out := false directly (no nullOn); once the service is
+** there again, the next execute revalidates.
+**
+** In practice only DateN of exactly 8 or 17 characters pass validation:
+** checkDateFormat reads 8 characters, so a shorter text fails on its
+** terminating 0, and a text of 18 characters is an invalid range.
+**
+** For 5 seconds after start (by Sys.ticks, in whole seconds) changed() does
+** nothing; the first change after that runs checkAll once and then, if it
+** is one of the slots above, again.  Before start() the delay end is 0, so
+** a change while the app loads is not gated (start() rearms the delay).
+**
+** Note: as in the original:
+**   - Status is tagged @Config (capital C), which is not the config facet,
+**     so Status is not a config property;
+**   - out is tagged @allowNull=false but is set to null (nullOn,
+**     undefinedNull);
+**   - on a validation error or without a date service checkAll uses false,
+**     not null, as the result, so undefinedNull does not apply and nullOn = 1
+**     gives null;
+**   - in isHoliday a DateN whose length is neither 8 nor 17 would count as a
+**     match (holiday starts true); validation makes this unreachable (see
+**     above);
+**   - the "00" Str literal used to build the slot names is modified in
+**     place.  String literals are interned image-wide, so after the first
+**     checkAll every "00" literal in the image reads the last suffix
+**     written ("16" after a full loop, or the matching DateN's suffix);
+**   - slot and type names are compared with == (Str reference equality),
+**     which works because the image interns its string constants;
+**   - OutSource is cleared, without a changed event, at the start of every
+**     search; on a validation error or without a date service there is no
+**     search, so OutSource keeps its last value;
+**   - every validation error message is appended to Status with no bounds
+**     check against its 200 bytes (the longest message fits).
+**
+@niagaraIcon="module://icons/x16/schedule.png"
+class HolidayCalendar
+  extends Component
+{
+  ** Validation result: "Ok" or the first error found (readonly)
+  @summary=false @Config @max=200 @multiLine @asStr @fieldWidth=80 @readonly
+  property Buf(200) Status = "Ok"
+
+  ** Name of the DateN slot that matched today (readonly)
+  @asStr @summary @max=50 @readonly property Buf(50) OutSource = ""
+
+  ** True on a holiday (readonly); may be null, see nullOn and undefinedNull
+  @falseText="OFF" @readonly @trueText="ON" @allowNull=false property bool out = false
+
+  ** true: dates read dd/mm/yy; false: mm/dd/yy
+  @falseText="mm/dd/yy" @config @trueText="dd/mm/yy" @allowNull=false property bool DateFormat = true
+
+  ** Holiday dates: "dd/mm/yy" or "dd/mm/yy-dd/mm/yy" (see DateFormat)
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date1
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date2
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date3
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date4
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date5
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date6
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date7
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date8
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date9
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date10
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date11
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date12
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date13
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date14
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date15
+  @min=0 @asStr @summary=false @config @max=18 property Buf(18) Date16
+
+  ** Range of nullOn
+  define Str nullOnStr = "none,false,true"
+
+  ** Which result is output as null: 0 none, 1 false, 2 true
+  @config @range=nullOnStr property int nullOn = 0
+
+  ** Output null (true) or false when no DateN is set
+  @summary=false @falseText="false" @config @trueText="null" @allowNull=false
+  property bool undefinedNull = false
+
+  private int delayOnStart = 0
+  private bool firststart = true
+
+  **
+  ** Looks up the date service and starts the 5 second startup delay.
+  **
+  override void start()
+  {
+    getDate()
+    firststart = true
+    delayOnStart = (int)(Sys.ticks() / 1sec) + 5
+  }
+
+  **
+  ** Revalidates and recomputes out when a date or an option changes (after
+  ** the startup delay).
+  **
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+
+    if (firststart)
+    {
+      if ((int)(Sys.ticks() / 1sec) < delayOnStart) return
+      else
+      {
+        firststart = false
+        checkAll()
+      }
+    }
+
+    if ((slot.type.name == "Buf" && slot.name != "Status" && slot.name != "OutSource") ||
+        slot.name == "DateFormat" || slot.name == "nullOn" || slot.name == "undefinedNull")
+    {
+      checkAll()
+    }
+  }
+
+  **
+  ** Recomputes out when the date changes (or once the date service shows
+  ** up after having been missing).
+  **
+  override void execute()
+  {
+    if (!getDate()) return
+    else if (Status.toStr().equals("Module missing : datetimeStd::DateTimeServiceStd.\n"))
+    {
+      checkAll()
+    }
+
+    if (date != (((dtserv.year % 100) * 10000) + dtserv.month * 100 + dtserv.day))
+    {
+      date = ((dtserv.year % 100) * 10000) + dtserv.month * 100 + dtserv.day
+      checkAll()
+    }
+  }
+
+  **
+  ** Validates all dates and sets out (see the class comment).
+  **
+  void checkAll()
+  {
+    error = !validateAll()
+
+    bool temp = false
+    if (!error && dtserv != null)
+    {
+      temp = isHoliday(DateFormat)
+    }
+    else
+    {
+      temp = false
+    }
+
+    if (temp == null)  // no date defined
+    {
+      if (undefinedNull) out := null
+      else out := false
+    }
+    else if (temp)
+    {
+      if (nullOn == 2) out := null
+      else out := temp
+    }
+    else
+    {
+      if (nullOn == 1) out := null
+      else out := temp
+    }
+  }
+
+  **
+  ** Returns true if today matches one of Date1..Date16 (and sets OutSource
+  ** to its name), null if none is set, else false.
+  **
+  bool isHoliday(bool dateFormat)
+  {
+    Util.clearbuff(OutSource)
+    OutSource.clear()
+
+    bool noDate = true
+    for (int i = 1; i <= 16; i++)
+    {
+      bool holiday = true
+
+      // slot name suffix "1".."16"
+      Str datenum = "00"
+      if (i < 10)
+      {
+        datenum.set(0, i + 48)
+        datenum.set(1, 0)
+      }
+      else
+      {
+        datenum.set(0, '1')
+        datenum.set(1, ((i) % 10) + 48)
+      }
+
+      setSlotBuf(datenum)
+      Slot dateslot = Util.getSlot(slotBuf.toStr(), this.type)
+      Str date = getBuf(dateslot).toStr()
+
+      if ((date.equals("")) || (date == null) || (date.length() == 0)) continue
+
+      noDate = false
+
+      if (date.length() == 8)
+        holiday = dateHoliday(date, dateFormat)
+      else if (date.length() == 17)
+        holiday = dateRangeHoliday(date, dateFormat)
+
+      if (holiday)
+      {
+        OutSource.copyFromStr(slotBuf.toStr())
+        changed(HolidayCalendar.OutSource)
+        return true
+      }
+    }
+
+    if (noDate) return null
+    return false
+  }
+
+  **
+  ** Returns whether today matches the single date "dd/mm/yy" (fields of
+  ** "**" match anything).
+  **
+  bool dateHoliday(Str date, bool dateFormat)
+  {
+    bool holiday = true
+
+    Str dayStr = (dateFormat) ? Util.subStr(date, 0, 1) : Util.subStr(date, 3, 4)
+    if (!dayStr.equals("**"))
+    {
+      int day = Util.getNum2(dayStr)
+      holiday &= (dtserv.day == day)
+    }
+    else
+      holiday &= true
+
+    Str monthStr = (dateFormat) ? Util.subStr(date, 3, 4) : Util.subStr(date, 0, 1)
+    if (!monthStr.equals("**"))
+    {
+      int month = Util.getNum2(monthStr)
+      holiday &= (dtserv.month == month)
+    }
+    else
+      holiday &= true
+
+    Str yearStr = Util.subStr(date, 6, 7)
+    if (!yearStr.equals("**"))
+    {
+      int year = Util.getNum2(yearStr)
+      holiday &= ((dtserv.year % 100) == year)
+    }
+    else
+      holiday &= true
+
+    return holiday
+  }
+
+  **
+  ** Returns whether today lies in the range "dd/mm/yy-dd/mm/yy", comparing
+  ** yymmdd numbers (wild-carded month or year left out of all three).
+  **
+  bool dateRangeHoliday(Str dateRange, bool dateFormat)
+  {
+    bool holiday = true
+
+    startDate.copyFromStr(Util.subStr(dateRange, 0, 7), 10)
+    endDate.copyFromStr(Util.subStr(dateRange, 9, 16), 10)
+    int startInt = dateToInt(startDate, dateFormat)
+    int endInt = dateToInt(endDate, dateFormat)
+
+    int currentInt = dtserv.day
+
+    if (dateFormat)  // dd/mm/yy
+    {
+      if (!(dateRange.get(3) == 42 && dateRange.get(4) == 42))
+        currentInt += (dtserv.month * 100)
+    }
+    else  // mm/dd/yy
+    {
+      if (!(dateRange.get(0) == 42 && dateRange.get(1) == 42))
+        currentInt += (dtserv.month * 100)
+    }
+
+    if (!(dateRange.get(6) == 42 && dateRange.get(7) == 42))
+      currentInt += (dtserv.year % 100) * 10000
+
+    holiday &= (currentInt >= startInt) && (currentInt <= endInt)
+
+    return holiday
+  }
+
+  **
+  ** Sets Status to "Ok".
+  **
+  void setStatusOk()
+  {
+    Util.clearbuff(Status)
+    Status.clear()
+    Status.copyFromStr("Ok")
+    changed(HolidayCalendar.Status)
+  }
+
+  **
+  ** Appends the message for cause (one of the defines below) about the
+  ** slot slotname to Status.
+  **
+  void setStatusError(Str slotname, int cause)
+  {
+    switch (cause)
+    {
+      case OUTOFRANGE_DAY:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, " DAY out of range\n")
+        break
+
+      case OUTOFRANGE_MONTH:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, " MONTH out of range\n")
+        break
+
+      case OUTOFRANGE_YEAR:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, " YEAR out of range\n")
+        break
+
+      case INVALID_INPUT:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, "INVALID Date input detected\n")
+        if (DateFormat)
+        {
+          Util.writebuff(Status, "Input format : \"dd/mm/yy\"")
+        }
+        else
+        {
+          Util.writebuff(Status, "Input format : \"mm/dd/yy\"")
+        }
+        Util.writebuff(Status, " (dd = 01-31, mm = 01-12, yy = 00-99)\n")
+        Util.writebuff(Status, "Note: Wild card(**) supported for \"dd\", \"mm\" and \"yy\"")
+        break
+
+      case DTSERV_MISSING:
+        Util.writebuff(Status, "Module missing : datetimeStd::DateTimeServiceStd.\n")
+        break
+
+      case INVALID_INPUT_RANGE:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, "INVALID Date Range detected\n")
+        if (DateFormat)
+        {
+          Util.writebuff(Status, "Input format : \"dd/mm/yy-dd/mm/yy\"")
+        }
+        else
+        {
+          Util.writebuff(Status, "Input format : \"mm/dd/yy-mm/dd/yy\"")
+        }
+        Util.writebuff(Status, " (dd = 01-31, mm = 01-12, yy = 00-99)\n")
+        Util.writebuff(Status, "Note: Wild card(**) supported only for \"mm\" & \"yy\"")
+        break
+
+      case INVALID_DATE_RANGE:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, " INVALID date range\nEND DATE can't be earlier than START DATE\n")
+        break
+
+      case INVALID_DATE_RANGE_WILDCARD:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, "Wild card(**) must compatible at both START & END date\n")
+        Util.writebuff(Status, "Example : 01/03/**-03/03/**\n")
+        break
+
+      default:
+        break
+    }
+    changed(HolidayCalendar.Status)
+  }
+
+  **
+  ** Checks the field ranges of a single date (yy 00-99, mm 01-12, dd 01 to
+  ** the month's length; February has 29 days when yy is "**" or a multiple
+  ** of 4, and with a wild-carded month every day up to 31 is accepted).
+  ** On an error sets Status and returns false.
+  **
+  bool checkDate(Slot slot, Str date, bool dateFormat)
+  {
+    Str yearStr = Util.subStr(date, 6, 7)
+    int year = -1
+    if (!yearStr.equals("**"))
+    {
+      year = Util.getNum2(yearStr)
+      if (year < 0 || year > 99)
+      {
+        setStatusError(slot.name, OUTOFRANGE_YEAR)
+        return false
+      }
+    }
+
+    Str monthStr = (dateFormat) ? Util.subStr(date, 3, 4) : Util.subStr(date, 0, 1)
+    int month = 0
+    if (!monthStr.equals("**"))
+    {
+      month = Util.getNum2(monthStr)
+      if (month < 1 || month > 12)
+      {
+        setStatusError(slot.name, OUTOFRANGE_MONTH)
+        return false
+      }
+    }
+
+    Str dayStr = (dateFormat) ? Util.subStr(date, 0, 1) : Util.subStr(date, 3, 4)
+    int day = 0
+    if (!dayStr.equals("**"))
+    {
+      day = Util.getNum2(dayStr)
+      int endday = 0
+
+      if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)
+        endday = 31
+      else if (month == 4 || month == 6 || month == 9 || month == 11)
+        endday = 30
+      else if (month == 2)
+      {
+        if (year == -1 || (year >= 0 && year % 4 == 0)) endday = 29
+        else endday = 28
+      }
+      else
+        endday = 31
+
+      if (day < 1 || day > endday)
+      {
+        setStatusError(slot.name, OUTOFRANGE_DAY)
+        return false
+      }
+    }
+
+    return true
+  }
+
+  **
+  ** Checks both ends of a date range and that the end is not before the
+  ** start.  On an error sets Status and returns false.
+  **
+  bool checkDateRange(Slot slot, Str dateRange, bool dateFormat)
+  {
+    startDate.copyFromStr(Util.subStr(dateRange, 0, 7), 10)
+    endDate.copyFromStr(Util.subStr(dateRange, 9, 16), 10)
+
+    if (!checkDate(slot, startDate, dateFormat)) return false
+    if (!checkDate(slot, endDate, dateFormat)) return false
+
+    int startInt = dateToInt(startDate, dateFormat)
+    int endInt = dateToInt(endDate, dateFormat)
+
+    if (endInt < startInt)
+    {
+      setStatusError(slot.name, INVALID_DATE_RANGE)
+      return false
+    }
+
+    return true
+  }
+
+  **
+  ** Checks the format of a date range: returns false for a bad format or a
+  ** wild-carded day, null when the month or the year is wild-carded on
+  ** one end only, else true.
+  **
+  bool checkDateRangeFormat(Slot slot, Str date, bool dateFormat)
+  {
+    startDate.copyFromStr(Util.subStr(date, 0, 7), 10)
+    endDate.copyFromStr(Util.subStr(date, 9, 16), 10)
+
+    if (!Util.checkDateFormat(startDate, dateFormat)) return false
+    if (!Util.checkDateFormat(endDate, dateFormat)) return false
+
+    if (dateFormat)  // dd/mm/yy
+    {
+      // month wild card on both ends or neither
+      if ((date.get(3) == 42 && date.get(4) == 42) ^ (date.get(12) == 42 && date.get(13) == 42)) return null
+
+      // no day wild card
+      if ((date.get(0) == 42 && date.get(1) == 42) || (date.get(9) == 42 && date.get(10) == 42)) return false
+    }
+    else  // mm/dd/yy
+    {
+      if ((date.get(0) == 42 && date.get(1) == 42) ^ (date.get(9) == 42 && date.get(10) == 42)) return null
+
+      if ((date.get(3) == 42 && date.get(4) == 42) || (date.get(12) == 42 && date.get(13) == 42)) return false
+    }
+
+    // year wild card on both ends or neither
+    if ((((date.get(6) == 42) && (date.get(7) == 42)) ^ ((date.get(15) == 42) && (date.get(16) == 42))))
+    {
+      return null
+    }
+
+    return true
+  }
+
+  **
+  ** Converts a date "dd/mm/yy" to yymmdd, a wild-carded year or month
+  ** counting as 0.
+  **
+  int dateToInt(Str dateStr, bool dateFormat)
+  {
+    int year = 0
+    int month = 0
+    int day = 0
+    Str temp = dateStr
+
+    if (!(dateStr.get(6) == 42 && dateStr.get(7) == 42))
+    {
+      year = Util.getNum2(Util.subStr(temp, 6, 7))
+    }
+
+    temp = dateStr
+    Str TmonthStr = (dateFormat) ? Util.subStr(temp, 3, 4) : Util.subStr(temp, 0, 1)
+
+    if (!TmonthStr.equals("**"))
+    {
+      month = Util.getNum2(TmonthStr)
+    }
+
+    temp = dateStr
+    Str dayStr = (dateFormat) ? Util.subStr(temp, 0, 1) : Util.subStr(temp, 3, 4)
+    day = Util.getNum2(dayStr)
+
+    return ((year * 10000) + (month * 100) + day)
+  }
+
+  **
+  ** Validates one DateN slot (empty is valid).  On an error sets Status and
+  ** returns false.
+  **
+  bool validateOne(Slot dateslot)
+  {
+    Str dateStr = getBuf(dateslot).toStr()
+
+    if ((dateStr.equals("")) || (dateStr == null) || (dateStr.length() == 0)) return true
+
+    // single date
+    if (dateStr.length() <= 8)
+    {
+      if (!Util.checkDateFormat(dateStr, DateFormat))
+      {
+        setStatusError(dateslot.name, INVALID_INPUT)
+        return false
+      }
+      if (!checkDate(dateslot, dateStr, DateFormat)) return false
+    }
+    // date range
+    else if (dateStr.length() <= 17)
+    {
+      bool checkDateRangeFormat = checkDateRangeFormat(dateslot, dateStr, DateFormat)
+      if (checkDateRangeFormat == null)
+      {
+        setStatusError(dateslot.name, INVALID_DATE_RANGE_WILDCARD)
+        return false
+      }
+      else if (!checkDateRangeFormat)
+      {
+        setStatusError(dateslot.name, INVALID_INPUT_RANGE)
+        return false
+      }
+
+      if (!checkDateRange(dateslot, dateStr, DateFormat)) return false
+    }
+    else
+    {
+      setStatusError(dateslot.name, INVALID_INPUT_RANGE)
+      return false
+    }
+    return true
+  }
+
+  **
+  ** Validates Date1..Date16, stopping at the first error; sets Status to
+  ** "Ok" when all are valid.
+  **
+  bool validateAll()
+  {
+    Str datenum = "00"
+    Util.clearbuff(Status)
+    Status.clear()
+
+    for (int i = 1; i <= 16; i++)
+    {
+      if (i < 10)
+      {
+        datenum.set(0, i + 48)
+        datenum.set(1, 0)
+      }
+      else
+      {
+        datenum.set(0, '1')
+        datenum.set(1, ((i) % 10) + 48)
+      }
+
+      setSlotBuf(datenum)
+      Slot dateslot = Util.getSlot(slotBuf.toStr(), this.type)
+      if (!validateOne(dateslot)) return false
+    }
+
+    if (Status.size == 0)
+    {
+      setStatusOk()
+    }
+
+    return true
+  }
+
+  **
+  ** Looks up the date service; without one sets the Status error,
+  ** out := false and returns false.
+  **
+  bool getDate()
+  {
+    dtserv = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type)
+
+    if (dtserv == null)
+    {
+      Util.clearbuff(Status)
+      Status.clear()
+
+      setStatusError("", DTSERV_MISSING)
+      out := false
+      return false
+    }
+
+    return true
+  }
+
+  **
+  ** Sets slotBuf to "Date" + dateNum.
+  **
+  void setSlotBuf(Str dateNum)
+  {
+    Util.clearbuff(slotBuf)
+    slotBuf.clear()
+
+    Util.writebuff(slotBuf, "Date")
+    Util.writebuff(slotBuf, dateNum)
+  }
+
+  DateTimeServiceStd dtserv
+  inline Buf(50) slotBuf
+  private bool error = false
+
+  define int OUTOFRANGE_DAY = 0
+  define int OUTOFRANGE_MONTH = 1
+  define int OUTOFRANGE_YEAR = 2
+  define int INVALID_INPUT = 3
+  define int DTSERV_MISSING = 4
+  define int INVALID_INPUT_RANGE = 5
+  define int INVALID_DATE_RANGE = 6
+  define int INVALID_DATE_RANGE_WILDCARD = 7
+
+  ** today as yymmdd, to see the date change
+  private int date = 0
+  inline Str(10) startDate
+  inline Str(10) endDate
+}

@@ -1,0 +1,13 @@
+
+  ** The vendor addition (oracle only): append s to this string in place (no
+  ** bounds check, as in the original).  Translated from the IR of the
+  ** The vendor's sys 2.0.0.21; see also ext/blocks/kits/fbSys/FbSys.sedona.
+  Str concat(Str s)
+  {
+    int len = length()
+    for (int i = 0; i < s.length(); ++i)
+      buf[len + i] = s.get(i)
+    buf[len + s.length()] = 0
+    return this
+  }
+

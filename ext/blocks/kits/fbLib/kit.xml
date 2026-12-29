@@ -1,0 +1,21 @@
+<!--
+  -  fbLib: rewrite of the original kit fbLib 2.0.0.61.0
+  -  (see ext/blocks/README.md)
+  -->
+
+<sedonaKit
+ name = "fbLib"
+ vendor = "Community"
+ description = "Analog invert and limit, digital state, high/low select, thermostat"
+ version = "2.0.0.61.0"
+ includeSource = "true"
+ doc = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

@@ -1,0 +1,61 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** L2B: unpacks a long into 32 boolean outputs.
+**
+** On every execute, out1 is bit 0 of in, out2 bit 1, ... out32 bit 31.
+** The upper 32 bits of in are ignored.  The outputs are written
+** reflectively, walking the slot ids from out1 to out32.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class L2B
+  extends Component
+{
+  ** The value to unpack.
+  property long in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  @readonly property bool out17
+  @readonly property bool out18
+  @readonly property bool out19
+  @readonly property bool out20
+  @readonly property bool out21
+  @readonly property bool out22
+  @readonly property bool out23
+  @readonly property bool out24
+  @readonly property bool out25
+  @readonly property bool out26
+  @readonly property bool out27
+  @readonly property bool out28
+  @readonly property bool out29
+  @readonly property bool out30
+  @readonly property bool out31
+  @readonly property bool out32
+
+  virtual override void execute()
+  {
+    long mask = 1L
+    for (int id = ((Slot)L2B.out1).id; id <= ((Slot)L2B.out32).id; id++)
+    {
+      setBool(type.slots[id], (in & mask) != 0L)
+      mask = mask << 1
+    }
+  }
+}

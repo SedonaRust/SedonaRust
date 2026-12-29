@@ -1,0 +1,48 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   02 Jul 09  Clif Turman    Creation
+//   06 Jul 15  original   only compute when in is valid (1.0.45.3)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Limiter: limits in between two configured values.
+**
+**   in > highLmt  -> out = highLmt
+**   in < lowLmt   -> out = lowLmt
+**   otherwise     -> out = in
+**
+** Computed in changed(), on a change of any slot (out included, which
+** then just recomputes the same value).  If in is not FbSys.isFloatValid
+** (null, NaN, infinity), out keeps its last value.  highLmt is tested
+** first, so with lowLmt > highLmt an in above highLmt gives highLmt.
+** A NaN limit never matches, so the other test or in itself decides.
+**
+@niagaraIcon="module://icons/x16/control/util/limit.png"
+class Limiter
+  extends Component
+{
+  @readonly property float out
+  property float in
+  @config property float lowLmt
+  @config property float highLmt
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (FbSys.isFloatValid(in))
+    {
+      if (in > highLmt)
+        out = highLmt
+      else if (in < lowLmt)
+        out = lowLmt
+      else
+        out = in
+    }
+  }
+}

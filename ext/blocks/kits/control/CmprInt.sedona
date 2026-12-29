@@ -1,0 +1,67 @@
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+// History:
+//   08 Nov 21  original   xgy and xly false when an input is null (2.0.0.16)
+//
+
+**
+** CmprInt: int comparison.
+**
+**   xgy = x > y
+**   xey = x == y
+**   xly = x < y
+**
+** Computed at start() and on every change of x or y (other slots do
+** nothing).  If x or y is the vendor's null int (FbSys.nullInt), xgy and
+** xly are false.  Note: as in the original, xey is still x == y then, so
+** it is true when both are null.
+**
+class CmprInt extends Component
+{
+  @readonly property bool  xgy
+  @readonly property bool  xey
+  @readonly property bool  xly
+  property int x
+  property int y
+
+  **
+  ** Compare the inputs once at start.
+  **
+  virtual override void start()
+  {
+    cmprOut();
+  }
+
+  **
+  ** Compare again on a change of x or y.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name == "x" || slot.name == "y")
+    {
+      cmprOut();
+    }
+  }
+
+  **
+  ** Set the three outputs from x and y.
+  **
+  void cmprOut()
+  {
+    if (!FbSys.isIntValid(x) || !FbSys.isIntValid(y))
+    {
+      xgy = false
+      xly = false
+    }
+    else
+    {
+      xgy = x > y
+      xly = x < y
+    }
+
+    xey = x == y
+  }
+}

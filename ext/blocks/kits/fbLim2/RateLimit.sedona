@@ -1,0 +1,113 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// From the source shipped in an earlier build of fbLim2 2.0.0.1
+// (original/ref/fbLim2), which has the same IR.
+//
+// Original history:
+//   version 1.0.45.45.20, edited 04Nov2016: added disable
+//
+
+**
+** RateLimit: ramps out towards in.
+**
+** Inputs:  in, disable, rateUp and rateDown (long, seconds).
+** Output:  out.
+**
+** When in changes (compared with its value at the last execute()), the
+** step in - out is to be covered in rateUp seconds if it is positive, or
+** rateDown seconds if it is negative: the slope is step / (rate * 1sec)
+** per nanosecond.  A rate of 0 makes out jump to in at once.  Then, on
+** every execute() while out != in, out moves by the slope times the
+** nanoseconds since the last execute() and is clamped at in.  So the
+** rates are ramp times for the whole step, not units per second.
+**
+** disable freezes out: each execute() only records in (as the last in)
+** and the time.  Note: as in the original, a change of in made while
+** disabled therefore sets no new slope: after re-enabling, out follows
+** the old slope (a slope towards in ramps, one away from in jumps to in
+** through the clamp, and a zero slope, the initial one, leaves out stuck
+** until in changes again).
+**
+** Edge cases:
+**  - A change of in during a ramp starts a new ramp from the current
+**    out, with a new slope.
+**  - A negative rate gives a slope away from in; the clamp then sets out
+**    to in in the same execute(), so it acts like a rate of 0.
+**  - NaN in: in != last is always true, the step is NaN and no slope is
+**    set, and out moves with the old slope over a near-zero time; it does
+**    not reach NaN.
+**  - The elapsed ticks are converted to float, so on long uptimes the
+**    resolution of a step is coarse.
+**  - rate * 1sec overflows a long for rates above about 9.2e9 seconds.
+**  - Note: as in the original, lastTime is set when in changes, just
+**    before the ramp step of the same execute(), so the first step of a
+**    ramp covers almost no time.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class RateLimit
+  extends Component
+{
+  ** rate limited output
+  @readonly property float out
+
+  ** target value
+  property float in
+
+  ** true freezes out (added 04Nov2016)
+  property bool disable = false
+
+  ** seconds to ramp a rising step (0 = jump)
+  @summary=false @config property long rateUp = 0L
+
+  ** seconds to ramp a falling step (0 = jump)
+  @summary=false @config property long rateDown = 0L
+
+  virtual override void execute()
+  {
+    // -----, added 04Nov2016 -----
+    if (disable)
+    {
+      lastTime = Sys.ticks()
+      last = in
+      return
+    }
+
+    if (in != last)
+    {
+      last = in
+      float diff = in - out
+      lastTime = Sys.ticks()
+      if (diff > 0.0)
+      {
+        if (rateUp == 0L)
+          out = in
+        else
+          cov = diff / (float)(rateUp * 1sec)
+      }
+      else if (diff < 0.0)
+      {
+        if (rateDown == 0L)
+          out = in
+        else
+          cov = diff / (float)(rateDown * 1sec)
+      }
+    }
+
+    if (in != out)
+    {
+      out = out + ((float)(Sys.ticks() - lastTime) * cov)
+      lastTime = Sys.ticks()
+      if ((cov > 0.0) && (out > in))
+        out = in
+      else if ((cov < 0.0) && (out < in))
+        out = in
+    }
+  }
+
+  ** in at the last execute()
+  private float last = 0.0
+  ** Sys.ticks() of the last update
+  private long lastTime = 0L
+  ** current slope, change of out per nanosecond
+  private float cov = 0.0
+}

@@ -1,0 +1,93 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   18 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//   22 Jul 09  Adapted from ReheatSeq from LSeq class
+//   16 Jun 17  original   fix the outputs not working when enable is turned
+//                             on with a fixed input value: compute in execute()
+//                             (1.0.45.7)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** ReheatSeq: sequence of up to 4 loads, each with its own threshold.
+**
+** Every execute(), for K = 1..4:
+**   - an outK that is false becomes true when in >= thresholdK;
+**   - an outK that is true stays true while in + hysteresis >= thresholdK
+**     and becomes false below that.
+** dOn is the number of outputs that are true (0 to 4).  If enable is
+** false, all outputs are false and dOn is 0.
+**
+** The outputs are read and written reflectively, from slot out1 and slot
+** threshold1 on (consecutive slot ids).  Each output only looks at its own
+** threshold, so the thresholds need not be ascending.  A null enable is
+** non-zero, so it counts as enabled.  A NaN (or null) in turns the outputs
+** that are on off and leaves the others off.
+**
+@niagaraIcon="module://icons/x16/control/util/step.png"
+class ReheatSeq
+  extends Component
+
+{
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  property float in                      // cv input
+  @config property bool enable           // all outputs are false if enable == false
+  @readonly property byte dOn  = 0       // number of outputs currently turned on
+  @config property float hysteresis
+  @config property float threshold1
+  @config property float threshold2
+  @config property float threshold3
+  @config property float threshold4
+
+  **
+  ** Update the four outputs and dOn.
+  **
+  virtual override void execute()
+  {
+    int numStagesOn = 0
+    if (!enable)
+    {
+      out1=false
+      out2=false
+      out3=false
+      out4=false
+      dOn=0
+      return
+    }
+
+    // Loop through out1 - out4 setting desired state for each
+    //  (Note assumption that output and threshold slot ids are consecutive).
+    // The casts make sedonac load the slots and read their id fields, as
+    // the original compiler did.
+    for (int i = 0; i < 4; i++)
+    {
+      if (getBool(type.slots[((Slot)ReheatSeq.out1).id+i]))
+      {
+        if ((in + hysteresis) >= getFloat(type.slots[((Slot)ReheatSeq.threshold1).id+i]))
+          numStagesOn++
+        else
+          setBool(type.slots[((Slot)ReheatSeq.out1).id+i],false)
+      }
+      else
+      {
+        if (in >= getFloat(type.slots[((Slot)ReheatSeq.threshold1).id+i]))
+        {
+          setBool(type.slots[((Slot)ReheatSeq.out1).id+i],true)
+          numStagesOn++
+        }
+      }
+    }
+
+    dOn  = numStagesOn
+  }
+}

@@ -1,0 +1,69 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** F2B: float to 16 bit decoder.
+**
+**   v     = (int)in
+**   outN  = bit N-1 of v  (out1 is the LSB, out16 the MSB)
+**   ovrf  = v > 0xffff
+**
+** Computed in changed(), only when in changes.  The outputs are written
+** reflectively, from slot out1 to slot out16 (consecutive slot ids).  The
+** fraction of in is truncated.  A negative in sets the bits of its two's
+** complement (-1 sets all 16) and ovrf stays false; a value above 65535
+** sets ovrf and the outputs show its low 16 bits.  NaN and out of range
+** values decode whatever the VM's float to int conversion gives.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class F2B
+  extends Component
+{
+  property float in
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  @readonly property bool ovrf
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name == "in")
+    {
+      int value = (int)in
+      int mask = 1
+      ovrf = value > 0xffff
+
+      // Loop out1 to out16 setting values.  The casts make sedonac load
+      // the slots and read their id fields, as the original compiler did.
+      for (int i = ((Slot)F2B.out1).id; i <= ((Slot)F2B.out16).id; i++)
+      {
+        setBool(type.slots[i], (value & mask) != 0)
+        mask = mask << 1
+      }
+    }
+  }
+
+}

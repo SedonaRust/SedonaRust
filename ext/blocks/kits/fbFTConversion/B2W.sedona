@@ -1,0 +1,60 @@
+//
+// fbFTConversion::B2W, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** B2W encodes 16 bools into a word.
+**
+** Inputs:  in1..in16 (in1 is the LSB, in16 the MSB).
+** Outputs: out = the encoded value (0..65535); count = how many inputs are true.
+**
+** Computed on every execute.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class B2W extends Component
+{
+  ** Encoded value.
+  @readonly property int out
+  ** Number of true inputs.
+  @readonly property int count
+
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  property bool in9
+  property bool in10
+  property bool in11
+  property bool in12
+  property bool in13
+  property bool in14
+  property bool in15
+  property bool in16
+
+  virtual override void execute()
+  {
+    int value = 0
+    int trueCount = 0
+    int mask = 1
+
+    // reflective loop from in1 to in16
+    // (the (Slot) casts keep sedonac from folding X.slot.id into a constant:
+    // the original reads Slot.id at run time)
+    for (int i = ((Slot)B2W.in1).id; i <= ((Slot)B2W.in16).id; i++)
+    {
+      if (getBool(type.slots[i]))
+      {
+        value = value | mask
+        trueCount++
+      }
+      mask = mask << 1
+    }
+
+    out := value
+    count := trueCount
+  }
+}

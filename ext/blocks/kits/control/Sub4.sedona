@@ -1,0 +1,37 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Sub4: four input subtraction.
+**
+**   out = in1 - in2 - in3 - in4
+**
+** Extends Sub2.  out is computed in changed(), whenever any slot other
+** than out changes.  Note: as in the original, super.changed() first sets
+** out to in1 - in2 (Sub2's changed), then this one overwrites it.  NaN
+** inputs give a NaN out.
+**
+class Sub4
+  extends Sub2
+{
+  property float in3
+  property float in4
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out")
+      out = in1 - in2 - in3 - in4
+  }
+
+}

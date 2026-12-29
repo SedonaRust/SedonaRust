@@ -1,0 +1,145 @@
+//
+// Rewrite of fbControl::FloatVal (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** FloatVal: drives a floating (open/close, three-point) actuator with
+** pulses, comparing an input with a setpoint.
+**
+** While in > sp, open pulses (true and false in turn, each for
+** 500ms / pulsePerSec of Sys.ticks) for targetTime seconds after in rose
+** above sp, then stays false; close is false.  While in <= sp, close
+** does the same for targetTime seconds after in fell to sp or below;
+** open is false.  So each crossing of sp drives the actuator for
+** targetTime seconds towards one end, then stops.
+**
+** Inputs: in, sp, targetTime (seconds, a long, default 120),
+** pulsePerSec (pulses per second, 1..10, default 3).
+** Outputs: open, close.
+**
+** Edge cases, all as in the original:
+**   - The pulses follow the absolute Sys.ticks, not the start of the run,
+**     so the first pulse can be shorter.
+**   - A NaN in or sp makes in > sp false: the close side runs.
+**   - pulsePerSec 0 (the @min=1 facet only affects tools) makes the
+**     pulse period a long division by zero, in changed() and execute().
+**     Above 500000000 the period is 0, which divides by zero in
+**     execute().
+**   - Both drives start unarmed, so the first scan (in <= sp when both
+**     are 0.0) drives close for targetTime seconds.
+**   - targetTime and pulsePerSec changes do not restart a running drive;
+**     the new pulse period applies at once.
+**
+class FloatVal
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Input value.
+  @config @summary property float in
+
+  ** Setpoint.
+  @config @summary property float sp
+
+  ** Seconds the actuator is driven after each crossing of sp.
+  @unit=Units.second @config property long targetTime = 120L
+
+  ** Pulses per second while driving.
+  @min=1 @config @max=10 property int pulsePerSec = 3
+
+  ** Open pulses (in > sp).
+  @readonly @summary property bool open
+
+  ** Close pulses (in <= sp).
+  @readonly @summary property bool close
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    tickPeriod = 500ms / (long)pulsePerSec;
+  }
+
+  ** Recompute the pulse period when pulsePerSec changes.  The slot is
+  ** compared as an object (the cast keeps sedonac from turning the test
+  ** into a slot id compare, which the original's compiler did not do).
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot == (Slot)FloatVal.pulsePerSec)
+    {
+      tickPeriod = 500ms / (long)pulsePerSec;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (in > sp)
+    {
+      // drive open
+      now = Sys.ticks();
+      if (!flagOn)
+      {
+        flagOn = true;
+        timeOnCounter = now + targetTime * 1sec;
+      }
+      if (now < timeOnCounter)
+      {
+        open = ((Sys.ticks() / tickPeriod) % 2L) == 0L;
+      }
+      else
+      {
+        open = false;
+      }
+
+      // stop closing
+      timeOfCounter = 0L;
+      flagOf = false;
+      close = false
+    }
+    else
+    {
+      // stop opening
+      timeOnCounter = 0L;
+      flagOn = false;
+      open = false;
+
+      // drive closed
+      now = Sys.ticks();
+      if (!flagOf)
+      {
+        flagOf = true;
+        timeOfCounter = now + targetTime * 1sec;
+      }
+
+      if (now < timeOfCounter)
+      {
+        close = ((Sys.ticks() / tickPeriod) % 2L) == 0L;
+      }
+      else
+      {
+        close = false;
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long tickPeriod      // length of one pulse half, in ns
+
+  private long timeOnCounter   // Sys.ticks the open drive ends
+  private long timeOfCounter   // Sys.ticks the close drive ends
+
+  private bool flagOn          // the open drive has started
+  private bool flagOf          // the close drive has started
+
+  private long now             // Sys.ticks of this scan
+}

@@ -1,0 +1,111 @@
+//
+// Rewrite of fbControl::tickTockF (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** tickTockF: heartbeat ("tick tock") failure detector.
+**
+** in should be a heartbeat that toggles regularly (for example a value
+** written by another controller).  out becomes true (failure) when in has
+** not changed for period seconds, and goes back to false after in has
+** changed 6 times while out was true.
+**
+** For the first 2 * period seconds after start() nothing is checked (a
+** startup delay).  After that, each execute:
+**   - if in changed (against the last seen value) within period seconds
+**     of the last change or timeout: count the change if out is true
+**     (out = false at the 6th), restart the period;
+**   - if period seconds passed without a change: out = true, the count
+**     restarts at 0, and the period restarts.
+**
+** Inputs: in, period (seconds, default 30, @min=10).  Output: out.
+**
+** Edge cases, all as in the original:
+**   - out starts false and stays false during the startup delay; in is
+**     not tracked then, so the first check compares with the in seen
+**     before the delay (false at first).
+**   - A change is seen per scan: several toggles between two scans count
+**     as none or one.
+**   - The count is not cleared when out goes false; it is cleared by the
+**     next timeout.
+**   - period is read on every scan; it is not clamped (the facet only
+**     affects tools).  Raising it so that 2 * period exceeds the time
+**     since start() brings the startup delay back.
+**
+class tickTockF extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** true while the heartbeat is considered failed.
+  @allowNull=false @readonly property bool out
+
+  ** Seconds without a change of in before out turns true.
+  @unit=Units.second @config @min=10 property int period = 30
+
+  ** The heartbeat.
+  @allowNull=false property bool in
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    delayTimer = Sys.ticks();
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks() - delayTimer < (2L*(long)period*1sec))
+    {
+      // delay time for controller startup
+      inTimer = Sys.ticks();
+    }
+    else
+    {
+      if (Sys.ticks() - inTimer < ((long)period*1sec))
+      {
+        if (lastIn != in)
+        {
+          if (out)
+          {
+            inChangedCount++;
+
+            if (inChangedCount >= inSuccess)   // heartbeat back
+            {
+              out = false;
+            }
+          }
+
+          // reset timer whenever input changed
+          inTimer = Sys.ticks();
+
+          lastIn = in;
+        }
+      }
+      else
+      {
+        out = true;
+        inChangedCount = 0;
+
+        // reset timer when timeout
+        inTimer = Sys.ticks();
+        lastIn = in;
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long inTimer = 0L        // Sys.ticks of the last change or timeout
+  private long delayTimer = 0L     // Sys.ticks of start()
+  private bool lastIn              // in last seen
+  private int inChangedCount = 0   // changes seen while out is true
+  private int inSuccess = 6        // changes needed to clear out
+}

@@ -1,0 +1,84 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   22 Apr 09  Elizabeth McKenney  Creation
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** OneShot: boolean one-shot pulse generator.
+**
+** out is true for pulseWidth seconds, from a rising edge of in.  Every
+** execute():
+**   - if in is null, nothing happens;
+**   - on a rising edge of in, a pulse starts if none is running, or
+**     restarts if canRetrig is true (otherwise the edge is ignored);
+**   - out = whether the pulse is still running.
+**
+** The clear action ends any pulse at once (out = false).  start() takes
+** the initial lastIn from in, so a true in at start does not fire.
+**
+** Note: as in the original, pulseWidth is truncated to whole seconds
+** ((long)pulseWidth * 1sec): a width below 1 gives no pulse at all.
+**
+** Note: the original IR orders the facets of pulseWidth config, unit; the
+** upstream sedonac writes unit, config.
+** The original was compiled by a sedonac whose facet map iterates in Java 7
+** HashMap order; the upstream sedonac (and its port) iterates in Java 8
+** order, which no source order can turn into this one.  The code is
+** identical; the facets are written here in the original's order.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class OneShot
+  extends Component
+{
+  @readonly property bool out
+  property bool in
+  @config @unit=Units.second property float pulseWidth   // in sec
+  @config property bool  canRetrig
+
+  **
+  ** Clears the output immediately, cancelling any pulse in progress
+  **
+  action void clear()
+  {
+    pulseEnd = 0L
+    out = false
+  }
+
+  **
+  ** Initialize lastIn from in.
+  **
+  virtual override void start()
+  {
+    lastIn = in    // must initialize lastIn before first call to execute()
+  }
+
+  **
+  ** Start the pulse on a rising edge and update out.
+  **
+  virtual override void execute()
+  {
+    if (in == null) return; // ignore when input is null
+
+    now = Sys.ticks()
+
+    if (in && !lastIn)                // rising edge detected
+    {
+      if (!out || canRetrig)          // start output pulse, or restart if canRetrig==true
+        pulseEnd = now + (long)pulseWidth * 1sec
+    }
+
+    out = pulseEnd > now
+
+    lastIn = in
+  }
+
+  private long now = 0L
+  private long pulseEnd = 0L
+  private bool lastIn
+}

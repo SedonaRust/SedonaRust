@@ -1,0 +1,31 @@
+<!--
+  -  fbLimKit: rewrite of the original kit fbLimKit 2.0.0.61.25
+  -  (see ext/blocks/README.md)
+  -
+  -  Facet order: the original was compiled by a sedonac running on Java 7
+  -  (or older), whose HashMap orders the facets of a slot differently from
+  -  Java 8+ (another hash spread, and newest key first inside a bucket).
+  -  The facets in this source are written in the order that gives the
+  -  original's IR and manifest under the Java 7 HashMap rules.  Our sedonac
+  -  follows Java 8, so 21 multi-facet slots (FLatch, R134A, R32, R410A,
+  -  S2Time, Time2S, byteSwapFloat, byteSwapInt, enumToInt, numDelay) come
+  -  out with their facets in another order; everything else is identical.
+  -->
+
+<sedonaKit
+ name = "fbLimKit"
+ vendor = "Community"
+ description = "Limits, latches, numeric and byte/word conversions, refrigerant tables"
+ version = "2.0.0.61.25"
+ includeSource = "true"
+ doc = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+  <depend on="fbSys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

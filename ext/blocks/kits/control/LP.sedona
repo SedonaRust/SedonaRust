@@ -1,0 +1,235 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//   29 Jul 09  Refactored to add computeConstants private method to fix scaledMin/scaledMax
+//              not being recomputed whenever ki or kp changed.
+//   05 Aug 15  original   reset lastError and errorSum when disabled; keep the
+//                             last out when cv or out is invalid (1.0.45.4)
+//   21 Jun 18  original   update the execution time even when disabled (1.0.45.10)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** LP: PID loop.
+**
+** Inputs: sp (setpoint), cv (controlled variable), enable.
+** Output: out, constrained to [min, max].
+** Tuning: kp (proportional gain), ki (integral, repeats per minute), kd
+** (derivative), bias, direct, exTime (ms between computations).
+**
+** execute() runs the loop at most every exTime ms:
+**   - lastExecTime is updated first, so the disabled and invalid cases
+**     below also restart the interval;
+**   - if enable is false: out = 0, and the integral sum and last error are
+**     reset;
+**   - if kp == 0, or cv is not FbSys.isFloatValid, nothing more happens
+**     (out keeps its value);
+**   - error = sp - cv; with ki != 0 the error times the elapsed seconds is
+**     accumulated, and the sum is clamped to keep the integral term within
+**     [min, max] (anti windup);
+**   - pv = kp * error + kp * ki * errorSum / 60
+**          + kp * kd * (error - lastError) / elapsed seconds;
+**   - if direct is true, pv is negated; if ki == 0, bias is added;
+**   - pv is clamped to [min, max] and written to out only if it is
+**     FbSys.isFloatValid, so out keeps its last value otherwise.
+**
+** changed() recomputes the cached constants when kp, ki, kd, max, min or
+** exTime change (before passing the change on).
+**
+** Note: as in the original,
+**   - sp is not checked: a NaN sp leaves out as it was, and it also makes
+**     lastError NaN, so the next computation's derivative term is NaN
+**     (kp * kd * NaN is NaN even with kd == 0) and out stays frozen one
+**     computation longer; with ki != 0 it makes the integral sum NaN, so
+**     out stays frozen until the loop is disabled (which resets the sum);
+**   - with exTime <= 0, two computations in the same tick have
+**     deltaSecs == 0: the derivative term is then 0 / 0 = NaN (out is not
+**     updated) when kd == 0 or the error did not change, and an infinity
+**     otherwise (out is clamped to max or min);
+**   - the first computation measures the elapsed time from Sys.ticks() == 0
+**     and takes lastError as 0, so its integral and derivative terms are
+**     off;
+**   - "direct" true negates the output (cv above sp drives out up).
+**
+@niagaraIcon="module://icons/x16/control/numericPoint.png"
+class LP
+  extends Component
+{
+  @config property bool enable = true
+  @config @summary property float sp    = 0.0f
+
+  @precision=4 property float cv    = 0.0f
+  @readonly property float out
+
+  @config @precision=4 property float kp = 1.0f
+  @config @precision=4 property float ki = 0.0f  // units repeats / minute
+  @config @precision=4 property float kd = 0.0f
+
+  @config @precision=4 property float max   = 10.0f
+  @config @precision=4 property float min   = 0.0f
+  @config @precision=4 property float bias  = 0.0f
+  @config property bool direct = true
+
+  @config @unit=Units.millisecond property int exTime  = 10
+
+  **
+  ** Compute the cached constants.
+  **
+  virtual override void start()
+  {
+    computeConstants()
+  }
+
+  **
+  ** Run one computation of the loop, if exTime has elapsed.
+  **
+  virtual override void execute()
+  {
+    long now = Sys.ticks()
+
+    // return if not time to execute
+    long deltaTime = now - lastExecTime
+    if ( deltaTime < executeTime)
+      return;
+
+    lastExecTime = now
+
+    if (!enable)
+    {
+      out = 0.0;
+      reset();
+      return
+    }
+
+    if (kp == 0.0f)
+      return;
+
+    if (!FbSys.isFloatValid(cv)) return;
+
+    // calculate execution time as a float in seconds
+    float deltaSecs = (float)deltaTime / float1sec
+
+    //  Calculate the current error
+    float error = sp - cv
+
+    //  Accumulate the error for integral control
+    if (ki != 0.0)
+    {
+      float iError = deltaSecs * error
+      errorSum += iError
+
+      // Constrain the error sum to prevent integral windup
+      if (direct)
+      {
+        if (-errorSum > scaledMax)
+          errorSum = -scaledMax
+        else if (-errorSum < scaledMin)
+          errorSum = -scaledMin
+      }
+      else
+      {
+        if (errorSum > scaledMax)
+          errorSum = scaledMax
+        else if (errorSum < scaledMin)
+          errorSum = scaledMin
+      }
+    }
+
+    //  Calculate the proportional gain
+    float proportionalGain = error * kp
+
+    //  Calculate the integral gain
+    //  All gain values are calculated in seconds.  Convert integral
+    //  term (resets per minute) to resets per second
+    float integralGain = kp * ki * errorSum / 60.0f
+
+    //  Calculate the derivative gain
+    float derivativeGain = kp * kd * (error - lastError) / deltaSecs
+
+    //  Store the last error for derivative gain
+    lastError = error
+
+    //  Calculate the overall gain
+    float pv = proportionalGain + integralGain + derivativeGain
+
+    //  Apply action
+    if ( direct )
+      pv = - pv;
+
+    //  Add bias if not PI
+    if (ki == 0.0f)
+      pv = pv + bias
+
+    // Constrain the overall gain
+    if (pv > max)
+      pv = max
+    else if (pv < min)
+      pv = min
+
+    if (FbSys.isFloatValid(pv)) out = pv
+  }
+
+  **
+  ** Recompute the cached constants when a tuning slot changes.
+  **
+  virtual override void changed(Slot slot)
+  {
+    // The casts make sedonac compare the slot objects, as the original
+    // compiler did, instead of their ids.
+    if ((slot == (Slot)LP.kp) ||
+        (slot == (Slot)LP.ki) ||
+        (slot == (Slot)LP.kd) ||
+        (slot == (Slot)LP.max) ||
+        (slot == (Slot)LP.min) ||
+        (slot == (Slot)LP.exTime))
+    {
+      computeConstants()
+    }
+    super.changed(slot)
+  }
+
+  private void computeConstants()
+  {
+    executeTime = (long)exTime * 1ms
+    kPkIconst   = kp * ki / 60.0f
+    if (kPkIconst==0.0f)
+    {
+      scaledMax = 0.0f
+      scaledMin = 0.0f
+    }
+    else
+    {
+      scaledMax = max / kPkIconst
+      scaledMin = min / kPkIconst
+    }
+  }
+
+  **
+  ** Clear the integral sum and the last error (used when disabled).
+  **
+  void reset()
+  {
+    errorSum     = 0.0;
+    lastError    = 0.0;
+  }
+
+  // Precalc seldom-changed values for better performance
+  private long  executeTime
+  private float kPkIconst
+  private float scaledMax
+  private float scaledMin
+
+  private define float float1sec = (float)1sec
+
+  // Values cached between executions
+  private long  lastExecTime = 0L
+  private float errorSum     = 0.0
+  private float lastError    = 0.0
+}

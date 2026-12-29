@@ -1,0 +1,63 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** ByteSwapUtil: byte and word swaps of a 32 bit int, and their hex
+** display, for byteSwapInt and byteSwapFloat.
+**
+class ByteSwapUtil
+{
+  ** Reverse the 4 bytes of i: 0x11223344 gives 0x44332211.
+  static int reverseBytes(int i)
+  {
+    int r = i & 0xff
+    r = (r << 8) | ((i >> 8) & 0xff)
+    r = (r << 8) | ((i >> 16) & 0xff)
+    r = (r << 8) | ((i >> 24) & 0xff)
+    return r
+  }
+
+  ** Swap the two 16 bit words of i: 0x11223344 gives 0x33441122.
+  static int reverseWords(int i)
+  {
+    int r = i & 0xffff
+    r = (r << 16) | ((i >> 16) & 0xffff)
+    return r
+  }
+
+  ** Swap the words, then reverse the bytes: 0x11223344 gives 0x22114433
+  ** (the bytes of each word swapped).
+  static int reverseWordBytes(int i)
+  {
+    int r = reverseWords(i)
+    r = reverseBytes(r)
+    return r
+  }
+
+  ** The text getHexStr returns.
+  static inline Str(18) tempHex
+
+  ** Format i as "0x" + 8 hex digits (Sys.hexStr, zero padded) + " (" +
+  ** order + ")", for example "0x11223344 (3210)".
+  **
+  ** Note: as in the original, the result is one static buffer, which the
+  ** next call overwrites, and the appends are not bounds checked: an
+  ** order longer than 4 characters writes past the 18 bytes of tempHex.
+  static Str getHexStr(int i, Str order)
+  {
+    Str hex = Sys.hexStr(i)
+    int pad = 8 - hex.length()
+    tempHex.copyFromStr("0x", 11)
+    if (pad > 0)
+    {
+      for (int j = 0; j < pad; j++)
+        FbSys.strConcat(tempHex, "0")
+    }
+    FbSys.strConcat(tempHex, hex)
+    FbSys.strConcat(tempHex, " (")
+    FbSys.strConcat(tempHex, order)
+    FbSys.strConcat(tempHex, ")")
+    return tempHex
+  }
+}

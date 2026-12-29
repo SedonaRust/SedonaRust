@@ -1,0 +1,156 @@
+//
+// Rewrite of fbControl::GenericTable (original fbControl
+// 2.0.0.61.24), see ext/blocks/README.md.  The IR equals the original's.
+//
+// History of the type in the original:
+//   1.0.45.38.13  30 Mar 2015  extrapolate below the first and above the
+//                              last point instead of giving null
+//
+
+**
+** GenericTable: a 10-point lookup table with linear interpolation.
+**
+** The points are (in1, value1) .. (in10, value10), defaults (1, 10) ..
+** (10, 100).  out is recomputed whenever any slot other than out
+** changes (there is no execute): the segments (in_i, in_i+1) are tried
+** for i = 1..9, and the first one that applies gives
+**   - value_i or value_i+1 when in equals in_i or in_i+1 exactly;
+**   - value_i + (value_i+1 - value_i) / (in_i+1 - in_i) * (in - in_i)
+**     when in lies strictly between in_i and in_i+1 (in either order), or
+**     beyond in1 on the side away from in2 (i = 1), or beyond in10 on the
+**     side away from in9 (i = 9): the end segments are extrapolated.
+** If no segment applies, out is null (the float null).
+**
+** Edge cases, all as in the original:
+**   - The table should be monotonic.  It is not checked: with a table that
+**     turns back, the first segment that contains in wins.
+**   - A NaN in fails every '<' and '>' test, but Sedona's '==' is true
+**     for two NaNs: it gives the value of the first NaN in_i, else null.
+**   - Two equal adjacent in_i only match by equality (their segment is
+**     empty).
+**   - The slots are found by name on each lookup, through a buffer shared
+**     by all instances (static), so lookups are slow but safe in the
+**     single-threaded VM.
+**
+class GenericTable extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Input value.
+  @summary property float in
+
+  ** Table output for in.
+  @readonly @summary property float out
+
+  @config property float in1 = 1.0
+  @config property float value1 = 10.0
+  @config property float in2 = 2.0
+  @config property float value2 = 20.0
+  @config property float in3 = 3.0
+  @config property float value3 = 30.0
+  @config property float in4 = 4.0
+  @config property float value4 = 40.0
+  @config property float in5 = 5.0
+  @config property float value5 = 50.0
+  @config property float in6 = 6.0
+  @config property float value6 = 60.0
+  @config property float in7 = 7.0
+  @config property float value7 = 70.0
+  @config property float in8 = 8.0
+  @config property float value8 = 80.0
+  @config property float in9 = 9.0
+  @config property float value9 = 90.0
+  @config property float in10 = 10.0
+  @config property float value10 = 100.0
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Recompute out on any change but of out itself.
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (!slot.name.equals("out"))
+    {
+      out = getGenericOutput(in);
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Lookup
+  ////////////////////////////////////////////////////////////////
+
+  ** The table value for inVal, or null if no segment applies.
+  float getGenericOutput(float inVal)
+  {
+    Slot inSlotA;
+    Slot inSlotB;
+    Slot valSlotA;
+    Slot valSlotB;
+
+    for (int i=1; i<10; i++)
+    {
+      inSlotA = findProp("in", i);
+      inSlotB = findProp("in", i+1);
+      valSlotA = findProp("value", i);
+      valSlotB = findProp("value", i+1);
+
+      float inA = getFloat(inSlotA);
+      float inB = getFloat(inSlotB);
+      float valA = getFloat(valSlotA);
+      float valB = getFloat(valSlotB);
+
+      if (inVal == inA)
+      {
+        return valA;
+      }
+      else if (inVal == inB)
+      {
+        return valB;
+      }
+      else if ( (inVal > inA && inVal < inB) || (inVal < inA && inVal > inB) ||
+                (i==1 && inVal < inA && inB > inA) || (i==1 && inVal > inA && inA > inB) ||
+                (i==9 && inVal < inB && inB < inA) || (i==9 && inVal > inB && inA < inB) )
+      {
+        float inDiff = inB - inA;      // width of the segment
+        float delta = inVal - inA;     // position of inVal in it
+        float valDiff = valB - valA;   // rise of the segment
+
+        float slope = valDiff/inDiff;
+
+        return (valA+(slope*delta));
+      }
+    }
+    return null;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Utilities
+  ////////////////////////////////////////////////////////////////
+
+  ** The slot named propType + entry (e.g. "in3"), or null.
+  Slot findProp(Str propType, int entry)
+  {
+    Str name;
+    bufSlotName.clear();
+    slotName.print(propType);
+    slotName.printInt(entry);
+    slotName.write(0);
+
+    name = bufSlotName.toStr();
+    foreach (Slot slot : type.slots, type.slotsLen)
+      if (slot.name.equals(name))
+        return slot;
+
+    return null
+  }
+
+  ** Scratch buffer for slot names, shared by all instances.
+  static inline Buf(16) bufSlotName;
+  static inline BufOutStream(bufSlotName) slotName;
+}

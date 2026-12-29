@@ -1,0 +1,88 @@
+//
+// Rewrite of fbControl::rebootApp (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** rebootApp: saves the app and reboots the device (Sys.app.reboot()) when in is held
+** true for more than holdtime seconds.
+**
+** A rising edge of in arms the trigger; any other change of in (in
+** going false) disarms it.  The first execute more than holdtime
+** seconds after the rising edge calls Sys.app.save(), then
+** Sys.app.reboot(), and disarms.
+**
+** Inputs: in, holdtime (seconds, default 5, 3..15).
+**
+** Edge cases, all as in the original:
+**   - lastIn is a hidden config property, so it is saved with the app:
+**     the save just before the reboot stores lastIn = true, and an in
+**     that is still true afterwards does not trigger again.
+**   - holdtime is not clamped (the facets only affect tools), and it is
+**     read on every execute, so changing it affects an armed trigger.
+**   - A null in counts as true.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class rebootApp extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Hold true to trigger.
+  property bool in
+
+  ** Seconds in must be held true.
+  @unit=Units.second @min=3 @max=15 property int holdtime = 5
+
+  ** in before its last change; saved with the app.
+  @hidden @config property bool lastIn
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Arm on a rising edge of in, disarm on any other change of in.
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "in")
+    {
+      if (!lastIn && in)
+      {
+        triggerTimer = Sys.ticks();
+        trigger = true;
+      }
+      else
+      {
+        trigger = false;
+      }
+      lastIn = in;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (trigger)
+    {
+      if (Sys.ticks() - triggerTimer > ((long)holdtime * 1sec))
+      {
+        Sys.app.save();
+        Sys.app.reboot();
+        trigger = false;
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long triggerTimer = 0L   // Sys.ticks of the rising edge of in
+  private bool trigger = false     // armed
+}

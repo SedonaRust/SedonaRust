@@ -1,0 +1,605 @@
+//
+// fbSchedule::NumericSchedule, rewritten from the IR of fbSchedule 2.0.0.61.6.
+//
+
+**
+** Weekly numeric schedule: out follows one of four setpoints by time of day.
+**
+** Every day (Monday..Sunday) and the two special events (Hol1, Hol2) have
+** four start times, <Day>StartPoint1..4, each "HHMM" (24 hour) or empty.
+** From a start time on, the day's value is setPointN (N = the start
+** point's number); before the first start time it is setPointDefault.  When
+** several start times have passed, the latest one wins (the larger HHMM;
+** on a tie the higher N).  Holiday1Enabled selects the Hol1 schedule,
+** otherwise Holiday2Enabled the Hol2 one, otherwise today's day.
+**
+** Only the selected day is computed: its <Day> property gets the value and
+** every other day property, Holiday1 and Holiday2 show setPointDefault.
+** out is then Holiday1 / Holiday2 / today's day property, and OutSource
+** says which ("Special event : Holiday1", "Week : Monday").
+**
+** Null handling: when the selected schedule has no start time at all, its
+** value is null (NaN) if undefinedNull, else setPointDefault, and is not
+** range checked.  Otherwise a value above nullMax or below nullMin is
+** output as null (NaN); a NaN setpoint fails both comparisons and is output
+** as is.  Day, Holiday and out properties are tagged @allowNull=false (and
+** carry falseText/trueText facets, meaningless on a float) but get NaN.
+**
+** The time comes from the app's datetimeStd::DateTimeServiceStd.  Without
+** one, Status says so and out is fallBackOut.  Every execute that sees a
+** new minute (hour * 100 + minute), and every change of a start time, a
+** setpoint or HolidayNEnabled, validates all start times (Status gets "Ok"
+** or the first error) and recomputes out; on an error out is fallBackOut.
+** For 5 seconds after start (by Sys.ticks, in whole seconds) changed() does
+** nothing; the first change after that runs checkAll once and then, if it
+** is one of the slots above, again.  Before start() the delay end is 0, so
+** a change while the app loads is not gated (start() rearms the delay).
+** Changing fallBackOut while Status is not "Ok" applies it to out at once.
+**
+** Every recompute first sets all day properties, Holiday1, Holiday2 and out
+** to setPointDefault and clears OutSource (resetOutput), then the new
+** values, so out may fire a changed event for setPointDefault first and
+** OutSource fires two changed events.  On an error OutSource is left empty.
+**
+** Note: as in the original:
+**   - ScheduleOutput calls getHour/getMin on each start time before the
+**     empty check, so for an empty one they read the bytes after the
+**     terminator (stale buffer contents); the result is not used;
+**   - the minute stamp starts at 0, so when the first execute falls in
+**     minute 00:00, execute does not recompute until 00:01 (changes still
+**     do, after the startup delay);
+**   - HolidayNEnabled is tested as a plain bool (unlike Schedule), so a
+**     null value counts as true;
+**   - slot and type names are compared with == (Str reference equality),
+**     which works because the image interns its string constants;
+**   - nullMin, nullMax and undefinedNull changes do not trigger a
+**     recompute (only the next minute does);
+**   - concatBuf/concatStr, month, startStr, endStr, endH, endM, tempTime
+**     and dt are unused.
+**
+@niagaraIcon="module://icons/x16/schedule.png"
+class NumericSchedule
+  extends Component
+{
+  ** Validation result: "Ok" or the first error found (readonly)
+  @asStr @summary=false @max=128 @fieldWidth=80 @readonly @multiLine
+  property Buf(128) Status = "Ok"
+
+  ** Which schedule is in use (readonly)
+  @asStr @summary @max=50 @readonly property Buf(50) OutSource = ""
+
+  ** Scheduled value (readonly)
+  @summary @readonly property float out
+
+  ** Value from start point 1 on
+  @summary @config property float setPoint1
+  ** Value from start point 2 on
+  @summary @config property float setPoint2
+  ** Value from start point 3 on
+  @summary @config property float setPoint3
+  ** Value from start point 4 on
+  @summary @config property float setPoint4
+  ** Value before the first start point
+  @summary @config property float setPointDefault
+
+  ** Output of Monday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Monday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) MonStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) MonStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) MonStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) MonStartPoint4
+
+  ** Output of Tuesday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Tuesday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) TuesStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) TuesStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) TuesStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) TuesStartPoint4
+
+  ** Output of Wednesday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Wednesday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) WedStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) WedStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) WedStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) WedStartPoint4
+
+  ** Output of Thursday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Thursday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) ThurStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) ThurStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) ThurStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) ThurStartPoint4
+
+  ** Output of Friday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Friday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) FriStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) FriStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) FriStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) FriStartPoint4
+
+  ** Output of Saturday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Saturday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SatStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SatStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SatStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SatStartPoint4
+
+  ** Output of Sunday (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Sunday
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SunStartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SunStartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SunStartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) SunStartPoint4
+
+  ** Special event 1 selects the Hol1 schedule
+  @summary @falseText="OFF" @config @trueText="ON" @allowNull=false property bool Holiday1Enabled
+  ** Output of special event 1 (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Holiday1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol1StartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol1StartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol1StartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol1StartPoint4
+
+  ** Special event 2 selects the Hol2 schedule
+  @summary @falseText="OFF" @config @trueText="ON" @allowNull=false property bool Holiday2Enabled
+  ** Output of special event 2 (readonly)
+  @summary=false @falseText="OFF" @readonly @trueText="ON" @allowNull=false property float Holiday2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol2StartPoint1
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol2StartPoint2
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol2StartPoint3
+  @min=0 @asStr @summary=false @config @max=5 property Buf(5) Hol2StartPoint4
+
+  ** Output when there is no date service or the input is invalid
+  @summary=false @config property float fallBackOut = 0.0f
+
+  ** Values below nullMin are output as null
+  @config property float nullMin = 0.0f
+  ** Values above nullMax are output as null
+  @config property float nullMax = (float)100
+  ** Output null (true) or setPointDefault when a schedule has no start time
+  @summary=false @falseText="false" @config @trueText="null" @allowNull=false
+  property bool undefinedNull = false
+
+  private int delayOnStart = 0
+  private bool firststart = true
+
+  **
+  ** Looks up the date service and starts the 5 second startup delay.
+  **
+  override void start()
+  {
+    getDate()
+    firststart = true
+    delayOnStart = (int)(Sys.ticks() / 1sec) + 5
+  }
+
+  **
+  ** Recomputes when a start time, a setpoint or HolidayNEnabled changes
+  ** (after the startup delay); applies fallBackOut while Status is not "Ok".
+  **
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+
+    if (firststart)
+    {
+      if ((int)(Sys.ticks() / 1sec) < delayOnStart) return
+      else
+      {
+        firststart = false
+        checkAll()
+      }
+    }
+
+    if ((slot.type.name == "Buf" && slot.name != "Status" && slot.name != "OutSource") || slot.name.startsWith("setPoint") ||
+        slot.name == "Holiday1Enabled" || slot.name == "Holiday2Enabled")
+    {
+      checkAll()
+    }
+    else if (slot.name == "fallBackOut")
+    {
+      if (!Status.toStr().equals("Ok"))
+      {
+        out := fallBackOut
+      }
+    }
+  }
+
+  **
+  ** Recomputes when the minute changes (or once the date service shows up
+  ** after having been missing).
+  **
+  override void execute()
+  {
+    if (!getDate()) return
+    else if (Status.toStr().equals("Module missing : datetimeStd::DateTimeServiceStd.\n"))
+    {
+      checkAll()
+    }
+
+    if (time != ((dtserv.hour * 100) + dtserv.minute))
+    {
+      time = (dtserv.hour * 100) + dtserv.minute
+      checkAll()
+    }
+  }
+
+  **
+  ** Validates the start times and recomputes all outputs.
+  **
+  void checkAll()
+  {
+    error = !validateAll()
+
+    if (!error && dtserv != null)
+    {
+      resetOutput()
+      ScheduleOutput()
+      setOut()
+    }
+    else
+    {
+      resetOutput()
+      out := fallBackOut
+    }
+  }
+
+  **
+  ** Returns whether the current time is at or after startHour:startMin.
+  **
+  bool compareSchedule(int startHour, int startMin)
+  {
+    return ((dtserv.hour > startHour) || (dtserv.hour == startHour && dtserv.minute >= startMin))
+  }
+
+  **
+  ** Computes the selected schedule's value into its day (or HolidayN)
+  ** property and sets OutSource.
+  **
+  void ScheduleOutput()
+  {
+    float output = setPointDefault
+    bool holidayEmpty = false
+    Str slotname = ""
+    Str time = ""
+    Str slotInitial = ""
+
+    Util.clearbuff(OutSource)
+    OutSource.clear()
+
+    if (Holiday1Enabled)
+    {
+      slotInitial = "Hol1"
+      slotname = "Holiday1"
+      Util.writebuff(OutSource, "Special event : ")
+      Util.writebuff(OutSource, slotname)
+    }
+    else if (Holiday2Enabled)
+    {
+      slotInitial = "Hol2"
+      slotname = "Holiday2"
+      Util.writebuff(OutSource, "Special event : ")
+      Util.writebuff(OutSource, slotname)
+    }
+    else
+    {
+      // dayOfWeek is 0 = Sunday; the tables start at Monday
+      int dOfWeek = dtserv.dayOfWeek
+
+      if (dOfWeek == 0) dOfWeek = 6
+      else dOfWeek -= 1
+
+      slotInitial = daysInitial[dOfWeek]
+      slotname = daysStr[dOfWeek]
+      Util.writebuff(OutSource, "Week : ")
+      Util.writebuff(OutSource, slotname)
+    }
+
+    changed(NumericSchedule.OutSource)
+
+    int lastTime = 0
+    bool undefined = true
+    for (int i = 0; i < NumOfSchedule; i++)
+    {
+      setSlotBuf(slotInitial, i)
+
+      Buf buf = getBuf(Util.getSlot(slotBuf.toStr(), this.type))
+      time = buf.toStr()
+
+      startH = Util.getHour(time)
+      startM = Util.getMin(time)
+
+      if ((time.equals("")) || (time == null) || (time.length() == 0)) continue
+
+      undefined = false
+
+      if (compareSchedule(startH, startM))
+      {
+        int currentTime = Util.getNum4(time)
+        if (currentTime >= lastTime)
+        {
+          switch (i)
+          {
+            case 0:
+              output = setPoint1
+              break
+            case 1:
+              output = setPoint2
+              break
+            case 2:
+              output = setPoint3
+              break
+            case 3:
+              output = setPoint4
+              break
+          }
+          lastTime = currentTime
+        }
+      }
+    }
+
+    if (undefined)
+    {
+      if (undefinedNull) output = null
+    }
+    else
+    {
+      if (output > nullMax || output < nullMin)
+      {
+        output = null
+      }
+    }
+
+    Slot slot = Util.getSlot(slotname, this.type)
+
+    if (slot != null)
+    {
+      setFloat(slot, output)
+    }
+  }
+
+  **
+  ** Sets out from Holiday1, Holiday2 or today's day property.
+  **
+  void setOut()
+  {
+    if (Holiday1Enabled)
+    {
+      out := Holiday1
+      return
+    }
+    else if (Holiday2Enabled)
+    {
+      out := Holiday2
+      return
+    }
+
+    switch (dtserv.dayOfWeek)
+    {
+      case 0:
+        out := Sunday
+        break
+      case 1:
+        out := Monday
+        break
+      case 2:
+        out := Tuesday
+        break
+      case 3:
+        out := Wednesday
+        break
+      case 4:
+        out := Thursday
+        break
+      case 5:
+        out := Friday
+        break
+      case 6:
+        out := Saturday
+        break
+      default:
+        out := setPointDefault
+        break
+    }
+  }
+
+  **
+  ** Sets every day property, Holiday1, Holiday2 and out to setPointDefault
+  ** and clears OutSource.
+  **
+  void resetOutput()
+  {
+    for (int i = 0; i < 7; i++)
+    {
+      setFloat(Util.getSlot(daysStr[i], this.type), setPointDefault)
+    }
+    Holiday1 := setPointDefault
+    Holiday2 := setPointDefault
+    out := setPointDefault
+
+    OutSource.copyFromStr("")
+
+    changed(NumericSchedule.OutSource)
+  }
+
+  **
+  ** Sets Status to "Ok".
+  **
+  void setStatusOk()
+  {
+    Util.clearbuff(Status)
+    Status.clear()
+    Status.copyFromStr("Ok")
+    changed(NumericSchedule.Status)
+  }
+
+  **
+  ** Appends the message for cause (one of the defines below) about the
+  ** slot slotname to Status.
+  **
+  void setStatusError(Str slotname, int cause)
+  {
+    switch (cause)
+    {
+      case INVALID_INPUT:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, "INVALID input detected\n")
+        Util.writebuff(Status, "Input format : \"HHMM\" (HH = 00-23, MM = 00-59), in 24-hour basis\n")
+        break
+      case OUTOFRANGE:
+        Util.writebuff(Status, slotname)
+        Util.writebuff(Status, " Error : ")
+        Util.writebuff(Status, "time out of range\n")
+        break
+      case DTSERV_MISSING:
+        Util.writebuff(Status, "Module missing : datetimeStd::DateTimeServiceStd.\n")
+        break
+      default:
+        break
+    }
+    changed(NumericSchedule.Status)
+  }
+
+  **
+  ** Validates every start time ("HHMM", hours <= 23, minutes <= 59, or
+  ** empty), stopping at the first error; sets Status to "Ok" when all are
+  ** valid.
+  **
+  bool validateAll()
+  {
+    Util.clearbuff(Status)
+    Status.clear()
+
+    for (int i = 0; i < NumOfDays + 2; i++)
+    {
+      for (int j = 0; j < NumOfSchedule; j++)
+      {
+        if (i < NumOfDays) setSlotBuf(daysInitial[i], j)
+        else if (i == NumOfDays) setSlotBuf("Hol1", j)
+        else if (i == NumOfDays + 1) setSlotBuf("Hol2", j)
+
+        Slot scheduleSlot = Util.getSlot(slotBuf.toStr(), this.type)
+        Str time = getBuf(scheduleSlot).toStr()
+
+        if ((time.equals("")) || (time == null) || (time.length() == 0)) continue
+
+        if (time.length() != 4 || !Util.checkTimeFormatSingle(time))
+        {
+          setStatusError(scheduleSlot.name, INVALID_INPUT)
+          return false
+        }
+        else if (!Util.checkTime(time))
+        {
+          setStatusError(scheduleSlot.name, OUTOFRANGE)
+          return false
+        }
+      }
+    }
+
+    if (Status.size == 0)
+    {
+      setStatusOk()
+    }
+
+    return true
+  }
+
+  **
+  ** Looks up the date service; without one resets the outputs, sets the
+  ** Status error, out := fallBackOut and returns false.
+  **
+  bool getDate()
+  {
+    dtserv = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type)
+
+    if (dtserv == null)
+    {
+      resetOutput()
+
+      Util.clearbuff(Status)
+      Status.clear()
+
+      setStatusError("", DTSERV_MISSING)
+      out := fallBackOut
+      return false
+    }
+
+    return true
+  }
+
+  **
+  ** Sets slotBuf to days + "StartPoint<schedule + 1>".
+  **
+  void setSlotBuf(Str days, int schedule)
+  {
+    Util.clearbuff(slotBuf)
+    slotBuf.clear()
+
+    Util.writebuff(slotBuf, days)
+
+    switch (schedule)
+    {
+      case 0:
+        Util.writebuff(slotBuf, "StartPoint1")
+        break
+
+      case 1:
+        Util.writebuff(slotBuf, "StartPoint2")
+        break
+
+      case 2:
+        Util.writebuff(slotBuf, "StartPoint3")
+        break
+
+      case 3:
+        Util.writebuff(slotBuf, "StartPoint4")
+        break
+    }
+  }
+
+  ** (unused)
+  inline Buf(10) concatBuf
+
+  ** Returns str1 + str2 in concatBuf (unused).
+  Str concatStr(Str str1, Str str2)
+  {
+    Util.clearbuff(concatBuf)
+    concatBuf.clear()
+
+    Util.writebuff(concatBuf, str1)
+    Util.writebuff(concatBuf, str2)
+
+    return concatBuf.toStr()
+  }
+
+  define Str[] month = {"Jan","Feb","March","Apr","May","June","July","Aug","Sept","Oct","Nov","Dec"}
+  define Str[] daysInitial = {"Mon","Tues","Wed","Thur","Fri","Sat","Sun"}
+  define Str[] daysStr = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}
+  DateTimeServiceStd dtserv
+  private bool error = false
+
+  inline Buf(50) slotBuf
+
+  // error causes
+  define int INVALID_INPUT = 0
+  define int OUTOFRANGE = 1
+  define int DTSERV_MISSING = 3
+
+  define int NumOfSchedule = 4  // start points per day
+  define int NumOfDays = 7
+
+  inline Str(5) startStr
+  inline Str(5) endStr
+
+  ** current hour * 100 + minute, to see the minute change
+  private int time = 0
+
+  private int startH
+  private int startM
+  private int endH
+  private int endM
+
+  inline Buf(5) tempTime
+  inline DateTime dt
+}

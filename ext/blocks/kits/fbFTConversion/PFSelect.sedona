@@ -1,0 +1,55 @@
+//
+// fbFTConversion::PFSelect, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** PFSelect is a priority float select.
+**
+** Inputs:  in1..in4 with their enables en1..en4; in1Default.
+** Outputs: out = the first in<n> whose en<n> is true (en1 has the highest
+**          priority).  With no enable true, out = in1 if in1Default is true,
+**          else 0.0.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class PFSelect extends Component
+{
+  ** Selected value.
+  @readonly property float out
+
+  ** Value in, priority 1.
+  property float in1
+  ** Value in, priority 2.
+  property float in2
+  ** Value in, priority 3.
+  property float in3
+  ** Value in, priority 4.
+  property float in4
+
+  ** Enable of in1.
+  property bool en1
+  ** Enable of in2.
+  property bool en2
+  ** Enable of in3.
+  property bool en3
+  ** Enable of in4.
+  property bool en4
+
+  ** Use in1 when no input is enabled (else 0.0).
+  @summary=false @config property bool in1Default
+
+  virtual override void execute()
+  {
+    if (en1)
+      out := in1
+    else if (en2)
+      out := in2
+    else if (en3)
+      out := in3
+    else if (en4)
+      out := in4
+    else if (in1Default)
+      out := in1
+    else
+      out := 0.0f
+  }
+}

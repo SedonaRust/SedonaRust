@@ -1,0 +1,156 @@
+//
+// Rewrite of fbControl::FloatCommandFailure (original fbControl
+// 2.0.0.61.24), see ext/blocks/README.md.  The IR equals the original's.
+//
+// History of the type in the original:
+//   1.0.45.8      08 Apr 2014  @config on enabled, delayCmprTime, command,
+//                              commandHighLimit, commandLowLimit
+//   1.0.45.33.9   09 Jul 2014  out defaults to false
+//   1.0.45.51.23  02 Oct 2019  the delay restarts only when the result
+//                              would change out; the countdown ends at <= 0
+//
+
+**
+** FloatCommandFailure: raises an alarm when an analog feedback stays
+** outside a band around its command for longer than a delay.
+**
+** The band is computed whenever command, commandHighLimit or
+** commandLowLimit change:
+**   commandHighLimitVal = command + |command| * commandHighLimit / 100
+**   commandLowLimitVal  = command - |command| * commandLowLimit / 100
+** (the limits are percentages of |command|).
+**
+** While enabled, every change of feedback, of the band or of enabled
+** evaluates failed = !(feedback <= commandHighLimitVal &&
+** feedback >= commandLowLimitVal):
+**   - if failed differs from out and from the previous evaluation, a
+**     comparison starts: delayCountDown = delayCmprTime, counting down
+**     in whole seconds of Sys.ticks;
+**   - if failed equals out, a running comparison is cancelled and
+**     delayCountDown is set to 0.
+** On the first execute after delayCountDown has reached 0 or less, out
+** is set to the band test of the current feedback (true = "Command
+** Failure") and delayCountDown to 0.
+**
+** Edge cases, all as in the original:
+**   - While disabled, execute does nothing: out and delayCountDown are
+**     frozen.
+**   - A NaN feedback or band fails both comparisons: it counts as a
+**     failure.  With command 0.0 the band is the single value 0.0.
+**   - A failure state that persists (failed equal to the previous
+**     evaluation) does not restart the delay.
+**   - The countdown is updated after the test, so out is set on the scan
+**     after the one that brought delayCountDown to 0.
+**   - Changing delayCmprTime does not restart a running comparison.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class FloatCommandFailure extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Comparison enabled.
+  @config @summary @allowNull=false property bool enabled
+
+  ** true ("Command Failure") when feedback was outside the band at the
+  ** end of the last comparison.
+  @summary @trueText="Command Failure" @falseText="Command Success" @allowNull=false @readonly property bool out = false
+
+  ** Feedback of the commanded equipment.
+  @summary property float feedback
+
+  ** The command; the centre of the band.
+  @config @summary property float command
+
+  ** Seconds a change of the band test must last before out follows it.
+  @config @unit=Units.second @summary=false property int delayCmprTime
+
+  ** Seconds left before the running comparison ends.
+  @unit=Units.second @summary=false @readonly property int delayCountDown = 0
+
+  ** Upper band limit, in percent of |command|.
+  @config @unit=Units.percent @summary=false property float commandHighLimit
+
+  ** Upper band value: command + |command| * commandHighLimit / 100.
+  @summary=false @readonly property float commandHighLimitVal
+
+  ** Lower band limit, in percent of |command|.
+  @config @unit=Units.percent @summary=false property float commandLowLimit
+
+  ** Lower band value: command - |command| * commandLowLimit / 100.
+  @summary=false @readonly property float commandLowLimitVal
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    // recompute the band (slots compared by name)
+    if (slot.name == "commandHighLimit" || slot.name == "commandLowLimit" || slot.name == "command")
+    {
+      float absCommand = command;
+
+      if (absCommand < 0.0)
+      {
+        absCommand *= -1.0;
+      }
+
+      commandHighLimitVal = command + (absCommand * commandHighLimit / 100.0);
+      commandLowLimitVal = command - (absCommand * commandLowLimit / 100.0);
+    }
+
+    // start or cancel a comparison
+    if ((slot.name == "feedback" || slot.name == "commandHighLimitVal" || slot.name == "commandLowLimitVal" || slot.name == "enabled") && enabled)
+    {
+      bool failed = !(feedback <= commandHighLimitVal && feedback >= commandLowLimitVal);
+
+      if (failed ^ out)
+      {
+        if (lastTempOut ^ failed)
+        {
+          cmprActive = true;
+          cmprTime = (int)(Sys.ticks()/1sec) + delayCmprTime;
+          delayCountDown = delayCmprTime;
+        }
+      }
+      else
+      {
+        cmprActive = false;
+        delayCountDown = 0;
+      }
+      lastTempOut = failed;
+    }
+  }
+
+  override void execute()
+  {
+    if (!enabled) return;
+    if (cmprActive)
+    {
+      if (delayCountDown <= 0)
+      {
+        cmprActive = false;
+        out = !(feedback <= commandHighLimitVal && feedback >= commandLowLimitVal);
+        delayCountDown = 0;
+        return;
+      }
+      delayCountDown = cmprTime - (int)(Sys.ticks()/1sec);
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private int cmprTime = 0           // second (since boot) the comparison ends
+  private bool cmprActive = false    // a comparison is running
+  private bool lastTempOut = false   // band test of the previous evaluation
+}

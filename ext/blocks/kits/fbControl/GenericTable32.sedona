@@ -1,0 +1,288 @@
+//
+// Rewrite of fbControl::GenericTable32 (original fbControl
+// 2.0.0.61.24), see ext/blocks/README.md.  The IR equals the original's.
+//
+// History of the type in the original:
+//   1.0.45.38.13  30 Mar 2015  extrapolate at the ends instead of giving
+//                              null
+//
+
+**
+** GenericTable32: a lookup table of up to 32 points with linear
+** interpolation, where unused points are left null.
+**
+** The points are (in1, value1) .. (in32, value32); a point is used when
+** neither its in nor its value is null (any NaN counts as null).  All
+** points default to null.
+**
+** out is first computed 5 seconds after start() (in execute, once
+** Sys.ticks passes the delay); from then on it is recomputed whenever
+** any slot other than out changes.  The lookup walks the used points in
+** order, as segments (A, B) of two consecutive used points:
+**   - no used point: null;
+**   - a single used point left: its value if in equals its in, else null;
+**   - in equal to the in of A or B: that point's value;
+**   - in strictly between the ins of A and B (in either order):
+**     value_A + (value_B - value_A) / (in_B - in_A) * (in - in_A);
+**   - extrapolation of the first segment below/above point 1 and of the
+**     last segment beyond point 32, as in GenericTable.
+** If no segment applies, out is null.
+**
+** Edge cases, all as in the original:
+**   - Note: the extrapolation tests look at the loop index, which is set
+**     to (index of B) - 1, so they only fire for the segment (1, 2) and a
+**     segment ending at point 32.  A table that uses points 1..n with
+**     n < 32 extrapolates below its start but gives null above in_n.
+**   - Changes during the first 5 seconds are ignored (out is then
+**     computed once, from the values at that time).
+**   - The table should be monotonic; it is not checked.  A NaN in only
+**     matches by Sedona's '==' (true for two NaNs), which cannot happen
+**     here since NaN points are unused: out is null.
+**   - The slots are found by name on each lookup (several times per
+**     point), through a buffer shared by all instances.
+**
+class GenericTable32 extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Input value.
+  @summary property float in
+
+  ** Table output for in.
+  @readonly @summary property float out
+
+  // the points; null = unused
+  @config property float in1 = null
+  @config property float value1 = null
+  @config property float in2 = null
+  @config property float value2 = null
+  @config property float in3 = null
+  @config property float value3 = null
+  @config property float in4 = null
+  @config property float value4 = null
+  @config property float in5 = null
+  @config property float value5 = null
+  @config property float in6 = null
+  @config property float value6 = null
+  @config property float in7 = null
+  @config property float value7 = null
+  @config property float in8 = null
+  @config property float value8 = null
+  @config property float in9 = null
+  @config property float value9 = null
+  @config property float in10 = null
+  @config property float value10 = null
+  @config property float in11 = null
+  @config property float value11 = null
+  @config property float in12 = null
+  @config property float value12 = null
+  @config property float in13 = null
+  @config property float value13 = null
+  @config property float in14 = null
+  @config property float value14 = null
+  @config property float in15 = null
+  @config property float value15 = null
+  @config property float in16 = null
+  @config property float value16 = null
+  @config property float in17 = null
+  @config property float value17 = null
+  @config property float in18 = null
+  @config property float value18 = null
+  @config property float in19 = null
+  @config property float value19 = null
+  @config property float in20 = null
+  @config property float value20 = null
+  @config property float in21 = null
+  @config property float value21 = null
+  @config property float in22 = null
+  @config property float value22 = null
+  @config property float in23 = null
+  @config property float value23 = null
+  @config property float in24 = null
+  @config property float value24 = null
+  @config property float in25 = null
+  @config property float value25 = null
+  @config property float in26 = null
+  @config property float value26 = null
+  @config property float in27 = null
+  @config property float value27 = null
+  @config property float in28 = null
+  @config property float value28 = null
+  @config property float in29 = null
+  @config property float value29 = null
+  @config property float in30 = null
+  @config property float value30 = null
+  @config property float in31 = null
+  @config property float value31 = null
+  @config property float in32 = null
+  @config property float value32 = null
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  ** Start the 5 second delay before the first lookup.
+  override void start()
+  {
+    onStart = true;
+    delayTimer = Sys.ticks() + 5sec;
+  }
+
+  ** Recompute out on any change but of out itself, once the start delay
+  ** is over.
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (!slot.name.equals("out"))
+    {
+      if (onStart) return;
+      out = getGenericOutput(in);
+    }
+  }
+
+  ** End the start delay: compute out once.
+  override void execute()
+  {
+    if (onStart)
+    {
+      if (Sys.ticks() > delayTimer)
+      {
+        onStart = false;
+        out = getGenericOutput(in);
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Lookup
+  ////////////////////////////////////////////////////////////////
+
+  ** The table value for inVal, or null if no segment applies.
+  float getGenericOutput(float inVal)
+  {
+    Slot inSlotA;
+    Slot inSlotB;
+    Slot valSlotA;
+    Slot valSlotB;
+    int indexA;
+    int indexB;
+
+    for (int i=1; i<maxSlot; i++)
+    {
+      indexA = getNextSlot(i);
+
+      if (indexA == -1)
+      {
+        return null;
+      }
+
+      inSlotA = findProp("in", indexA);
+      valSlotA = findProp("value", indexA);
+      float inA = getFloat(inSlotA);
+      float valA = getFloat(valSlotA);
+
+      indexB = getNextSlot(indexA+1);
+
+      if (indexB == -1)
+      {
+        if (inVal == inA) return valA;
+        else return null;
+      }
+
+      // continue with B as the next A (after i++)
+      i = indexB - 1;
+
+      inSlotB = findProp("in", indexB);
+      valSlotB = findProp("value", indexB);
+
+      float inB = getFloat(inSlotB);
+      float valB = getFloat(valSlotB);
+
+      if (inVal == inA)
+      {
+        return valA;
+      }
+      else if (inVal == inB)
+      {
+        return valB;
+      }
+      // Note: as in the original, i is (indexB - 1) here, see the type doc
+      else if ( (inVal > inA && inVal < inB) || (inVal < inA && inVal > inB) ||
+                (i==1 && inVal < inA && inB > inA) || (i==1 && inVal > inA && inA > inB) ||
+                (i==maxSlot-1 && inVal < inB && inB < inA) || (i==maxSlot-1 && inVal > inB && inA < inB) )
+      {
+        float inDiff = inB - inA;      // width of the segment
+        float delta = inVal - inA;     // position of inVal in it
+        float valDiff = valB - valA;   // rise of the segment
+
+        float slope = valDiff/inDiff;
+
+        return (valA+(slope*delta));
+      }
+    }
+    return null;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Utilities
+  ////////////////////////////////////////////////////////////////
+
+  ** The slot named propType + entry (e.g. "in3"), or null.
+  Slot findProp(Str propType, int entry)
+  {
+    Str name;
+    bufSlotName.clear();
+    slotName.print(propType);
+    slotName.printInt(entry);
+    slotName.write(0);
+
+    name = bufSlotName.toStr();
+    foreach (Slot slot : type.slots, type.slotsLen)
+      if (slot.name.equals(name))
+        return slot;
+
+    return null
+  }
+
+  ** The index of the first used point at or after num, or -1.
+  int getNextSlot(int num)
+  {
+    Slot inSlot;
+    Slot valSlot;
+
+    float inValue;
+    float value;
+
+    for (int i=num; i<=maxSlot; i++)
+    {
+      inSlot = findProp("in", i);
+      valSlot = findProp("value", i);
+
+      inValue = getFloat(inSlot);
+      value = getFloat(valSlot);
+
+      if ( !(inValue == null || value == null) )
+      {
+        return i;
+      }
+    }
+
+    return -1;
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long delayTimer           // Sys.ticks the start delay ends
+  private bool onStart = true       // the start delay is running
+  define int maxSlot = 32           // number of points
+
+  ** Scratch buffer for slot names, shared by all instances.
+  static inline Buf(16) bufSlotName;
+  static inline BufOutStream(bufSlotName) slotName;
+}

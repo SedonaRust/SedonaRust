@@ -1,0 +1,53 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** S2B: unpacks a 16 bit word into 16 boolean outputs.
+**
+** On every execute, out1 is bit 0 of in, out2 bit 1, ... out16 bit 15.
+** ovrf is true when in is above 65535 (the bits above 15 are then lost).
+** The outputs are written reflectively, walking the slot ids from out1
+** to out16.
+**
+** Note: as in the original, in is a short, so ovrf is never true; and
+** the loop bounds are the slot ids of W2B.out1 and W2B.out16, not of
+** S2B.  Both types have the same slot layout, so the ids are the same.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class S2B
+  extends Component
+{
+  ** The word to unpack.
+  property short in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  ** True when in does not fit in 16 bits.
+  @readonly property bool ovrf
+
+  virtual override void execute()
+  {
+    int mask = 1
+    ovrf := in > 65535
+    for (int id = ((Slot)W2B.out1).id; id <= ((Slot)W2B.out16).id; id++)
+    {
+      setBool(type.slots[id], (in & mask) != 0)
+      mask = mask << 1
+    }
+  }
+}

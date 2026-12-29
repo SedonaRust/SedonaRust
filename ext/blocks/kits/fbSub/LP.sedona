@@ -1,0 +1,258 @@
+//
+// fbSub::LP, rewritten from the IR of fbSub 2.0.0.61.1.
+// Derived from Tridium's control::LP (Academic Free License 3.0).
+//
+
+**
+** PID loop.
+**
+** Inputs: sp (setpoint), cv (controlled variable), enable, kp, ki
+** (repeats per minute), kd (seconds), max, min, bias, maxDelta, direct,
+** exTime (ms between loop runs).
+** Output: out, between min and max.
+**
+** When enable is false, out := 0 and the integral sum is cleared every
+** execute.  When enabled the loop runs at most once every exTime ms (by
+** Sys.ticks) and not at all while kp is 0 (out then holds).  A run computes
+**   error = sp - cv
+**   errorSum += dt * error            (only when ki != 0, clamped against
+**                                      windup to [min, max] divided by
+**                                      kp*ki/60; with direct the clamp is on
+**                                      -errorSum)
+**   pv = error*kp + kp*ki*errorSum/60 + kp*kd*(error - lastError)/dt
+** negates pv when direct is true, adds bias when ki is 0, clamps pv to
+** [min, max], and moves out to pv, by at most maxDelta per run when maxDelta
+** is not 0.  dt is the time since the last run in seconds.
+**
+** Changing kp or ki rescales errorSum so the integral term does not jump.
+** No check is made for NaN in sp or cv: a NaN error makes pv NaN, which fails
+** the clamp comparisons and goes to out as is (also through the maxDelta
+** branch); with ki != 0 it also poisons errorSum until the block is
+** disabled.  If max < min, out is max when pv > max and min otherwise.
+**
+** Timing edge cases: lastExecTime starts at 0, so the first run's dt is the
+** whole time since the VM's tick origin; with ki != 0 that one dt goes into
+** errorSum (then clamped).  lastExecTime is updated before the kp == 0 check,
+** so a kp of 0 still consumes the period.  With exTime <= 0 the loop runs on
+** every execute, and two runs in the same tick give dt = 0: the derivative
+** term divides by 0 (Inf, or NaN when the error did not change).  lastError
+** starts at 0.
+**
+** Note: as in the original, disabling sets out to 0 and clears errorSum
+** (upstream holds out), changed() calls super.changed last, and ki and kd
+** have no @unit facet (upstream has per_minute and second).
+**
+@niagaraIcon="module://icons/x16/control/numericPoint.png"
+class LP
+  extends Component
+{
+  ** Loop enable; false forces out to 0
+  @config property bool enable = true
+
+  ** Setpoint
+  @summary @config property float sp = 0.0f
+
+  ** Controlled variable (process feedback)
+  @precision=3 property float cv = 0.0f
+
+  ** Loop output, constrained to [min, max] (readonly)
+  @summary @readonly property float out
+
+  ** Proportional gain
+  @min=0f @config @precision=6 property float kp = 1.0f
+
+  ** Integral gain, in repeats per minute
+  @min=0f @config @precision=6 property float ki = 0.0f
+
+  ** Derivative gain, in seconds
+  @min=0f @config @precision=6 property float kd = 0.0f
+
+  ** Maximum output
+  @config @precision=6 property float max = (float)100
+
+  ** Minimum output
+  @config @precision=6 property float min = 0.0f
+
+  ** Added to the output when ki is 0
+  @config @precision=6 property float bias = 0.0f
+
+  ** Most out may change per loop run; 0 disables the limit
+  @min=0f @config @precision=6 property float maxDelta = 0f
+
+  ** Direct acting (true) or reverse acting (false)
+  @config property bool direct = true
+
+  ** Loop period, in ms
+  @min=0 @unit=Units.millisecond @config property int exTime = 1000
+
+  **
+  ** Initializes the anti-jump gains and the loop constants.
+  **
+  virtual override void start()
+  {
+    kiOld = ki
+    kpOld = kp
+    computeConstants()
+  }
+
+  **
+  ** Runs the loop when exTime has passed (see the class comment).
+  **
+  virtual override void execute()
+  {
+    if (!enable)
+    {
+      out := 0f
+      errorSum = 0f
+      return
+    }
+
+    long now = Sys.ticks()
+
+    // return if not time to execute
+    long deltaTime = now - lastExecTime
+    if (deltaTime < executeTime)
+      return
+
+    lastExecTime = now
+
+    if (kp == 0.0f)
+      return
+
+    // execution time as a float in seconds
+    float deltaSecs = (float)deltaTime / float1sec
+
+    float error = sp - cv
+
+    // accumulate the error for integral control
+    if (ki != 0.0f)
+    {
+      float iError = deltaSecs * error
+      errorSum += iError
+
+      // constrain the error sum to prevent integral windup
+      if (direct)
+      {
+        if (-errorSum > scaledMax)
+          errorSum = -scaledMax
+        else if (-errorSum < scaledMin)
+          errorSum = -scaledMin
+      }
+      else
+      {
+        if (errorSum > scaledMax)
+          errorSum = scaledMax
+        else if (errorSum < scaledMin)
+          errorSum = scaledMin
+      }
+    }
+
+    float proportionalGain = error * kp
+
+    // integral term: resets per minute converted to resets per second
+    float integralGain = kp * ki * errorSum / (float)60
+
+    float derivativeGain = kp * kd * (error - lastError) / deltaSecs
+
+    lastError = error
+
+    float pv = proportionalGain + integralGain + derivativeGain
+
+    if (direct)
+      pv = -pv
+
+    // add bias if not PI
+    if (ki == 0.0f)
+      pv = pv + bias
+
+    if (pv > max)
+      pv = max
+    else if (pv < min)
+      pv = min
+
+    // maxDelta = 0 disables the rate limit
+    if (maxDelta != 0f)
+    {
+      if (out > pv)
+      {
+        if (out - pv > maxDelta)
+          out := out - maxDelta
+        else
+          out := pv
+      }
+      else
+      {
+        if (pv - out > maxDelta)
+          out := out + maxDelta
+        else
+          out := pv
+      }
+    }
+    else
+      out := pv
+  }
+
+  **
+  ** Recomputes the constants when a gain, a limit or exTime changes, and
+  ** rescales errorSum when kp or ki changes so the output does not jump.
+  **
+  virtual override void changed(Slot slot)
+  {
+    if ((slot == (Slot)LP.kp) ||
+        (slot == (Slot)LP.ki) ||
+        (slot == (Slot)LP.kd) ||
+        (slot == (Slot)LP.max) ||
+        (slot == (Slot)LP.min) ||
+        (slot == (Slot)LP.exTime))
+    {
+      computeConstants()
+    }
+
+    // prevent an output jump if kp is changed
+    if (slot == (Slot)LP.kp)
+    {
+      if (kp != 0f && kpOld != 0f)
+        errorSum = errorSum * kpOld / kp
+      kpOld = kp
+    }
+
+    // prevent an output jump if ki is changed
+    if (slot == (Slot)LP.ki)
+    {
+      if (ki != 0f && kiOld != 0f)
+        errorSum = errorSum * kiOld / ki
+      kiOld = ki
+    }
+
+    super.changed(slot)
+  }
+
+  private void computeConstants()
+  {
+    executeTime = (long)exTime * 1ms
+    kPkIconst   = kp * ki / (float)60
+    if (kPkIconst == 0.0f)
+    {
+      scaledMax = 0.0f
+      scaledMin = 0.0f
+    }
+    else
+    {
+      scaledMax = max / kPkIconst
+      scaledMin = min / kPkIconst
+    }
+  }
+
+  private long  executeTime
+  private float kPkIconst
+  private float kpOld
+  private float kiOld
+  private float scaledMax
+  private float scaledMin
+
+  private define float float1sec = (float)1sec
+
+  private long  lastExecTime = 0L
+  private float errorSum     = 0.0f
+  private float lastError    = 0.0f
+}

@@ -1,0 +1,158 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// This is the source shipped in fbUnitary 2.0.0.9 itself, with doc
+// comments added; it compiles to the original's IR.
+//
+//
+// History:
+//   7 July 17 CCi created 
+//
+
+
+
+
+//
+//This object provides a Cfm set point output and a damper position command output based on the Balancers Override input slot.
+//
+//When the Balancers Override input slot is indexed from Auto (1) through the various states i.e Full Flow, Min Flow, Full Close and Full Open, the Cfm set point and/or position command
+//will index accordingly.
+//
+//The block also performs an App Save action when the Balancers Override is indexed from any state other then Auto back  to the Auto state in order to save any modified balancing settings.
+//
+
+/*
+  version 1.0.45.6
+//  Edited 27Nov2018
+//  fixed command 3 with sp = 0, output set to 0.0
+*/
+
+**
+** BalCmnd: balancing override command for a VAV box.
+**
+** Inputs:  CfmSpIn, PosIn, BalOvrd (mode, default 1), MaxFSp, MinFSp.
+** Outputs: CfmSpOut (flow set point), PosOut (damper position),
+**          SaveReq.
+**
+** BalOvrd selects, in every execute():
+**   < 2 (Auto, 1):  CfmSpIn and PosIn
+**   2 (Min Flow):   MinFSp and PosIn
+**   3 (Max Flow):   MaxFSp and PosIn
+**   4 (Full Close): 0 and 0
+**   5 (Full Open):  CfmSpIn and 100
+** The set point is clamped to >= 0 and the position to 0..100.  If the
+** set point is 0 in modes >= 2 other than 5, both outputs are 0.
+**
+** While BalOvrd != 1, SaveReq is true; when BalOvrd is back to 1 with
+** SaveReq set, the app is saved (Sys.app.save()) and SaveReq cleared.
+** start() clears SaveReq.
+**
+** Edge cases:
+**  - Note: as in the original, a BalOvrd that is none of the listed
+**    values (2.5, 6, NaN, ...) keeps the values selected last, held in
+**    private fields, and they are output again.
+**  - Note: as in the original, a BalOvrd below 2 other than 1 (0, 1.5)
+**    acts as Auto but keeps SaveReq true, so the save never happens.
+**  - NaN set point or position inputs pass the clamps (comparisons with
+**    NaN are false) and reach the outputs.
+**
+@niagaraIcon="module://icons/x16/control/util/select.png"
+class BalCmnd
+  extends Component
+{
+
+  ///input and output
+  
+  ** CFM output
+  @summary @precision=1 @readonly property float CfmSpOut = 0.0f
+  
+  ** Pos output
+  @summary @precision=1 @readonly property float PosOut = 0.0f
+
+  ** CFM Sp input
+  @summary @precision=1 property float CfmSpIn = 0.0f
+  
+  ** Pos input
+  @summary @precision=1 property float PosIn = 0.0f
+  
+  ** BalCmnd input
+  @summary @precision=1 property float BalOvrd = 1.0f
+
+  ** Max Flow Sp Input
+  @summary @precision=1 property float MaxFSp = 0.0f 
+  
+  ** Min Flow Sp Input
+  @summary @precision=1 property float MinFSp = 0.0f
+
+  ** App save required flag 
+  @summary = false @readonly property bool SaveReq
+  
+  
+  ** On Start  
+   virtual override void start()   
+  { 
+  SaveReq = false
+  }
+  
+  
+  **
+  ** Execute is called once every scan.
+  **
+  private float tempSpOut = 0.0;
+  private float tempPosOut = 0.0;
+  virtual override void execute()
+  {
+    // ----- Modified 27Nov2018 -----
+    // rearrange code sequence
+    if (BalOvrd < 2.0f){
+      tempSpOut = CfmSpIn
+      tempPosOut = PosIn
+    }
+    else if (BalOvrd == 2.0f){
+      tempSpOut = MinFSp
+      tempPosOut = PosIn
+    }
+    else if (BalOvrd == 3.0f){
+      tempSpOut = MaxFSp
+      tempPosOut = PosIn
+    }
+    else if ((BalOvrd == 4.0f)){
+      tempSpOut = 0.0f
+      tempPosOut = 0.0f
+    }
+    else if (BalOvrd == 5.0f)
+    {
+      tempSpOut = CfmSpIn
+      tempPosOut = 100.0f
+    }
+    
+    if(tempSpOut < 0.0) tempSpOut = 0.0;
+    
+    if(tempPosOut < 0.0) tempPosOut = 0.0;
+    else if(tempPosOut > 100.0) tempPosOut = 100.0;
+    
+
+    if(tempSpOut == 0.0 && BalOvrd != 5.0f && BalOvrd >= 2.0f){
+      CfmSpOut = 0.0;
+      PosOut = 0.0;
+    }
+    else{
+      CfmSpOut = tempSpOut;
+      PosOut = tempPosOut;
+    }
+
+    if (BalOvrd != 1.0f){
+      SaveReq = true
+    }
+    else{
+      if(SaveReq){
+        Sys.app.save()
+        SaveReq = false
+      }
+    }
+    // ----- Modified 27Nov2018 End -----
+  }
+
+
+   
+  
+ }

@@ -1,0 +1,78 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** byteSwapFloat: the byte and word swapped forms of a float's bits.
+**
+** When in changes, the 32 bits of in (Sys.floatToBits) are swapped:
+** byteSwapOut is the float whose bits are in's with the 4 bytes
+** reversed, wordSwapOut with the two words swapped, and wordByteSwapOut
+** with the bytes of each word swapped.  The bits of each are also shown
+** in hex with their byte order ("0x11223344 (3210)") in the matching
+** ...Hex property.  Everything happens in changed(); start, stop and
+** execute do nothing, so until in is first written the outputs are 0
+** and the texts empty.
+**
+** Note: as in the original, a swapped pattern can be a NaN or an
+** infinity; it is stored as is.
+**
+class byteSwapFloat
+  extends Component
+{
+  ** in with its bytes reversed (order 0123).
+  @summary @readonly property float byteSwapOut
+  ** The bits of byteSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) byteSwapHex
+  ** in with its words swapped (order 1032).
+  @summary @readonly property float wordSwapOut
+  ** The bits of wordSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) wordSwapHex
+  ** in with the bytes of each word swapped (order 2301).
+  @summary @readonly property float wordByteSwapOut
+  ** The bits of wordByteSwapOut in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) wordByteSwapHex
+  ** The value to convert (order 3210).
+  property float in
+  ** The bits of in in hex.
+  @summary @asStr @max=18 @readonly property Buf(18) inHex
+
+  virtual override void start()
+  {
+  }
+
+  virtual override void stop()
+  {
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot == (Slot)byteSwapFloat.in)
+    {
+      int bits = Sys.floatToBits(in)
+      int byteSwapBits = ByteSwapUtil.reverseBytes(bits)
+      int wordSwapBits = ByteSwapUtil.reverseWords(bits)
+      int wordByteSwapBits = ByteSwapUtil.reverseWordBytes(bits)
+
+      inHex.copyFromStr(ByteSwapUtil.getHexStr(bits, "3210"))
+      changed(byteSwapFloat.inHex)
+
+      byteSwapHex.copyFromStr(ByteSwapUtil.getHexStr(byteSwapBits, "0123"))
+      changed(byteSwapFloat.byteSwapHex)
+      byteSwapOut := Sys.bitsToFloat(byteSwapBits)
+
+      wordSwapHex.copyFromStr(ByteSwapUtil.getHexStr(wordSwapBits, "1032"))
+      changed(byteSwapFloat.wordSwapHex)
+      wordSwapOut := Sys.bitsToFloat(wordSwapBits)
+
+      wordByteSwapHex.copyFromStr(ByteSwapUtil.getHexStr(wordByteSwapBits, "2301"))
+      changed(byteSwapFloat.wordByteSwapHex)
+      wordByteSwapOut := Sys.bitsToFloat(wordByteSwapBits)
+    }
+  }
+
+  virtual override void execute()
+  {
+  }
+}

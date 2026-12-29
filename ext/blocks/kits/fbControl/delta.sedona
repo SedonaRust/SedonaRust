@@ -1,0 +1,331 @@
+//
+// Rewrite of fbControl::calcDelta (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's, but for the
+// fork's Buf.concat, which is FbSys.bufConcat here.
+//
+// History of the type in the original:
+//   1.0.45.38.15  21 May 2015  captureType; daily capture
+//                 22 May 2015  lastCaptured, finishedCapture; weekly and
+//                              monthly capture
+//   1.0.45.44.16  19 Oct 2015  updateInterval is @config
+//                 08 Jul 2016  no capture while updateInterval is 0
+//
+
+**
+** calcDelta: periodic delta of a meter reading (consumption per hour,
+** day, week or month).
+**
+** At each capture, out = in - lastIn and lastIn = in, so out is the
+** growth of in since the previous capture.  A capture also sets
+** finishedCapture true for 5 seconds (a one-shot for loggers) and writes
+** the time of the capture to lastCaptured as "YYYY-MM-DD HH:MM:SS(N
+** hour(s))", or "(N s)" when the UTC offset is not whole hours.
+**
+** While enable is true, the capture times come from the
+** datetimeStd::DateTimeServiceStd clock (none without that service):
+**   0 IntervalOnHour  updateInterval < 60: each minute of the hour that
+**                     updateInterval divides, and minute 0;
+**                     updateInterval >= 60: each minute of the day that it
+**                     divides, and midnight
+**   1 Daily           00:00
+**   2 Weekly          00:00 on weekStartDay (0 Sunday, 1 Monday)
+**   3 Monthly         00:00 on the 1st
+** Each capture remembers its minute, so one minute captures once.  The
+** capture action captures at once, also while enable is false (without
+** a clock service it still sets out, lastIn and finishedCapture, but
+** not lastCaptured); setLastIn sets lastIn (to start a new count from a
+** meter reading).
+**
+** Edge cases, all as in the original:
+**   - With updateInterval < 60, minute 0 always captures, so an interval
+**     that does not divide 60 (e.g. 45) captures at :00 and :45.
+**   - updateInterval 0 never captures; negative values are not rejected
+**     (the @min=1 facet only affects tools).
+**   - start() sets the remembered minute to Sys.ticks (nanoseconds),
+**     which in practice matches no minute, so the first matching minute
+**     after start captures.
+**     Changing enable or captureType re-reads the current minute, so a
+**     capture time that has just been reached is skipped.
+**   - weekStartDay is compared with the service's dayOfWeek (0 = Sunday)
+**     as is: 2..6 (beyond the @max=1 facet) select later days.
+**   - lastCaptured holds at most 47 characters (Buf(48), FbSys.bufConcat
+**     stops there); negative offsets print as "(-5 hour(s))".
+**   - out is computed with float arithmetic, so large meter readings lose
+**     precision.
+**   - Note: as in the original, slot names are tested with == on Str,
+**     which compares references, not text.  It works because sedonac
+**     stores each distinct string once in the image, shared by the
+**     slot names and the string literals.
+**
+class calcDelta extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Timed captures enabled.
+  @summary @allowNull=false @config property bool enable = false
+
+  ** Time of the last capture.  The explicit @max=48 (the Buf size, which
+  ** sedonac also sets) gives the facets the original's order.
+  @summary @config @max=48 @defaultOnClone=true @asStr @readonly property Buf(48) lastCaptured
+
+  ** true for 5 seconds after each capture.
+  @summary @readonly @allowNull=false property bool finishedCapture = false
+
+  ** in - lastIn at the last capture.
+  @summary @readonly @config property float out
+
+  ** The meter reading.
+  @summary @config property float in
+
+  ** in at the last capture.
+  @summary @readonly @config property float lastIn
+
+  define Str captureTypeRange = "IntervalOnHour,Daily,Weekly,Monthly"
+
+  ** When to capture, see the type doc.
+  @config @range=captureTypeRange property int captureType = 0
+
+  ** Minutes between captures for IntervalOnHour.
+  @config @unit=Units.minute @min=1 property int updateInterval = 1
+
+  define Str weekStartStr = "Sunday,Monday"
+
+  ** Day of the weekly capture: 0 Sunday, 1 Monday.
+  @range=weekStartStr @config @min=0 @max=1 property int weekStartDay = 1
+
+  ////////////////////////////////////////////////////////////////
+  // Actions
+  ////////////////////////////////////////////////////////////////
+
+  ** Set lastIn.
+  action void setLastIn(float value)
+  {
+    lastIn = value;
+  }
+
+  ** Capture now.
+  action void capture()
+  {
+    updateOut();
+    initCaptureType();
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    timer = Sys.ticks();
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name == "enable" || slot.name == "captureType")
+    {
+      initCaptureType();
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (enable)
+    {
+      if (isCaptureNow())
+      {
+        updateOut();
+        initCaptureType();
+      }
+    }
+
+    // finishedCapture one-shot
+    if (isTriggerOneShot)
+    {
+      if (Sys.ticks() - oneShotTimer >= oneShotTimeout)
+      {
+        finishedCapture = false;
+        isTriggerOneShot = false;
+      }
+      else finishedCapture = true;
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Capture
+  ////////////////////////////////////////////////////////////////
+
+  ** Remember the current minute (minute of the day for IntervalOnHour,
+  ** yyyymmddhhmm otherwise), so that it does not capture again.  Without
+  ** a clock service the minute is left as it is for IntervalOnHour and
+  ** set to 0 for the others; a captureType outside 0..3 changes nothing.
+  void initCaptureType()
+  {
+    switch (captureType)
+    {
+      case 0: // interval
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null) timer = (long)(service.hour*60) + (long)service.minute;
+        break;
+      case 1: case 2: case 3: // daily, weekly, monthly
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null)
+        {
+          timer = (long)service.year*100000000L + (long)service.month*1000000L + (long)service.day*10000L + (long)service.hour*100L + (long)service.minute;
+        }
+        else
+          timer = 0L;
+        break;
+      default:
+        return;
+    }
+  }
+
+  ** Is the current minute a capture time not yet captured?
+  bool isCaptureNow()
+  {
+    // skip calculation when interval not ready
+    if (updateInterval == 0) return false;
+
+    switch (captureType)
+    {
+      case 0: // IntervalOnHour
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null)
+        {
+          long minsOfDay = (long)(service.hour*60) + (long)service.minute;
+          if (updateInterval < 60)
+          {
+            // interval within an hour
+            if (minsOfDay != timer)
+            {
+              int minute = service.minute;
+              if (minute % updateInterval == 0 || minute == 0)
+              {
+                return true;
+              }
+            }
+          }
+          else
+          {
+            // interval within 24 hours
+            if (minsOfDay != timer)
+            {
+              if (minsOfDay%(long)updateInterval == 0L || minsOfDay == 0L)
+              {
+                return true;
+              }
+            }
+          }
+        }
+        break;
+      case 1: // Daily, at 00:00
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null)
+        {
+          long now = (long)service.year*100000000L + (long)service.month*1000000L + (long)service.day*10000L + (long)service.hour*100L + (long)service.minute;
+
+          if (timer != now && service.hour == 0 && service.minute == 0) return true;
+        }
+        break;
+      case 2: // Weekly, at 00:00 of the start of the week
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null)
+        {
+          long now = (long)service.year*100000000L + (long)service.month*1000000L + (long)service.day*10000L + (long)service.hour*100L + (long)service.minute;
+          bool isStartOfWeek = (service.dayOfWeek == weekStartDay);
+          if (now != timer && service.hour == 0 && service.minute == 0 && isStartOfWeek)
+          {
+            return true;
+          }
+        }
+        break;
+      case 3: // Monthly, at 00:00 of the 1st
+        DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+        if (service != null)
+        {
+          long now = (long)service.year*100000000L + (long)service.month*1000000L + (long)service.day*10000L + (long)service.hour*100L + (long)service.minute;
+          if (now != timer && service.day == 1 && service.hour == 0 && service.minute == 0)
+          {
+            return true;
+          }
+        }
+        break;
+      default:
+        return false;
+    }
+    return false;
+  }
+
+  ** Capture: compute out, start the one-shot, record the time.
+  void updateOut()
+  {
+    out = in - lastIn;
+    lastIn = in;
+
+    // trigger the finishedCapture one-shot
+    isTriggerOneShot = true;
+    oneShotTimer = Sys.ticks();
+
+    updateLastCaptured();
+  }
+
+  ** Write the clock time to lastCaptured (nothing without a clock
+  ** service).
+  void updateLastCaptured()
+  {
+    DateTimeServiceStd service = (DateTimeServiceStd)Sys.app.lookupService(DateTimeServiceStd.type);
+
+    if (service != null)
+    {
+      lastCaptured.clear();
+
+      // date
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.year));
+      FbSys.bufConcat(lastCaptured, "-");
+      if (service.month < 10) FbSys.bufConcat(lastCaptured, "0");
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.month));
+      FbSys.bufConcat(lastCaptured, "-");
+      if (service.day < 10) FbSys.bufConcat(lastCaptured, "0");
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.day));
+
+      FbSys.bufConcat(lastCaptured, " ");
+
+      // time
+      if (service.hour < 10) FbSys.bufConcat(lastCaptured, "0");
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.hour));
+      FbSys.bufConcat(lastCaptured, ":");
+      if (service.minute < 10) FbSys.bufConcat(lastCaptured, "0");
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.minute));
+      FbSys.bufConcat(lastCaptured, ":");
+      if (service.second < 10) FbSys.bufConcat(lastCaptured, "0");
+      FbSys.bufConcat(lastCaptured, Sys.intStr(service.second));
+
+      // UTC offset
+      int offset = service.utcOffset;
+
+      if (offset % 3600 == 0)
+      {
+        FbSys.bufConcat(FbSys.bufConcat(FbSys.bufConcat(lastCaptured, "("), Sys.intStr(offset/3600)), " hour(s))");
+      }
+      else
+      {
+        FbSys.bufConcat(FbSys.bufConcat(FbSys.bufConcat(lastCaptured, "("), Sys.intStr(offset)), " s)");
+      }
+      changed(calcDelta.lastCaptured);
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private bool isTriggerOneShot = false   // the finishedCapture one-shot runs
+  private long oneShotTimer = 0L          // Sys.ticks of the last capture
+  private long oneShotTimeout = 5sec      // length of the one-shot
+  private long timer = 0L                 // the minute captured last, see initCaptureType
+}

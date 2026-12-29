@@ -1,0 +1,38 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   05 May 09  Brian Frank    Creation
+//   03 Nov 21  original   null float output for a null int input (2.0.0.15)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** I2F: int to float converter.
+**
+**   out = (float)in     if in is not the vendor's null int
+**   out = null          otherwise (the float null)
+**
+** Computed in changed(), whenever a slot other than out changes.  Ints
+** above 2^24 in magnitude are rounded to the nearest float.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class I2F
+  extends Component
+{
+  property int in
+  @readonly property float out
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      if (FbSys.isIntValid(in)) out = (float)in
+      else out = null
+    }
+  }
+}

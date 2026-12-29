@@ -1,0 +1,83 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   15 Jul 09  Clif Turman    Creation
+//   24 Jul 09  Added inverted behavior
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Hysteresis: applies hysteresis to in to set the boolean out.
+**
+** If risingEdge >= fallingEdge, out behaves "normally": it switches to
+** true when in rises to risingEdge or above, and back to false when in
+** falls to fallingEdge or below.
+**
+**                   Falling    Rising
+**                    Edge       Edge
+**                      |----------|-------
+**                      |          |
+**              --------|----------|
+**
+** If risingEdge < fallingEdge, out is "inverted": it switches to true when
+** in falls to risingEdge or below, and to false when in rises to
+** fallingEdge or above.
+**
+**                   Rising     Falling
+**                    Edge        Edge
+**              --------|----------|
+**                      |          |
+**                      |----------|-------
+**
+** If risingEdge == fallingEdge, it is a simple comparator: in >= risingEdge
+** gives true, anything below gives false.
+**
+** Computed in changed(), whenever a slot other than out changes.  Between
+** the edges out keeps its value.  A NaN (or null) in makes every
+** comparison false, so out keeps its value.  Note: as in the original, a
+** NaN edge only disables the tests against that edge: risingEdge <
+** fallingEdge is false, so the "normal" case is used, and the test
+** against the other edge still sets out (a NaN risingEdge with
+** in <= fallingEdge gives false; a NaN fallingEdge with in >= risingEdge
+** gives true).
+**
+@niagaraIcon="module://icons/x16/control/util/hysteresis.png"
+class Hysteresis
+  extends Component
+{
+  property float in
+
+  @readonly property bool out = false
+
+  @config @defaultOnClone property float risingEdge = 50.0
+
+  @config @defaultOnClone property float fallingEdge = 50.0
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+    {
+      if (risingEdge < fallingEdge)
+      {
+        // this is the "inverted" case
+        if (in <= risingEdge)
+          out=true
+        else if (in >= fallingEdge)
+          out=false
+      }
+      else
+      {
+        // this is the "normal" case
+        if (in >= risingEdge)
+          out=true
+        else if (in <= fallingEdge)
+          out=false
+      }
+    }
+  }
+}

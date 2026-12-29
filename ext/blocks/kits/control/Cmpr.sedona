@@ -1,0 +1,86 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   17 Jun 17  original   round the inputs to 4 decimal places (1.0.45.8)
+//   02 Mar 18  original   fix large number comparison (1.0.45.10)
+//   27 Jun 18  original   merge both, fix xCor/yCor (1.0.45.12)
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Cmpr: float comparison, on the inputs rounded to 4 decimal places.
+**
+**   xgy = x > y
+**   xey = x == y
+**   xly = x < y
+**
+** start() compares x and y as they are.  After that, a change of x or y
+** compares them rounded: each value is split into its integer part
+** (int)v and its fraction, the fraction is scaled by 10000, 0.5 is added
+** and the result truncated to int, and the value is rebuilt as
+** integer part + scaled fraction / 10000 (float arithmetic throughout).
+** Changes of other slots do nothing.
+**
+** Note: as in the original,
+**   - the rounding is not symmetric: truncation is toward zero, so +0.5
+**     rounds positive fractions half up, but moves a negative fraction one
+**     step (0.0001) toward zero from where round half up would put it,
+**     unless the scaled fraction ends in exactly .5: -1.25 becomes -1.2499
+**     and -1.24994 becomes -1.2498 (so -1.25 and -1.2499 compare equal);
+**   - start() uses the plain float comparisons, where Sedona treats NaN ==
+**     NaN as true: two NaN (or null) inputs give xey = true there;
+**   - the integer part goes through a float to int conversion, so values
+**     outside the int range, and NaN, compare as whatever that conversion
+**     gives (a NaN does not make all three outputs false here);
+**   - the rebuilt values are floats, so the 4 decimals are only as
+**     precise as a float near that magnitude allows.
+**
+@niagaraIcon="module://icons/x16/control/logic/lessThan.png"
+class Cmpr
+  extends Component
+{
+  @readonly property bool  xgy
+  @readonly property bool  xey
+  @readonly property bool  xly
+  property float x
+  property float y
+
+  **
+  ** Compare the unrounded inputs once at start.
+  **
+  virtual override void start()
+  {
+    xgy = x > y
+    xey = x == y
+    xly = x < y
+  }
+
+  **
+  ** On a change of x or y, compare them rounded to 4 decimal places.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name == "x" || slot.name == "y")
+    {
+      int xValue = (int)x;
+      int yValue = (int)y;
+      int xDec = (int)(((x - (float)xValue) * 10000.0) + 0.5 );
+      int yDec = (int)(((y - (float)yValue) * 10000.0) + 0.5 );
+
+      float xCor = (float)xValue + ((float)xDec / 10000.0);
+      float yCor = (float)yValue + ((float)yDec / 10000.0);
+
+      xgy = xCor > yCor;
+      xey = xCor == yCor;
+      xly = xCor < yCor;
+    }
+  }
+
+}

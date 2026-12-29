@@ -1,0 +1,41 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** Or4: four input logical OR.
+**
+**   out = in1 || in2 || in3 || in4
+**
+** out is computed in changed(), whenever any slot other than out changes.
+** If any input is null, out keeps its last value.
+**
+class Or4
+  extends Component
+{
+  @readonly property bool out
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out")
+    {
+      if (in1 != null && in2 != null && in3 != null && in4 != null)
+        out = in1 || in2 || in3 || in4
+    }
+  }
+
+}

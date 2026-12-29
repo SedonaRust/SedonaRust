@@ -1,0 +1,97 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** Limit: linear scaling with input range limits and output clamps.
+**
+** in is mapped from the range inMin..inMax to outMin..outMax:
+** in <= inMin gives outMin, in >= inMax gives outMax, and in between
+** outMin + (in - inMin) * (outMax - outMin) / (inMax - inMin).  With
+** reverse the result is mirrored inside the output range (outMax for
+** outMin and the other way round).  Then, if HighClampEnable and the
+** result is above HighLimit, out is HighLimit; else if LowClampEnable
+** and it is below LowLimit, out is LowLimit.
+**
+** The ratio is computed at start and when one of the four range
+** properties changes; it is 0 when inMin == inMax.  A NaN in fails both
+** range tests and gives NaN; the clamp tests compare false against NaN,
+** so out is NaN even with a clamp enabled.  The high clamp is tested
+** first, so with HighLimit < LowLimit and both enabled a value above
+** HighLimit gives HighLimit.
+**
+** Note: as in the original, changed is declared override without
+** virtual (it still overrides Component.changed).
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Limit
+  extends Component
+{
+  ** The scaled value.
+  @readonly property float out
+  ** The value to scale.
+  property float in
+  ** Bottom of the input range (default 0).
+  @config property float inMin = 0.0
+  ** Top of the input range (default 4095).
+  @config property float inMax = 4095.0
+  ** Output for inMin (default 0).
+  @config property float outMin = 0.0
+  ** Output for inMax (default 100).
+  @config property float outMax = 100.0
+  ** True mirrors the output range.
+  @config property bool reverse = false
+  ** Enables the LowLimit clamp.
+  @config property bool LowClampEnable = false
+  ** Lowest output when LowClampEnable is true.
+  @config property float LowLimit
+  ** Enables the HighLimit clamp.
+  @config property bool HighClampEnable = false
+  ** Highest output when HighClampEnable is true.
+  @config property float HighLimit
+
+  virtual override void start()
+  {
+    updateRatio()
+  }
+
+  override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot == (Slot)Limit.inMin || slot == (Slot)Limit.inMax || slot == (Slot)Limit.outMin || slot == (Slot)Limit.outMax)
+      updateRatio()
+  }
+
+  virtual override void execute()
+  {
+    float value
+    if (in <= inMin)
+      value = outMin
+    else if (in >= inMax)
+      value = outMax
+    else
+      value = outInRatio * (in - inMin) + outMin
+
+    if (reverse)
+      value = outMax - (value - outMin)
+
+    if (value > HighLimit && HighClampEnable)
+      out := HighLimit
+    else if (value < LowLimit && LowClampEnable)
+      out := LowLimit
+    else
+      out := value
+  }
+
+  ** Recompute the output / input range ratio.
+  private void updateRatio()
+  {
+    if (inMax == inMin)
+      outInRatio = 0.0
+    else
+      outInRatio = (outMax - outMin) / (inMax - inMin)
+  }
+
+  ** (outMax - outMin) / (inMax - inMin), or 0.
+  private float outInRatio
+}

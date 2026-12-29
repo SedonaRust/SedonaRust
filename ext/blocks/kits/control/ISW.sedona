@@ -1,0 +1,36 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   07 Aug 09  Clif Turman    Creation
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** ISW: integer switch.
+**
+**   out = s1 ? in2 : in1
+**
+** out is computed in changed(), whenever any slot other than out changes.
+** There is no null check on s1: a null s1 is non-zero, so it selects in2.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class ISW
+  extends Component
+{
+  @readonly property int out
+  property int in1
+  property int in2
+  @allowNull=false property bool s1
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+      out = s1 ? in2 : in1
+  }
+
+}

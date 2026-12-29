@@ -1,0 +1,51 @@
+//
+// Rewrite of fbControl::BSlect (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** BSlect: boolean select (a two-way switch for boolean values).
+**
+** Each execute sets Out to InB when Insel is true and to InA when it is
+** false.  Out follows its input with one scan of delay at most; there
+** is no state and no timing.  Null booleans are copied as they are
+** (Insel null counts as true, since only false selects InA).
+**
+@niagaraIcon="module://icons/x16/control/booleanPoint.png"
+class BSlect
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Input selected when Insel is false.
+  @config @summary property bool InA
+
+  ** Input selected when Insel is true.
+  @config @summary property bool InB
+
+  ** Selector: false selects InA, true selects InB.
+  @config @summary property bool Insel
+
+  ** The selected input.
+  @readonly @summary property bool Out
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void execute()
+  {
+    if (Insel)
+    {
+      Out = InB;
+    }
+    else
+    {
+      Out = InA;
+    }
+  }
+
+}

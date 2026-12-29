@@ -1,0 +1,53 @@
+
+//////////////////////////////////////////////////////////////////////////
+// The vendor additions (oracle only)
+//////////////////////////////////////////////////////////////////////////
+// Members the vendor's fork of sys (2.0.0.21) adds and the original the vendor
+// kits call.  Translated from the IR in sys-95406bbd-2.0.0.21.kit; the
+// same code, outside sys, is ext/blocks/kits/fbSys/FbSys.sedona.
+
+  define int nullInt = -1883242496
+
+  static bool isIntValid(int v)
+  {
+    return v != nullInt
+  }
+
+  static bool isFloatValid(float f)
+  {
+    int b = floatToBits(f)
+    if (b == FLOAT_NULL || b == FLOAT_WINSNAN || b == FLOAT_30PNAN ||
+        b == FLOAT_30PnNAN || b == FLOAT_FGNAN || b == FLOAT_FWNAN)
+      return false
+    if (b == FLOAT_INF || b == FLOAT_nINF)
+      return false
+    return true
+  }
+
+  static bool isDoubleValid(double d)
+  {
+    long b = doubleToBits(d)
+    if (b == DOUBLE_NULL || b == DOUBLE_WINSNAN || b == DOUBLE_30PNAN ||
+        b == DOUBLE_FGNAN || b == DOUBLE_FWNAN)
+      return false
+    if (b == DOUBLE_INF || b == DOUBLE_nINF)
+      return false
+    return true
+  }
+
+  private static int FLOAT_NULL     = 2143289344
+  private static int FLOAT_WINSNAN  = -4194304
+  private static int FLOAT_30PNAN   = -1
+  private static int FLOAT_30PnNAN  = 2147483647
+  private static int FLOAT_FGNAN    = -1
+  private static int FLOAT_FWNAN    = 2143289343
+  private static int FLOAT_INF      = 2139095040
+  private static int FLOAT_nINF     = -8388608
+  private static long DOUBLE_NULL    = 9221120237041090560L
+  private static long DOUBLE_WINSNAN = -2251799813685248L
+  private static long DOUBLE_30PNAN  = -4294967296L
+  private static long DOUBLE_FGNAN   = 0L
+  private static long DOUBLE_FWNAN   = 9221120237041090559L
+  private static long DOUBLE_INF     = 9218868437227405312L
+  private static long DOUBLE_nINF    = -4503599627370496L
+

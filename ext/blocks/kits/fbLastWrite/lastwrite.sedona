@@ -1,0 +1,145 @@
+//
+// fbLastWrite::lastwrite, rewritten from the IR of fbLastWrite 2.0.0.61.1.
+//
+
+**
+** Base of the "last write wins" objects (lastwriteBool, lastwriteFloat,
+** lastwriteInt).
+**
+** A subclass has inputs in1..in3, an output out, and for each input a
+** srcInN property naming a slot of the component linked into inN (an index
+** into inSrcRange: 0 = "in", 1 = "in1", ..., 16 = "in16", 17 = "out"; any
+** other index also gives "in").  Whenever one of the inputs changes, out
+** takes its value; when out changes, the value is written back to the
+** sources: for each input whose value differs from out, the srcInN slot of
+** the component linked into inN is set to out (or, when nothing is linked
+** into inN, the input itself is set).
+**
+** Startup: onStart is true from construction, so input and out changes
+** are ignored while the app loads and for onStartDelay seconds after start()
+** (by Sys.ticks; the 64-bit multiply cannot overflow).  The first execute
+** after the delay writes out back to the sources once (UpdateLinkSrc) and
+** ends the startup phase.  @min=10 is only a facet: a smaller or negative
+** onStartDelay is used as is (<= 0 ends the delay on the first execute).
+** srcInN changes are not gated by the delay.
+**
+** Write-back: only links into this component (linksTo) are searched, and
+** the first link into inN whose source component exists is used.  The
+** source slot is looked up by name and must have out's type (setInt also
+** takes byte and short slots): the VM's setInt/setBool/setFloat on a slot
+** of another type is an access error and writes nothing.
+**
+abstract class lastwrite
+  extends Component
+{
+  ** Seconds after start during which input changes are ignored
+  @min=10 @summary @unit=Units.second @config property int onStartDelay = 10
+
+  **
+  ** Starts the startup delay.
+  **
+  virtual override void start()
+  {
+    onStart = true
+    onStartCounter = Sys.ticks()
+  }
+
+  **
+  ** Ends the startup delay once onStartDelay seconds have passed, writing
+  ** out back to the sources once.
+  **
+  virtual override void execute()
+  {
+    if (onStart && Sys.ticks() - onStartCounter >= (long)onStartDelay * 1sec)
+    {
+      UpdateLinkSrc()
+      onStart = false
+    }
+  }
+
+  **
+  ** Returns the source component of the first link into the slot named
+  ** slotName, or null if there is none (links whose source component cannot
+  ** be found are skipped).
+  **
+  Component getLinkFromObj(Str slotName)
+  {
+    for (Link link = linksTo; link != null; link = link.nextTo)
+    {
+      Slot toSlot = type.slot(link.toSlot)
+      if (toSlot.name.equals(slotName))
+      {
+        Component from = Sys.app.lookup(link.fromComp)
+        if (from != null) return from
+      }
+    }
+    return null
+  }
+
+  **
+  ** Writes out to the slot srcName of the component linked into the slot
+  ** inName; if a component is linked but has no slot srcName nothing is
+  ** written; if nothing is linked, out is written to inSlot of this
+  ** component.
+  **
+  void writeLinkSrc(Str inName, Str srcName, Slot inSlot)
+  {
+    Component src = getLinkFromObj(inName)
+    if (src != null)
+    {
+      Slot srcSlot = src.type.findSlot(srcName)
+      if (srcSlot != null) writeSrcSlot(src, srcSlot)
+    }
+    else
+      writeSrcSlot(this, inSlot)
+  }
+
+  **
+  ** Returns the slot name for a srcInN index: the index-th name of
+  ** inSrcRange, or "in" when out of range.
+  **
+  Str getSrcStr(int index)
+  {
+    switch (index)
+    {
+      case 0:  return "in"
+      case 1:  return "in1"
+      case 2:  return "in2"
+      case 3:  return "in3"
+      case 4:  return "in4"
+      case 5:  return "in5"
+      case 6:  return "in6"
+      case 7:  return "in7"
+      case 8:  return "in8"
+      case 9:  return "in9"
+      case 10: return "in10"
+      case 11: return "in11"
+      case 12: return "in12"
+      case 13: return "in13"
+      case 14: return "in14"
+      case 15: return "in15"
+      case 16: return "in16"
+      case 17: return "out"
+      default: return "in"
+    }
+  }
+
+  ** Writes this component's out to slot of comp.
+  abstract void writeSrcSlot(Component comp, Slot slot)
+
+  ** Writes out back to the sources of the inputs that differ from it.
+  abstract void UpdateLinkSrc()
+
+  ** true until the startup delay has passed
+  protected bool onStart = true
+  ** Sys.ticks at start()
+  protected long onStartCounter = 0L
+
+  ** Range facet of the srcInN properties
+  define Str inSrcRange = "in,in1,in2,in3,in4,in5,in6,in7,in8,in9,in10,in11,in12,in13,in14,in15,in16,out"
+
+  ** true while out is being written back to the sources
+  protected bool updatingSrc = false
+  ** the input that last set out
+  protected Slot lastSlot = null
+}

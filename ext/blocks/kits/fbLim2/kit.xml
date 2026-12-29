@@ -1,0 +1,21 @@
+<!--
+  -  fbLim2: rewrite of the original kit fbLim2 2.0.0.1
+  -  (see ext/blocks/README.md)
+  -->
+
+<sedonaKit
+ name = "fbLim2"
+ vendor = "Community"
+ description = "Latches, priority select, rate limit"
+ version = "2.0.0.1"
+ includeSource = "true"
+ doc = "true"
+>
+
+  <!-- Dependencies -->
+  <depend on="sys 1.2" />
+
+  <!-- Source Directories -->
+  <source dir="." />
+
+</sedonaKit>

@@ -1,0 +1,130 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** S2Time: formats a start and a stop time (shorts such as 830 and
+** 1730) as the text "0830-1730".
+**
+** out is rebuilt in changed(), when inStart or inStop changes: each
+** number is written in decimal, left padded with zeros to 4 digits,
+** and the two are joined by "-".  With inStop = 0, out is "".  The
+** numbers are not checked as times: 2599 gives "2599", and a number of
+** 5 digits is written in full.
+**
+** On every execute, out is also pushed to the Buf properties linked
+** from it (the ones whose value differs), with a changed event on the
+** target, since links do not carry Buf properties.
+**
+** Note: as in the original, writeTime pads into out whatever its buf
+** argument is (it is always out).  Writes are not bounds checked, but
+** the longest text, "65535-65535", fits the 12 bytes of out.
+** updateLinkTarget does not check that the linked slot is a Buf
+** property: getBuf is called on whatever slot the link targets.  The
+** inStart / inStop slots are found by comparing slot.name with string
+** literals by reference (==, not equals); this works because the image
+** keeps one copy of each string constant.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class S2Time
+  extends Component
+{
+  ** The formatted text, "hhmm-hhmm".
+  @summary @asStr @config @max=12 property Buf(12) out = ""
+  ** Start time, as hhmm.
+  @summary property short inStart
+  ** Stop time, as hhmm; 0 gives an empty out.
+  @summary property short inStop
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "inStart" || slot.name == "inStop")
+    {
+      clearbuff(out)
+      out.clear()
+      if (inStop == 0)
+        out.copyFromStr("")
+      else
+      {
+        writeTime(out, inStart)
+        writebuff(out, "-")
+        writeTime(out, inStop)
+      }
+      changed(S2Time.out)
+    }
+  }
+
+  virtual override void execute()
+  {
+    updateLinkTarget()
+  }
+
+  ** Append time as 4 digits (zero padded) to buf.
+  private void writeTime(Buf buf, int time)
+  {
+    clearbuff(tempBuf)
+    tempBuf.clear()
+    tempBuf.copyFromStr(Sys.intStr(time))
+    Str digits = tempBuf.toStr()
+    int len = tempBuf.toStr().length()
+    int pad = 4 - len
+    while (pad > 0)
+    {
+      writebuff(out, "0")
+      pad--
+    }
+    writebuff(buf, digits)
+  }
+
+  ** Append s to buf, which holds a null terminated string, keeping the
+  ** terminator (no bounds check).
+  **
+  ** Note: as in the original, bytes, len and start are computed and
+  ** not used.
+  private void writebuff(Buf buf, Str s)
+  {
+    byte[] bytes = s.toBytes()
+    int len = s.length()
+    int start = buf.size == 0 ? 0 : (int)(buf.size - 1)
+    if (buf.size > 0)
+      buf.size--
+    for (int i = 0; i < s.length(); i++)
+      buf.bytes[buf.size++] = s.get(i)
+    buf.bytes[buf.size++] = 0
+  }
+
+  ** Zero the first buf.size bytes of buf.
+  private void clearbuff(Buf buf)
+  {
+    int size = buf.size
+    for (int i = 0; i < size; i++)
+      buf.bytes[i] = 0
+  }
+
+  ** Copy out to every Buf property out is linked to, if it differs.
+  private void updateLinkTarget()
+  {
+    for (Link link = linksFrom; link != null; link = link.nextFrom)
+    {
+      Slot slot = type.slot(link.fromSlot)
+      if (slot.name.equals("out"))
+      {
+        Component target = Sys.app.lookup(link.toComp)
+        if (target != null)
+        {
+          Slot toSlot = target.type.slot(link.toSlot)
+          Buf targetBuf = target.getBuf(toSlot)
+          if (!out.toStr().equals(targetBuf.toStr()))
+          {
+            targetBuf.copyFromBuf(out)
+            target.changed(toSlot)
+          }
+        }
+      }
+    }
+  }
+
+  ** Scratch buffer of writeTime.
+  inline Buf(8) tempBuf
+}

@@ -1,0 +1,59 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** PFSelect: priority float select.
+**
+** out is in1 if en1 is true, else in2 if en2 is true, else in3 if en3,
+** else in4 if en4.  When no input is enabled, out is in1 if in1Default
+** is true, else 0.0.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class PFSelect
+  extends Component
+{
+  ** The selected value.
+  @readonly property float out
+  property float in1
+  property float in2
+  property float in3
+  property float in4
+  ** Enables in1 (highest priority).
+  property bool en1
+  ** Enables in2.
+  property bool en2
+  ** Enables in3.
+  property bool en3
+  ** Enables in4 (lowest priority).
+  property bool en4
+
+  ** When no input is enabled: true gives in1, false gives 0.0.
+  @summary=false @config property bool in1Default
+
+  virtual override void execute()
+  {
+    if (en1)
+    {
+      out := in1
+    }
+    else if (en2)
+    {
+      out := in2
+    }
+    else if (en3)
+    {
+      out := in3
+    }
+    else if (en4)
+    {
+      out := in4
+    }
+    else if (in1Default)
+    {
+      out := in1
+    }
+    else
+      out := 0.0
+  }
+}

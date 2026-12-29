@@ -1,0 +1,96 @@
+//
+// fbFTConversion::numDelay, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** numDelay moves out towards in by at most maxCov per updateInterval.
+**
+** Inputs:  in; updateInterval (seconds, config, default 1); maxCov (config,
+**          default 0.5).
+** Outputs: out.
+**
+** Every time more than updateInterval seconds have passed since the last step
+** (or start, or a change of updateInterval), out steps: if out != in, then
+** out = in when updateInterval is 0 or |in - out| <= maxCov, else out moves
+** maxCov towards in.
+**
+** Note: as in the original, with updateInterval 0 a step still waits for the
+** clock to advance past the last step; a negative updateInterval steps on
+** every execute (moving by maxCov, since it is not 0); a negative maxCov
+** makes out move away from in; a NaN maxCov makes out jump to in; a NaN in
+** is always != out and NaN differences never exceed maxCov, so out becomes
+** NaN at the next step and stays NaN while in is NaN (and a NaN out jumps
+** straight to the next non-NaN in).  Steps only happen in execute, and the
+** timer restarts from the execute's time, so the step period drifts by up to
+** one scan.
+**
+class numDelay extends Component
+{
+  ** Delayed value.
+  @summary @readonly property float out
+
+  ** Seconds between two steps.
+  @unit="second" @config property int updateInterval = 1
+
+  ** Largest change of out per step.
+  @config property float maxCov = 0.5f
+
+  ** Value in.
+  @summary property float in
+
+  virtual override void start()
+  {
+    setUpdateTimer()
+  }
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    // (the (Slot) cast keeps the reference compare of the original)
+    if (slot == (Slot)numDelay.updateInterval)
+      setUpdateTimer()
+  }
+
+  virtual override void execute()
+  {
+    if (Sys.ticks() - updateTimer > (long)updateInterval * 1sec)
+    {
+      runNumDelay()
+      setUpdateTimer()
+    }
+  }
+
+  ** One step of out towards in.
+  void runNumDelay()
+  {
+    if (in != out)
+    {
+      if (updateInterval == 0)
+        out := in
+      else
+      {
+        float diff = in - out
+        if (diff < 0.0f)
+          diff = diff * -1.0f
+        if (diff > maxCov)
+        {
+          if (in > out)
+            out := out + maxCov
+          else
+            out := out - maxCov
+        }
+        else
+          out := in
+      }
+    }
+  }
+
+  ** Restart the step timer.
+  void setUpdateTimer()
+  {
+    updateTimer = Sys.ticks()
+  }
+
+  ** Ticks of the last step.
+  private long updateTimer = 0L
+}

@@ -1,0 +1,35 @@
+//
+// Copyright (c) 2009 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   05 May 09  Brian Frank    Creation
+//   08 Oct 09  Clif Turman    Creation - modified I2F
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** L2F: long to float converter.
+**
+**   out = (float)in
+**
+** Computed in changed(), whenever a slot other than out changes.  There is
+** no null handling: every long converts, rounded to the nearest float.
+**
+@niagaraIcon="module://icons/x16/doubleArrowRight.png"
+class L2F
+  extends Component
+{
+  property long in
+  @readonly property float out
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out")
+      out = (float)in
+  }
+}

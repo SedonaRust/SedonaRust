@@ -1,0 +1,55 @@
+//
+// fbFTConversion::S2B, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** S2B decodes a short into 16 bools.
+**
+** Inputs:  in (unsigned 16 bit).
+** Outputs: out<n> = bit n-1 of in (out1 is the LSB); ovrf = in > 65535.
+**
+** Note: as in the original, ovrf is never true, since a short cannot exceed
+** 65535; and the loop bounds are the slot ids of W2B.out1 and W2B.out16
+** (copied from W2B).  They equal S2B's own, because both types have the same
+** slot layout.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class S2B extends Component
+{
+  ** Short in.
+  property short in
+
+  @readonly property bool out1
+  @readonly property bool out2
+  @readonly property bool out3
+  @readonly property bool out4
+  @readonly property bool out5
+  @readonly property bool out6
+  @readonly property bool out7
+  @readonly property bool out8
+  @readonly property bool out9
+  @readonly property bool out10
+  @readonly property bool out11
+  @readonly property bool out12
+  @readonly property bool out13
+  @readonly property bool out14
+  @readonly property bool out15
+  @readonly property bool out16
+  ** in is above 65535 (never, see above).
+  @readonly property bool ovrf
+
+  virtual override void execute()
+  {
+    int mask = 1
+    ovrf := in > 65535
+
+    // reflective loop from out1 to out16 (W2B's slot ids, see above)
+    // (the (Slot) casts keep sedonac from folding X.slot.id into a constant:
+    // the original reads Slot.id at run time)
+    for (int i = ((Slot)W2B.out1).id; i <= ((Slot)W2B.out16).id; i++)
+    {
+      setBool(type.slots[i], (in & mask) != 0)
+      mask = mask << 1
+    }
+  }
+}

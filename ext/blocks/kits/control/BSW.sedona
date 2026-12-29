@@ -1,0 +1,38 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   10 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** BSW: boolean switch.
+**
+**   out = s1 ? in2 : in1
+**
+** out is computed in changed(), whenever any slot other than out changes.
+** Unlike ASW, there is no null check on s1: a null s1 is non-zero, so it
+** selects in2.  The selected input is copied as is, null included.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class BSW
+  extends Component
+{
+  @readonly property bool out
+  property bool in1
+  property bool in2
+  @allowNull=false property bool s1
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot.name != "out")
+      out = s1 ? in2 : in1
+  }
+
+}

@@ -1,0 +1,59 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** B2S: packs 16 boolean inputs into an int.
+**
+** On every execute, in1 is bit 0 of out, in2 bit 1, ... in16 bit 15.
+** count is the number of inputs that are true.  The inputs are read
+** reflectively, walking the slot ids from in1 to in16.
+**
+** Note: as in the original, the loop bounds are the slot ids of
+** B2W.in1 and B2W.in16, not of B2S.  Both types have the same slot
+** layout, so the ids are the same and the result is right.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class B2S
+  extends Component
+{
+  ** The packed bits (0 to 65535).
+  @readonly property int out
+  ** How many inputs are true.
+  @readonly property int count
+
+  property bool in1
+  property bool in2
+  property bool in3
+  property bool in4
+  property bool in5
+  property bool in6
+  property bool in7
+  property bool in8
+  property bool in9
+  property bool in10
+  property bool in11
+  property bool in12
+  property bool in13
+  property bool in14
+  property bool in15
+  property bool in16
+
+  virtual override void execute()
+  {
+    int bits = 0
+    int trueCount = 0
+    int mask = 1
+    for (int id = ((Slot)B2W.in1).id; id <= ((Slot)B2W.in16).id; id++)
+    {
+      if (getBool(type.slots[id]))
+      {
+        bits = bits | mask
+        trueCount++
+      }
+      mask = mask << 1
+    }
+    out := bits
+    count := trueCount
+  }
+}

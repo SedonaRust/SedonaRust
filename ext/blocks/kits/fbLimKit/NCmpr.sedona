@@ -1,0 +1,32 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** NCmpr: band comparator.
+**
+** out is true while in is inside the band from setpoint - CutInOffset
+** to setpoint + CutOutOffset (both ends included), false otherwise.
+** Computed on every execute, with no hysteresis.  A NaN input gives
+** false.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class NCmpr
+  extends Component
+{
+  ** The value to compare.
+  property float in
+  ** The band centre.
+  @config property float setpoint
+  ** How far below setpoint the band starts.
+  @config property float CutInOffset
+  ** How far above setpoint the band ends.
+  @config property float CutOutOffset
+  ** True while in is in the band.
+  @readonly property bool out
+
+  virtual override void execute()
+  {
+    out := in >= setpoint - CutInOffset && in <= setpoint + CutOutOffset
+  }
+}

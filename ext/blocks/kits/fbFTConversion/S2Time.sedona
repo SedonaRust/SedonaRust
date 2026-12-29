@@ -1,0 +1,127 @@
+//
+// fbFTConversion::S2Time, rewritten from the IR of fbFTConversion 1.0.45.16.0
+//
+
+**
+** S2Time formats a start and a stop time as the string "SSSS-EEEE".
+**
+** Inputs:  inStart, inStop (shorts, typically hhmm such as 830 for 08:30).
+** Outputs: out, a Buf shown as a string (max 12 bytes): each number zero
+**          padded to at least 4 digits, joined by "-".  With inStop == 0, out
+**          is the empty string.
+**
+** out is rebuilt on a change of inStart or inStop only.  Each execute pushes
+** out to the Buf properties it is linked to (links from out), when their
+** content differs, and fires their changed event: links do not carry Buf
+** values by themselves.
+**
+** Note: as in the original, numbers over 4 digits are not cut (a short is
+** 0..65535, so the longest result, "65535-65535", fills out's 12 bytes
+** exactly with its terminator); nothing is bounds-checked; out.size counts
+** the terminating 0, so writebuff first steps size back over it; and the slot
+** names are compared with == (a reference compare), which works because the
+** image's constant pool stores each string once.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class S2Time extends Component
+{
+  ** "SSSS-EEEE", or "" when inStop is 0.
+  @summary @asStr @config @max=12 property Buf(12) out = ""
+
+  ** Start time.
+  @summary property short inStart
+
+  ** Stop time.
+  @summary property short inStop
+
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot)
+    if (slot.name == "inStart" || slot.name == "inStop")
+    {
+      clearbuff(out)
+      out.clear()
+      if (inStop == 0)
+        out.copyFromStr("")
+      else
+      {
+        writeTime(out, inStart)
+        writebuff(out, "-")
+        writeTime(out, inStop)
+      }
+      changed(S2Time.out)
+    }
+  }
+
+  virtual override void execute()
+  {
+    updateLinkTarget()
+  }
+
+  ** Append value to buf, zero padded to 4 digits.
+  **
+  ** Note: as in the original, the padding goes to out, not to buf (the only
+  ** caller passes out anyway).
+  private void writeTime(Buf buf, int value)
+  {
+    clearbuff(tempBuf)
+    tempBuf.clear()
+    tempBuf.copyFromStr(Sys.intStr(value))
+    Str digits = tempBuf.toStr()
+    int len = tempBuf.toStr().length()
+    for (int pad = 4 - len; pad > 0; pad--)
+      writebuff(out, "0")
+    writebuff(buf, digits)
+  }
+
+  ** Append str to buf, keeping a terminating 0: the last byte of buf (its
+  ** previous terminator) is overwritten first.  No bounds check.
+  private void writebuff(Buf buf, Str str)
+  {
+    // bytes, len and last are unused, as in the original
+    byte[] bytes = str.toBytes()
+    int len = str.length()
+    int last = buf.size == 0 ? 0 : (int)buf.size - 1
+    if (buf.size > 0)
+      buf.size--
+    // (byte[])str reads the Str's bytes directly, as the original does
+    for (int i = 0; i < str.length(); i++)
+      buf.bytes[buf.size++] = ((byte[])str)[i]
+    buf.bytes[buf.size++] = 0
+  }
+
+  ** Zero the used bytes of buf (size is kept).
+  private void clearbuff(Buf buf)
+  {
+    int size = buf.size
+    for (int i = 0; i < size; i++)
+      buf.bytes[i] = 0
+  }
+
+  ** Copy out to every Buf slot linked from out whose content differs, and
+  ** fire its changed event.
+  private void updateLinkTarget()
+  {
+    for (Link link = linksFrom; link != null; link = link.nextFrom)
+    {
+      Slot fromSlot = type.slot(link.fromSlot)
+      if (fromSlot.name.equals("out"))
+      {
+        Component target = Sys.app.lookup(link.toComp)
+        if (target != null)
+        {
+          Slot toSlot = target.type.slot(link.toSlot)
+          Buf targetBuf = target.getBuf(toSlot)
+          if (!out.toStr().equals(targetBuf.toStr()))
+          {
+            targetBuf.copyFromBuf(out)
+            target.changed(toSlot)
+          }
+        }
+      }
+    }
+  }
+
+  ** Scratch for the digits of one number.
+  inline Buf(8) tempBuf
+}

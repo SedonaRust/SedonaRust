@@ -1,0 +1,27 @@
+//
+// Part of the rewrite of the original kit fbLimKit, see ext/blocks/README.md.
+//
+
+**
+** Offset: linear scaling, out = in * scale + offset.
+**
+** Computed on every execute.  NaN in any input gives NaN.
+**
+@niagaraIcon="module://icons/x16/control/util/switch.png"
+class Offset
+  extends Component
+{
+  ** The scaled value.
+  @readonly property float out
+  ** The value to scale.
+  property float in
+  ** Multiplier (default 1.0).
+  @config property float scale = 1.0
+  ** Added after the multiplication (default 0.0).
+  @config property float offset = 0.0
+
+  virtual override void execute()
+  {
+    out := in * scale + offset
+  }
+}

@@ -1,0 +1,137 @@
+//
+// Rewrite of fbControl::AnalogFilter (original fbControl 2.0.0.61.24),
+// see ext/blocks/README.md.  The IR equals the original's.
+//
+
+**
+** AnalogFilter: a spike filter for an analog value.
+**
+** Each execute:
+**   - if preVal is 0.0, it is first set to in (so the filter seeds
+**     itself on the first scan, and again whenever the held value is 0.0);
+**   - difVal = in - preVal / dif;
+**   - if difVal <= dif, the input passes: outVal = preVal = in;
+**   - otherwise the input is held back: outVal stays at preVal, and once
+**     per second of Sys.ticks (a new value of Sys.ticks / 1sec) a counter
+**     counts up; when it reaches cycleTime, the input is accepted
+**     (outVal = preVal = in) and the counter restarts at 0.
+**
+** Inputs: in, dif (the allowed difference, default 1.0), cycleTime
+** (seconds a large change must last before it is accepted, 1..10,
+** default 4).  Outputs: outVal (filtered value), preVal (last accepted
+** value), difVal (the computed difference).
+**
+** Edge cases, all as in the original:
+**   - Note: difVal is in - (preVal / dif), not (in - preVal) / dif nor
+**     in - preVal: '/' binds tighter than '-'.  With the default dif of
+**     1.0 the two agree.
+**   - Note: the comparison is signed, so any drop of the input (difVal
+**     negative) always passes at once; only rises are filtered.
+**   - Note: the second counter is not cleared when the input passes, so
+**     the next held-back change may be accepted early.
+**   - dif = 0.0 makes preVal / dif an infinity or NaN; a NaN difVal
+**     (also from a NaN in or preVal) fails the '<=' test and is held.
+**   - tickPeriod is computed in start() and on cycleTime changes but is
+**     never read.
+**
+@niagaraIcon="module://icons/x16/control/numericPoint.png"
+class AnalogFilter
+  extends Component
+{
+
+  ////////////////////////////////////////////////////////////////
+  // Properties
+  ////////////////////////////////////////////////////////////////
+
+  ** Allowed difference before a change is held back.
+  @config @precision=2 property float dif = 1.00F
+
+  ** The difference computed in the last execute (in - preVal / dif).
+  @readonly @config @precision=2 property float difVal
+
+  ** Input value.
+  @config @summary @precision=2 property float in
+
+  ** Last accepted value.
+  @readonly @config @summary @precision=2 property float preVal
+
+  ** Filtered output.
+  @readonly @config @summary @precision=2 property float outVal
+
+  ** Seconds a held-back change must last before it is accepted.
+  @unit=Units.second
+  @min=1 @config @max=10 property int cycleTime = 4
+
+  ////////////////////////////////////////////////////////////////
+  // Component
+  ////////////////////////////////////////////////////////////////
+
+  virtual override void start()
+  {
+    tickPeriod = 1000ms * (long)cycleTime;
+  }
+
+  ** Recompute tickPeriod when cycleTime changes.  The slot is compared
+  ** as an object (the cast keeps sedonac from turning the test into a
+  ** slot id compare, which the original's compiler did not do).
+  override void changed(Slot slot)
+  {
+    super.changed(slot);
+    if (slot == (Slot)AnalogFilter.cycleTime)
+    {
+      tickPeriod = 1000ms * (long)cycleTime;
+    }
+  }
+
+  virtual override void execute()
+  {
+    if (preVal == 0.00F)
+    {
+      preVal = in;
+    }
+
+    // Note: as in the original, this is in - (preVal / dif)
+    difVal = in - preVal / dif;
+
+    if (difVal <= dif)
+    {
+      outVal = in;
+      preVal = outVal;
+    }
+    else
+    {
+      now = Sys.ticks();
+
+      // whole seconds since boot
+      notEqual = now / 1sec;
+
+      if (current != notEqual)
+      {
+        current = notEqual;
+
+        counter++;
+        if (counter >= cycleTime)
+        {
+          outVal = in;
+          preVal = outVal;
+          counter = 0;
+        }
+        else
+        {
+          outVal = preVal;
+        }
+      }
+    }
+  }
+
+  ////////////////////////////////////////////////////////////////
+  // Fields
+  ////////////////////////////////////////////////////////////////
+
+  private long tickPeriod   // 1sec * cycleTime; never read
+  private long now          // Sys.ticks of the last held-back scan
+  private long notEqual     // whole seconds of now
+  private long current      // the second counted last
+  private int counter       // seconds a change has been held back
+
+}

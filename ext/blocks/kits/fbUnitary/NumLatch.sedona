@@ -1,0 +1,66 @@
+//
+// Part of the rewrite of the original kits, see ext/blocks/README.md.
+// This is the source shipped in fbUnitary 2.0.0.9 itself, with doc
+// comments added; it compiles to the original's IR.
+//
+//
+// Copyright (c) 2007-2011 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   18 Jan 2007  Andy Saunders  Creation
+//   27 Apr 2007  Brian Frank    Port from Java to Sedona
+//   22 Apr 2009  Elizabeth McKenney   Updated
+//   04 Aug 2011  Clif Turman    Add comments
+//	 30 April 2017 CCI modified for Numeric Latch	
+
+//
+// Numeric Latch, latches out to current in value
+//
+// if ^s out = in;
+//
+
+**
+** NumLatch: numeric latch, copies in to out while s is true.
+**
+** Inputs:  in, s.
+** Output:  out = in on every execute() while s is true; while s is false
+**          out keeps its value.  out is a config property, so it is
+**          saved with the app and survives a restart.
+**
+** Note: as in the original, this is level triggered, not edge triggered
+** as the original comments say ("On rising edge of s"): out tracks in
+** for as long as s stays true.  A NaN in is copied like any value.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class NumLatch
+  extends Component
+{
+  ** output
+  @config @summary @readonly property float out
+
+  ** input
+  @summary property float in
+
+  ** On rising edge of s, out = in
+  ** (Note: as in the original, out actually follows in while s is true.)
+  @summary property bool s
+
+  **
+  ** Callback when component is first started in an app.
+  **
+  virtual override void start()
+  {
+  }
+
+  **
+  ** Execute is called once every scan.
+  **
+  ** On rising edge of s, out = in
+  **
+  virtual override void execute()
+  {
+    if (s)
+      out = in
+  }
+}

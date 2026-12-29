@@ -1,0 +1,234 @@
+//
+// fbSchedule::Util, rewritten from the IR of fbSchedule 2.0.0.61.6.
+//
+
+**
+** String and buffer helpers shared by the schedule components.
+**
+** None of these check their input's length: they index the string's bytes
+** directly, so a string shorter than the expected format is read past its
+** end (into the terminating 0 and beyond).
+**
+class Util
+{
+  ** Scratch buffer behind subStr (shared by every caller)
+  static inline Buf(20) strBuf
+
+  **
+  ** Returns the characters start..end (inclusive) of str.
+  **
+  ** Note: as in the original, the result lives in the shared strBuf, so it
+  ** is only valid until the next subStr call; and a range longer than 19
+  ** characters is cut by copyFromBytes, while the 0 terminator is then
+  ** written at the buffer's size (past its 20 bytes when it is full).
+  **
+  static Str subStr(Str str, int start, int end)
+  {
+    clearbuff(strBuf)
+    strBuf.clear()
+
+    strBuf.copyFromBytes(str.toBytes(), start, (end - start + 1))
+    strBuf.bytes[strBuf.size++] = 0
+
+    return strBuf.toStr()
+  }
+
+  **
+  ** Converts the first two characters of str (decimal digits) to an int.
+  ** Non-digits are not checked: each character just counts as (char - '0').
+  **
+  static int getNum2(Str str)
+  {
+    return ((str.get(0) - 48) * 10) + (str.get(1) - 48)
+  }
+
+  **
+  ** Converts the first four characters of str (decimal digits) to an int,
+  ** with no check, like getNum2.
+  **
+  static int getNum4(Str str)
+  {
+    int val = 0
+    int multiplier = 1000
+    for (int i = 0; i < 4; i++)
+    {
+      val += (str.get(i) - 48) * multiplier
+      multiplier /= 10
+    }
+    return val
+  }
+
+  **
+  ** Appends str to the 0-terminated text in buf (overwriting its
+  ** terminator) and terminates it again.
+  **
+  ** Note: as in the original, there is no bounds check against the buffer's
+  ** capacity, and bufstartInd is computed but not used.
+  **
+  static void writebuff(Buf buf, Str str)
+  {
+    byte[] bytes = str.toBytes()
+    int byteslen = str.length()
+    int bufstartInd = (buf.size == 0) ? 0 : (int)buf.size - 1
+
+    if (buf.size > 0) buf.size--
+    for (int i = 0; i < str.length(); i++)
+    {
+      buf.bytes[buf.size++] = str.get(i)
+    }
+    buf.bytes[buf.size++] = 0
+  }
+
+  **
+  ** Zeroes the first size bytes of buf (size itself is left unchanged).
+  **
+  static void clearbuff(Buf buf)
+  {
+    int i = (int)buf.size
+    for (int j = 0; j < i; j++)
+    {
+      buf.bytes[j] = 0
+    }
+  }
+
+  **
+  ** Returns the slot named slotname of type, or null if type is null or
+  ** has no such slot.
+  **
+  static Slot getSlot(Str slotname, Type type)
+  {
+    Slot slot
+    if (type != null)
+    {
+      slot = type.findSlot(slotname)
+      return slot
+    }
+
+    return null
+  }
+
+  **
+  ** Hours of an "HHMM" time.
+  **
+  static int getHour(Str time)
+  {
+    Str hourStr = subStr(time, 0, 1)
+    int hours = getNum2(hourStr)
+
+    return hours
+  }
+
+  **
+  ** Minutes of an "HHMM" time.
+  **
+  static int getMin(Str time)
+  {
+    Str minStr = subStr(time, 2, 3)
+    int mins = getNum2(minStr)
+
+    return mins
+  }
+
+  **
+  ** Returns whether an "HHMM" time has hours <= 23 and minutes <= 59.
+  ** Negative values (non-digits below '0') are not rejected.
+  **
+  static bool checkTime(Str time)
+  {
+    Str hourStr = subStr(time, 0, 1)
+    int hours = getNum2(hourStr)
+
+    Str minStr = subStr(time, 2, 3)
+    int mins = getNum2(minStr)
+
+    if (hours > 23) return false
+    if (mins > 59) return false
+
+    return true
+  }
+
+  **
+  ** Returns whether time has the form "HHMM-HHMM" (digits and a '-').
+  **
+  static bool checkTimeFormat(Str time)
+  {
+    for (int i = 0; i < 9; i++)
+    {
+      if (i == 4)
+      {
+        if (time.get(i) != 45)  // '-'
+        {
+          return false
+        }
+      }
+      else
+      {
+        if (!isNum(time.get(i)))
+        {
+          return false
+        }
+      }
+    }
+    return true
+  }
+
+  **
+  ** Returns whether the first four characters of time are digits.
+  **
+  static bool checkTimeFormatSingle(Str time)
+  {
+    for (int i = 0; i < 4; i++)
+    {
+      if (!isNum(time.get(i)))
+      {
+        return false
+      }
+    }
+    return true
+  }
+
+  **
+  ** Returns whether asciiVal is the code of a decimal digit.
+  **
+  static bool isNum(int asciiVal)
+  {
+    int val = asciiVal - 48
+    if (val < 0 || val > 9)
+    {
+      return false
+    }
+    return true
+  }
+
+  **
+  ** Returns whether date has the form "nn/nn/nn": digits, '/' at 2 and 5,
+  ** and "**" (wild card) allowed in place of any of the three fields.
+  ** dateFormat (dd/mm/yy or mm/dd/yy) is not used.
+  **
+  static bool checkDateFormat(Str date, bool dateFormat)
+  {
+    for (int i = 0; i < 8; i++)
+    {
+      if (i == 2 || i == 5)
+      {
+        if (date.get(i) != 47)  // '/'
+          return false
+      }
+      else
+      {
+        // wild card "**"
+        if ((i == 0 || i == 3 || i == 6) && date.get(i) == 42)
+        {
+          i++
+
+          if (date.get(i) != 42) return false
+          else continue
+        }
+        int val = date.get(i) - 48
+        if (val < 0 || val > 9)
+          return false
+      }
+    }
+    return true
+  }
+}

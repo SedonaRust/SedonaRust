@@ -1,0 +1,117 @@
+//
+// Copyright (c) 2007 Tridium, Inc
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   11 Jan 07  Andy Saunders  Creation
+//   27 Apr 07  Brian Frank    Port from Java to Sedona
+//   22 Apr 09  Elizabeth McKenney   Updated
+//
+// Rewrite of the original kit control 2.0.0.17 (the vendor's fork of Tridium's
+// control kit), see ext/blocks/README.md.  Compiles to the original's IR.
+//
+
+**
+** UpDn: up / down counter.
+**
+** Computed in changed(), whenever a slot other than out and ovr changes:
+**   - if in is null, nothing happens;
+**   - on a rising edge of in, out is decremented if cDwn is true or
+**     incremented otherwise; it is then clamped to 0 if negative, and to
+**     limit if holdAtLimit is true and out > limit; ovr = out >= limit;
+**   - if the slot that changed is rst, out and ovr are cleared.
+** start() takes the initial lastIn from in.
+**
+** Note: as in the original,
+**   - any change of rst resets the counter, from true to false as well as
+**     from false to true, and a rst held true does not hold it at 0;
+**   - a change of rst while in is null does not reset;
+**   - ovr is only updated on counting edges (and cleared by rst), so a
+**     change of limit does not update it;
+**   - out is a float: past 2^24 a step of 1 is lost to rounding;
+**   - a NaN (or null) limit never compares: holdAtLimit does not clamp
+**     and ovr is false on every edge.
+**
+** Note: the original IR orders the facets of cDwn and holdAtLimit with
+** config before allowNull; the upstream sedonac writes allowNull first.
+** The original was compiled by a sedonac whose facet map iterates in Java 7
+** HashMap order; the upstream sedonac (and its port) iterates in Java 8
+** order, which no source order can turn into this one.  The code is
+** identical; the facets are written here in the original's order.
+**
+@niagaraIcon="module://icons/x16/control/control.png"
+class UpDn
+  extends Component
+{
+  ** Current count
+  @readonly property float out
+
+  ** Overflow indicator
+  @readonly property bool ovr
+
+  ** Increment/decrement counter on positive edge
+  property bool in
+
+  ** Reset count (on any change)
+  @allowNull=false property bool rst
+
+  ** Count down if true; o/w count up
+  @summary @config @allowNull=false property bool cDwn
+
+  ** Overflow limit
+  @config property float limit
+
+  ** Stop counting when limit reached if true
+  @config @allowNull=false property bool holdAtLimit
+
+  **
+  ** Initialize lastIn from in.
+  **
+  virtual override void start()
+  {
+    lastIn = in
+  }
+
+  **
+  ** Count the rising edges of in; reset on a change of rst.
+  **
+  virtual override void changed(Slot slot)
+  {
+    super.changed(slot);
+
+    if (slot.name != "out" && slot.name != "ovr")
+    {
+      if (in == null) return; // ignore when input is null
+
+      if ( in && !lastIn )      // detect positive edge
+      {
+        // Adjust count by one
+        if (cDwn)
+          out--
+        else
+          out++
+
+        // Don't allow count to go negative
+        if (out < 0.0f) out = 0.0f
+
+        // If enabled, hold count at given max value
+        if (holdAtLimit && (out > limit))
+           out = limit
+
+        // Flag overflow
+        ovr = ( out >= limit )
+      }
+
+      lastIn = in
+
+      // Clear count & overflow if reset input changed
+      if (slot.name == "rst")
+      {
+        ovr = false
+        out = 0.0
+      }
+    }
+  }
+
+  private bool lastIn
+}
